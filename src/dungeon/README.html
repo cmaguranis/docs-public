@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Dungeon | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Dungeon | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="dungeon">Dungeon</h1>
+
+<p>Choose <code>ArenaGenerator</code> for separate arenas linked by doors, or <code>DungeonGenerator</code> for rooms joined by walkable
+corridors on one map. Both generate a layout from a seed, using a level graph, clingo pacing rules, and authored room
+templates. Install clingo before running either generator.</p>
+<table>
+<thead>
+<tr>
+<th>Generator</th>
+<th>Layout</th>
+<th>Connections</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ArenaGenerator</code></td>
+<td>One authored arena per area, as in Hades</td>
+<td>A shared passage record links the doors in both arenas. A collapsed bridge changes both sides.</td>
+</tr>
+<tr>
+<td><code>DungeonGenerator</code></td>
+<td>Rooms on one grid</td>
+<td>Corridors routed between room doors.</td>
+</tr>
+</tbody>
+</table>
+<p>Both layouts use the metrics in <a href="../../docs/procgen/what-makes-dungeons-fun.html">What makes a dungeon fun</a>.
+Compare measured results with the <a href="../../docs/procgen/quality-baseline.html">quality baseline</a>.</p>
+<p><a href="../population/README.html#run-a-generated-room-encounter">Run a generated room encounter</a> to add hazards, residents and combat to the generated layout. Use <code>cell.Centre()</code> to place an entity on a cell and <code>Cell.At(position)</code> to find its cell again.</p>
+<h2 id="arena-levels">Arena levels</h2>
+<p>Use <code>PassagesOf</code> to enumerate the ways out of an arena, then use each passage to find its destination and doorway.</p>
+<pre><code class="lang-csharp">using Crawl.Dungeon;
+
+var level = new ArenaGenerator(RoomLibrary.Default()).Generate(new DungeonSpec(), seed: 2);
+foreach (var passage in level.PassagesOf(level.Graph.Entry))
+{
+  Console.WriteLine($&quot;{passage.Connection.Role} to area {passage.Other(level.Graph.Entry)}&quot;);
+}
+</code></pre>
+<p>Each area gets an arena template with a doorway for every passage, preferring templates not used yet in the level.
+<code>Passage.ExitIn(area)</code> gives the doorway a passage uses in that arena. Loops are planned in the graph: main-path areas
+three or four steps apart, and branch ends to the main path two or three steps on. <code>ArenaAnalysis.Measure</code> scores each
+valid candidate. The generator returns the first level that meets every quality metric or the best valid level when
+attempts run out.</p>
+<h2 id="how-a-level-on-one-map-is-built">How a level on one map is built</h2>
+<p>For a corridor map, the generator first picks room purposes and templates, then attempts placement and routing.
+It scores connectivity and layout quality before accepting a candidate.</p>
+<pre><code class="lang-mermaid">flowchart TD
+  topology[&quot;Build a level graph&lt;br/&gt;Assign room purposes with clingo&quot;]
+
+  subgraph attempt[&quot;Layout attempt&quot;]
+    templates[&quot;Select room templates&quot;] --&gt; grid[&quot;Place rooms and route corridors&lt;br/&gt;Add shortcuts and stairs&quot;]
+    grid --&gt; checks{&quot;Passes connectivity checks?&quot;}
+  end
+
+  topology --&gt; templates
+  checks --&gt;|Yes| metrics[&quot;Score quality and keep best valid layout&quot;]
+  metrics --&gt;|Meets every metric| level[&quot;Generated level&quot;]
+  checks --&gt;|No| retry{&quot;Another layout for this graph?&quot;}
+  metrics --&gt;|Misses a metric| retry
+  retry --&gt;|Yes| templates
+  retry --&gt;|No, attempts remain| topology
+  retry --&gt;|All attempts spent| fallback[&quot;Return best valid layout or throw&quot;]
+</code></pre>
+<ol>
+<li><strong>Graph.</strong> A main path from the entry (area 0) to the goal, branches of 1 to <code>MaxBranchLength</code> areas hung off it,
+and loop candidates between main-path areas two or three steps apart. <code>LevelGraph.Build</code></li>
+<li><strong>Purposes.</strong> <a href="https://github.com/cmaguranis/crawl/blob/main/src/dungeon/Rules/pacing.lp"><code>Rules/pacing.lp</code></a> gives every area one of <code>quiet</code>, <code>combat</code>, <code>hazard</code>,
+<code>discovery</code>, <code>npc</code> or <code>camp</code> (the entry and goal are fixed). <code>Pacing</code>. <code>RoomPurpose</code> names these keys for C#, and
+a <code>RoomLibrary</code> or <code>FillCatalog</code> that lists another purpose fails to load.</li>
+<li><strong>Rooms.</strong> Each area draws a template from <a href="https://github.com/cmaguranis/crawl/blob/main/src/dungeon/Data/rooms.yaml"><code>Data/rooms.yaml</code></a> that lists its purpose and has a
+doorway per connection. A template may be mirrored, so one authored room gives up to four layouts.</li>
+<li><strong>Placement.</strong> Rooms go outward from the entry, each near the area it connects to, 3 to 7 cells apart. The main
+path keeps a heading that runs straight, turns (L and S shapes) or doubles back. Branches leave sideways.</li>
+<li><strong>Corridors.</strong> Every main and branch connection is routed with A* between free doorways, at most 18 cells long. It
+tries the 8 nearest doorway pairs. A failure rejects the layout.</li>
+<li><strong>Loops.</strong> Cycles are planned before placement, and the later room of each pair is placed next to its partner. A
+loop corridor tries the 24 nearest doorway pairs and is added only if it saves at least 2.5 times its length. Loops
+are shortcuts that open from the far side.</li>
+<li><strong>Heights.</strong> Each room gets a height level, and corridors between levels climb with stairs. See
+<a href="#height-levels">Height levels</a>.</li>
+<li><strong>Checks.</strong> <code>DungeonChecks.Problems</code> rejects a level unless every main-path area and the goal are walkable from the
+entry, every cell walkable from the entry walks back to it, and every area connects once hazards are resolved. Then <code>LevelAnalysis</code> measures the level, and the
+generator keeps the first layout that meets every quality metric, or the one that missed the fewest.</li>
+</ol>
+<p>A rejected attempt draws again from the same random stream, so a seed always gives the same level.</p>
+<h2 id="balance">Balance</h2>
+<p>Pacing treats the party's meter as a budget of <code>PartySimulation.MeterMax</code> (20) points. Combat, hazards and NPCs (a
+merchant, or talk that can turn into a fight) cost points per difficulty point, and the goal's guardian costs
+<code>GoalDrain</code>. A cleared combat room gives some back, because the party can rest there, and a camp restores everything.
+Between two camps the main path must cost <code>PressureMin</code> to <code>PressureMax</code> (12 to 17), and a full clear with every branch
+at most <code>StretchCap</code> (19) and at least <code>FullClearMin</code> (16). A camp needs half the pressure floor spent since the last
+rest. The rules also keep 30 to 50 percent challenges, no more than two tense areas in a row, never the same challenge
+twice in a row, a quiet area or camp before the goal, and a discovery or NPC at every branch end.</p>
+<p>At run time the <a href="../level-manager/README.html">level manager</a> keeps a party on this plan by easing or intensifying combat rooms ahead.</p>
+<p>The main path needs at least 7 areas to fit a drained stretch, a camp and a rest before the goal.</p>
+<p>Tune <code>PacingTuning</code> with the report tool. It scores 500 seeds against every metric, or draws a sample level:</p>
+<pre><code class="lang-sh">dotnet run --project src/tools/dungeon-report -c Release -- arenas 500
+dotnet run --project src/tools/dungeon-report -c Release -- quality 500
+dotnet run --project src/tools/dungeon-report -c Release -- 200 0 4
+</code></pre>
+<h2 id="example">Example</h2>
+<p>Generate a corridor map and check that the goal is reachable under the layout rules.</p>
+<pre><code class="lang-csharp">using Crawl.Dungeon;
+
+var generator = new DungeonGenerator(RoomLibrary.Default());
+var level = generator.Generate(new DungeonSpec(), seed: 3);
+Console.WriteLine(DungeonChecks.Problems(level).Count);
+Console.WriteLine(level.Rooms[level.Graph.Goal].Purpose);
+</code></pre>
+<pre><code class="lang-text">0
+goal
+</code></pre>
+<p><code>level.Render()</code> draws the level as text: <code>.</code> floor, <code>+</code> door, <code>,</code> corridor, <code>~</code> chasm, <code>=</code> barrier, <code>-</code> shallow
+water, <code>%</code> deep water, <code>H</code> bridge, <code>&lt;</code> and <code>&gt;</code> stairs, <code>#</code> walls.</p>
+<h2 id="height-levels">Height levels</h2>
+<p>Every cell of a level has a height level from 0 through <code>Dungeon.MaxHeight</code> (3). One level is about 1 metre.
+<code>Dungeon.HeightAt(cell)</code> reads it, and rock reports 0. Heights are gameplay: they decide where the party can step and
+what it can see.</p>
+<ul>
+<li><strong>Rooms.</strong> The entry sits at level 1. Every other room keeps the level of the room it hangs from, or with
+<code>DungeonSpec.HeightChance</code> (40 percent) moves one level: up for the goal, down for a branch, either way on the main
+path. <code>PlacedRoom.Level</code> is the room's lowest level. 0 keeps every room at level 1.</li>
+<li><strong>Raised and sunken parts.</strong> A template's optional <code>heights</code> rows raise or sink parts of the room. See
+<a href="#room-templates">Room templates</a>.</li>
+<li><strong>Stairs.</strong> A stair cell climbs one level towards one side. <code>Dungeon.StairAt(cell)</code> gives that side, or <code>null</code>, and
+<code>Dungeon.Stairs</code> lists them all. A stair cell has the level of its foot, and the cell it climbs to is one level up. A
+corridor between doorways at different levels gets one stair per level, on a straight stretch where it can.</li>
+<li><strong>Ledges.</strong> <code>Dungeon.CanStep(from, to)</code> allows a step that keeps the level, climbs a stair the way it climbs, or drops
+one level. The drop is one way: the party climbs back only by a stair. Any other change of level is a ledge that
+blocks the step. <code>Reachable</code> and the level metrics walk with <code>CanStep</code>, and <code>ReachableBack</code> finds the cells with a way
+to a cell.</li>
+<li><strong>Water.</strong> Joined water cells share one level, so a pool or stream is one flat surface.</li>
+<li><strong>Sight.</strong> The <a href="../dungeon-director/README.html#sight">dungeon director</a>'s <code>SightMap</code> hides a cell behind any cell above
+both ends of the ray, so a raised part hides the low floor beyond it.</li>
+</ul>
+<p>This example reads the rooms' levels and tries a stair and a ledge. It needs clingo installed.</p>
+<pre><code class="lang-csharp">var level = new DungeonGenerator(RoomLibrary.Default()).Generate(new DungeonSpec(), seed: 3);
+Console.WriteLine(string.Join(&quot; &quot;, level.Rooms.Select(r =&gt; r.Level)));
+Console.WriteLine($&quot;{level.Stairs.Count} stairs&quot;);
+var (foot, up) = level.Stairs.First();
+var top = foot.Step(up);
+Console.WriteLine($&quot;{level.HeightAt(foot)} to {level.HeightAt(top)}: up {level.CanStep(foot, top)}, down {level.CanStep(top, foot)}&quot;);
+var ledge = level.Rooms.SelectMany(r =&gt; r.Cells())
+  .SelectMany(c =&gt; Enum.GetValues&lt;Side&gt;().Select(s =&gt; (From: c, To: c.Step(s))))
+  .First(p =&gt; Dungeon.IsWalkable(level.TileAt(p.From)) &amp;&amp; Dungeon.IsWalkable(level.TileAt(p.To))
+    &amp;&amp; level.HeightAt(p.To) == level.HeightAt(p.From) + 1 &amp;&amp; level.StairAt(p.From) is null);
+Console.WriteLine($&quot;ledge: up {level.CanStep(ledge.From, ledge.To)}, drop {level.CanStep(ledge.To, ledge.From)}&quot;);
+</code></pre>
+<pre><code class="lang-text">1 1 1 2 2 2 3 1 0 1 1
+6 stairs
+1 to 2: up True, down True
+ledge: up False, drop True
+</code></pre>
+<p><code>level.RenderHeights()</code> draws each passable cell's level, with stairs as arrows (<code>^</code>, <code>&gt;</code>, <code>v</code>, <code>&lt;</code>) pointing the way
+they climb. <code>dotnet run --project src/tools/dungeon-report -c Release -- heights 3</code> prints a level's tiles and heights
+side by side.</p>
+<h2 id="runs-of-floors">Runs of floors</h2>
+<p><code>DungeonRun.Generate</code> builds a run: several levels on one map, one per floor, joined by stairs and secondary links.
+Floor <code>d</code> is generated from <code>DungeonRun.FloorSeed(seed, d)</code> with <code>LevelIndex</code> raised by <code>d</code>, so floor 0 is the standalone
+level of the run seed and every deeper floor is one level harder. This needs clingo installed.</p>
+<pre><code class="lang-csharp">var run = DungeonRun.Generate(new RunSpec(Floors: 3), seed: 4);
+foreach (var link in run.Links)
+{
+  Console.WriteLine($&quot;{link.Kind}: floor {link.From.Floor} area {link.From.Area} -&gt; floor {link.To.Floor} area {link.To.Area}&quot;);
+}
+
+Console.WriteLine(RunAnalysis.Measure(run).All(m =&gt; m.Pass));
+</code></pre>
+<pre><code class="lang-text">Stairs: floor 0 area 6 -&gt; floor 1 area 0
+Stairs: floor 1 area 6 -&gt; floor 2 area 0
+Drop: floor 0 area 9 -&gt; floor 1 area 3
+Shortcut: floor 1 area 5 -&gt; floor 0 area 7
+SecretStair: floor 0 area 10 -&gt; floor 1 area 9
+Drop: floor 1 area 7 -&gt; floor 2 area 5
+Shortcut: floor 2 area 9 -&gt; floor 1 area 8
+SecretStair: floor 1 area 4 -&gt; floor 2 area 10
+True
+</code></pre>
+<p>Deeper floors hold more caves. Floor <code>d</code> below the first is a cave floor with chance <code>d * RunSpec.CaveFloorStep</code>
+percent (25 by default, capped at 100), and a cave floor's rooms are caves with chance <code>RunSpec.CaveFloorChance</code> (85).
+On a built floor the room cave chance rises by <code>RunSpec.CaveDepthStep</code> (10) per floor. Floor 0 keeps
+<code>RunSpec.Floor</code> as it is. <code>RunFloor.CaveFloor</code> says which floors are cave floors, and <code>DungeonRun.FloorSpec(spec, depth, runSeed)</code> gives the spec of one floor.</p>
+<p>The main stairs join each floor's goal stair down to the next floor's entry stair up. For each pair of neighbouring
+floors, <code>RunSpec.DropChance</code>, <code>ShortcutChance</code> and <code>SecretChance</code> (75, 75 and 35 percent) decide whether to try each
+secondary link. A pair that draws none tries a drop. Then <a href="https://github.com/cmaguranis/crawl/blob/main/src/dungeon/Rules/links.lp"><code>Rules/links.lp</code></a> picks the rooms:</p>
+<ul>
+<li><strong>Drop</strong> (<code>LinkKind.Drop</code>): a pit in a branch room drops to a main-path room of the floor below, past its entry and
+before its goal, preferring a quiet room or camp. It is one way, and the main path to both stairs stays walkable.</li>
+<li><strong>Shortcut</strong> (<code>LinkKind.Shortcut</code>): a ladder in the second half of the lower floor climbs to a branch room above. Its
+<code>From</code> end is the ladder's foot. It starts closed and opens from below, like a loop that opens from the far side.</li>
+<li><strong>Secret stair</strong> (<code>LinkKind.SecretStair</code>): a hidden stair leads to a discovery at a branch end of the floor below.</li>
+</ul>
+<p>Two more link features are for generators of your own. The run generator plans neither.</p>
+<ul>
+<li><strong>Climb</strong> (<code>LinkKind.Climb</code>): a rope or ledge from its <code>From</code> end on a lower floor up to a floor above. It is one
+way, like a drop, so it can be the way out of a pit the party fell into without letting the party climb back down.</li>
+<li><strong>Controlled link</strong>: <code>LevelLinkPlan.Control</code> is a <code>LinkControlPlan(control, openAt, openAtStart)</code>. The link is open
+while the control, a key in your generator's output, is at position <code>openAt</code>, such as <code>on</code> for a lever or a
+selector's position name. <code>StartsOpen</code> follows <code>openAtStart</code>. <a href="../link-controls/README.html">Link controls</a> wires it at
+runtime.</li>
+</ul>
+<p>Floors count from 0 at the top of the run. A generator that stacks rooms at elevations relative to an entry floor, some
+below it, maps an elevation to a floor by subtracting its lowest elevation.</p>
+<p>Each room holds at most one secondary link end, at a cell from <code>RunLinks.Spots</code>: room floor against a wall that holds no
+slot, two cells from every doorway and stair, and walkable from the entry. Hazards and fill only use slots, so they never
+take that cell. A wanted link that no rooms fit is left out. <a href="../floors/README.html">Floors</a> turns the links into
+entities and moves the party along them.</p>
+<p><code>RunAnalysis.Measure</code> scores a run: every floor reached by the main stairs, every link end in a valid room, drops that
+keep both stairs reachable through corridors no hazard blocks, shortcuts that open from below only, a rise in main-path
+difficulty of at least 0.5 per floor, at least one secondary link per floor pair, and every floor meeting every level
+metric. Score many runs with the report tool. A run of 3 floors takes about 2 seconds.</p>
+<pre><code class="lang-sh">dotnet run --project src/tools/dungeon-report -c Release -- run 100 3
+</code></pre>
+<h2 id="caves-and-water">Caves and water</h2>
+<p>A level mixes authored rooms with generated caves. <code>DungeonSpec.CaveChance</code> (10 percent by default) is the chance
+that an area's room is a cave. <code>CaveShaper</code> shapes each cave from the generator's random stream: an irregular outline
+from cellular automata inside a bounding box of three size classes, a doorway on every side (two on a long side),
+and slots classified from the outline: corner, wall or centre. Blocking set-pieces, and hubs with more connections
+than the cave has doorways, stay authored. A corridor between two caves is a winding tunnel
+(<code>Corridor.Style</code> is <code>Corridor.Tunnel</code>). Other corridors are straight halls (<code>Corridor.Hall</code>).</p>
+<p>Caves hold water. <code>PoolChance</code> (35 percent) tries a pool, a deep core inside a shallow rim, and <code>StreamChance</code> (35
+percent) tries a stream. A stream pours out of the cave wall as a waterfall and runs to the far wall, or into the pool.
+Some streams are a shallow brook. A deep stream gets a bridge (<code>Tile.Bridge</code>) where it crosses straight, or a shallow
+ford, wherever it would cut the floor in two. Authored rooms hold water too, such as <code>fountain-court</code> and
+<code>cistern-bridge</code> in <code>Data/rooms.yaml</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Tile</th>
+<th>Walkable</th>
+<th>Step cost</th>
+<th>Template</th>
+<th><code>Render</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Tile.ShallowWater</code></td>
+<td>yes</td>
+<td><code>Dungeon.ShallowWaterCost</code> (2)</td>
+<td><code>~</code></td>
+<td><code>-</code></td>
+</tr>
+<tr>
+<td><code>Tile.DeepWater</code></td>
+<td>no</td>
+<td></td>
+<td><code>W</code></td>
+<td><code>%</code></td>
+</tr>
+<tr>
+<td><code>Tile.Bridge</code></td>
+<td>yes</td>
+<td>1</td>
+<td><code>H</code></td>
+<td><code>H</code></td>
+</tr>
+</tbody>
+</table>
+<p>Rooms can also hold mechanism tiles. The generator never shapes them, so they appear only in templates you author.
+A gate and a floor seal are the closed state of a door entity placed on the cell, such as an interactables <code>Door</code>
+with a <code>DoorControl</code>. A walk that knows that state admits the open gate and treats the open seal as an aperture.</p>
+<table>
+<thead>
+<tr>
+<th>Tile</th>
+<th>Walkable</th>
+<th>Passable</th>
+<th>Template</th>
+<th><code>Render</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Tile.Gate</code></td>
+<td>no, closed</td>
+<td>yes</td>
+<td><code>\|</code></td>
+<td><code>\|</code></td>
+</tr>
+<tr>
+<td><code>Tile.UnstableFloor</code></td>
+<td>yes, the start of a <code>Drop</code> link</td>
+<td>yes</td>
+<td><code>:</code></td>
+<td><code>:</code></td>
+</tr>
+<tr>
+<td><code>Tile.Aperture</code></td>
+<td>no, a hole down to the floor below</td>
+<td>no</td>
+<td><code>@</code></td>
+<td><code>@</code></td>
+</tr>
+<tr>
+<td><code>Tile.FloorSeal</code></td>
+<td>yes, closed</td>
+<td>yes</td>
+<td><code>_</code></td>
+<td><code>_</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>Dungeon.StepCost(tile)</code> gives the cost for a pathfinder. <code>Dungeon.FlowAt(cell)</code> gives the side a stream cell flows
+towards, or <code>null</code> for still water. <code>Dungeon.Waterfalls</code> lists each fall's landing cell, the side it pours from (the
+neighbour on that side is rock) and its height in cells. No pool or stream cuts a room's doorways or slots off from
+each other: the <code>rooms with doorways and slots connected</code> metric checks every room, and <code>LevelAnalysis.RoomConnected</code>
+checks one. This needs clingo installed.</p>
+<pre><code class="lang-csharp">var level = new DungeonGenerator(RoomLibrary.Default()).Generate(new DungeonSpec(CaveChance: 100), seed: 2);
+Console.WriteLine($&quot;{level.Rooms.Count(r =&gt; r.Template.Style == RoomTemplate.Cave)} of {level.Rooms.Count} rooms are caves&quot;);
+Console.WriteLine($&quot;{level.Corridors.Count(c =&gt; c.Style == Corridor.Tunnel)} tunnels, {level.Waterfalls.Count} waterfalls&quot;);
+var fall = level.Waterfalls[0];
+Console.WriteLine($&quot;falls from the {fall.From}, flows {level.FlowAt(fall.Cell)}&quot;);
+</code></pre>
+<pre><code class="lang-text">10 of 10 rooms are caves
+10 tunnels, 4 waterfalls
+falls from the North, flows South
+</code></pre>
+<p><code>CaveShaper.Shape</code> makes one cave without a level, for tools and tests. The same random state gives the same cave:</p>
+<pre><code class="lang-csharp">var cave = CaveShaper.Shape(&quot;grotto&quot;, [&quot;quiet&quot;], 16, 12, new CaveWater(Pool: true, Stream: true), new Random(4));
+Console.WriteLine($&quot;{cave.Style}, {cave.Doorways.Count} doorways, {cave.Slots.Count} slots, {cave.Flow.Count} stream cells&quot;);
+</code></pre>
+<pre><code class="lang-text">cave, 6 doorways, 5 slots, 6 stream cells
+</code></pre>
+<p><code>dotnet run --project src/tools/dungeon-report -c Release -- caves 4</code> prints sample caves, with stream cells drawn as
+arrows in their flow direction.</p>
+<p><code>DungeonGenerator.SingleRoom</code> turns one template into a level with one area and no corridors, as
+<a href="../fields/README.html"><code>Crawl.Fields</code></a> does for a grove clearing. Its doorways stay floor, and the area is both the entry
+and the goal.</p>
+<h2 id="room-fill">Room fill</h2>
+<p><code>RoomFiller.Fill</code> puts authored entries from <a href="https://github.com/cmaguranis/crawl/blob/main/src/dungeon/Data/fill.yaml"><code>Data/fill.yaml</code></a> into each room's content slots, chosen
+by <a href="https://github.com/cmaguranis/crawl/blob/main/src/dungeon/Rules/fill.lp"><code>Rules/fill.lp</code></a>. Every purpose gets what it needs: enemies in combat rooms, a guardian in the goal,
+loot in discoveries, an NPC in NPC rooms and a fire in camps, plus up to two props to dress any room. A combat room's
+enemies spend exactly its difficulty above the level's depth, so the fight matches the meter cost the pacing planned.
+Unique entries, such as the travelling merchant, appear once per level, and the same enemy group never fights in two
+consecutive main-path rooms. A level gets at most one well (role <code>well</code>) on a centre slot of a camp, quiet room or
+discovery, and gets one whenever such a slot is free. <a href="../population/README.html">Population</a> turns it into a <code>Well</code>. Pass the hazard cells as <code>occupied</code> so fill leaves them free.</p>
+<pre><code class="lang-csharp">var hazards = HazardPlacer.Place(level, HazardCatalog.Default(), seed);
+var fill = RoomFiller.Fill(level.Rooms, FillCatalog.Default(), levelIndex: 0, seed,
+  hazards.Where(h =&gt; h.Passage is null).ToLookup(h =&gt; h.Area, h =&gt; h.Cell));
+// e.g. area 3, combat: bandit-ambush on two slots (threat 2), barricade-cover on one
+</code></pre>
+<p><code>FillCatalog.Default().Entries</code> lists the built-in entries. For example, the wells are <code>camp-well</code> (camp),
+<code>old-well</code> (quiet) and <code>wishing-well</code> (discovery), each on one centre slot.</p>
+<p>Add an enemy group, loot or prop by adding a row with its <code>id</code>, <code>purpose</code>, <code>role</code>, <code>slots</code>, <code>members</code>, and for enemies its
+<code>threat</code>. Optional fields are <code>talk</code>, <code>unique</code> and <code>trades</code>, all <code>false</code> by default, and for loot <code>table</code>, the loot table
+its chest rolls on the first opening. The shipped loot entries name tables in <code>data/loot/tables/</code>, see
+<a href="../loot/README.html#roll-loot-when-a-chest-opens">Loot</a>. YAML field names use snake_case. From your own
+game, parse your rows and join them with the built-in catalog:</p>
+<pre><code class="lang-csharp">var fill = new FillCatalog([.. FillCatalog.Default().Entries,
+  .. FillCatalog.Parse(&quot;- {id: golden-idol, purpose: discovery, role: loot, slots: [centre, wall], members: 1, table: chest-common}&quot;).Entries]);
+</code></pre>
+<p>Fill takes about 5 ms per level. The sample sheet shows fill on ten levels:</p>
+<pre><code class="lang-sh">dotnet run --project src/tools/dungeon-report -c Release -- sheet docs/procgen/sample-levels.html 10
+</code></pre>
+<h2 id="rules-and-relations">Rules and relations</h2>
+<p>The pacing, fill and hazard placement programs run before any world exists, so they cannot use <code>WorldSolver</code>. Each one
+is a grounding <code>RuleSet</code> with declared relations, solved with <code>FactSolver</code> against facts that C# builds:</p>
+<table>
+<thead>
+<tr>
+<th>Program</th>
+<th>Rule set</th>
+<th>Input facts</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/cmaguranis/crawl/blob/main/src/dungeon/Rules/pacing.lp"><code>Rules/pacing.lp</code></a></td>
+<td><code>Pacing.Rules</code></td>
+<td><code>Pacing.Facts(...)</code>, relations in <code>Pacing.Reads</code></td>
+<td><code>Pacing.Purpose</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/cmaguranis/crawl/blob/main/src/dungeon/Rules/fill.lp"><code>Rules/fill.lp</code></a></td>
+<td><code>RoomFiller.Rules</code></td>
+<td><code>RoomFiller.Facts(...)</code>, relations in <code>RoomFiller.Reads</code></td>
+<td><code>RoomFiller.At</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/cmaguranis/crawl/blob/main/src/dungeon/Rules/links.lp"><code>Rules/links.lp</code></a></td>
+<td><code>RunLinks.Rules</code></td>
+<td><code>RunLinks.Facts(...)</code>, relations in <code>RunLinks.Reads</code></td>
+<td><code>RunLinks.Drop</code>, <code>RunLinks.Shortcut</code>, <code>RunLinks.Secret</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/cmaguranis/crawl/blob/main/src/hazards/Rules/placement.lp"><code>placement.lp</code></a></td>
+<td><code>HazardPlacer.Rules</code></td>
+<td>relations in <code>HazardPlacer.Reads</code></td>
+<td><code>HazardPlacer.Placed</code>, <code>HazardPlacer.Gate</code></td>
+</tr>
+</tbody>
+</table>
+<p>Numbers use the ranges in <code>LevelRelations</code>, such as <code>MaxArea</code> (255) and <code>MaxRank</code> (99). A fact outside its range throws
+<code>ArgumentException</code> when C# builds it. Authored ids such as <code>goblin-pack</code> are <code>Arg.String</code> values, because a hyphen
+is not allowed in a clingo constant. This example solves the fill program directly and counts the members it places.
+It needs clingo installed.</p>
+<pre><code class="lang-csharp">using Crawl.Dungeon;
+using Crawl.Grounding;
+
+var level = new ArenaGenerator(RoomLibrary.Default()).Generate(new DungeonSpec(), seed: 5);
+var slots = new List&lt;Cell&gt;();
+var facts = RoomFiller.Facts(level.Rooms, FillCatalog.Default(), levelIndex: 0, seed: 5, occupied: null, slots);
+var answer = FactSolver.Solve(RoomFiller.Rules, facts, modelLimit: 0);
+Console.WriteLine($&quot;{answer.Models[^1].Count} members on {slots.Count} free slots&quot;);
+</code></pre>
+<pre><code class="lang-text">21 members on 197 free slots
+</code></pre>
+<p>With <code>#minimize</code>, clingo reports improving models, so the last model is the optimal one. To add a rule, edit the
+<code>.lp</code> file. To feed it a new fact, declare a <code>Relation</code>, add it to the class's <code>Reads</code> list, and yield it from <code>Facts</code>.</p>
+<h2 id="room-templates">Room templates</h2>
+<p>A template is a list of rows, one character per cell. <code>.</code> floor kept clear for movement, <code>w</code> wall slot, <code>c</code> corner
+slot, <code>m</code> centre slot, <code>D</code> doorway (on the outline, one side facing out), <code>S</code> and <code>U</code> stairs, <code>O</code> chasm, <code>B</code> barrier,
+<code>~</code> shallow water, <code>W</code> deep water, <code>H</code> bridge, and a space outside the room. Templates with the <code>blocking</code> purpose split their room with chasm or barrier cells and
+only realise hazard areas on branches.</p>
+<p>Optional <code>heights</code> rows, the same shape as <code>rows</code>, raise or sink parts of a room. Each inside cell holds a digit <code>0</code>
+through <code>3</code>, its level above the room's lowest level, or a stair arrow <code>^</code>, <code>&gt;</code>, <code>v</code> or <code>&lt;</code> that climbs north, east,
+south or west. A stair sits one level below the cell its arrow points at, so a flight of two arrows climbs two levels.
+Stairs go on plain floor (<code>.</code>), and joined water cells share one level. <code>sunken-crypt</code> sinks its middle one level:</p>
+<pre><code class="lang-yaml">- id: sunken-crypt
+  purposes: [discovery, quiet]
+  rows:
+    - &quot;c....D....c&quot;
+    - &quot;w.........w&quot;
+    - &quot;w.........w&quot;
+    - &quot;D...m.m...D&quot;
+    - &quot;w.........w&quot;
+    - &quot;w.........w&quot;
+    - &quot;c....D....c&quot;
+  heights:
+    - &quot;11111111111&quot;
+    - &quot;11111111111&quot;
+    - &quot;11000^00011&quot;
+    - &quot;11000000011&quot;
+    - &quot;11000v00011&quot;
+    - &quot;11111111111&quot;
+    - &quot;11111111111&quot;
+</code></pre>
+<p><code>RoomTemplate.LevelAt(cell)</code>, <code>RoomTemplate.Stairs</code> and <code>RoomTemplate.MaxLevel</code> read them. <code>balcony-hall</code> and
+<code>outcrop-steps</code> are the other built-in examples, and <code>throne-room</code> raises its goal stair on a dais. Slots are where <a href="../hazards/README.html">hazards</a> and other fill go.</p>
+<p><code>RoomLibrary.Parse</code> reads a YAML list of <code>id</code>, <code>purposes</code> and <code>rows</code>, the format of the built-in <code>Data/rooms.yaml</code>.
+<code>RoomLibrary.Default().Templates</code> lists the built-in templates with their <code>Id</code>, <code>Purposes</code>, size, <code>Doorways</code> and
+<code>Slots</code>, and <code>TileAt</code> reads a cell, so you can inspect them without the YAML file:</p>
+<pre><code class="lang-csharp">foreach (var t in RoomLibrary.Default().Templates.Where(t =&gt; t.Purposes.Contains(&quot;camp&quot;)))
+{
+  Console.WriteLine($&quot;{t.Id}: {t.Width}x{t.Height}, {t.Doorways.Count} doorways, {t.Slots.Count} slots&quot;);
+}
+</code></pre>
+<pre><code class="lang-text">camp-hollow: 10x7, 4 doorways, 13 slots
+ruined-shrine-camp: 10x7, 4 doorways, 18 slots
+guard-post-camp: 12x6, 4 doorways, 11 slots
+trader-camp: 10x6, 4 doorways, 11 slots
+fountain-court: 15x10, 4 doorways, 20 slots
+</code></pre>
+<p>Every row must have the same width, so pad a shaped room with spaces. A doorway must face out on exactly one side.
+The arena generator only picks a template with a doorway for every passage of the area, so a template with a doorway
+on each side fits the most areas. Join your templates with the built-in ones:</p>
+<pre><code class="lang-csharp">const string Vault = &quot;&quot;&quot;
+  - id: vault
+    purposes: [discovery]
+    rows:
+      - &quot;c..D..c&quot;
+      - &quot;w.....w&quot;
+      - &quot;D..m..D&quot;
+      - &quot;w.....w&quot;
+      - &quot;c..D..c&quot;
+  &quot;&quot;&quot;;
+var rooms = new RoomLibrary([.. RoomLibrary.Default().Templates, .. RoomLibrary.Parse(Vault).Templates]);
+var level = new ArenaGenerator(rooms).Generate(new DungeonSpec(), seed: 2);
+</code></pre>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

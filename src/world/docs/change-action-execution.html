@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Change action execution | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Change action execution | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="change-action-execution">Change action execution</h1>
+
+<p>Before changing execution order, trace action frames, move IDs, and suspension through the stack.</p>
+<h2 id="trace-a-step">Trace a step</h2>
+<ol>
+<li><code>Run</code> accepts roots while the machine is idle. It allocates one action ID per root and pushes the
+frames in reverse so the first root runs first. <code>ActionStackMachine</code> owns the stack and
+pending choice. In a scene, <code>SceneSession.Create</code> shares one <code>UidAllocator</code> between the machine
+and the world.</li>
+<li><code>Step</code> executes the top frame. The context buffers events and collects children in push order.
+A continuation replaces the current frame's action and keeps its IDs. The machine pushes the children
+above the continuation in reverse so they run in the order you supplied, before earlier siblings.</li>
+<li>The choice child emits an offer and finishes. The machine commits the pending choice with the step.
+<code>Suspended</code> takes precedence over stack depth. <code>Step</code> numbers the successful step's events in
+emission order and returns them as <code>SequencedEvent</code>s, then the client delivers them to the scene's handlers.</li>
+<li>After the step commits, the machine calls each <a href="ongoing-effects.html#when-reactions-run">reaction</a> once for each
+emitted event. It pushes the actions they return above everything else, including the step's own children, so they
+run on the next steps in the order the reactions pushed them. For each event, the machine appends its effect
+countdown after the reactions' actions.</li>
+<li><code>Select</code> checks the pending offer ID and option index before changing either the stack or the offer.
+It pushes the answer as a new frame below the actions that reactions pushed for the offering step, and clears the
+pending offer. Those reactions run first, then the answer, then any existing continuation.</li>
+</ol>
+<p>If an action throws, the machine clears the stack and pending choice and the failed step's events stay undelivered. Mutations already applied to the world remain. <a href="https://github.com/cmaguranis/crawl/blob/main/src/world/Actions/ActionStackMachine.cs">Action stack</a> · <a href="https://github.com/cmaguranis/crawl/blob/main/src/scene/SceneSession.cs">Scene session</a></p>
+<h2 id="check-frame-and-move-ids">Check frame and move IDs</h2>
+<p>The allocator issues separate transient IDs for action frames, move executions, and choice offers. It does not retain
+them, so you cannot resolve them by prefix. A new frame
+that implements <code>IMoveAction</code> starts a move with a new move ID. An ordinary child inherits the active
+move ID. Continuations retain both the frame and move IDs.</p>
+<table>
+<thead>
+<tr>
+<th>Execution order with a nested move</th>
+<th>Action ID</th>
+<th>Move ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Outer move begins</td>
+<td>A</td>
+<td>M1</td>
+</tr>
+<tr>
+<td>Silent child queues work</td>
+<td>G</td>
+<td>M1</td>
+</tr>
+<tr>
+<td>Ordinary child runs before the nested move</td>
+<td>H</td>
+<td>M1</td>
+</tr>
+<tr>
+<td>Nested move begins</td>
+<td>B</td>
+<td>M2</td>
+</tr>
+<tr>
+<td>Nested move's child</td>
+<td>C</td>
+<td>M2</td>
+</tr>
+<tr>
+<td>Nested move continues</td>
+<td>B</td>
+<td>M2</td>
+</tr>
+<tr>
+<td>Outer move's next child</td>
+<td>D</td>
+<td>M1</td>
+</tr>
+<tr>
+<td>Outer move continues</td>
+<td>A</td>
+<td>M1</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Execution order with a choice</th>
+<th>Action ID</th>
+<th>Move ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Move pushes a choice and leaves a continuation</td>
+<td>A</td>
+<td>M1</td>
+</tr>
+<tr>
+<td>Choice offers its options with offer ID Q1 and suspends</td>
+<td>E</td>
+<td>M1</td>
+</tr>
+<tr>
+<td>Selected answer executes on the step after <code>Select(Q1, index)</code></td>
+<td>F</td>
+<td>M1</td>
+</tr>
+<tr>
+<td>Move continues</td>
+<td>A</td>
+<td>M1</td>
+</tr>
+</tbody>
+</table>
+<p>The tables show frame executions, including steps that emit no event. When a step emits an event,
+the <code>SequencedEvent</code> carries the frame and move IDs.
+<a href="change-step-event-delivery.html">Event delivery</a></p>
+<h2 id="exercise-a-change-in-child-order">Exercise a change in child order</h2>
+<p>Run the focused action tests from the repository root.</p>
+<pre><code class="lang-sh">dotnet test src/tests/world.Tests/world.Tests.csproj --filter FullyQualifiedName~ActionStackMachineTests
+</code></pre>
+<p>In <code>Children_run_in_push_order_before_continuation_and_queued_root</code>, change the expected sequence
+to <code>parent, second, first, continuation, outside</code>. Run the test and observe the mismatch. Swap the
+fixture parent's two pushes so it queues <code>second</code> before <code>first</code> and rerun. The test now passes with
+the new order while the continuation and queued root still run last. Restore the example afterward.
+<a href="https://github.com/cmaguranis/crawl/blob/main/src/tests/world.Tests/ActionStackMachineTests.cs">ActionStackMachineTests</a></p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

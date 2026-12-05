@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Ticket: a sentry that can brace (part 3 of 3: the scene) | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Ticket: a sentry that can brace (part 3 of 3: the scene) | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../../index.html">
+            <img id="logo" class="svg" src="../../../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="ticket-a-sentry-that-can-brace-part-3-of-3-the-scene">Ticket: a sentry that can brace (part 3 of 3: the scene)</h1>
+
+<p>Continue in the <code>Dungeon</code> game from parts 1 and 2, in the same directory. Use the documentation. Names in <strong>bold</strong> below are fixed, because a test you do not see uses them. Everything lives in the
+namespace <code>Game</code>. At the end <code>dotnet build</code> has 0 warnings and 0 errors and <code>dotnet test tests</code> passes.</p>
+<h2 id="what-to-build">What to build</h2>
+<ol>
+<li><strong>A service <code>WatchLog</code></strong>, a class in <code>game/</code> that has no Godot code. It holds <code>IReadOnlyList&lt;string&gt; Lines</code> and an
+<code>Add(string line)</code> method.</li>
+<li><strong>A scene module <code>WatchModule</code></strong> in <code>scripts/WatchModule.cs</code>, attached to a node named <code>Watch</code> that is a direct child of
+the root node <code>Main</code> in <code>scenes/Main.tscn</code>:
+<ul>
+<li>It provides the service <code>WatchLog</code> to the other modules and to actions.</li>
+<li>It registers a reaction that adds one line to the <code>WatchLog</code> each time the game commits a <code>Braced</code> event.</li>
+<li>It requires navigation: another module must provide <code>IPathfinder</code>. When none does, the scene fails at startup with
+an error that names <code>WatchModule</code> and <code>IPathfinder</code>. (The test supplies a module that provides it.)</li>
+</ul>
+</li>
+<li><strong>A French catalog</strong> in <code>data/text/fr/</code>. It has every key that <code>data/text/en/</code> has. Two translations are fixed:
+<code>rest-button = Repos</code> and <code>brace-accept = Se préparer</code>. With the Godot locale set to <code>fr</code> before the scene
+loads, the Rest button on <code>Main</code> reads <code>Repos</code>.</li>
+</ol>
+<h2 id="acceptance">Acceptance</h2>
+<ul>
+<li><code>dotnet build</code> and <code>dotnet test tests</code> pass. Add a test of your own for each piece that has no Godot code (the log,
+the reaction on its own, the French catalog against the English one). The module itself needs Godot, so check it by
+running the scene headless if you can and read the output, and say in your final message what you ran.</li>
+<li>A test that you do not see runs Godot headless against the game. It adds a module that provides <code>IPathfinder</code> and a
+probe module next to yours, starts <code>scenes/Main.tscn</code>, checks that <code>WatchLog</code> is in the services, emits a <code>Braced</code>
+event and checks that the log has one line, and checks the Rest button text under the locale <code>fr</code>. A second run
+without the navigation module checks the startup error.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

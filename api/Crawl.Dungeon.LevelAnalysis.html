@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class LevelAnalysis | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class LevelAnalysis | Crawl3 ">
+      
+      <meta name="description" content="Measures a generated level against the quality metrics in docs/procgen/what-makes-dungeons-fun.md: layout
+shape, loops, corridors, variety, tension and a simulated party meter.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.Dungeon.LevelAnalysis' data-commentid='T:Crawl.Dungeon.LevelAnalysis' id='Crawl_Dungeon_LevelAnalysis'>Class LevelAnalysis    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/LevelAnalysis.cs#L20'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.Dungeon.html'>Crawl.Dungeon</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl.Dungeon.dll</dd></dl>
+</div><p>Measures a generated level against the quality metrics in <code>docs/procgen/what-makes-dungeons-fun.md</code>: layout
+shape, loops, corridors, variety, tension and a simulated party meter.</p>
+<pre><code class='lang-csharp'>public static class LevelAnalysis</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.Dungeon.LevelAnalysis.html'>LevelAnalysis</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone'>object.MemberwiseClone()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl.Dungeon.LevelAnalysis.Measure(Crawl.Dungeon.Dungeon,Crawl.Dungeon.PacingTuning)' data-commentid='M:Crawl.Dungeon.LevelAnalysis.Measure(Crawl.Dungeon.Dungeon,Crawl.Dungeon.PacingTuning)' id='Crawl_Dungeon_LevelAnalysis_Measure_Crawl_Dungeon_Dungeon_Crawl_Dungeon_PacingTuning_'>Measure(Dungeon, PacingTuning)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/LevelAnalysis.cs#L26'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Measures every metric of a level.</p>
+<pre><code class='lang-csharp'>public static IReadOnlyList&lt;Measure&gt; Measure(Dungeon dungeon, PacingTuning tuning)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>dungeon</code> <a href='Crawl.Dungeon.Dungeon.html'>Dungeon</a>  </dt>
+<dd>
+
+
+<p>The level.</p>
+
+</dd><dt><code>tuning</code> <a href='Crawl.Dungeon.PacingTuning.html'>PacingTuning</a>  </dt>
+<dd>
+
+
+<p>The pacing numbers, used for the party simulation.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Dungeon.Measure.html'>Measure</a>&gt;  </dt>
+<dd>
+
+
+<p>The metrics in a fixed order.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Dungeon.LevelAnalysis.RoomConnected(Crawl.Dungeon.Dungeon,Crawl.Dungeon.PlacedRoom)' data-commentid='M:Crawl.Dungeon.LevelAnalysis.RoomConnected(Crawl.Dungeon.Dungeon,Crawl.Dungeon.PlacedRoom)' id='Crawl_Dungeon_LevelAnalysis_RoomConnected_Crawl_Dungeon_Dungeon_Crawl_Dungeon_PlacedRoom_'>RoomConnected(Dungeon, PlacedRoom)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/LevelAnalysis.cs#L103'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether every doorway and slot of a room can reach the others inside the room, both ways. Chasms and
+barriers count as crossable, because a hazard procedure resolves them. Deep water and ledges do not, and a one-way
+drop needs a stair back up.</p>
+<pre><code class='lang-csharp'>public static bool RoomConnected(Dungeon dungeon, PlacedRoom room)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>dungeon</code> <a href='Crawl.Dungeon.Dungeon.html'>Dungeon</a>  </dt>
+<dd>
+
+
+<p>The level.</p>
+
+</dd><dt><code>room</code> <a href='Crawl.Dungeon.PlacedRoom.html'>PlacedRoom</a>  </dt>
+<dd>
+
+
+<p>One of its rooms.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> when one walk inside the room reaches every doorway and slot.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Ticket: a turn-based room where a lever and a crate count game time | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Ticket: a turn-based room where a lever and a crate count game time | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../../index.html">
+            <img id="logo" class="svg" src="../../../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="ticket-a-turn-based-room-where-a-lever-and-a-crate-count-game-time">Ticket: a turn-based room where a lever and a crate count game time</h1>
+
+<p>You build a small turn-based room on Crawl3 in the <code>scratch/</code> test project. A lever has a cooldown and a crate comes
+back after it breaks. Both count the framework's game time, and each turn adds one second of it.</p>
+<h2 id="where-things-are">Where things are</h2>
+<ul>
+<li>The documentation is in <code>docs/</code>. Start at <code>docs/README.md</code>. The API reference is in <code>docs/api/</code>.</li>
+<li>The built framework libraries are in <code>lib/</code>. <code>scratch/</code> is an xunit project that already references them.</li>
+<li>Put your code and your tests in <code>scratch/</code>. Run <code>dotnet test</code> in <code>scratch/</code>. Rule sets need clingo, which is installed.</li>
+</ul>
+<h2 id="what-to-build">What to build</h2>
+<p>Names in <strong>bold</strong> are fixed, because a test you do not see uses them. Choose every other name yourself.</p>
+<p>Create a public class <strong><code>TurnRoom</code></strong> in the namespace <strong><code>Trial</code></strong> with a public constructor that takes no arguments.
+The constructor builds a world with:</p>
+<ol>
+<li><strong>A hero</strong> at position (0, 0, 0) that can pull levers.</li>
+<li><strong>A lever</strong> at (1, 0, 0) that the hero can pull any number of times. Each pull flips it between off and on. After a
+pull it is cooling down for <strong>3 seconds</strong> of game time, and a pull during the cooldown is refused.</li>
+<li><strong>A crate</strong> at (5, 0, 0) with 1 of 1 health. When it breaks (its health reaches 0), it leaves the world. It comes
+back with the same entity ID, full health and the same position <strong>4 seconds</strong> of game time after it breaks, every
+time it breaks.</li>
+</ol>
+<p>Game time moves only when a turn ends. Each turn adds exactly 1 second. Pulling the lever or breaking the crate does not
+move it. Use the framework's own game time, cooldown and respawn support where the documentation describes them,
+rather than counting turns yourself.</p>
+<p><code>TurnRoom</code> exposes:</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>WorldState World</code></strong></td>
+<td>The world.</td>
+</tr>
+<tr>
+<td><strong><code>EntityId Hero</code></strong>, <strong><code>EntityId Lever</code></strong>, <strong><code>EntityId Crate</code></strong></td>
+<td>The entities.</td>
+</tr>
+<tr>
+<td><strong><code>IReadOnlyList&lt;SequencedEvent&gt; Run(GameAction action)</code></strong></td>
+<td>Runs the action and everything it leads to until the action machine is idle, and returns every event in order. The world must apply a <code>Damage</code> effect submitted as <code>new ApplyEffect(new EffectRequest(null, new EffectTarget.Actor(id), new Damage(n)))</code>.</td>
+</tr>
+<tr>
+<td><strong><code>IReadOnlyList&lt;SequencedEvent&gt; PullLever()</code></strong></td>
+<td>The hero activates the lever with the framework's activation action. Runs until idle and returns the events.</td>
+</tr>
+<tr>
+<td><strong><code>IReadOnlyList&lt;SequencedEvent&gt; EndTurn()</code></strong></td>
+<td>Ends one turn, runs until idle, and returns the events.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="done-when">Done when</h2>
+<ul>
+<li><code>dotnet test</code> in <code>scratch/</code> passes, with your own tests covering a pull refused during the cooldown and accepted
+after it, and the crate coming back after 4 turns but not after 3.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

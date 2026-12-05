@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Test an action | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Test an action | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="test-an-action">Test an action</h1>
+
+<p>Use an xUnit test and <code>SceneSession</code> to check an action's state changes, events, and choices without Godot.</p>
+<h2 id="where-tests-go">Where tests go</h2>
+<p>Each library has a test project in <code>src/tests/&lt;library&gt;.Tests/</code> that references only that library and its own
+dependencies. Put a test where the type it constructs and asserts on lives: <code>ActionStackMachine</code> tests in
+<a href="https://github.com/cmaguranis/crawl/tree/main/src/tests/world.Tests">world.Tests</a>, <code>GoTo</code> tests in <a href="https://github.com/cmaguranis/crawl/tree/main/src/tests/navigation.Tests">navigation.Tests</a>, YAML catalog tests
+in <a href="https://github.com/cmaguranis/crawl/tree/main/src/tests/content.Tests">content.Tests</a>.</p>
+<p>Tests that step a <code>SceneSession</code> or <code>SceneClient</code>, or need several libraries, go in
+<a href="https://github.com/cmaguranis/crawl/tree/main/src/tests/scene.Tests">scene.Tests</a>. That project references every library, including
+<a href="../../scene/README.html">scene</a>, which holds <code>SceneSession</code>, <code>SceneClient</code>, and <code>CueRouter</code>. To test fixture code that lives
+under <code>Tests/</code>, link the file in <a href="https://github.com/cmaguranis/crawl/blob/main/src/tests/scene.Tests/scene.Tests.csproj">scene.Tests.csproj</a> the way it links
+<code>ExchangeFixtureActions.cs</code>. The file must not use Godot types.</p>
+<p><a href="https://github.com/cmaguranis/crawl/tree/main/src/tests/test-support">test-support</a> holds the doubles several projects share: <code>Counter</code>, <code>Health</code> and <code>MarkerComponent</code>
+components, the <code>Marked</code> event, <code>FakePathfinder</code>, <code>StubSolver</code>, and <code>ActionRun</code> for running actions on an
+<code>ActionStackMachine</code>. Reference it from a new test project instead of copying them.</p>
+<p>Run the whole suite from the repository root:</p>
+<pre><code class="lang-sh">dotnet test Crawl3.slnx
+</code></pre>
+<p>Add <code>--filter FullyQualifiedName~&lt;test name&gt;</code> to run one test, or run one project with
+<code>dotnet test src/tests/&lt;library&gt;.Tests/&lt;library&gt;.Tests.csproj</code>.</p>
+<h2 id="test-in-a-project-outside-this-repository">Test in a project outside this repository</h2>
+<p>A test project that does not reference the <code>scene</code> library drives an <code>ActionStackMachine</code> directly. <code>Run</code> queues the root action and
+<code>Step</code> runs one frame and returns that step's <code>SequencedEvent</code>s. An action that returns <code>StepResult.Done</code> finishes in the same <code>Step</code> that runs it, so the machine is <code>Idle</code> again after that step. Step until it is, collecting the events. This test registers a real
+<code>WorldSolver</code>, so it needs clingo installed. It uses the <code>Rating</code> projector, the <code>strong</code> rule and the <code>FindStrong</code> action from
+<a href="../../../docs/guide/recipes.html#add-a-world-fact-rule-and-query-it">Add a world-fact rule and query it</a>.</p>
+<pre><code class="lang-csharp">private const string Program = &quot;&quot;&quot;
+  strong(E) :- rating(E, R), R &gt;= 2.
+  #show strong/1.
+  &quot;&quot;&quot;;
+
+[Fact]
+public void Finds_the_strong_entity()
+{
+  var allocator = new UidAllocator();
+  var world = new WorldState(allocator);
+  var weak = world.Entities.Create().Id;
+  var strong = world.Entities.Create().Id;
+  world.Entities.Set(weak, new Rating(1));
+  world.Entities.Set(strong, new Rating(3));
+  var rules = RuleSet.Load(&quot;strong.lp&quot;, Program, [RatingFacts.RatingRelation], [RatingFacts.StrongRelation]);
+  var solver = new WorldSolver(world, [rules], new FactProjectors([new RatingFacts()]));
+  var services = ActionServices.Empty.With&lt;ISolver&gt;(solver);
+  var machine = new ActionStackMachine(world, allocator, services);
+
+  var events = new List&lt;IGameEvent&gt;();
+  machine.Run(new FindStrong(rules));
+  while (machine.Status == MachineStatus.Running)
+  {
+    events.AddRange(machine.Step().Select(entry =&gt; entry.Event));
+  }
+
+  Assert.Equal(new Strong(strong), Assert.Single(events));
+}
+</code></pre>
+<p>The project needs a reference to every library assembly the types come from: here <code>Crawl.World</code>,
+<code>Crawl.Entities</code>, <code>Crawl.Grounding</code>, <code>Crawl.Identity</code>, <code>Crawl.Clingo</code> and <code>Crawl.Texts</code>.</p>
+<h2 id="test-a-plain-action">Test a plain action</h2>
+<p><code>SceneSession.Create</code> takes a world initializer and an optional service factory. Set starting entities and resources in
+the initializer. Submit queues the action and <code>Step</code> runs one frame. This test uses the <code>SetCounter</code> action from
+<a href="step-an-action.html">Write an action</a>, which reads the <code>CounterValue</code> resource.</p>
+<pre><code class="lang-csharp">[Fact]
+public void Step_sets_the_counter_and_reports_it()
+{
+  EntityId actor = default;
+  using var session = SceneSession.Create(
+    world =&gt;
+    {
+      actor = world.Entities.Create().Id;
+      world.Entities.Set(actor, new Counter(0));
+      world.Resources.Set(new CounterValue(12));
+    });
+
+  session.Submit(new SetCounter(actor));
+  Assert.True(session.TryRead&lt;Counter&gt;(actor, out var queued));
+  Assert.Equal(0, queued.Value);
+
+  var step = session.Step();
+
+  var entry = Assert.Single(step);
+  Assert.Equal(1, entry.Seq);
+  Assert.Null(entry.Move);
+  Assert.Equal(new CounterSet(12), entry.Event);
+  Assert.Equal(MachineStatus.Idle, session.Status);
+  Assert.True(session.TryRead&lt;Counter&gt;(actor, out var counter));
+  Assert.Equal(12, counter.Value);
+}
+</code></pre>
+<p>Submitting does not change state. The step writes <code>Counter(12)</code>, emits one event with sequence <code>1</code>, and returns to
+<code>Idle</code>. <code>Move</code> is null because <code>SetCounter</code> is not a move.</p>
+<h2 id="test-a-reaction">Test a reaction</h2>
+<p>Pass the reactions to <code>SceneSession.Create</code> as its third argument, or to the <code>ActionStackMachine</code> constructor, then
+step until the session is idle. A reaction's pushed actions run on the steps after the action that emitted the event, so
+a single <code>Step</code> is not enough. See <a href="ongoing-effects.html#test-it">Ongoing effects</a> for what to assert.</p>
+<h2 id="test-a-choice">Test a choice</h2>
+<p>Step until the machine suspends, read the offer from the step's events or <code>session.PendingChoice</code>, then select an
+option and step again. This uses the <code>rest</code> move from the <a href="../../../docs/guide/recipes.html#define-a-yaml-move-with-a-choice">recipes</a>.</p>
+<pre><code class="lang-csharp">session.Submit(catalog.Build(&quot;rest&quot;, actor));
+Assert.Empty(session.Step());                            // the root pushes the choice
+
+var offerStep = session.Step();                          // the choice offers and suspends
+var offer = Assert.IsType&lt;ChoicesOffered&gt;(Assert.Single(offerStep).Event);
+Assert.Equal(MachineStatus.Suspended, session.Status);
+
+session.Select(offer.ChoiceId, 0);
+var answer = session.Step();
+var rested = Assert.IsType&lt;Rested&gt;(Assert.Single(answer).Event);
+Assert.Equal(3, rested.After);
+Assert.Equal(offerStep[0].Move, answer[0].Move);
+</code></pre>
+<p>The last assertion checks that the answer runs inside the same move execution as the offer. To check rejection,
+call <code>session.Select</code> with a new <code>ChoiceId(Guid.NewGuid())</code> or an index past the last option and assert that it throws
+while <code>session.PendingChoice</code> keeps the same offer.</p>
+<h2 id="substitute-a-service">Substitute a service</h2>
+<p>An action asks for services by type, so a test can register a fixed implementation. Test a service-backed action with a
+fixed host object, such as the <code>FixedDice</code> from <a href="step-an-action.html#call-a-service">Write an action</a>:
+<code>SceneSession.Create(initialize, _ =&gt; ActionServices.Empty.With&lt;IDiceRoller&gt;(new FixedDice(4)))</code>. Do not use a service
+to hold state the test checks, because a snapshot does not capture it. Put that state in a component or a resource.
+The exchange fixture tests replace the solver and the pathfinder. A substitute solver implements <code>ISolver.Solve</code>, its one method.</p>
+<pre><code class="lang-csharp">private sealed class NoOffer : ISolver
+{
+  public Answer Solve(ActionId? actionId, RuleSet rules, IReadOnlyList&lt;EntityId&gt; actors, int modelLimit) =&gt; new(true, [[]]);
+}
+
+private sealed class FixedPath(IReadOnlyList&lt;PathPoint&gt;? result) : IPathfinder
+{
+  public IReadOnlyList&lt;PathPoint&gt;? FindPath(Position start, Position destination) =&gt; result;
+}
+</code></pre>
+<p>Register them with <code>ActionServices.Empty.With&lt;ISolver&gt;(new NoOffer()).With&lt;IPathfinder&gt;(new FixedPath(null))</code>.
+A substitute <code>ISolver</code> needs no native clingo library to solve, but the <code>RuleSet</code> an action passes it comes from <code>RuleSet.Load</code>, which does. See <a href="../../navigation/docs/go-to-a-destination.html">Go to a destination</a> for <code>GoTo</code> with a stub pathfinder. Use <code>WorldSolver</code> only when the test checks the ASP program
+itself, and install clingo first. <a href="https://github.com/cmaguranis/crawl/blob/main/src/tests/scene.Tests/ExchangeFixtureTests.cs">ExchangeFixtureTests</a></p>
+<h2 id="test-a-failure">Test a failure</h2>
+<p>If <code>Execute</code> throws, <code>Step</code> rethrows. The machine clears its stack and pending choice, and the session issues no
+sequence numbers for that step. Writes made before the throw stay in the world.</p>
+<pre><code class="lang-csharp">session.Submit(new ApplyEffect(request));
+Assert.Throws&lt;KeyNotFoundException&gt;(() =&gt; session.Step());
+Assert.Equal(MachineStatus.Idle, session.Status);
+</code></pre>
+<p>When no earlier step emitted events, the next successful step's first event has sequence <code>1</code>.
+<a href="https://github.com/cmaguranis/crawl/blob/main/src/tests/scene.Tests/EffectApplicationTests.cs">EffectApplicationTests</a> checks this for an effect whose target
+encounter has ended.</p>
+<h2 id="test-presentation-order">Test presentation order</h2>
+<p>Wrap the session in a <code>SceneClient</code> with recipient callbacks to check delivery and waits.</p>
+<pre><code class="lang-csharp">var delivered = new List&lt;long&gt;();
+var arrival = new TaskCompletionSource();
+var client = new SceneClient(session, [
+  (entry, presentation) =&gt;
+  {
+    delivered.Add(entry.Seq);
+    presentation.WaitFor(arrival.Task);
+  },
+]);
+
+client.Submit(new SetCounter(actor));
+client.Update();               // steps, delivers event 1, then waits
+Assert.False(client.CanSubmit);
+arrival.SetResult();
+client.Update();               // finishes the wait without stepping
+Assert.True(client.CanSubmit);
+</code></pre>
+<p><a href="https://github.com/cmaguranis/crawl/blob/main/src/tests/scene.Tests/SceneClientTests.cs">SceneClientTests</a> covers pause, disposal, failed waits, and choices
+withheld until presentation drains.</p>
+<h2 id="test-in-godot">Test in Godot</h2>
+<p>For behavior that needs nodes, such as navigation, animation markers, or menus, use a headless smoke scene in <code>Tests/</code>.
+Each smoke prints a <code>CRAWL3_..._OK</code> line and exits with code 0. See the commands in the <a href="../../../README.html#verify">project README</a>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

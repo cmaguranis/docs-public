@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Give a scene the painted pixel look | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Give a scene the painted pixel look | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../../index.html">
+            <img id="logo" class="svg" src="../../../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="give-a-scene-the-painted-pixel-look">Give a scene the painted pixel look</h1>
+
+<p>Use the level addon to draw a palette-graded 3D scene with outlined characters and a full-resolution HUD. The Crawl client already includes the addon, shader globals and KayKit assets. For a separate game, enable <code>CrawlLevels</code> and copy the presentation sheets and their assets as described in <a href="../../../README.html">Install the addon</a>.</p>
+<h2 id="add-a-character-to-a-scene-with-its-own-camera-and-lights">Add a character to a scene with its own camera and lights</h2>
+<p>In the scene root's C# script, build a figure from the same preset sheet that supplies the framework's animation cues.</p>
+<pre><code class="lang-csharp">using Crawl3.Characters;
+using Crawl3.Levels;
+using Godot;
+
+public partial class Clearing : Node3D
+{
+  public override void _Ready()
+  {
+    DungeonLighting.AddPalettePass(this);
+    var presets = CharacterPresets.Load(&quot;res://data/presentation/characters.yaml&quot;);
+    var scout = DungeonModels.BuildFigure(presets[&quot;rogue&quot;]);
+    AddChild(scout);
+    scout.Animator.SetSpeed(CharacterAnimator.WalkSpeed);
+  }
+}
+</code></pre>
+<p>The Rogue walks in place. Its body and attached equipment share the painted materials and a one-pixel outline. Movement still belongs to the scene or navigation system. Put controls on the regular canvas or a HUD layer above it. The palette pass draws at canvas layer <code>-1</code>.</p>
+<h2 id="frame-a-figure-in-an-empty-scene">Frame a figure in an empty scene</h2>
+<p>For a figure standing at the scene origin, add this to the same <code>_Ready</code> method. Parent the camera before calling <code>LookAt</code> so Godot can aim it in world space.</p>
+<pre><code class="lang-csharp">var camera = new Camera3D { Position = new Vector3(0, 1.4f, 3.2f), Fov = 38, Current = true };
+AddChild(camera);
+camera.LookAt(new Vector3(0, 1, 0), Vector3.Up);
+AddChild(new DirectionalLight3D { RotationDegrees = new Vector3(-50, -35, 0) });
+</code></pre>
+<p>You should see the head, feet and equipped hand against the background. Render the scene in a window to check framing and palette coverage. A headless launch verifies scene setup and animation logic.</p>
+<h2 id="choose-the-owner-of-each-effect">Choose the owner of each effect</h2>
+<table>
+<thead>
+<tr>
+<th>Starting point</th>
+<th>What to add</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Generated level with room lighting</td>
+<td>Add one <code>DungeonLighting</code> with <code>Visuals</code> set to your <code>DungeonVisuals</code>. Its default <code>Post = true</code> installs the palette pass. Generated room figures already use the painted look.</td>
+</tr>
+<tr>
+<td>Custom-lit scene or arena</td>
+<td>Call <code>DungeonLighting.AddPalettePass(this)</code> once per viewport, after the parent enters the tree. A battle sharing the field viewport can reuse the field's pass.</td>
+</tr>
+<tr>
+<td>Existing actor created by <code>FiguresModule</code></td>
+<td>Apply <code>DungeonModels.MakePainted(figure, outlinePixels: 1)</code> to the existing <code>CharacterRoot</code> after the module mounts it. The module owns its lifetime, animation and position playback.</td>
+</tr>
+<tr>
+<td>Prop with authored materials</td>
+<td>Call <code>DungeonModels.MakePainted(prop)</code> to apply painted materials. Leaving the outline width at zero keeps the ink on characters.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="style-actors-mounted-by-figuresmodule">Style actors mounted by FiguresModule</h2>
+<p>In a custom <a href="../../../../../scripts/docs/write-a-scene-module.html">scene module</a>, declare the figure service and style its live rigs in <code>Started</code>. Place the module on a direct child of the <code>BaseGameScene</code> alongside <code>FiguresModule</code>. The scene already owns the rig, its attachments and its cue handlers.</p>
+<pre><code class="lang-csharp">public void RegisterServices(SceneRegistration services, WorldState world) =&gt; services.Require&lt;SceneFigures&gt;();
+
+public void Started(BaseGameScene scene, ActionServices services)
+{
+  foreach (var figure in services.Get&lt;SceneFigures&gt;().ByEntity.Values)
+  {
+    DungeonModels.MakePainted(figure, outlinePixels: 1);
+  }
+}
+</code></pre>
+<p>These members implement <code>ISceneModule</code> from <code>Crawl3.Framework</code>. Import <code>Crawl.World</code> for <code>ActionServices</code>, <code>Crawl3.Characters</code> for <code>SceneFigures</code> and <code>Crawl3.Levels</code> for the material helper. For a walk-in-place display, call <code>figure.Animator.SetSpeed(CharacterAnimator.WalkSpeed)</code> inside the loop. In play, the position handler drives locomotion. Use the scene's existing <code>DungeonLighting</code> or install the screen pass once for a custom-lit viewport.</p>
+<h2 id="change-the-palette">Change the palette</h2>
+<p>Edit <code>data/presentation/look/palette.yaml</code>. For a quick four-colour proof, replace its contents with:</p>
+<pre><code class="lang-yaml">colours: [&quot;08090a&quot;, &quot;304939&quot;, &quot;96a65e&quot;, &quot;eee1c2&quot;]
+</code></pre>
+<p>Restart the scene in a fresh game process. The pass blends the whole 3D view, including the clear background or sky, toward these swatches. The HUD renders afterward. Keep a dark swatch for ink and a light one for highlights. The loader accepts up to 32 six-digit sRGB values. An empty list leaves the pixel blocks and room grade visible in their original graded colours. For live editing, <code>LookSheets.Reload()</code> clears the look cache. Recreate the viewport pass to upload the new swatches.</p>
+<h2 id="tune-motion-and-edges">Tune motion and edges</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Where to look</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thin details flash during a pan</td>
+<td><code>shaders/post.gdshader</code> samples four positions and blends each block toward its nearest swatch. Use a moving camera to judge the result. Foliage, torchlight and hard palette thresholds can still change individual blocks.</td>
+</tr>
+<tr>
+<td>Ground or walls pick up black lines</td>
+<td>Apply the outline only to figure meshes. <code>shaders/figure_outline.gdshader</code> compares linear scene depth one palette pixel away in four directions and inks the foreground side of a depth break. The outline and screen shaders use the same pixel pitch.</td>
+</tr>
+<tr>
+<td>A walk or strike needs a different pose cadence</td>
+<td><code>ClipSetup.StepBoneTracks</code> samples position, rotation and scale tracks at 12 poses per second during character construction. Clip lengths, locomotion speed and impact method tracks keep their authored times. Set a clip's impact time in the character preset.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-it-in-motion">Check it in motion</h2>
+<p>From the Crawl client root, open the same seeded outdoor scene at eye level and from above. Pan with WASD to inspect foliage, then watch the automated battle to check overlapping silhouettes and impact poses.</p>
+<pre><code class="lang-sh">&quot;$GODOT&quot; --path . res://scenes/dungeon/DungeonPreview.tscn -- --seed=3 --env=nature --theme=nature --view=eye
+&quot;$GODOT&quot; --path . res://scenes/dungeon/DungeonPreview.tscn -- --seed=3 --env=nature --theme=nature --view=iso
+&quot;$GODOT&quot; --path . --fixed-fps 60 res://Tests/InitiativeMatchSample.tscn -- --layout Barricade
+&quot;$GODOT&quot; --path . --headless --fixed-fps 60 res://Tests/KaykitSmoke.tscn
+</code></pre>
+<p>The match exits with <code>CRAWL3_INITIATIVE_MATCH_SAMPLE_OK</code>. The character check counts held poses and verifies impact delivery, then exits with <code>CRAWL3_KAYKIT_OK</code>. Use a rendered window for the visual checks.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

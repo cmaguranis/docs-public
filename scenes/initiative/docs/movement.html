@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Arena movement guide | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Arena movement guide | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="arena-movement-guide">Arena movement guide</h1>
+
+<p>Use the trial's target preview and movement checks to confirm that you can tell where a fighter is going,
+why it moved and when it has reached a useful position.</p>
+<p>A melee fighter plants and turns toward the committed swing direction as the strike animation plays. A defender crossing behind the attacker can clear that swing.</p>
+<p>During live combat the camera pans along the ground to keep moving and striking fighters below the initiative panel and living fighters’ feet above the command panel. When the full group cannot fit vertically, the lower panel takes priority. The camera keeps its angle and distance.</p>
+<p>Highlight an attack or support target while combat is paused to pan the camera to that fighter. Confirm the target to
+issue the order, or back out to return the camera to the acting fighter.</p>
+<p>When choosing Relocate, hold Look to pan from the court overview to a fighter. Release Look to restore the overview
+and highlighted rally. Click exposed walkable floor to commit.</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Floor target is behind cover or disconnected</td>
+<td>No floor marker appears. Clicking keeps the Relocate prompt open.</td>
+</tr>
+<tr>
+<td>Rally or attack target is disconnected</td>
+<td>Its button is disabled. Hovering a disconnected opponent does not highlight its attack ring, and clicking keeps the attack menu open.</td>
+</tr>
+<tr>
+<td>Rally is connected but exceeds Move</td>
+<td>You can select it for partial travel.</td>
+</tr>
+<tr>
+<td>An automatic ally cannot route to any enemy</td>
+<td>It chooses Brace.</td>
+</tr>
+<tr>
+<td>A melee fighter has no reachable retreat</td>
+<td>It resumes charging where it struck.</td>
+</tr>
+<tr>
+<td>Reaver or Sentinel has no reachable flank</td>
+<td>It holds position. Before committing, it rechecks the route to a remembered target. It braces if no opponent is reachable and resumes targeting when a route opens.</td>
+</tr>
+</tbody>
+</table>
+<p>When an enemy is within an order’s nominal reach but a wall blocks the direct line, the target menu shows <strong>must move around cover</strong> even when the detour is longer than weapon reach. If the route length minus weapon reach already exceeds Move, the menu shows <strong>exceeds Move</strong>. During command selection, an approaching enemy’s badge also reports when cover blocks its line to the target or to its committed Sweep location. With an open lane, Look also reports when the attacker has too little Move left to reach its target’s current position or its committed Sweep area. Inspecting an approaching Sweep marks its committed destination on the floor. Look follows the current walkable route around cover and names opponents inside the projected swing if the attacker has enough Move to reach it. A fighter moving before impact can change the outcome. Its approach and impact cues refer to the area even if the original target falls.</p>
+<h2 id="what-to-take-from-grandia">What to take from Grandia</h2>
+<p>In the linked retrospective, compare the outdoor battles around 4:50, 5:00 and 5:40. Fighters occupy different depths and approach angles. Open ground between them makes it possible to read who is close enough to engage. These are storyboard samples ten seconds apart across edited encounters. They establish spacing and composition. They cannot establish an enemy’s exact route, speed or frequency of movement. <a href="https://youtu.be/9jyKEnrC-V0?t=273">User’s reference, starting at 4:33</a></p>
+<p>The remaster trailer gives a closer look at a single approach around 0:39–0:41. A swordsman leaves a group, crosses the gap to a pale creature, and swings on arrival. Sampling the trailer every 0.1 seconds shows a glowing blade near 0:39.0, an airborne approach near 0:40.0, a descending slash near 0:40.3 and separation from the creature by 0:40.8. The camera moves during the shot and the trailer cuts away near 0:41.0. These timestamps describe an animated attack in the remaster. They do not establish an ordinary PlayStation Combo’s running speed or final withdrawal position. The following spell shot shows several characters holding distinct positions around one enemy. For Crawl, preserve that difference between a committed run and a planted action. <a href="https://store.steampowered.com/app/1034860/GRANDIA_HD_Remaster/">Grandia HD Remaster trailer on Steam</a></p>
+<p>The original command wheel offers Combo, Critical, Moves/Magic, Items, Escape, Defend, Look and Tactics. Evasion sits under Defend alongside Endure. It lets the player choose where to run. Look lets the player inspect a combatant's next action. Together these give movement a purpose: read the threat, then decide whether to interrupt it, brace or move clear. <a href="https://www.rpgamers.fr/contenus/manuels/Playstation/Grandia.pdf#page=27">Grandia PlayStation manual, pp. 51–56</a></p>
+<p>The reviewer describes escaping an attack by repositioning and grouping allies for a buff. Later, battlefield-wide attacks and party-wide buffs made distance largely irrelevant. He contrasts ordinary encounters with the optional Kung Fu Master, whose strongest actions rewarded well-timed Critical strikes. These are two distinct encounter tests for Crawl: does changing position alter who gets hit, and does interrupting an enemy beat spending the same turn on damage? <a href="https://youtu.be/9jyKEnrC-V0?t=576">Positioning, 9:36–10:31</a> · <a href="https://youtu.be/9jyKEnrC-V0?t=449">Boss example, 7:29–7:55</a></p>
+<p>At 10:11–10:31 the reviewer connects that lost depth to encounter difficulty and grinding: he could finish the main story without using most of the options. Crawl’s timing sample isolates two decisions. First, move Reaver out of a committed Sweep and put Sentinel in its place: Reaver escapes and Sentinel takes the hit. Second, order Break from 1.40 m or 5.15 m from the same attacker: the short approach protects Warden, while the longer approach lets the enemy hit first. These checks establish a local benefit from positioning. They do not measure how often a player needs it across a campaign. <a href="https://youtu.be/9jyKEnrC-V0?t=611">Review at 10:11</a> · <a href="https://github.com/cmaguranis/crawl/blob/main/Tests/InitiativeTimingSmoke.tscn">Playable timing sample</a></p>
+<p>The default balance sample also exercises ordinary two-on-two fights. Compare its <code>Flurry</code> and <code>ReadThreat</code> rows for the same court, opening and seed. Both normally attack the lowest-health enemy. ReadThreat can switch to Break against a nearby attacker. In one eight-seed standard opening, open-ground wins rose from seven to eight. In the differing seed, repeating Flurry left the enemy on 8 HP, while the party that mixed one Break into 13 Flurries survived with 2 HP. On Barricade the same five seeds won under both policies. The comparison measures the whole decision, including switching targets and subsequent enemy responses. A seed-one replay reproduced the same outcome and order counts. Warden prepared Break against Sentinel at tick 2202, started pursuit at tick 2254 and returned to waiting at tick 2334 without striking. The win therefore provides no evidence of a successful interrupt.</p>
+<p>At 9:54, Justin runs past Feena and Sue, who hold their ground. The sprites overlap briefly. The scene shows that a close pass can read clearly, but it does not reveal the underlying collision rules. Other battles show scenery at the edge of open fighting space. Crawl uses an open centre for ordinary matches and exercises cover separately. <a href="https://youtu.be/9jyKEnrC-V0?t=594">Close pass in the retrospective</a> · <a href="https://youtu.be/KqUcuAN7eZg?t=38">Original PlayStation boss fight</a></p>
+<p>In the continuous PlayStation Rock Bird recording, Justin leaves striking distance at about 10:06.9, passes Sue and plants on her far side by about 10:08.2. Sue holds position through the pass. The camera pans during the withdrawal, so their separation gives a clearer reference than either sprite’s screen coordinates. <a href="https://dl.speeddemosarchive.com/Grandia_102505_mp4/Grandia_102505_part03.mp4#t=606,609">Rock Bird withdrawal</a></p>
+<p>In the close-range timing smoke, Scout takes its first retreat step 46 physics ticks after the second Flurry hit. It plants 67 ticks later, 5.44 m from the attack position. At 60 Hz this puts arrival 1.88 seconds after impact, close to the roughly 2 seconds visible in the Rock Bird exchange. Sampling the original at 0.1 s shows a short movement immediately after the flash, a brief hold, then the sustained run past Sue. Sprite motion and camera panning make the first physical step ambiguous. The regression check uses a 1.5–2.2 s window from second impact to planting in this unobstructed fixture. That tolerance is Crawl tuning. The recording does not give the distance in metres.</p>
+<p>A contemporary review reports that intervening fighters delay a melee strike. On Crawl’s open court, Scout’s Flurry across 8 m first hit at physics tick 136 with a clear lane and tick 143 with a planted Sentinel halfway across. Sentinel held position throughout. This comparison tests the cost of the detour. The original game’s delay and retreat distances remain unmeasured. <a href="https://www.rpgfan.com/review/grandia-4/">Original Grandia review</a></p>
+<h2 id="how-a-turn-should-move-in-crawl">How a turn should move in Crawl</h2>
+<table>
+<thead>
+<tr>
+<th>Moment</th>
+<th>What the player should see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IP charging</td>
+<td>Enemies take positions under their own initiative. Reaver can close on an exposed flank while Sentinel takes a wider lane. Reaver aims for a point 3.8 m from its target. Sentinel takes a wider 5.1 m flank against a screen. When choosing a flank, the enemy prefers a point at least 3 m from its teammate’s intended flank or current position. On arrival the enemy plants, faces the threat and holds until there is a reason to leave.</td>
+</tr>
+<tr>
+<td>Command selection</td>
+<td>All fighters stop together. The player can inspect the positions that will matter when play resumes. Camera easing may continue. Read the target and attack stage on each committed enemy’s nameplate. Confirming resumes movement, shots and the attack animation from the same instant.</td>
+</tr>
+<tr>
+<td>Approach</td>
+<td>Flurry, Break and Rush pursue a moving target at 6.24, 5.52 and 8.4 m/s respectively on a clear approach. Relocate uses 6 m/s. Sweep runs into reach of the position the target occupied when wind-up ended. The original target can pass beside the runner without triggering an early Sweep. A ranged actor runs only far enough to gain reach and a clear shot. A target moving behind a wall can change the route. Other fighters can finish their own approaches during this run.</td>
+</tr>
+<tr>
+<td>Strike or release</td>
+<td>The attacker plants and faces the target. A single-target melee swing locks its line when the attacker plants. Sweep instead checks each opponent inside the attacker’s radius at impact. For a single-target swing the target must still be within reach, clear of cover, and touching that line with its body or the weapon sweep. A shot leaves the caster at release and travels independently. The target can leave a delayed blast before detonation.</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>A melee attacker runs up to 5.8 m into available space at 5.88 m/s. If every living opponent is already farther away than twice the completed attack’s reach, the attacker checks retreat points at half that distance. Among equally clear routes, it prefers a destination with another 2 m of walkable ground ahead. Near an edge this can turn a retreat sideways. A caster or relocated fighter can hold the new position. The next exchange starts from where the last one ended.</td>
+</tr>
+</tbody>
+</table>
+<p>For a ranged example, the delivery smoke places Scout and Reaver 5.6 m apart on opposite sides of Barricade. Skipshot has 6 m reach. Scout follows the route around the wall and releases from 2.64 m away after displacing 3.51 m. On open ground the same command at 3 m leaves Scout planted through release and recovery.</p>
+<h2 id="when-space-is-contested">When space is contested</h2>
+<ul>
+<li><strong>An opponent holds the lane.</strong> The approaching fighter owns the detour. Choose an open side and carry the turn through until the blocker is cleared or the route becomes invalid. A planted opponent stays in its idle stance while the mover passes. Forced displacement requires an explicit ability effect.</li>
+<li><strong>Two allies want the same rally point.</strong> The first can hold it. The second settles alongside if there is room. If cover separates them, the second still has to round the obstacle. Arrival should look like a decision to stop.</li>
+<li><strong>A wall and a body close the route.</strong> A fighter that travels less than 0.18 m in 0.4 seconds of active movement abandons the run. A stalled approach, Relocate or retreat shows “Path blocked” beside the fighter. An attack that spends its full travel allowance before reaching striking distance shows “Out of movement.” Slow or very short steps use a proportionally smaller distance. The check compares positions at the start and end of each window. Sideways progress around cover counts, while stepping out and back to the same spot does not. A blocked enemy flank ends in place and the enemy keeps charging initiative. Watch the feet and shoulders together. If the feet have stopped, tiny changes in avoidance velocity should leave facing stable. During a run, turn toward the ground actually covered.</li>
+<li><strong>The action crosses the screen.</strong> The trial approximates the elevated diagonal view in the outdoor reference battles with a 44° downward pitch and a 30° view from the party’s side. Nearby fighters appear larger in perspective. Keep the camera angle and field of view fixed. Pan with the active fighter and leave room toward the target. During a camera move, use a wall corner or tile seam to judge how far each fighter actually travelled.</li>
+</ul>
+<h2 id="try-the-same-threat-from-three-positions">Try the same threat from three positions</h2>
+<p>When the Sentinel commits to the Warden, compare a Scout already within Break range with one across the floor. Break takes longer to prepare and travels more slowly than Flurry. Close enough, the Scout can cancel the order before the Warden takes damage. From across the court the same order can arrive after the hit. If the Warden gets a command during the swing, choose <strong>Relocate</strong> across the attack line. An immediate sidestep can escape while a late one takes damage before clearing the swing.</p>
+<p>The timing smoke holds Sentinel's Sweep on Warden constant on open ground.</p>
+<table>
+<thead>
+<tr>
+<th>Scout's position</th>
+<th>Response</th>
+<th>Observed result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.38 m away</td>
+<td>Break</td>
+<td>Cancels Sweep.</td>
+</tr>
+<tr>
+<td>Flank at 3.8 m</td>
+<td>Flurry</td>
+<td>Arrives after Sweep begins executing. Warden takes 8 damage first.</td>
+</tr>
+<tr>
+<td>11 m away</td>
+<td>Rush</td>
+<td>Spends all 8 m without hitting. <strong>Out of movement</strong> appears beside Scout.</td>
+</tr>
+<tr>
+<td>11 m away</td>
+<td>Relocate</td>
+<td>Spends the same 8 m on a defensive position and retains evasion.</td>
+</tr>
+</tbody>
+</table>
+<p>The timing smoke repeats the positions in an enemy-advantage opening with a later Scout turn. Sweep lands before
+either interception. The evasion smoke tests the sidestep and both outcomes of an in-range hit during the run and
+after arrival. Both use the normal commands and animation markers.</p>
+<h3 id="full-fights">Full fights</h3>
+<p><code>Tests/InitiativeBalanceSample.tscn</code> runs eight seeds per opening and policy. The mixed policy can Brace, Relocate, or attack. The threat-reading policy chooses between Flurry and Break. This sample includes the larger Break setback and the 4 SP cost of Sweep. The Sweep policy uses Flurry while the actor lacks SP. Each cell counts party wins over two runs of the eight seeds (16 fights). Seeds fix enemy decisions and evasion draws. Some full-fight outcomes varied when the sample was rerun.</p>
+<table>
+<thead>
+<tr>
+<th>Player policy</th>
+<th style="text-align: right;">Open, standard</th>
+<th style="text-align: right;">Open, party advantage</th>
+<th style="text-align: right;">Open, enemy advantage</th>
+<th style="text-align: right;">Barricade, standard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flurry only</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>Break only</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Rush only</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Sweep, then Flurry when SP is low</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td>Read threats</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>Use position</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">16</td>
+</tr>
+</tbody>
+</table>
+<p>The mixed policy issued 24 Relocates and 16 Braces in its 64 fights. Each strategy includes its target selection. Both runs use the same eight distinct seeds per opening.</p>
+<p>After Flurry’s recovery changed to 36% initiative, all 192 fights finished. Each cell below counts wins in eight fights. The single-attack policies focus the enemy with the least HP. Read threats switches between Flurry and Break according to enemy preparation and distance.</p>
+<table>
+<thead>
+<tr>
+<th>Player policy</th>
+<th style="text-align: right;">Open, standard</th>
+<th style="text-align: right;">Open, party advantage</th>
+<th style="text-align: right;">Open, enemy advantage</th>
+<th style="text-align: right;">Barricade, standard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flurry only</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Break only</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Rush only</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Sweep, then Flurry when SP is low</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Read threats</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Use position</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table>
+<p>Pass <code>-- --compare-relocation</code> to compare Use position with the same policy substituting Flurry only when it would Relocate. Both versions retain the same targeting and Brace decisions for a given situation. In 32 paired openings each won 15 fights. Five pairs favored relocation and five favored attacking. The party won both versions in ten pairs and lost both in twelve. Subsequent decisions can diverge once a fighter changes position.</p>
+<p>Pass <code>-- --compare-rallies</code> to vary only the destination rule. Among rallies more than 1 m away and reachable this turn, choose the farthest from the nearest enemy approaching or striking the actor. Without such a threat, choose the closest to the attack target. If none qualifies, use the usual cross-court rally. In 32 paired openings the usual rule won 16 and the alternative won 14. Both differing outcomes favored the usual rule on enemy-advantage open ground.</p>
+<p>With the one-second diagonal combo and 36% recovery, repeating Flurry won 27/32 fights while repeating Rush or Break won none. Lowering Flurry recovery to 22% preserved its two impact times and gave Scout its next command at tick 357. Eight seeds per column produced these wins across 192 completed fights.</p>
+<table>
+<thead>
+<tr>
+<th>Player policy</th>
+<th style="text-align: right;">Open, standard</th>
+<th style="text-align: right;">Open, party advantage</th>
+<th style="text-align: right;">Open, enemy advantage</th>
+<th style="text-align: right;">Barricade, standard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flurry only</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Break only</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Rush only</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Sweep, then Flurry when SP is low</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Read threats</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Use position</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">6</td>
+</tr>
+</tbody>
+</table>
+<p>In a separate 32-pair comparison at 22% recovery, nine openings favored the policy allowed to Relocate and one favored replacing Relocate with Flurry. Both policies won nine pairs and lost thirteen. This measures the full fight after the choice, including later changes in targeting and action order.</p>
+<p>After correcting initiative setbacks during movement and attack execution, all 192 fights finished. Wins out of eight per opening were:</p>
+<table>
+<thead>
+<tr>
+<th>Player policy</th>
+<th style="text-align: right;">Open, standard</th>
+<th style="text-align: right;">Open, party advantage</th>
+<th style="text-align: right;">Open, enemy advantage</th>
+<th style="text-align: right;">Barricade, standard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flurry only</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Break only</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Rush only</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Sweep, then Flurry when SP is low</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Read threats</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Use position</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<p>Party advantage produced only two wins in 48 fights in this run. The opening changes both positions and initial initiative, so this result does not isolate the cause.</p>
+<p>A trial kept the same formations and capped the disadvantaged side’s initial gauge at 20%. Across the same 192 fights, open-court party-advantage wins rose from 2/48 to 10/48, standard stayed at 35/48 and enemy-advantage wins fell from 16/48 to 5/48. The disadvantaged Scout also lost the tested response window for an enemy Sweep. The trial retains the original gauges.</p>
+<p>With the original initiative values, Warden now starts 2 m closer to Scout along the depth axis on party advantage. Their starting depth separation falls from 5.4 m to 3.4 m on open ground. Party-advantage wins rose from 2/48 to 15/48 in the same eight seeds per policy: Flurry 7, Break 0, Rush 0, Sweep 4, Read threats 4 and Use position 0. All 192 fights finished. The spacing is Crawl tuning.</p>
+<p>The positioning policy used Rush 52 times and never chose Relocate across those eight party-advantage losses. Run the balance sample with <code>-- --compare-rush</code> to substitute Flurry whenever that policy would select Rush. Over eight paired seeds, wins with Rush versus the substitution were 0/8 versus 8/8 on open party advantage, 8/8 versus 6/8 on open standard, 6/8 versus 5/8 on open enemy advantage and 2/8 each on standard Barricade. Each substituted order can change subsequent positions and decisions.</p>
+<p>The UsePosition sampler ranks targets by walkable distance, checks for a clear interruption lane and ignores enemy pairs separated by cover when choosing Sweep. With the current flanking and retreat checks, the original and revised player policies each won 2/8 standard Barricade fights. Both full samples finished 192/192. In the revised sample, ReadThreat won 26/32 across the four openings, Flurry alone won 22/32, and Break alone won 0/32. ReadThreat changes targets as well as attack type, so these results do not isolate the value of interruption.</p>
+<p>In the 13-second open match sample, Reaver travelled 25.8 m and Sentinel travelled 36.3 m. Their maximum displacements from spawn were 6.2 m and 13.3 m. Before tuning they travelled 30.2 m and 32.9 m in the same opening. In the earlier full recording, before the SP and Break changes, the four fighters each reached at least 9.8 m from spawn. The party won with 3 HP after 59.5 seconds.</p>
+<h2 id="playback-checks">Playback checks</h2>
+<p>Use <code>Tests/InitiativeMatchSample.tscn</code> to compare the same opening on two open court sizes and then with a barricade. Use <code>Tests/InitiativeContactSmoke.tscn</code> for planted blockers, occupied rally points and withdrawal with cover. Watch a full exchange at normal speed first, then step through questionable contact. Use <code>Tests/InitiativeDeliverySmoke.tscn</code> for projectile timing only. Its targets have controlled positions. <a href="../README.html">Trial and recording guide</a></p>
+<table>
+<thead>
+<tr>
+<th>Scene to watch</th>
+<th>Passing behavior</th>
+<th>Regression to flag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Barricade, melee approach</td>
+<td>Follow Reaver against a fixed floor tile. If Reaver yields ground, a turn and a run reveal its own destination. The attacker rounds a planted defender or stops in reach.</td>
+<td>The defender slides backward at the attacker’s pace while their bodies stay pressed together.</td>
+</tr>
+<tr>
+<td>Occupied rally</td>
+<td>Follow the moving fighter through the whole Relocate order. One readable turn leads around the blocker, or the fighter settles beside an ally occupying the goal.</td>
+<td>The fighter repeatedly reverses facing near the same tile, or settles on the opposite side of cover from the goal.</td>
+</tr>
+<tr>
+<td>Either opening, both enemies</td>
+<td>Track Reaver and Sentinel separately from spawn through their first attacks. Each makes a visible change of position while the player is acting.</td>
+<td>Only the camera moves, or an enemy accumulates travel by pacing across the same small patch.</td>
+</tr>
+<tr>
+<td>Command pause during a lob</td>
+<td>Note the throwing actor, defender and charge against the floor. All three hold through selection. On resume the defender can run clear while the charge stays committed to its landing point.</td>
+<td>A body drifts during selection or the landed charge follows the defender.</td>
+</tr>
+</tbody>
+</table>
+<p>When a fighter chooses a side to pass a blocker, the approach segment needs enough clearance for the fighter’s body beside other combatants. On open floor, placing Warden beside either shoulder of a planted Sentinel sends Scout around the opposite shoulder to reach Reaver.</p>
+<p>World-space travel, displacement from spawn, body separation and heading changes help diagnose a failed playback check. Tune speeds and radii against the visible exchange. The footage supplies no numerical thresholds for those settings.</p>
+<p>Against an isolated opponent visibly preparing an offensive order within 4 m, either enemy attempts Break on 45% of decision rolls and chooses Flurry on the others. Flurry can still push the opponent back on the gauge. When an enemy changes targets, it discards the opening observed around its previous target. If an enemy selects Sweep but lacks the SP to use it, Reaver falls back to Break and Sentinel to Flurry.</p>
+<p>For Scout to screen Warden, the enemy needs a clear lane to Scout and Scout needs a clear lane to Warden.</p>
+<p>Drawing a bow within melee distance does not trigger Sentinel’s melee retreat. Sentinel stops giving ground for a melee attack once its final impact has resolved. An outstanding combo hit can still draw a retreat. For Sweep, Sentinel checks the predicted striking position during approach and the actual radius around the planted attacker once the swing starts.</p>
+<p>Sentinel considers Sweep against two nearby allies when it has a clear lane to each and they have a clear lane to each other. On Offset Walls, moving Scout behind the corner while Warden stays visible removes that opportunity at Sentinel’s next observation. Even with both exposed, Sentinel can choose Flurry.</p>
+<p>The companion tactics sample reports <code>corner=occupied/fourAlive</code> in physics ticks on the 18 × 12 m open court. A tick counts when all four living fighters occupy the same outer 6 × 4 m corner. This measure excludes edge clusters outside those rectangles and exchanges after a fighter falls.</p>
+<p>The same sample reports <code>closeGroup</code> when a living fighter has at least two living neighbors within 1.6 m, anywhere on the court. <code>longestCloseGroup</code> counts consecutive ticks meeting that condition. In the Offset Walls companion Withdraw run with seed 2, all four shared a corner for zero ticks, yet three or more gathered for 293 ticks, with a longest stretch of 98 ticks (1.63 s at 60 Hz). This counts proximity across cover and during ordinary melee. Use the recording to judge whether a fighter was actually stuck.</p>
+<p>The baseline below predates ally spacing during Withdraw. It uses seven Warden tactics, eight seeds and the same Scout policy. Corner time below is cumulative during one fight while all four fighters are alive.</p>
+<table>
+<thead>
+<tr>
+<th>Court</th>
+<th style="text-align: right;">Finished within three minutes</th>
+<th style="text-align: right;">Fights with corner occupancy</th>
+<th>Highest corner time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open</td>
+<td style="text-align: right;">56/56</td>
+<td style="text-align: right;">1/56</td>
+<td>0.38 s (Go Wild, seed 6)</td>
+</tr>
+<tr>
+<td>Barricade</td>
+<td style="text-align: right;">56/56</td>
+<td style="text-align: right;">4/56</td>
+<td>3.10 s (Withdraw, seed 2)</td>
+</tr>
+<tr>
+<td>OffsetWalls</td>
+<td style="text-align: right;">56/56</td>
+<td style="text-align: right;">5/56</td>
+<td>3.13 s (Withdraw, seed 2)</td>
+</tr>
+</tbody>
+</table>
+<p>On Offset Walls, replay the baseline seed with <code>--companion-tactics --layout OffsetWalls --trace-fight Withdraw 2</code>. In the baseline, the party spent ticks 721–908 in the same corner rectangle. Warden holds Brace, Scout waits and prepares Break, and Sentinel approaches and withdraws. Reaver and Warden start this episode 5.24 m apart. The occupancy count alone cannot distinguish tactical waiting from a blocked run. Add <code>--record-fight</code> to record that seed.</p>
+<p>With threat-aware Withdraw and ally spacing enabled, all 56 Offset Walls fights finished. Two had four living fighters in one corner (Power Up seeds 2 and 8, for 0.83 s and 0.47 s). Withdraw seed 2 spent 0 of its 2,000 four-survivor ticks there. The count excludes pairs gathered by a wall.</p>
+<p>After the combo interruption and route checks, all 224 fights in a repeat of the four samples finished within three minutes. With manual Scout, none of the 168 fights on Open, Barricade or Offset Walls put four living fighters in the same corner rectangle. With both allies automatic on Open, Withdraw did so on seeds 4 and 5 for 1.67 s and 4.80 s respectively. Control mode matters when reproducing corner behavior.</p>
+<p>With both allies on Withdraw, open-ground seed 5 previously accumulated 303 corner ticks over four separate pursuits. Allowing a defender to step back toward the middle between attacks reduced that to zero. All eight open-ground Withdraw seeds finished with zero shared-corner ticks while all four fighters lived.</p>
+<p>Before Go Wild accounted for a withdrawing ally’s destination, on Open (seed 1) Scout targeted Reaver and Warden targeted Sentinel. All four shared a corner from tick 820 until tick 925. A trial that preferred withdrawal endpoints at least 3 m from a teammate, after route clearance and room for a further step, reproduced the same 105 corner ticks and the same 2,413-tick fight. This tie-break alone did not separate the two pursuits.</p>
+<p>In the same fight, preferring enemy flanks with 2 m of open ground beyond them removed shared-corner time but increased close-group time from 105 to 213 ticks. The standard opening also lost its expected Break cancel. Restricting that preference to a teammate already targeting a different opponent preserved the opening and reproduced the original corner episode. Neither flank change is enabled.</p>
+<p>With retreat destinations included in Go Wild decisions, none of the 24 standard openings (seeds 1–8 on Open, Barricade and Offset Walls) put four living fighters in one corner. The party won eight fights each on Open and Barricade and five on Offset Walls after Go Wild also checked the caster’s line of sight. Barricade seed 6 had the longest continuous close group, 259 ticks (4.32 s). The metric includes ordinary melee and fighters on opposite sides of cover.</p>
+<p>After equipping Scout with blade or bow and running both allies automatically, all four living fighters entered the same corner rectangle in 8 of 224 sampled fights. Each weapon produced one such fight on Open and three on Barricade. On Barricade with Go Wild, seed 7, all four qualified for 136 consecutive ticks (2.27 s). Warden was waiting after a retreat, Scout was preparing Sweep and Reaver was closing on Scout. At entry Warden and Reaver were 4.15 m apart. Reaver’s withdrawal ended the shared-corner interval.</p>
+<p>A retreat experiment preferred endpoints at least 4 m away with 1 m of walkable space on all four cardinal sides. On Barricade, Go Wild seed 7 went from 136 corner ticks to zero. Across 112 blade fights on Open and Barricade, shared-corner time dropped from 373 to 32 ticks, but time with three fighters close together increased from 13,504 to 16,171 ticks. The trial retains the previous retreat selection because the change concentrated more melee elsewhere on the court.</p>
+<p>Go Wild can hold casting range when its own target is preparing to attack the caster. On Barricade seed 7, Scout casts on the opening order while Reaver approaches. The shared corner falls from 136 ticks to zero and the longest close group from 176 ticks to three. Across eight seeds per weapon on Open, Barricade and Offset Walls, all 48 Go Wild fights finished with zero shared-corner ticks. Blade/bow party wins were 5/4 on Open, 5/5 on Barricade and 7/7 on Offset Walls, out of eight each.</p>
+<p>Across all seven whole-party tactics, eight seeds, three courts and both Scout weapons, 336/336 standard-opening fights finished. Ten fights put all four living fighters in the same corner at some point. Open, blade, Withdraw seed 2 accumulated the most corner time (211 ticks, 3.52 s). Offset Walls, bow, Go Wild seed 8 had the longest continuous close group (589 ticks, 9.82 s) with zero shared-corner ticks. Inspect that setup with <code>--party-tactics --layout OffsetWalls --bow --trace-fight GoWild 8</code>. Add <code>--trace-in-suite</code> to retain the full tactic and seed order while tracing just that fight. The isolated replay and the traced 56-fight repeat both produced a longest close group of 99 ticks (1.65 s). During that stretch Warden approached, struck and began withdrawing while Scout waited. Only 39 of the 56 repeated fight summaries matched exactly. The random seeds reproduce decision inputs but do not guarantee identical movement. These counts measure positions and include fighters on opposite sides of cover.</p>
+<p>The sample also reports <code>exposedGroup</code>. It counts ticks when one living fighter is within 1.6 m of two others and has a clear strike line to both. In a 56-fight Offset Walls run with blade Scout, 6,673 of 6,758 close-group ticks met this condition. The measurement includes waiting and striking.</p>
+<p>During a party tactics sample, a close group lasting over three seconds prints each living fighter’s position, phase, HP, target and locomotion animation speed every half second. These snapshots belong to the measured fight. For example, on Offset Walls with bow Scout and Power Up seed 8, ticks 787 and 817 showed Scout and Sentinel attacking with their feet planted while Warden waited. Reaver moved about 0.9 m during the interval.</p>
+<p>With shorter retreats after the fighters have separated, all 168 companion-tactic fights finished. All four living fighters entered the same corner in 0/56 Open, 3/56 Barricade and 5/56 Offset Walls fights. The previous run at the same movement speeds had 0, 12 and 21 respectively. Across all courts, time with a fighter within 1.6 m of two others rose from 5.03% to 5.54% of fight ticks. On Offset Walls with Play Fair Warden and manual Scout (seed 3), the original 110-tick corner exchange disappeared. The longest close group went from 92 to 74 ticks, though cumulative close-group time rose from 110 to 175 ticks.</p>
+<h3 id="companion-tactics-after-early-attack-warnings-and-revival">Companion tactics after early attack warnings and revival</h3>
+<p>With a blade-equipped Scout following the same threat-reading policy and Warden assigned each tactic for eight seeds, all 168 standard-opening battles finished within three simulated minutes. The table counts party wins out of eight.</p>
+<table>
+<thead>
+<tr>
+<th>Warden tactic</th>
+<th style="text-align: right;">Open</th>
+<th style="text-align: right;">Barricade</th>
+<th style="text-align: right;">Offset Walls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Play Fair</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Withdraw</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Each Own</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Meanie</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>Go Wild</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Safety</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Power Up</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">7</td>
+</tr>
+</tbody>
+</table>
+<p>All four fighters occupied a shared corner in 0/56 Open, 3/56 Barricade and 2/56 Offset Walls fights. The earlier short-retreat run had 0, 3 and 5 respectively. Time with a fighter within 1.6 m of two others was 5.55% of all fight ticks, compared with 5.54% previously. On Offset Walls, Meanie seed 8 produced a 210-tick close group. At tick 1081 Scout and Reaver were striking, Warden was withdrawing, and Sentinel was waiting outside the group. The seeds fix decision draws but repeated runs can produce different paths. Replay with <code>--companion-tactics --layout OffsetWalls --trace-fight Meanie 8</code>.</p>
+<p>The separate 60 FPS recording of Offset Walls, Meanie seed 8 reproduced a 216-tick close group without a shared corner. Around 0:16 the Reaver signals Sweep, at 0:17 Warden and Sentinel exchange hits, and around 0:18 the Reaver executes Sweep against Scout. The special holds the other fighters during its animation. Warden resumes withdrawal around 0:19. Across the full recording Warden chose Break four times and Flurry once.</p>
+<p>In a controlled Barricade fight, Warden at (-8, 1) selected Spark against Reaver at (1, 1). With 6 m of Move, Warden stopped at (-2.19, -0.50) and Reaver kept all 42 HP. Go Wild now checks for a clear attack position along the route before spending SP or MP. Across the same 168 fresh encounters all fights finished. Go Wild won 8/8 on Open, 2/8 on Barricade and 3/8 on Offset Walls. Warden selected Spark 23, 21 and 24 times respectively, matching the previous run. The controlled case verifies the decision change. These eight-seed results do not establish an overall win-rate improvement.</p>
+<p>To replay a basic bow Combo around the Barricade, run the delivery smoke with <code>-- --record-bow-cover</code>. Scout and Reaver begin 5.6 m apart, within the bow’s 6 m range. The target menu warns about the wall. Scout rounds it, stops with a clear shot and lands both arrows. In the 60 FPS smoke, Scout released the first arrow 3.54 m from the starting position and 2.58 m from Reaver. Other fighters hold position for this comparison.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

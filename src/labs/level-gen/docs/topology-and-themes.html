@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Tune topology bias and section themes | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Tune topology bias and section themes | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../index.html">
+            <img id="logo" class="svg" src="../../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="tune-topology-bias-and-section-themes">Tune topology bias and section themes</h1>
+
+<p>Shape dungeon connectivity with <code>PhaseTopologyBias</code> so <code>Start + Encounter</code> favors loops while <code>Encounter + End</code> favors branching, and partition levels into contiguous <code>Architectural</code> and <code>Cavern</code> zones with <code>ThemePartitioner</code>.</p>
+<h2 id="apply-phase-aware-topology-bias">Apply phase-aware topology bias</h2>
+<p>Call <code>SemanticGraph.WithPhaseTopologyBias(graph, seed, options)</code> (or <code>PhaseTopologyBias.Apply</code>) after machine expansion, so the graph already holds the nodes that machines claimed or added (see <a href="machines.html#how-machines-are-selected">How machines are selected</a>). The pass biases connectivity without turning either span into a hard rule:</p>
+<ul>
+<li><strong><code>Start + Encounter</code> (cyclic bias):</strong> Keeps sibling approach links and probabilistically adds up to <code>MaxStartEncounterExtraLoops</code> flanking <code>Lateral</code> edges between nodes within rank distance <code>&lt;= 2</code>.</li>
+<li><strong>Cut-set safety guard:</strong> Computes the pre-gate reachable set for every gate whose shut door keeps every exit out of reach (the analyzer computes this from the graph) and rejects any candidate edge that crosses from pre-gate to post-gate. It also rejects an edge that touches the entry, an exit, a node that holds a gate part, the activation or gate site of a machine, or a room that only its own machine reaches, such as a treasure room behind its vault door. The machine decides how those rooms are reached.</li>
+<li><strong><code>Encounter + End</code> (branching bias):</strong> Gates <code>sharedExit</code> lateral links to <code>SharedExitLinkChance</code> so diverging resolution branches remain mostly tree-like while still allowing occasional cycles.</li>
+</ul>
+<h3 id="topologybiasoptions-defaults"><code>TopologyBiasOptions</code> defaults</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StartEncounterExtraLoopChance</code></td>
+<td><code>0.72</code></td>
+<td>Probability of adding extra flanking loops in <code>Start + Encounter</code>.</td>
+</tr>
+<tr>
+<td><code>MaxStartEncounterExtraLoops</code></td>
+<td><code>2</code></td>
+<td>Maximum extra <code>Lateral</code> edges added in <code>Start + Encounter</code>.</td>
+</tr>
+<tr>
+<td><code>SharedExitLinkChance</code></td>
+<td><code>0.18</code></td>
+<td>Probability of keeping or adding a lateral link between <code>End</code> branches.</td>
+</tr>
+<tr>
+<td><code>EndReconvergeChance</code></td>
+<td><code>0.25</code></td>
+<td>Probability used by <code>PhaseTopologyBias.ShouldReconvergeEndExits(seed, options)</code> to merge secondary exits onto a shared <code>Exit</code>.</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="lang-csharp">using Crawl.Labs.LevelGen;
+
+static RealizedMap RealizeBiased(SemanticGraph graph)
+{
+  var options = new TopologyBiasOptions(
+    StartEncounterExtraLoopChance: 0.85,
+    MaxStartEncounterExtraLoops: 2,
+    SharedExitLinkChance: 0.10,
+    EndReconvergeChance: 0.20);
+
+  var biased = SemanticGraph.WithPhaseTopologyBias(graph, seed: 42, options);
+  var map = RealizationCatalog.Get(&quot;envelope-walk&quot;).Realize(biased, seed: 42);
+
+  Console.WriteLine(
+    $&quot;S+E loops={map.Metrics.StartEncounterLoopCount}, E+End loops={map.Metrics.EncounterEndLoopCount}, exits={map.Metrics.EndBranchCount}&quot;);
+  return map;
+}
+</code></pre>
+<p><code>EnvelopeWalkRealizer</code> reinforces this bias spatially by using tighter gaps and lateral spread in <code>Start + Encounter</code> and stronger outward fan-out in <code>End</code>.</p>
+<h2 id="partition-levels-into-section-themes">Partition levels into section themes</h2>
+<p>Call <code>ThemePartitioner.Partition(graph, seed, catalog)</code> before realization to assign every node a <code>SectionTheme</code> (<code>Architectural</code> or <code>Cavern</code>).</p>
+<pre><code class="lang-csharp">using Crawl.Labs.LevelGen;
+
+static void ReportThemes(SemanticGraph biased)
+{
+  var themed = ThemePartitioner.Partition(biased, seed: 42);
+  var connected = ThemePartitioner.AreThemeZonesConnected(themed);
+
+  var arch = themed.Nodes.Count(n =&gt; n.Theme == SectionTheme.Architectural);
+  var cavern = themed.Nodes.Count(n =&gt; n.Theme == SectionTheme.Cavern);
+  Console.WriteLine($&quot;Architectural={arch}, Cavern={cavern}, Contiguous={connected}&quot;);
+}
+</code></pre>
+<p><code>ThemePartitioner</code> reads <a href="https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/data/themes.yaml">themes.yaml</a> through <code>ThemeCatalog.Default</code> and guarantees:</p>
+<ul>
+<li>Every node receives either <code>SectionTheme.Architectural</code> or <code>SectionTheme.Cavern</code>.</li>
+<li>Each theme zone forms a connected subgraph (no isolated single-node checkerboard flips) respecting <code>transition.min_zone_size</code> (default <code>2</code>).</li>
+<li>Nodes sharing a <code>MachineId</code> (the roles of one machine instance, whether claimed or added) or connected by a <code>MachineSpur</code> stay in the same theme zone.</li>
+<li>Levels can be pure architectural (<code>pure_single_zone: 0.30</code>), split along narrative phase boundaries (<code>phase_boundary_split: 0.45</code>), or split along rank/branch boundaries (<code>branch_or_rank_split: 0.25</code>).</li>
+</ul>
+<h3 id="how-sectiontheme-drives-realization">How <code>SectionTheme</code> drives realization</h3>
+<table>
+<thead>
+<tr>
+<th>Theme</th>
+<th>Room footprints &amp; prefabs (<code>NodeStamper</code>)</th>
+<th>Corridor nodes &amp; tunnels (<code>EnvelopeWalkRealizer</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Architectural</code></td>
+<td>Masonry prefabs (<code>crossing.yaml</code>, <code>crossing-island.yaml</code>, <code>strongpoint.yaml</code>, <code>obstruction.yaml</code>, <code>lock.yaml</code>, <code>key.yaml</code>, <code>shelter.yaml</code>, <code>shrine.yaml</code>) and squared procedural rooms.</td>
+<td>Straight or dogleg corridors and <code>TunnelWidthStyle.CutTunnels</code>.</td>
+</tr>
+<tr>
+<td><code>Cavern</code></td>
+<td>Cavern prefab variants (<code>crossing-cavern.yaml</code>, <code>strongpoint-cavern.yaml</code>, <code>obstruction-cavern.yaml</code>) and <code>Primitive.Blob</code> organic chambers.</td>
+<td>Winding cave trails and <code>TunnelWidthStyle.Caverns</code> between cavern sites.</td>
+</tr>
+<tr>
+<td><code>Architectural &lt;-&gt; Cavern</code> boundary</td>
+<td>Each site stamps in its own theme.</td>
+<td>Connects with a clean <code>TunnelWidthStyle.CutTunnels</code> masonry threshold into rock.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="author-a-cavern-or-architectural-prefab">Author a cavern or architectural prefab</h2>
+<p>Prefabs live in <code>src/labs/level-gen/prefabs/*.yaml</code> (validated by <a href="https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/prefabs/prefab.schema.json">prefab.schema.json</a>) and are authored oriented <strong>west-to-east</strong> (<code>FlowDirection.East</code>, near-side approach on the left, far-side progression on the right). <code>PrefabCatalog</code> loads and validates all <code>*.yaml</code> files automatically, and <code>PrefabInstantiator</code> binds <code>SemanticNode.Features</code>, applies bounded parametric variation, and transforms tiles, doorway port zones, and slot coordinates together.</p>
+<p>Base terrain tile legend:</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code> </code> (space)</td>
+<td>Exterior void outside the room shell</td>
+</tr>
+<tr>
+<td><code>#</code></td>
+<td>Solid wall</td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>Walkable floor</td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>Chasm or impassable hazard gap</td>
+</tr>
+<tr>
+<td><code>=</code></td>
+<td>Bridge tile spanning <code>~</code></td>
+</tr>
+<tr>
+<td><code>+</code></td>
+<td>Locked or switch-operated gate</td>
+</tr>
+<tr>
+<td><code>s</code></td>
+<td>Local or remote switch</td>
+</tr>
+<tr>
+<td><code>k</code></td>
+<td>Portable key</td>
+</tr>
+<tr>
+<td><code>!</code></td>
+<td>Environmental hazard or trap</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>Point of interest or fixture</td>
+</tr>
+<tr>
+<td><code>o</code></td>
+<td>Occupant or defender spawn</td>
+</tr>
+</tbody>
+</table>
+<p>Uppercase letters in <code>layout</code> (such as <code>E</code>, <code>G</code>, <code>S</code>, <code>P</code>, <code>T</code>, <code>F</code>, <code>B</code>, <code>K</code>, <code>O</code>) are roguelike slot markers declared under <code>slots:</code>. Each slot can bind to <code>SiteFeatures</code> (<code>physicalFunctions</code>, <code>enemies</code>, <code>traps</code>, <code>hazards</code>, <code>triggers</code>, <code>rewards</code>), optionally only to the tags its <code>tags:</code> list names (the <code>crossing</code> prefab's <code>U</code> slot lists <code>unstable-footing</code> and its <code>D</code> slot lists <code>trapdoor</code>), or toggle structural cover via bounded <code>parameters:</code> (such as <code>coverDensity</code>). Prefabs also declare <code>ports:</code> zones and AND-only <code>asp:</code> predicates (<code>provides</code> / <code>requires</code>), which <code>PrefabAspCompiler</code> verifies at load time.</p>
+<p>To add a cavern variant for a blueprint:</p>
+<ol>
+<li>Create <code>src/labs/level-gen/prefabs/&lt;blueprint&gt;-cavern.yaml</code> with <code>placement.themes: [cavern]</code>, explicit <code>ports:</code>, <code>slots:</code>, <code>asp:</code> constraints, and a closed <code>#</code> perimeter in <code>layout:</code>.</li>
+<li>Run <code>dotnet test src/tests/labs.Tests/labs.Tests.csproj</code> to confirm <code>PrefabCatalog.Default</code> validates the new file and <code>RealizationValidator</code> / <code>BrogueMachineAnalyzer</code> pass in both <code>Architectural</code> and <code>Cavern</code> themes.</li>
+</ol>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

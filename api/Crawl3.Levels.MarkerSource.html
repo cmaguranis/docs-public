@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class MarkerSource | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class MarkerSource | Crawl3 ">
+      
+      <meta name="description" content="Where  reads the level from.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl3.Levels.MarkerSource' data-commentid='T:Crawl3.Levels.MarkerSource' id='Crawl3_Levels_MarkerSource'>Class MarkerSource    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L66'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl3.Levels.html'>Crawl3.Levels</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl3.dll</dd></dl>
+</div><p>Where <span class="xref">Crawl3.Levels.LevelMarkers.Emit(Crawl3.Levels.MarkerSource)</span> reads the level from.</p>
+<pre><code class='lang-csharp'>public sealed record MarkerSource : IEquatable&lt;MarkerSource&gt;</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl3.Levels.MarkerSource.html'>MarkerSource</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.iequatable-1'>IEquatable&lt;MarkerSource&gt;</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl3.Levels.MarkerSource.Bases' data-commentid='P:Crawl3.Levels.MarkerSource.Bases' id='Crawl3_Levels_MarkerSource_Bases'>Bases    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L96'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The floor base name of each room cell.</p>
+<pre><code class='lang-csharp'>public required IReadOnlyDictionary&lt;Cell, string&gt; Bases { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>, <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.MarkerSource.Caves' data-commentid='P:Crawl3.Levels.MarkerSource.Caves' id='Crawl3_Levels_MarkerSource_Caves'>Caves    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L99'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Cave room and tunnel cells.</p>
+<pre><code class='lang-csharp'>public required IReadOnlySet&lt;Cell&gt; Caves { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlyset-1'>IReadOnlySet</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.MarkerSource.ClimbAt' data-commentid='P:Crawl3.Levels.MarkerSource.ClimbAt' id='Crawl3_Levels_MarkerSource_ClimbAt'>ClimbAt    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L84'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The side a stair between height levels climbs towards, or null.</p>
+<pre><code class='lang-csharp'>public required Func&lt;Cell, Side?&gt; ClimbAt { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.func-2'>Func</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>, <a href='Crawl.Dungeon.Side.html'>Side</a>?&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.MarkerSource.Doorways' data-commentid='P:Crawl3.Levels.MarkerSource.Doorways' id='Crawl3_Levels_MarkerSource_Doorways'>Doorways    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L81'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The doorways and gates: <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> for a gate.</p>
+<pre><code class='lang-csharp'>public required IReadOnlyDictionary&lt;(Cell, Side), bool&gt; Doorways { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;(<a href='Crawl.Dungeon.Cell.html'>Cell</a>, <a href='Crawl.Dungeon.Side.html'>Side</a>), <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.MarkerSource.Entrance' data-commentid='P:Crawl3.Levels.MarkerSource.Entrance' id='Crawl3_Levels_MarkerSource_Entrance'>Entrance    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L111'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether a cell is a cave mouth: an outdoor stair down or opening.</p>
+<pre><code class='lang-csharp'>public required Func&lt;Cell, bool&gt; Entrance { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.func-2'>Func</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>, <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.MarkerSource.Ground' data-commentid='P:Crawl3.Levels.MarkerSource.Ground' id='Crawl3_Levels_MarkerSource_Ground'>Ground    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L105'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Cells the landscape ground mesh covers, which get no floor tile.</p>
+<pre><code class='lang-csharp'>public required IReadOnlySet&lt;Cell&gt; Ground { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlyset-1'>IReadOnlySet</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.MarkerSource.Hazards' data-commentid='P:Crawl3.Levels.MarkerSource.Hazards' id='Crawl3_Levels_MarkerSource_Hazards'>Hazards    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L75'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The hazard family on each hazard cell.</p>
+<pre><code class='lang-csharp'>public required IReadOnlyDictionary&lt;Cell, string&gt; Hazards { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>, <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.MarkerSource.InRoom' data-commentid='P:Crawl3.Levels.MarkerSource.InRoom' id='Crawl3_Levels_MarkerSource_InRoom'>InRoom    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L87'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether a cell is part of an area of the level graph.</p>
+<pre><code class='lang-csharp'>public required Func&lt;Cell, bool&gt; InRoom { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.func-2'>Func</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>, <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.MarkerSource.Open' data-commentid='P:Crawl3.Levels.MarkerSource.Open' id='Crawl3_Levels_MarkerSource_Open'>Open    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L69'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The open cells, in the order to emit their markers.</p>
+<pre><code class='lang-csharp'>public required IReadOnlyList&lt;Cell&gt; Open { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.MarkerSource.Openings' data-commentid='P:Crawl3.Levels.MarkerSource.Openings' id='Crawl3_Levels_MarkerSource_Openings'>Openings    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L108'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Cells shown as a pit instead of floor, such as a hatch to the floor below.</p>
+<pre><code class='lang-csharp'>public required IReadOnlySet&lt;Cell&gt; Openings { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlyset-1'>IReadOnlySet</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.MarkerSource.Outdoor' data-commentid='P:Crawl3.Levels.MarkerSource.Outdoor' id='Crawl3_Levels_MarkerSource_Outdoor'>Outdoor    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L114'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether the level is outdoors.</p>
+<pre><code class='lang-csharp'>public bool Outdoor { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.MarkerSource.Rooms' data-commentid='P:Crawl3.Levels.MarkerSource.Rooms' id='Crawl3_Levels_MarkerSource_Rooms'>Rooms    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L90'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The room each room cell belongs to.</p>
+<pre><code class='lang-csharp'>public required IReadOnlyDictionary&lt;Cell, PlacedRoom&gt; Rooms { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>, <a href='Crawl.Dungeon.PlacedRoom.html'>PlacedRoom</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.MarkerSource.Stairs' data-commentid='P:Crawl3.Levels.MarkerSource.Stairs' id='Crawl3_Levels_MarkerSource_Stairs'>Stairs    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L78'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The stairs up and down slots by cell.</p>
+<pre><code class='lang-csharp'>public required IReadOnlyDictionary&lt;Cell, SlotKind&gt; Stairs { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>, <a href='Crawl.Dungeon.SlotKind.html'>SlotKind</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.MarkerSource.Themes' data-commentid='P:Crawl3.Levels.MarkerSource.Themes' id='Crawl3_Levels_MarkerSource_Themes'>Themes    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L93'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The theme name of each room cell.</p>
+<pre><code class='lang-csharp'>public required IReadOnlyDictionary&lt;Cell, string&gt; Themes { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>, <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.MarkerSource.TileAt' data-commentid='P:Crawl3.Levels.MarkerSource.TileAt' id='Crawl3_Levels_MarkerSource_TileAt'>TileAt    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L72'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The tile of any cell.</p>
+<pre><code class='lang-csharp'>public required Func&lt;Cell, Tile&gt; TileAt { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.func-2'>Func</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>, <a href='Crawl.Dungeon.Tile.html'>Tile</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.MarkerSource.TorchSpacing' data-commentid='P:Crawl3.Levels.MarkerSource.TorchSpacing' id='Crawl3_Levels_MarkerSource_TorchSpacing'>TorchSpacing    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L117'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The fewest cells between two wall torches.</p>
+<pre><code class='lang-csharp'>public int TorchSpacing { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.MarkerSource.Wild' data-commentid='P:Crawl3.Levels.MarkerSource.Wild' id='Crawl3_Levels_MarkerSource_Wild'>Wild    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L102'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Organic ground cells, which get no built walls, doorways or posts.</p>
+<pre><code class='lang-csharp'>public required IReadOnlySet&lt;Cell&gt; Wild { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlyset-1'>IReadOnlySet</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

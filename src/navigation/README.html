@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Navigation | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Navigation | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="navigation">Navigation</h1>
+
+<p>Use <code>Crawl.Navigation</code> to move a positioned entity along a path supplied by your scene's pathfinder.</p>
+<h2 id="what-it-does">What it does</h2>
+<p><code>GoTo</code> is an action. On its step it asks the scene's <code>IPathfinder</code> for a path from the actor's <code>Position</code> to the
+destination. If <code>PathCheck</code> accepts the path, <code>GoTo</code> writes the path's last point to the actor's <code>Position</code> and emits
+a <code>PathFollowed</code> event. The position changes in the same step, before anything presents the trip. A presentation
+client reads <code>PathFollowed</code> to animate the movement along the path.</p>
+<p>An action that moves an entity without travel, such as a respawn, sets its <code>Position</code> and emits <code>Teleported</code> in the
+same step. <code>FiguresModule</code> in the Godot client places the figure there at once instead of walking it. The next
+<code>PathFollowed</code> then starts where the figure stands.</p>
+<p><code>GoTo</code> completes silently, with no event and no position change, when the actor is missing or has no <code>Position</code>, a
+coordinate is not finite, the destination equals the actor's position, or the pathfinder returns null or an invalid
+path. It throws <code>InvalidOperationException</code> if it needs a path and the scene registered no <code>IPathfinder</code>.</p>
+<p>The library has no pathfinder of its own. A scene supplies one. The Godot client's <code>NavMeshRoutes</code>
+(<a href="https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/navigation/NavMeshRoutes.cs">source</a>) implements <code>IPathfinder</code> with a navigation mesh. A scene adds a
+<code>NavMeshRoutesModule</code> node (<a href="https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/navigation/NavMeshRoutesModule.cs">source</a>) to bake it and provide it as the
+<code>IPathfinder</code> service.</p>
+<h2 id="key-types">Key types</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GoTo</code></td>
+<td>Action that moves <code>Actor</code> to <code>X</code>, <code>Y</code>, <code>Z</code> in scene-local metres, with Y up. <code>TryCommit(context)</code> does the same inside a larger action and returns the <code>PathFollowed</code> or null.</td>
+</tr>
+<tr>
+<td><code>GoToDestination</code></td>
+<td>Runs <code>GoTo</code> with the same pathfinder, then queues <code>Then</code> if the trip commits or <code>Otherwise</code> if it does not.</td>
+</tr>
+<tr>
+<td><code>IPathfinder</code></td>
+<td>Scene service. <code>FindPath(start, destination)</code> returns the ordered path, or null when there is none.</td>
+</tr>
+<tr>
+<td><code>PathPoint</code></td>
+<td>One point of a path: a <code>Position</code> and <code>ArrivesViaLink</code>, which is true when the leg from the previous point crosses an authored link.</td>
+</tr>
+<tr>
+<td><code>PathFollowed</code></td>
+<td>Event for a committed trip: <code>Actor</code>, <code>Start</code>, <code>Waypoints</code>, and <code>Destination</code>, the last waypoint.</td>
+</tr>
+<tr>
+<td><code>Teleported</code></td>
+<td>Event for a position change without travel: <code>Actor</code>, <code>Position</code>, and <code>Yaw</code>, the new facing or null when it did not change.</td>
+</tr>
+<tr>
+<td><code>PathCheck</code></td>
+<td>Validates a path with <code>IsValid(start, destination, path)</code>. <code>MaxHorizontalProjection</code> and <code>MaxVerticalProjection</code> are the largest allowed gaps between a requested endpoint and the path's endpoint, <code>IsWithinProjection</code> checks one gap.</td>
+</tr>
+</tbody>
+</table>
+<p>A valid path is not empty, its first point has no incoming link, its first and last points are within 0.10 m
+horizontally and 0.15 m vertically of the start and the destination, it contains a point other than the start, and no
+link leads from a point to itself. The committed destination is the path's last point, which can differ from the
+request by the allowed gap.</p>
+<h2 id="example">Example</h2>
+<p>This program registers a stub pathfinder that returns a straight line, runs a <code>GoTo</code>, and prints the result.</p>
+<pre><code class="lang-csharp">using Crawl.Entities;
+using Crawl.Identity;
+using Crawl.Navigation;
+using Crawl.World;
+
+var allocator = new UidAllocator();
+var world = new WorldState(allocator);
+var actor = world.Entities.Create().Id;
+world.Entities.Set(actor, new Position(-3, 0, 0));
+
+var services = ActionServices.Empty.With&lt;IPathfinder&gt;(new StraightLine());
+var machine = new ActionStackMachine(world, allocator, services);
+machine.Run(new GoTo(actor, 3, 0, 0));
+var followed = (PathFollowed)machine.Step().Single().Event;
+
+Console.WriteLine($&quot;{followed.Waypoints.Length} waypoints, destination {followed.Destination}&quot;);
+Console.WriteLine(world.Entities.Get(actor).Get&lt;Position&gt;());
+// 2 waypoints, destination Position { X = 3, Y = 0, Z = 0 }
+// Position { X = 3, Y = 0, Z = 0 }
+
+sealed class StraightLine : IPathfinder
+{
+  public IReadOnlyList&lt;PathPoint&gt;? FindPath(Position start, Position destination) =&gt;
+    [new PathPoint(start), new PathPoint(destination)];
+}
+</code></pre>
+<h2 id="guides">Guides</h2>
+<ul>
+<li><a href="docs/go-to-a-destination.html">Go to a destination</a> from a procedure, and run the navigation fixture.</li>
+<li><a href="../world/docs/test-an-action.html">Test an action</a> to substitute a service such as <code>IPathfinder</code>.</li>
+</ul>
+<h2 id="travel-between-locations">Travel between locations</h2>
+<p>Use <code>TravelMap&lt;T&gt;</code> to track the current location and visits while your game supplies the exits.
+Give each journey its own instance so a nested dungeon can return to the overworld entrance.</p>
+<pre><code class="lang-csharp">using Crawl.Navigation;
+
+var routes = new Dictionary&lt;string, string[]&gt;
+{
+  [&quot;port&quot;] = [&quot;ruin&quot;],
+  [&quot;ruin&quot;] = [&quot;port&quot;],
+};
+var coast = new TravelMap&lt;string&gt;(&quot;port&quot;, site =&gt; routes[site]);
+Console.WriteLine(coast.TryTravel(&quot;ruin&quot;)); // True
+Console.WriteLine(coast.HasVisited(&quot;port&quot;)); // True
+
+// A grid crawl computes its east and west exits from coordinates.
+var tunnel = new TravelMap&lt;int&gt;(0, x =&gt; new[] { x - 1, x + 1 }.Where(next =&gt; next is &gt;= 0 and &lt; 4));
+Console.WriteLine(tunnel.TryTravel(2)); // False
+Console.WriteLine(tunnel.TryTravel(1)); // True
+</code></pre>
+<pre><code class="lang-mermaid">sequenceDiagram
+    participant UI as Game controls
+    participant Map as TravelMap
+    participant Rules as Game exit function
+    UI-&gt;&gt;Map: Destinations()
+    Map-&gt;&gt;Rules: exitsFrom(Current)
+    Map--&gt;&gt;UI: Distinct destinations in supplied order
+    UI-&gt;&gt;Map: TryTravel(destination)
+    Map-&gt;&gt;Rules: exitsFrom(Current)
+    alt Destination is available now
+        Map-&gt;&gt;Map: Set Current and record the visit
+        Map--&gt;&gt;UI: true
+    else Destination is unavailable
+        Map--&gt;&gt;UI: false (location and visits unchanged)
+    end
+</code></pre>
+<p>The exit function runs again when travel is attempted so a closed gate takes effect immediately.
+Keep the function free of side effects. Roll new locations once and store them before offering exits.</p>
+<p>For a tile map, use a coordinate pair as the location key. The exit function controls
+the order shown by <code>Destinations()</code>. The first occurrence of each destination wins.</p>
+<pre><code class="lang-csharp">var grid = new TravelMap&lt;(int X, int Y)&gt;((0, 0), p =&gt;
+    new[] { (p.X + 1, p.Y), (p.X, p.Y + 1), (p.X - 1, p.Y), (p.X, p.Y - 1) }
+        .Where(cell =&gt; cell.Item1 is &gt;= 0 and &lt; 3 &amp;&amp; cell.Item2 is &gt;= 0 and &lt; 2));
+Console.WriteLine(grid.TryTravel((1, 1))); // False
+</code></pre>
+<p>Pass an optional <code>prepareFirstArrival(origin, destination)</code> callback to <code>TravelMap&lt;T&gt;</code> when
+an exit leads to an unexplored location. Advertise the destination key from the exit function.
+After validating a move, the map calls the callback once on first entry, before updating
+<code>Current</code> and visits. Construct the site before publishing it to your game state. If the
+callback throws, travel stays at the origin and a later attempt can retry. Listing exits,
+invalid moves, returning to known sites and constructing the map never call the callback.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

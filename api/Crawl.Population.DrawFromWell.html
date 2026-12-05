@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class DrawFromWell | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class DrawFromWell | Crawl3 ">
+      
+      <meta name="description" content="Draws from a well: heals  the first time, and marks the well drawn.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.Population.DrawFromWell' data-commentid='T:Crawl.Population.DrawFromWell' id='Crawl_Population_DrawFromWell'>Class DrawFromWell    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/population/Actions.cs#L128'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.Population.html'>Crawl.Population</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl.Population.dll</dd></dl>
+</div><p>Draws from a well: heals <span class="xref">Crawl.Dungeon.PacingTuning.WellRestore</span> the first time, and marks the well drawn.</p>
+<pre><code class='lang-csharp'>public sealed record DrawFromWell : GameAction, IEquatable&lt;GameAction&gt;, IEquatable&lt;DrawFromWell&gt;</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.World.GameAction.html'>GameAction</a>
+</div>
+<div>
+<a href='Crawl.Population.DrawFromWell.html'>DrawFromWell</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.iequatable-1'>IEquatable&lt;GameAction&gt;</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.iequatable-1'>IEquatable&lt;DrawFromWell&gt;</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='Crawl.World.GameAction.html#Crawl_World_GameAction_Execute_Crawl_World_ActionContext_'>GameAction.Execute(ActionContext)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Remarks</h2><p>One meter point is one hit point, as in <span class="xref">Crawl.Population.Rest</span>. A level has at most one well, so the party can draw once
+per level. A drawn well emits <span class="xref">Crawl.Population.DrewFromWell</span> with amount 0 and heals nothing. The heal goes through the
+scene's <span class="xref">Crawl.World.EffectResolver</span>, which needs a <span class="xref">Crawl.Capabilities.HealHandler</span>.</p>
+<h2 class='section'>Constructors</h2><h3 class='section api' data-uid='Crawl.Population.DrawFromWell.#ctor(Crawl.Entities.EntityId,Crawl.Entities.EntityId,Crawl.Dungeon.PacingTuning)' data-commentid='M:Crawl.Population.DrawFromWell.#ctor(Crawl.Entities.EntityId,Crawl.Entities.EntityId,Crawl.Dungeon.PacingTuning)' id='Crawl_Population_DrawFromWell__ctor_Crawl_Entities_EntityId_Crawl_Entities_EntityId_Crawl_Dungeon_PacingTuning_'>DrawFromWell(EntityId, EntityId, PacingTuning?)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/population/Actions.cs#L128'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Draws from a well: heals <span class="xref">Crawl.Dungeon.PacingTuning.WellRestore</span> the first time, and marks the well drawn.</p>
+<pre><code class='lang-csharp'>public DrawFromWell(EntityId Actor, EntityId WellId, PacingTuning? Tuning = null)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>Actor</code> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+<p>The drawing actor. It needs a <span class="xref">Crawl.Capabilities.Health</span> component.</p>
+
+</dd><dt><code>WellId</code> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+<p>The well entity.</p>
+
+</dd><dt><code>Tuning</code> <a href='Crawl.Dungeon.PacingTuning.html'>PacingTuning</a>?  </dt>
+<dd>
+
+
+<p>The pacing numbers, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> for <code>new PacingTuning()</code>, whose
+<span class="xref">Crawl.Dungeon.PacingTuning.WellRestore</span> is 5.</p>
+
+</dd></dl><h4 class='section'>Remarks</h4><p>One meter point is one hit point, as in <span class="xref">Crawl.Population.Rest</span>. A level has at most one well, so the party can draw once
+per level. A drawn well emits <span class="xref">Crawl.Population.DrewFromWell</span> with amount 0 and heals nothing. The heal goes through the
+scene's <span class="xref">Crawl.World.EffectResolver</span>, which needs a <span class="xref">Crawl.Capabilities.HealHandler</span>.</p>
+<h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl.Population.DrawFromWell.Actor' data-commentid='P:Crawl.Population.DrawFromWell.Actor' id='Crawl_Population_DrawFromWell_Actor'>Actor    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/population/Actions.cs#L128'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The drawing actor. It needs a <span class="xref">Crawl.Capabilities.Health</span> component.</p>
+<pre><code class='lang-csharp'>public EntityId Actor { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Population.DrawFromWell.Tuning' data-commentid='P:Crawl.Population.DrawFromWell.Tuning' id='Crawl_Population_DrawFromWell_Tuning'>Tuning    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/population/Actions.cs#L128'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The pacing numbers, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> for <code>new PacingTuning()</code>, whose
+<span class="xref">Crawl.Dungeon.PacingTuning.WellRestore</span> is 5.</p>
+<pre><code class='lang-csharp'>public PacingTuning? Tuning { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Dungeon.PacingTuning.html'>PacingTuning</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Population.DrawFromWell.WellId' data-commentid='P:Crawl.Population.DrawFromWell.WellId' id='Crawl_Population_DrawFromWell_WellId'>WellId    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/population/Actions.cs#L128'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The well entity.</p>
+<pre><code class='lang-csharp'>public EntityId WellId { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl.Population.DrawFromWell.Execute(Crawl.World.ActionContext)' data-commentid='M:Crawl.Population.DrawFromWell.Execute(Crawl.World.ActionContext)' id='Crawl_Population_DrawFromWell_Execute_Crawl_World_ActionContext_'>Execute(ActionContext)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/population/Actions.cs#L134'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Marks the well drawn, emits <span class="xref">Crawl.Population.DrewFromWell</span> and pushes the heal.</p>
+<pre><code class='lang-csharp'>public override StepResult Execute(ActionContext context)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>context</code> <a href='Crawl.World.ActionContext.html'>ActionContext</a>  </dt>
+<dd>
+
+
+<p>The step's world and services.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.World.StepResult.html'>StepResult</a>  </dt>
+<dd>
+
+
+<p>The finished step.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.keynotfoundexception'>KeyNotFoundException</a>  </dt>
+<dd>
+
+
+<p>The well entity has no <span class="xref">Crawl.Population.Well</span>, or the actor has no <span class="xref">Crawl.Capabilities.Health</span>.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

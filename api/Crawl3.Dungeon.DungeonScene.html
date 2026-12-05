@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class DungeonScene | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class DungeonScene | Crawl3 ">
+      
+      <meta name="description" content="A scene that generates a run of dungeon floors from a seed and shows the floor the party is on with
+    .">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl3.Dungeon.DungeonScene' data-commentid='T:Crawl3.Dungeon.DungeonScene' id='Crawl3_Dungeon_DungeonScene'>Class DungeonScene    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/DungeonScene.cs#L32'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl3.Dungeon.html'>Crawl3.Dungeon</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl3.dll</dd></dl>
+</div><p>A scene that generates a run of dungeon floors from a seed and shows the floor the party is on with
+<span class="xref">Crawl3.Levels.DungeonVisuals</span>.</p>
+<pre><code class='lang-csharp'>[ScriptPath(&quot;res://scenes/dungeon/DungeonScene.cs&quot;)]
+public class DungeonScene : BaseGameScene, IDisposable</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+GodotObject
+</div>
+<div>
+Node
+</div>
+<div>
+Node3D
+</div>
+<div>
+<a href='Crawl3.Framework.BaseGameScene.html'>BaseGameScene</a>
+</div>
+<div>
+<a href='Crawl3.Dungeon.DungeonScene.html'>DungeonScene</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.idisposable'>IDisposable</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='Crawl3.Framework.BaseGameScene.html#Crawl3_Framework_BaseGameScene_Actors'>BaseGameScene.Actors</a>
+</div>
+<div>
+<a href='Crawl3.Framework.BaseGameScene.html#Crawl3_Framework_BaseGameScene_DrivesClientAutomatically'>BaseGameScene.DrivesClientAutomatically</a>
+</div>
+<div>
+<a href='Crawl3.Framework.BaseGameScene.html#Crawl3_Framework_BaseGameScene_StepBudgetMilliseconds'>BaseGameScene.StepBudgetMilliseconds</a>
+</div>
+<div>
+<a href='Crawl3.Framework.BaseGameScene.html#Crawl3_Framework_BaseGameScene_Session'>BaseGameScene.Session</a>
+</div>
+<div>
+<a href='Crawl3.Framework.BaseGameScene.html#Crawl3_Framework_BaseGameScene_Client'>BaseGameScene.Client</a>
+</div>
+<div>
+<a href='Crawl3.Framework.BaseGameScene.html#Crawl3_Framework_BaseGameScene_Solves'>BaseGameScene.Solves</a>
+</div>
+<div>
+<a href='Crawl3.Framework.BaseGameScene.html#Crawl3_Framework_BaseGameScene__Ready'>BaseGameScene._Ready()</a>
+</div>
+<div>
+<a href='Crawl3.Framework.BaseGameScene.html#Crawl3_Framework_BaseGameScene__Process_System_Double_'>BaseGameScene._Process(double)</a>
+</div>
+<div>
+<a href='Crawl3.Framework.BaseGameScene.html#Crawl3_Framework_BaseGameScene_TickClock_System_TimeSpan_'>BaseGameScene.TickClock(TimeSpan)</a>
+</div>
+<div>
+<a href='Crawl3.Framework.BaseGameScene.html#Crawl3_Framework_BaseGameScene__Notification_System_Int32_'>BaseGameScene._Notification(int)</a>
+</div>
+<div>
+<a href='Crawl3.Framework.BaseGameScene.html#Crawl3_Framework_BaseGameScene__ExitTree'>BaseGameScene._ExitTree()</a>
+</div>
+<div>
+<a href='Crawl3.Framework.BaseGameScene.html#Crawl3_Framework_BaseGameScene_CreateModules'>BaseGameScene.CreateModules()</a>
+</div>
+<div>
+Node3D.NotificationTransformChanged
+</div>
+<div>
+Node3D.NotificationEnterWorld
+</div>
+<div>
+Node3D.NotificationExitWorld
+</div>
+<div>
+Node3D.NotificationVisibilityChanged
+</div>
+<div>
+Node3D.NotificationLocalTransformChanged
+</div>
+<div>
+Node3D.GetGlobalTransformInterpolated()
+</div>
+<div>
+Node3D.GetParentNode3D()
+</div>
+<div>
+Node3D.SetIgnoreTransformNotification(bool)
+</div>
+<div>
+Node3D.SetDisableScale(bool)
+</div>
+<div>
+Node3D.IsScaleDisabled()
+</div>
+<div>
+Node3D.GetWorld3D()
+</div>
+<div>
+Node3D.ForceUpdateTransform()
+</div>
+<div>
+Node3D.UpdateGizmos()
+</div>
+<div>
+Node3D.AddGizmo(Node3DGizmo)
+</div>
+<div>
+Node3D.GetGizmos()
+</div>
+<div>
+Node3D.ClearGizmos()
+</div>
+<div>
+Node3D.SetSubgizmoSelection(Node3DGizmo, int, Transform3D)
+</div>
+<div>
+Node3D.ClearSubgizmoSelection()
+</div>
+<div>
+Node3D.IsVisibleInTree()
+</div>
+<div>
+Node3D.Show()
+</div>
+<div>
+Node3D.Hide()
+</div>
+<div>
+Node3D.SetNotifyLocalTransform(bool)
+</div>
+<div>
+Node3D.IsLocalTransformNotificationEnabled()
+</div>
+<div>
+Node3D.SetNotifyTransform(bool)
+</div>
+<div>
+Node3D.IsTransformNotificationEnabled()
+</div>
+<div>
+Node3D.Rotate(Vector3, float)
+</div>
+<div>
+Node3D.GlobalRotate(Vector3, float)
+</div>
+<div>
+Node3D.GlobalScale(Vector3)
+</div>
+<div>
+Node3D.GlobalTranslate(Vector3)
+</div>
+<div>
+Node3D.RotateObjectLocal(Vector3, float)
+</div>
+<div>
+Node3D.ScaleObjectLocal(Vector3)
+</div>
+<div>
+Node3D.TranslateObjectLocal(Vector3)
+</div>
+<div>
+Node3D.RotateX(float)
+</div>
+<div>
+Node3D.RotateY(float)
+</div>
+<div>
+Node3D.RotateZ(float)
+</div>
+<div>
+Node3D.Translate(Vector3)
+</div>
+<div>
+Node3D.Orthonormalize()
+</div>
+<div>
+Node3D.SetIdentity()
+</div>
+<div>
+Node3D.LookAt(Vector3, Vector3?, bool)
+</div>
+<div>
+Node3D.LookAtFromPosition(Vector3, Vector3, Vector3?, bool)
+</div>
+<div>
+Node3D.ToLocal(Vector3)
+</div>
+<div>
+Node3D.ToGlobal(Vector3)
+</div>
+<div>
+Node3D.EmitSignalVisibilityChanged()
+</div>
+<div>
+Node3D.InvokeGodotClassMethod(in godot_string_name, NativeVariantPtrArgs, out godot_variant)
+</div>
+<div>
+Node3D.HasGodotClassMethod(in godot_string_name)
+</div>
+<div>
+Node3D.HasGodotClassSignal(in godot_string_name)
+</div>
+<div>
+Node3D.Transform
+</div>
+<div>
+Node3D.GlobalTransform
+</div>
+<div>
+Node3D.Position
+</div>
+<div>
+Node3D.Rotation
+</div>
+<div>
+Node3D.RotationDegrees
+</div>
+<div>
+Node3D.Quaternion
+</div>
+<div>
+Node3D.Basis
+</div>
+<div>
+Node3D.Scale
+</div>
+<div>
+Node3D.RotationEditMode
+</div>
+<div>
+Node3D.RotationOrder
+</div>
+<div>
+Node3D.TopLevel
+</div>
+<div>
+Node3D.GlobalPosition
+</div>
+<div>
+Node3D.GlobalBasis
+</div>
+<div>
+Node3D.GlobalRotation
+</div>
+<div>
+Node3D.GlobalRotationDegrees
+</div>
+<div>
+Node3D.Visible
+</div>
+<div>
+Node3D.VisibilityParent
+</div>
+<div>
+Node3D.VisibilityChanged
+</div>
+<div>
+Node.NotificationEnterTree
+</div>
+<div>
+Node.NotificationExitTree
+</div>
+<div>
+Node.NotificationMovedInParent
+</div>
+<div>
+Node.NotificationReady
+</div>
+<div>
+Node.NotificationPaused
+</div>
+<div>
+Node.NotificationUnpaused
+</div>
+<div>
+Node.NotificationPhysicsProcess
+</div>
+<div>
+Node.NotificationProcess
+</div>
+<div>
+Node.NotificationParented
+</div>
+<div>
+Node.NotificationUnparented
+</div>
+<div>
+Node.NotificationSceneInstantiated
+</div>
+<div>
+Node.NotificationDragBegin
+</div>
+<div>
+Node.NotificationDragEnd
+</div>
+<div>
+Node.NotificationPathRenamed
+</div>
+<div>
+Node.NotificationChildOrderChanged
+</div>
+<div>
+Node.NotificationInternalProcess
+</div>
+<div>
+Node.NotificationInternalPhysicsProcess
+</div>
+<div>
+Node.NotificationPostEnterTree
+</div>
+<div>
+Node.NotificationDisabled
+</div>
+<div>
+Node.NotificationEnabled
+</div>
+<div>
+Node.NotificationResetPhysicsInterpolation
+</div>
+<div>
+Node.NotificationEditorPreSave
+</div>
+<div>
+Node.NotificationEditorPostSave
+</div>
+<div>
+Node.NotificationWMMouseEnter
+</div>
+<div>
+Node.NotificationWMMouseExit
+</div>
+<div>
+Node.NotificationWMWindowFocusIn
+</div>
+<div>
+Node.NotificationWMWindowFocusOut
+</div>
+<div>
+Node.NotificationWMCloseRequest
+</div>
+<div>
+Node.NotificationWMGoBackRequest
+</div>
+<div>
+Node.NotificationWMSizeChanged
+</div>
+<div>
+Node.NotificationWMDpiChange
+</div>
+<div>
+Node.NotificationVpMouseEnter
+</div>
+<div>
+Node.NotificationVpMouseExit
+</div>
+<div>
+Node.NotificationWMPositionChanged
+</div>
+<div>
+Node.NotificationWMOutputMaxLinearValueChanged
+</div>
+<div>
+Node.NotificationOsMemoryWarning
+</div>
+<div>
+Node.NotificationTranslationChanged
+</div>
+<div>
+Node.NotificationWMAbout
+</div>
+<div>
+Node.NotificationCrash
+</div>
+<div>
+Node.NotificationOsImeUpdate
+</div>
+<div>
+Node.NotificationApplicationResumed
+</div>
+<div>
+Node.NotificationApplicationPaused
+</div>
+<div>
+Node.NotificationApplicationFocusIn
+</div>
+<div>
+Node.NotificationApplicationFocusOut
+</div>
+<div>
+Node.NotificationTextServerChanged
+</div>
+<div>
+Node.NotificationApplicationPipModeEntered
+</div>
+<div>
+Node.NotificationApplicationPipModeExited
+</div>
+<div>
+Node.NotificationAccessibilityUpdate
+</div>
+<div>
+Node.NotificationAccessibilityInvalidate
+</div>
+<div>
+Node.GetNode&lt;T&gt;(NodePath)
+</div>
+<div>
+Node.GetNodeOrNull&lt;T&gt;(NodePath)
+</div>
+<div>
+Node.GetChild&lt;T&gt;(int, bool)
+</div>
+<div>
+Node.GetChildOrNull&lt;T&gt;(int, bool)
+</div>
+<div>
+Node.GetOwner&lt;T&gt;()
+</div>
+<div>
+Node.GetOwnerOrNull&lt;T&gt;()
+</div>
+<div>
+Node.GetParent&lt;T&gt;()
+</div>
+<div>
+Node.GetParentOrNull&lt;T&gt;()
+</div>
+<div>
+Node._EnterTree()
+</div>
+<div>
+Node._ExitTree()
+</div>
+<div>
+Node._GetAccessibilityConfigurationWarnings()
+</div>
+<div>
+Node._GetConfigurationWarnings()
+</div>
+<div>
+Node._GetFocusedAccessibilityElement()
+</div>
+<div>
+Node._Input(InputEvent)
+</div>
+<div>
+Node._PhysicsProcess(double)
+</div>
+<div>
+Node._Process(double)
+</div>
+<div>
+Node._Ready()
+</div>
+<div>
+Node._ShortcutInput(InputEvent)
+</div>
+<div>
+Node._UnhandledInput(InputEvent)
+</div>
+<div>
+Node._UnhandledKeyInput(InputEvent)
+</div>
+<div>
+Node.PrintOrphanNodes()
+</div>
+<div>
+Node.GetOrphanNodeIds()
+</div>
+<div>
+Node.AddSibling(Node, bool)
+</div>
+<div>
+Node.AddChild(Node, bool, Node.InternalMode)
+</div>
+<div>
+Node.RemoveChild(Node)
+</div>
+<div>
+Node.Reparent(Node, bool)
+</div>
+<div>
+Node.GetChildCount(bool)
+</div>
+<div>
+Node.GetChildren(bool)
+</div>
+<div>
+Node.GetChild(int, bool)
+</div>
+<div>
+Node.HasNode(NodePath)
+</div>
+<div>
+Node.GetNode(NodePath)
+</div>
+<div>
+Node.GetNodeOrNull(NodePath)
+</div>
+<div>
+Node.GetParent()
+</div>
+<div>
+Node.FindChild(string, bool, bool)
+</div>
+<div>
+Node.FindChildren(string, string, bool, bool)
+</div>
+<div>
+Node.FindParent(string)
+</div>
+<div>
+Node.HasNodeAndResource(NodePath)
+</div>
+<div>
+Node.GetNodeAndResource(NodePath)
+</div>
+<div>
+Node.IsInsideTree()
+</div>
+<div>
+Node.IsPartOfEditedScene()
+</div>
+<div>
+Node.IsAncestorOf(Node)
+</div>
+<div>
+Node.IsGreaterThan(Node)
+</div>
+<div>
+Node.GetPath()
+</div>
+<div>
+Node.GetPathTo(Node, bool)
+</div>
+<div>
+Node.AddToGroup(StringName, bool)
+</div>
+<div>
+Node.RemoveFromGroup(StringName)
+</div>
+<div>
+Node.IsInGroup(StringName)
+</div>
+<div>
+Node.MoveChild(Node, int)
+</div>
+<div>
+Node.GetGroups()
+</div>
+<div>
+Node.GetIndex(bool)
+</div>
+<div>
+Node.PrintTree()
+</div>
+<div>
+Node.PrintTreePretty()
+</div>
+<div>
+Node.GetTreeString()
+</div>
+<div>
+Node.GetTreeStringPretty()
+</div>
+<div>
+Node.PropagateNotification(int)
+</div>
+<div>
+Node.PropagateCall(StringName, Array, bool)
+</div>
+<div>
+Node.SetPhysicsProcess(bool)
+</div>
+<div>
+Node.GetPhysicsProcessDeltaTime()
+</div>
+<div>
+Node.IsPhysicsProcessing()
+</div>
+<div>
+Node.GetProcessDeltaTime()
+</div>
+<div>
+Node.SetProcess(bool)
+</div>
+<div>
+Node.IsProcessing()
+</div>
+<div>
+Node.SetProcessInput(bool)
+</div>
+<div>
+Node.IsProcessingInput()
+</div>
+<div>
+Node.SetProcessShortcutInput(bool)
+</div>
+<div>
+Node.IsProcessingShortcutInput()
+</div>
+<div>
+Node.SetProcessUnhandledInput(bool)
+</div>
+<div>
+Node.IsProcessingUnhandledInput()
+</div>
+<div>
+Node.SetProcessUnhandledKeyInput(bool)
+</div>
+<div>
+Node.IsProcessingUnhandledKeyInput()
+</div>
+<div>
+Node.CanProcess()
+</div>
+<div>
+Node.QueueAccessibilityUpdate()
+</div>
+<div>
+Node.GetAccessibilityElement()
+</div>
+<div>
+Node.SetDisplayFolded(bool)
+</div>
+<div>
+Node.IsDisplayedFolded()
+</div>
+<div>
+Node.SetProcessInternal(bool)
+</div>
+<div>
+Node.IsProcessingInternal()
+</div>
+<div>
+Node.SetPhysicsProcessInternal(bool)
+</div>
+<div>
+Node.IsPhysicsProcessingInternal()
+</div>
+<div>
+Node.IsPhysicsInterpolated()
+</div>
+<div>
+Node.IsPhysicsInterpolatedAndEnabled()
+</div>
+<div>
+Node.ResetPhysicsInterpolation()
+</div>
+<div>
+Node.CanAutoTranslate()
+</div>
+<div>
+Node.SetTranslationDomainInherited()
+</div>
+<div>
+Node.GetWindow()
+</div>
+<div>
+Node.GetLastExclusiveWindow()
+</div>
+<div>
+Node.GetTree()
+</div>
+<div>
+Node.CreateTween()
+</div>
+<div>
+Node.Duplicate(int)
+</div>
+<div>
+Node.ReplaceBy(Node, bool)
+</div>
+<div>
+Node.SetSceneInstanceLoadPlaceholder(bool)
+</div>
+<div>
+Node.GetSceneInstanceLoadPlaceholder()
+</div>
+<div>
+Node.SetEditableInstance(Node, bool)
+</div>
+<div>
+Node.IsEditableInstance(Node)
+</div>
+<div>
+Node.GetViewport()
+</div>
+<div>
+Node.QueueFree()
+</div>
+<div>
+Node.RequestReady()
+</div>
+<div>
+Node.IsNodeReady()
+</div>
+<div>
+Node.SetMultiplayerAuthority(int, bool)
+</div>
+<div>
+Node.GetMultiplayerAuthority()
+</div>
+<div>
+Node.IsMultiplayerAuthority()
+</div>
+<div>
+Node.RpcConfig(StringName, Variant)
+</div>
+<div>
+Node.GetNodeRpcConfig()
+</div>
+<div>
+Node.Atr(string, StringName)
+</div>
+<div>
+Node.AtrN(string, StringName, int, StringName)
+</div>
+<div>
+Node.Rpc(StringName, params Variant[])
+</div>
+<div>
+Node.Rpc(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+Node.RpcId(long, StringName, params Variant[])
+</div>
+<div>
+Node.RpcId(long, StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+Node.UpdateConfigurationWarnings()
+</div>
+<div>
+Node.CallDeferredThreadGroup(StringName, params Variant[])
+</div>
+<div>
+Node.CallDeferredThreadGroup(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+Node.SetDeferredThreadGroup(StringName, Variant)
+</div>
+<div>
+Node.NotifyDeferredThreadGroup(int)
+</div>
+<div>
+Node.CallThreadSafe(StringName, params Variant[])
+</div>
+<div>
+Node.CallThreadSafe(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+Node.SetThreadSafe(StringName, Variant)
+</div>
+<div>
+Node.NotifyThreadSafe(int)
+</div>
+<div>
+Node.EmitSignalReady()
+</div>
+<div>
+Node.EmitSignalRenamed()
+</div>
+<div>
+Node.EmitSignalTreeEntered()
+</div>
+<div>
+Node.EmitSignalTreeExiting()
+</div>
+<div>
+Node.EmitSignalTreeExited()
+</div>
+<div>
+Node.EmitSignalChildEnteredTree(Node)
+</div>
+<div>
+Node.EmitSignalChildExitingTree(Node)
+</div>
+<div>
+Node.EmitSignalChildOrderChanged()
+</div>
+<div>
+Node.EmitSignalReplacingBy(Node)
+</div>
+<div>
+Node.EmitSignalEditorDescriptionChanged(Node)
+</div>
+<div>
+Node.EmitSignalEditorStateChanged()
+</div>
+<div>
+Node.InvokeGodotClassMethod(in godot_string_name, NativeVariantPtrArgs, out godot_variant)
+</div>
+<div>
+Node.HasGodotClassMethod(in godot_string_name)
+</div>
+<div>
+Node.HasGodotClassSignal(in godot_string_name)
+</div>
+<div>
+Node.Name
+</div>
+<div>
+Node.UniqueNameInOwner
+</div>
+<div>
+Node.SceneFilePath
+</div>
+<div>
+Node.Owner
+</div>
+<div>
+Node.Multiplayer
+</div>
+<div>
+Node.ProcessMode
+</div>
+<div>
+Node.ProcessPriority
+</div>
+<div>
+Node.ProcessPhysicsPriority
+</div>
+<div>
+Node.ProcessThreadGroup
+</div>
+<div>
+Node.ProcessThreadGroupOrder
+</div>
+<div>
+Node.ProcessThreadMessages
+</div>
+<div>
+Node.PhysicsInterpolationMode
+</div>
+<div>
+Node.AutoTranslateMode
+</div>
+<div>
+Node.EditorDescription
+</div>
+<div>
+Node.Ready
+</div>
+<div>
+Node.Renamed
+</div>
+<div>
+Node.TreeEntered
+</div>
+<div>
+Node.TreeExiting
+</div>
+<div>
+Node.TreeExited
+</div>
+<div>
+Node.ChildEnteredTree
+</div>
+<div>
+Node.ChildExitingTree
+</div>
+<div>
+Node.ChildOrderChanged
+</div>
+<div>
+Node.ReplacingBy
+</div>
+<div>
+Node.EditorDescriptionChanged
+</div>
+<div>
+Node.EditorStateChanged
+</div>
+<div>
+GodotObject.NotificationPostinitialize
+</div>
+<div>
+GodotObject.NotificationPredelete
+</div>
+<div>
+GodotObject.NotificationExtensionReloaded
+</div>
+<div>
+GodotObject.InstanceFromId(ulong)
+</div>
+<div>
+GodotObject.IsInstanceIdValid(ulong)
+</div>
+<div>
+GodotObject.IsInstanceValid(GodotObject?)
+</div>
+<div>
+GodotObject.WeakRef(GodotObject?)
+</div>
+<div>
+GodotObject.Dispose()
+</div>
+<div>
+GodotObject.Dispose(bool)
+</div>
+<div>
+GodotObject.ToString()
+</div>
+<div>
+GodotObject.ToSignal(GodotObject, StringName)
+</div>
+<div>
+GodotObject._Get(StringName)
+</div>
+<div>
+GodotObject._GetPropertyList()
+</div>
+<div>
+GodotObject._IterGet(Variant)
+</div>
+<div>
+GodotObject._IterInit(Array)
+</div>
+<div>
+GodotObject._IterNext(Array)
+</div>
+<div>
+GodotObject._Notification(int)
+</div>
+<div>
+GodotObject._PropertyCanRevert(StringName)
+</div>
+<div>
+GodotObject._PropertyGetRevert(StringName)
+</div>
+<div>
+GodotObject._Set(StringName, Variant)
+</div>
+<div>
+GodotObject._ValidateProperty(Dictionary)
+</div>
+<div>
+GodotObject.Free()
+</div>
+<div>
+GodotObject.GetClass()
+</div>
+<div>
+GodotObject.IsClass(StringName)
+</div>
+<div>
+GodotObject.Set(StringName, Variant)
+</div>
+<div>
+GodotObject.Get(StringName)
+</div>
+<div>
+GodotObject.SetIndexed(NodePath, Variant)
+</div>
+<div>
+GodotObject.GetIndexed(NodePath)
+</div>
+<div>
+GodotObject.GetPropertyList()
+</div>
+<div>
+GodotObject.GetMethodList()
+</div>
+<div>
+GodotObject.PropertyCanRevert(StringName)
+</div>
+<div>
+GodotObject.PropertyGetRevert(StringName)
+</div>
+<div>
+GodotObject.Notification(int, bool)
+</div>
+<div>
+GodotObject.GetInstanceId()
+</div>
+<div>
+GodotObject.SetScript(Variant)
+</div>
+<div>
+GodotObject.GetScript()
+</div>
+<div>
+GodotObject.SetMeta(StringName, Variant)
+</div>
+<div>
+GodotObject.RemoveMeta(StringName)
+</div>
+<div>
+GodotObject.GetMeta(StringName, Variant)
+</div>
+<div>
+GodotObject.HasMeta(StringName)
+</div>
+<div>
+GodotObject.GetMetaList()
+</div>
+<div>
+GodotObject.AddUserSignal(string, Array)
+</div>
+<div>
+GodotObject.HasUserSignal(StringName)
+</div>
+<div>
+GodotObject.RemoveUserSignal(StringName)
+</div>
+<div>
+GodotObject.EmitSignal(StringName, params Variant[])
+</div>
+<div>
+GodotObject.EmitSignal(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+GodotObject.Call(StringName, params Variant[])
+</div>
+<div>
+GodotObject.Call(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+GodotObject.CallDeferred(StringName, params Variant[])
+</div>
+<div>
+GodotObject.CallDeferred(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+GodotObject.SetDeferred(StringName, Variant)
+</div>
+<div>
+GodotObject.Callv(StringName, Array)
+</div>
+<div>
+GodotObject.HasMethod(StringName)
+</div>
+<div>
+GodotObject.GetMethodArgumentCount(StringName)
+</div>
+<div>
+GodotObject.HasSignal(StringName)
+</div>
+<div>
+GodotObject.GetSignalList()
+</div>
+<div>
+GodotObject.GetSignalConnectionList(StringName)
+</div>
+<div>
+GodotObject.GetIncomingConnections()
+</div>
+<div>
+GodotObject.Connect(StringName, Callable, uint)
+</div>
+<div>
+GodotObject.Disconnect(StringName, Callable)
+</div>
+<div>
+GodotObject.IsConnected(StringName, Callable)
+</div>
+<div>
+GodotObject.HasConnections(StringName)
+</div>
+<div>
+GodotObject.SetBlockSignals(bool)
+</div>
+<div>
+GodotObject.IsBlockingSignals()
+</div>
+<div>
+GodotObject.NotifyPropertyListChanged()
+</div>
+<div>
+GodotObject.SetMessageTranslation(bool)
+</div>
+<div>
+GodotObject.CanTranslateMessages()
+</div>
+<div>
+GodotObject.Tr(StringName, StringName)
+</div>
+<div>
+GodotObject.TrN(StringName, StringName, int, StringName)
+</div>
+<div>
+GodotObject.GetTranslationDomain()
+</div>
+<div>
+GodotObject.SetTranslationDomain(StringName)
+</div>
+<div>
+GodotObject.IsQueuedForDeletion()
+</div>
+<div>
+GodotObject.CancelFree()
+</div>
+<div>
+GodotObject.EmitSignalScriptChanged()
+</div>
+<div>
+GodotObject.EmitSignalPropertyListChanged()
+</div>
+<div>
+GodotObject.InvokeGodotClassMethod(in godot_string_name, NativeVariantPtrArgs, out godot_variant)
+</div>
+<div>
+GodotObject.HasGodotClassMethod(in godot_string_name)
+</div>
+<div>
+GodotObject.HasGodotClassSignal(in godot_string_name)
+</div>
+<div>
+GodotObject.NativeInstance
+</div>
+<div>
+GodotObject.ScriptChanged
+</div>
+<div>
+GodotObject.PropertyListChanged
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone'>object.MemberwiseClone()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Remarks</h2><p>A <span class="xref">Crawl3.Dungeon.DungeonScene.RunModule</span> generates the floors and their links, and spawns the current floor's hazards and room
+fill. One level cell is <span class="xref">Crawl.Dungeon.Cell.Size</span> metres. The party is one actor, tagged with what it
+carries, that starts at the stair up of floor <span class="xref">Crawl3.Dungeon.DungeonScene.LevelIndex</span>.</p>
+<p><span class="xref">Crawl3.Dungeon.DungeonScene.UseLink(System.Int32)</span> takes the party through a link. When the floor changes, the scene rebuilds the visuals for
+the new floor only, so other floors stay out of the scene tree, and moves the party marker to the arrival cell.</p>
+<p>Each room-fill chest on the current floor gets an <span class="xref">Crawl3.Interactables.InteractableZone</span> in <span class="xref">Crawl3.Dungeon.DungeonScene.ChestZones</span>.
+The party marker carries a <span class="xref">Godot.CharacterBody3D</span>, so the party opens a chest by pressing <code>interact</code>
+inside its zone, and the zone swings the chest's lid open. The scene rebuilds the zones once the scene is idle after
+a floor change or a level manager refill.</p>
+<h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl3.Dungeon.DungeonScene.ChestZones' data-commentid='P:Crawl3.Dungeon.DungeonScene.ChestZones' id='Crawl3_Dungeon_DungeonScene_ChestZones'>ChestZones    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/DungeonScene.cs#L84'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The activation zone of each room-fill chest on the current floor, by chest entity.</p>
+<pre><code class='lang-csharp'>public IReadOnlyDictionary&lt;EntityId, InteractableZone&gt; ChestZones { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='Crawl.Entities.EntityId.html'>EntityId</a>, <a href='Crawl3.Interactables.InteractableZone.html'>InteractableZone</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.DungeonScene.CurrentArea' data-commentid='P:Crawl3.Dungeon.DungeonScene.CurrentArea' id='Crawl3_Dungeon_DungeonScene_CurrentArea'>CurrentArea    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/DungeonScene.cs#L53'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The area the party is in, as the last <span class="xref">Crawl3.Dungeon.DungeonScene.EnterRoom(System.Int32)</span> or floor change set it.</p>
+<pre><code class='lang-csharp'>public int CurrentArea { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.DungeonScene.CurrentFloor' data-commentid='P:Crawl3.Dungeon.DungeonScene.CurrentFloor' id='Crawl3_Dungeon_DungeonScene_CurrentFloor'>CurrentFloor    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/DungeonScene.cs#L56'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The floor the party is on.</p>
+<pre><code class='lang-csharp'>public int CurrentFloor { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.DungeonScene.EnemyGroups' data-commentid='P:Crawl3.Dungeon.DungeonScene.EnemyGroups' id='Crawl3_Dungeon_DungeonScene_EnemyGroups'>EnemyGroups    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/DungeonScene.cs#L74'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The current floor's enemy group entities, guardian included.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;EntityId&gt; EnemyGroups { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Entities.EntityId.html'>EntityId</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.DungeonScene.Fill' data-commentid='P:Crawl3.Dungeon.DungeonScene.Fill' id='Crawl3_Dungeon_DungeonScene_Fill'>Fill    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/DungeonScene.cs#L71'><i class='bi bi-code-slash'></i></a></h3>
+ <p>What fills the current floor's room slots now: enemies, guardian, loot, NPCs, rest spots and props.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;FilledSlot&gt; Fill { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Dungeon.FilledSlot.html'>FilledSlot</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.DungeonScene.Floors' data-commentid='P:Crawl3.Dungeon.DungeonScene.Floors' id='Crawl3_Dungeon_DungeonScene_Floors'>Floors    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/DungeonScene.cs#L41'><i class='bi bi-code-slash'></i></a></h3>
+ <p>How many floors the run has. The scene adds floors when <span class="xref">Crawl3.Dungeon.DungeonScene.LevelIndex</span> is deeper.</p>
+<pre><code class='lang-csharp'>[Export(PropertyHint.None, &quot;&quot;)]
+public int Floors { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.DungeonScene.Hazards' data-commentid='P:Crawl3.Dungeon.DungeonScene.Hazards' id='Crawl3_Dungeon_DungeonScene_Hazards'>Hazards    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/DungeonScene.cs#L68'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The current floor's hazard entities in placement order.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;EntityId&gt; Hazards { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Entities.EntityId.html'>EntityId</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.DungeonScene.Interactables' data-commentid='P:Crawl3.Dungeon.DungeonScene.Interactables' id='Crawl3_Dungeon_DungeonScene_Interactables'>Interactables    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/DungeonScene.cs#L81'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The interactables module, which binds <span class="xref">Crawl3.Dungeon.DungeonScene.ChestZones</span> to their chests and opens a chest when
+the party activates its zone. Set in <code>_Ready</code>.</p>
+<pre><code class='lang-csharp'>public InteractablesModule Interactables { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl3.Interactables.InteractablesModule.html'>InteractablesModule</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.DungeonScene.Level' data-commentid='P:Crawl3.Dungeon.DungeonScene.Level' id='Crawl3_Dungeon_DungeonScene_Level'>Level    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/DungeonScene.cs#L62'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The current floor's level.</p>
+<pre><code class='lang-csharp'>public Dungeon Level { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Dungeon.Dungeon.html'>Dungeon</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.DungeonScene.LevelIndex' data-commentid='P:Crawl3.Dungeon.DungeonScene.LevelIndex' id='Crawl3_Dungeon_DungeonScene_LevelIndex'>LevelIndex    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/DungeonScene.cs#L38'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The floor the party starts on. Deeper floors are harder.</p>
+<pre><code class='lang-csharp'>[Export(PropertyHint.None, &quot;&quot;)]
+public int LevelIndex { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.DungeonScene.LevelModule' data-commentid='P:Crawl3.Dungeon.DungeonScene.LevelModule' id='Crawl3_Dungeon_DungeonScene_LevelModule'>LevelModule    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/DungeonScene.cs#L59'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The current floor's level module.</p>
+<pre><code class='lang-csharp'>public LevelModule LevelModule { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl3.Dungeon.LevelModule.html'>LevelModule</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.DungeonScene.LinkVisuals' data-commentid='P:Crawl3.Dungeon.DungeonScene.LinkVisuals' id='Crawl3_Dungeon_DungeonScene_LinkVisuals'>LinkVisuals    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/DungeonScene.cs#L50'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The models of the current floor's drops, shortcuts and secret stairs. Set in <code>_Ready</code>.</p>
+<pre><code class='lang-csharp'>public LevelLinkVisuals LinkVisuals { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl3.Levels.LevelLinkVisuals.html'>LevelLinkVisuals</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.DungeonScene.Loot' data-commentid='P:Crawl3.Dungeon.DungeonScene.Loot' id='Crawl3_Dungeon_DungeonScene_Loot'>Loot    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/DungeonScene.cs#L175'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The loot module, which rolls a room-fill chest's table into the party's pack when the party opens it
+through its zone in <span class="xref">Crawl3.Dungeon.DungeonScene.ChestZones</span>, and shows what the party takes. Its items, tables and entries are in
+<code>res://data/loot/</code>. Set in <code>_Ready</code>.</p>
+<pre><code class='lang-csharp'>public LootModule Loot { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl3.Loot.LootModule.html'>LootModule</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.DungeonScene.Party' data-commentid='P:Crawl3.Dungeon.DungeonScene.Party' id='Crawl3_Dungeon_DungeonScene_Party'>Party    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/DungeonScene.cs#L77'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The party entity.</p>
+<pre><code class='lang-csharp'>public EntityId Party { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.DungeonScene.PartyBody' data-commentid='P:Crawl3.Dungeon.DungeonScene.PartyBody' id='Crawl3_Dungeon_DungeonScene_PartyBody'>PartyBody    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/DungeonScene.cs#L87'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The body under the party marker that enters activation zones for the party.</p>
+<pre><code class='lang-csharp'>public CharacterBody3D PartyBody { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> CharacterBody3D  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.DungeonScene.Placements' data-commentid='P:Crawl3.Dungeon.DungeonScene.Placements' id='Crawl3_Dungeon_DungeonScene_Placements'>Placements    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/DungeonScene.cs#L65'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The hazards placed on the current floor.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;HazardPlacement&gt; Placements { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Hazards.HazardPlacement.html'>HazardPlacement</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.DungeonScene.RunModule' data-commentid='P:Crawl3.Dungeon.DungeonScene.RunModule' id='Crawl3_Dungeon_DungeonScene_RunModule'>RunModule    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/DungeonScene.cs#L44'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The module that generated the run and spawns the current floor. Set in <code>_Ready</code>.</p>
+<pre><code class='lang-csharp'>public RunModule RunModule { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl3.Dungeon.RunModule.html'>RunModule</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.DungeonScene.Seed' data-commentid='P:Crawl3.Dungeon.DungeonScene.Seed' id='Crawl3_Dungeon_DungeonScene_Seed'>Seed    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/DungeonScene.cs#L35'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The run seed. The same seed gives the same floors, links and hazards. Floor 0 is the level of this seed.</p>
+<pre><code class='lang-csharp'>[Export(PropertyHint.None, &quot;&quot;)]
+public int Seed { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.DungeonScene.Visuals' data-commentid='P:Crawl3.Dungeon.DungeonScene.Visuals' id='Crawl3_Dungeon_DungeonScene_Visuals'>Visuals    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/DungeonScene.cs#L47'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The KayKit models, torches and fill figures that show the current floor. Set in <code>_Ready</code>.</p>
+<pre><code class='lang-csharp'>public DungeonVisuals Visuals { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl3.Levels.DungeonVisuals.html'>DungeonVisuals</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl3.Dungeon.DungeonScene.CreateModules' data-commentid='M:Crawl3.Dungeon.DungeonScene.CreateModules' id='Crawl3_Dungeon_DungeonScene_CreateModules'>CreateModules()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/DungeonScene.cs#L180'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Adds the hazards module, the run module, a random stream seeded from <span class="xref">Crawl3.Dungeon.DungeonScene.Seed</span>, the loot module and
+the interactables module.</p>
+<pre><code class='lang-csharp'>protected override IEnumerable&lt;ISceneModule&gt; CreateModules()</code></pre><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1'>IEnumerable</a>&lt;<a href='Crawl3.Framework.ISceneModule.html'>ISceneModule</a>&gt;  </dt>
+<dd>
+
+
+<p>The scene's modules.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.DungeonScene.EnterRoom(System.Int32)' data-commentid='M:Crawl3.Dungeon.DungeonScene.EnterRoom(System.Int32)' id='Crawl3_Dungeon_DungeonScene_EnterRoom_System_Int32_'>EnterRoom(int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/DungeonScene.cs#L140'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Records that the party entered a room, and asks the floor's level manager to check the rooms ahead.</p>
+<pre><code class='lang-csharp'>public bool EnterRoom(int area)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>area</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The area the party entered.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> when the scene could take the check now. Otherwise the level manager skips this room.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.DungeonScene.LinksHere(System.Nullable{System.Int32})' data-commentid='M:Crawl3.Dungeon.DungeonScene.LinksHere(System.Nullable{System.Int32})' id='Crawl3_Dungeon_DungeonScene_LinksHere_System_Nullable_System_Int32__'>LinksHere(int?)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/DungeonScene.cs#L155'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The links with an end in a room of the current floor.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;LevelLinkPlan&gt; LinksHere(int? area = null)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>area</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>?  </dt>
+<dd>
+
+
+<p>The room's area, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> for every room.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Dungeon.LevelLinkPlan.html'>LevelLinkPlan</a>&gt;  </dt>
+<dd>
+
+
+<p>The links' plans, in id order.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.DungeonScene.UseLink(System.Int32)' data-commentid='M:Crawl3.Dungeon.DungeonScene.UseLink(System.Int32)' id='Crawl3_Dungeon_DungeonScene_UseLink_System_Int32_'>UseLink(int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/DungeonScene.cs#L161'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Takes the party through a link from the current floor.</p>
+<pre><code class='lang-csharp'>public bool UseLink(int link)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>link</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The link's id in <span class="xref">Crawl.Dungeon.DungeonRun.Links</span>.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> when the scene could take the action now.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.DungeonScene._Process(System.Double)' data-commentid='M:Crawl3.Dungeon.DungeonScene._Process(System.Double)' id='Crawl3_Dungeon_DungeonScene__Process_System_Double_'>_Process(double)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/DungeonScene.cs#L128'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Advances the client, then rebuilds the chest zones once a floor change or refill has finished.</p>
+<pre><code class='lang-csharp'>public override void _Process(double delta)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>delta</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>Elapsed frame time in seconds.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.DungeonScene._Ready' data-commentid='M:Crawl3.Dungeon.DungeonScene._Ready' id='Crawl3_Dungeon_DungeonScene__Ready'>_Ready()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/DungeonScene.cs#L98'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Generates the run, builds the start floor's geometry and the party marker, then starts the scene.</p>
+<pre><code class='lang-csharp'>public override void _Ready()</code></pre>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

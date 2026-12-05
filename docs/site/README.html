@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Build the documentation site | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Build the documentation site | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="build-the-documentation-site">Build the documentation site</h1>
+
+<p>Run the documentation build from the repository root, then serve the generated site with DocFX.</p>
+<pre><code class="lang-sh">bash docs/site/build.sh
+dotnet docfx serve docs/site/_site
+</code></pre>
+<p>Open the URL DocFX prints. The site combines the staged guides and the API pages generated from public C# XML comments.</p>
+<p>Run <code>bash docs/site/build.sh --prepare-only</code> to stage the guides in <code>obj/content</code> and generate API YAML in <code>obj/api</code>
+under <code>docs/site</code>. The documentation trial uses this command and leaves any existing HTML preview in place.</p>
+<h2 id="publish-to-github-pages">Publish to GitHub Pages</h2>
+<p>The <strong>Publish Crawl3 documentation</strong> workflow builds on pushes to the private Crawl repository's <code>main</code> branch.
+You can also run it from the Actions tab with <code>main</code> selected. The workflow replaces the public
+<code>cmaguranis/docs-public</code> repository's <code>main</code> branch with the generated site. GitHub Pages serves that branch from
+its root at <a href="https://cmaguranis.github.io/docs-public/">https://cmaguranis.github.io/docs-public/</a>. The public build omits the contributor rules page.
+Links to that page and source files require access to the private repository.</p>
+<p>Set <code>DOCS_TOKEN</code> in the private Crawl repository's Actions secrets to a fine-grained GitHub token scoped to
+<code>cmaguranis/docs-public</code> with <strong>Contents</strong> read and write access. Update the secret when the token expires.</p>
+<h2 id="add-a-guide">Add a guide</h2>
+<p>Save the Markdown page in the area it documents and link it from that area's README. The build uses the first heading
+as the navigation label.</p>
+<ul>
+<li>Put a library guide in <code>src/&lt;library&gt;/docs/</code>.</li>
+<li>Put a Godot client or menu guide in <code>scripts/docs/</code> and a scene authoring guide in <code>scenes/docs/</code>.</li>
+<li>Put a cross-library guide in <code>docs/guide/</code>. These appear under <strong>Guides</strong> after the project README.</li>
+<li>Keep YAML presentation references under <code>data/presentation/</code>. Readers reach them from the
+<a href="../../addons/crawl/runtime/levels/README.html">Level look</a> page under <strong>Client</strong>.</li>
+</ul>
+<p>The build stages the Markdown under <code>docs/site/obj/content</code> and generates navigation there. Edit the source guides and rebuild to update the site.</p>
+<p>The build also stages the linked guides from <code>docs/procgen/</code> (<code>art-direction.md</code>, <code>what-makes-dungeons-fun.md</code>,
+<code>quality-baseline.md</code>, <code>world-structure.md</code> and <code>level-manager-results.md</code>). It copies the PNG screenshots from <code>docs/procgen/visuals/</code>
+so they render in the guides that reference them.</p>
+<p>The templates guide (<code>templates/README.md</code>), the content check guide (<code>src/tools/contentcheck/README.md</code>) and the editor plugin guides (<code>addons/crawl/README.md</code> and <code>addons/crawl_ai/README.md</code>) are listed under <strong>Guides</strong> after the cross-library guides. The build stages only the README from <code>templates/</code>, <code>addons/crawl/</code> and <code>addons/crawl_ai/</code>, because the rest of those folders is template source and plugin code.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

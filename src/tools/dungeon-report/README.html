@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Report on generated levels | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Report on generated levels | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="report-on-generated-levels">Report on generated levels</h1>
+
+<p><code>dungeon-report</code> generates levels, runs, world maps and fields from fixed seeds, then prints quality tables or writes
+HTML sample sheets. Run it after a change to a generator, and compare the output with the baseline that the owning
+library's README names. The same arguments always give the same output.</p>
+<p>Run it from the repository root. Native clingo must be installed.</p>
+<pre><code class="lang-sh">dotnet run --project src/tools/dungeon-report -c Release -- caves 1 1
+</code></pre>
+<pre><code class="lang-text">cave-0: 14x10, 4 doorways, 4 slots, 0 stream cells, 0 waterfalls
+        .D.   
+     c.....   
+    .......   
+   ...........
+.............D
+D.....m..m....
+............. 
+   .........  
+     c.....   
+        .D.   
+</code></pre>
+<h2 id="modes">Modes</h2>
+<p>The first argument picks the mode. Every other argument is positional and optional.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Default arguments</th>
+<th>Output</th>
+<th>Guide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[seeds] [level-index] [sample-seed]</code></td>
+<td><code>100 0 1</code></td>
+<td>The balance of generated levels, and one sample level.</td>
+<td><a href="../../dungeon/README.html">Dungeon</a></td>
+</tr>
+<tr>
+<td><code>quality [seeds] [main-path] [branches] [cave-chance]</code></td>
+<td><code>500 7 3</code>, and the cave chance of <code>DungeonSpec</code></td>
+<td>The quality measures of one-map levels.</td>
+<td><a href="../../../docs/procgen/quality-baseline.html">Quality baseline</a></td>
+</tr>
+<tr>
+<td><code>arenas [seeds] [main-path] [branches]</code></td>
+<td><code>500 7 3</code></td>
+<td>The quality measures of arena levels. Arenas never have caves.</td>
+<td><a href="../../../docs/procgen/quality-baseline.html">Quality baseline</a></td>
+</tr>
+<tr>
+<td><code>run [seeds] [floors]</code></td>
+<td><code>100 3</code></td>
+<td>Scores for runs of several linked floors.</td>
+<td><a href="../../../docs/procgen/quality-baseline.html">Quality baseline</a></td>
+</tr>
+<tr>
+<td><code>level-manager [seeds]</code></td>
+<td><code>200</code></td>
+<td>How the level manager changes a simulated party's levels.</td>
+<td><a href="../../../docs/procgen/level-manager-results.html">Level manager results</a></td>
+</tr>
+<tr>
+<td><code>caves [count] [seed]</code></td>
+<td><code>4 1</code></td>
+<td>Sample caves as text.</td>
+<td><a href="../../dungeon/README.html">Dungeon</a></td>
+</tr>
+<tr>
+<td><code>heights [seed]</code></td>
+<td><code>1</code></td>
+<td>One level's tiles next to its heights.</td>
+<td><a href="../../dungeon/README.html">Dungeon</a></td>
+</tr>
+<tr>
+<td><code>sheet [output.html] [levels]</code></td>
+<td><code>docs/procgen/sample-levels.html 10</code></td>
+<td>An HTML sheet of sample levels.</td>
+<td><a href="../../dungeon/README.html">Dungeon</a></td>
+</tr>
+<tr>
+<td><code>world [output.html] [first-seed] [count]</code></td>
+<td><code>docs/procgen/world-sample.html 1 3</code></td>
+<td>An HTML sheet of world maps.</td>
+<td><a href="../../world-map/README.html">World map</a></td>
+</tr>
+<tr>
+<td><code>fields [output.html] [world-seed]</code></td>
+<td><code>docs/procgen/fields-sample.html 3</code></td>
+<td>An HTML sheet of the fields of one world.</td>
+<td><a href="../../fields/README.html">Fields</a></td>
+</tr>
+</tbody>
+</table>
+<p>In the cave text, <code>D</code> is a doorway, <code>.</code> is floor, <code>~</code> is shallow water, <code>W</code> is deep water, <code>H</code> is a bridge, and
+<code>^</code>, <code>&gt;</code>, <code>v</code> and <code>&lt;</code> are stream cells that flow in that direction. A slot shows as <code>w</code>, <code>c</code>, <code>m</code>, <code>S</code> or <code>U</code>, in the
+order of the <code>SlotKind</code> values.</p>
+<p>The sheet modes overwrite the file you name. The three default paths are committed samples, so regenerate them with the
+default arguments when a generator change is meant to change them.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Namespace Crawl3.Levels | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Namespace Crawl3.Levels | Crawl3 ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl3.Levels' data-commentid='N:Crawl3.Levels' id='Crawl3_Levels'>Namespace Crawl3.Levels   </h1>
+ <h3 class='section'>Classes</h3><dl class='parameters'><dt> <a href='Crawl3.Levels.ClumpCanopy.html'>ClumpCanopy</a>  </dt>
+<dd>
+
+
+<p>Builds broad-lobed and tapered tree crowns, with the original trunk
+stretched and bent to suit each variant. Broad leaf tones run from the crown to the underside.</p>
+
+</dd><dt> <a href='Crawl3.Levels.DungeonAtmosphere.html'>DungeonAtmosphere</a>  </dt>
+<dd>
+
+
+<p>Cheap stand-ins for ambient occlusion and volumetric light that run on the Compatibility renderer: soft blob
+shadows, glow halos around flames, drifting dust and low mist. None of them adds a light.</p>
+
+</dd><dt> <a href='Crawl3.Levels.DungeonFloors.html'>DungeonFloors</a>  </dt>
+<dd>
+
+
+<p>Builds the blended room floor material: <code>floor.gdshader</code> over a KayKit floor tile's atlas colour, with a room
+theme's <span class="xref">Crawl3.Levels.DungeonTheme.FloorLayers</span> painted in soft world-space noise patches that cross cell borders.</p>
+
+</dd><dt> <a href='Crawl3.Levels.DungeonLighting.html'>DungeonLighting</a>  </dt>
+<dd>
+
+
+<p>Lights generated maps with a warm sun, cool fill and haze, and maps the 3D view to the woodland swatches.
+The room the party stands in supplies the lighting colours and grade.</p>
+
+</dd><dt> <a href='Crawl3.Levels.DungeonModels.html'>DungeonModels</a>  </dt>
+<dd>
+
+
+<p>Loads the building models in <span class="xref">Crawl3.Levels.DungeonModels.Folder</span> and the nature models in <span class="xref">Crawl3.Levels.DungeonModels.ForestFolder</span> (the KayKit
+Dungeon and Forest Nature packs by default, set in <code>look/models.yaml</code>), and places them at dungeon scale.</p>
+
+</dd><dt> <a href='Crawl3.Levels.DungeonPalette.html'>DungeonPalette</a>  </dt>
+<dd>
+
+
+<p>A room theme's colour key, from its <code>palette</code> block. While the party stands in a room, <span class="xref">Crawl3.Levels.DungeonLighting</span>
+lights the whole view with its palette: the sun, the shadow side of painted surfaces, the sky fill, the hue grey
+surfaces lean towards, and the final colour grade. Colours are RGB triples from 0 to 1.</p>
+
+</dd><dt> <a href='Crawl3.Levels.DungeonTheme.html'>DungeonTheme</a>  </dt>
+<dd>
+
+
+<p>How one kind of room looks: its colour palette, torch tint, floor layers, wall variants, and the decor
+along its walls.</p>
+
+</dd><dt> <a href='Crawl3.Levels.DungeonThemes.html'>DungeonThemes</a>  </dt>
+<dd>
+
+
+<p>Loads the room decoration themes from the <code>themes/</code> folder in <span class="xref">Crawl3.Levels.LookSheets.Folder</span>, one file per
+theme named for it, picks one for each room, and
+finds the cells decor must keep clear.</p>
+
+</dd><dt> <a href='Crawl3.Levels.DungeonVisuals.html'>DungeonVisuals</a>  </dt>
+<dd>
+
+
+<p>Builds a generated level in 3D from KayKit Dungeon Pack models: floors, walls, doorways, pits, stairs, torches,
+hazards and room fill. It also flickers its fire lights and gives shadows to the few nearest its focus.</p>
+
+</dd><dt> <a href='Crawl3.Levels.EnvironmentCaves.html'>EnvironmentCaves</a>  </dt>
+<dd>
+
+
+<p>Caves and tunnels, from an environment file's <code>caves</code> block.</p>
+
+</dd><dt> <a href='Crawl3.Levels.EnvironmentForest.html'>EnvironmentForest</a>  </dt>
+<dd>
+
+
+<p>The forest on the landscape, from an environment file's <code>forest</code> block. Shares are from 0 to 1.</p>
+
+</dd><dt> <a href='Crawl3.Levels.EnvironmentLandscape.html'>EnvironmentLandscape</a>  </dt>
+<dd>
+
+
+<p>The land round and inside a level, from an environment file's <code>landscape</code> block. Heights are in metres.</p>
+
+</dd><dt> <a href='Crawl3.Levels.EnvironmentLook.html'>EnvironmentLook</a>  </dt>
+<dd>
+
+
+<p>One environment from <code>environments/&lt;name&gt;.yaml</code>: the room themes its rooms pick from and the look of
+the land around the level. Colours are RGB triples from 0 to 1. Every block is optional.</p>
+
+</dd><dt> <a href='Crawl3.Levels.EnvironmentSlab.html'>EnvironmentSlab</a>  </dt>
+<dd>
+
+
+<p>The diorama slab under a level, from an environment file's <code>slab</code> block.</p>
+
+</dd><dt> <a href='Crawl3.Levels.EnvironmentWater.html'>EnvironmentWater</a>  </dt>
+<dd>
+
+
+<p>Ponds, streams and pools, from an environment file's <code>water</code> block. Depths are in metres.</p>
+
+</dd><dt> <a href='Crawl3.Levels.FloorBase.html'>FloorBase</a>  </dt>
+<dd>
+
+
+<p>A floor base a room theme can name in <code>floor_bases</code>: the KayKit tile model that covers every plain
+floor cell of the room, and how <code>floor.gdshader</code> treats its atlas colour.</p>
+
+</dd><dt> <a href='Crawl3.Levels.FloorLayer.html'>FloorLayer</a>  </dt>
+<dd>
+
+
+<p>One layer a room theme paints over its floor with <code>floor.gdshader</code>, from a theme's
+<code>floor_layers</code> in a room theme file in <code>data/presentation/themes/</code>.</p>
+
+</dd><dt> <a href='Crawl3.Levels.DungeonVisuals.GodotInternal.html'>DungeonVisuals.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Levels.DungeonLighting.GodotInternal.html'>DungeonLighting.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Levels.IsometricCamera.GodotInternal.html'>IsometricCamera.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Levels.LevelLinkVisuals.GodotInternal.html'>LevelLinkVisuals.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Levels.TownVisuals.GodotInternal.html'>TownVisuals.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Levels.IsometricCamera.html'>IsometricCamera</a>  </dt>
+<dd>
+
+
+<p>The game's view: a high three-quarter perspective camera with a moderate field of view that follows a target, such
+as the party, like the storybook view of AFK Journey. Pair it with <span class="xref">Crawl3.Levels.DungeonVisuals.Cutaway</span> so the walls
+between it and the party drop away.</p>
+
+</dd><dt> <a href='Crawl3.Levels.KitCandidate.html'>KitCandidate</a>  </dt>
+<dd>
+
+
+<p>One model or builder a kit can attach to a marker, from a marker kind's list in a file in <code>kits/</code>.</p>
+
+</dd><dt> <a href='Crawl3.Levels.KitRules.html'>KitRules</a>  </dt>
+<dd>
+
+
+<p>The named rules a kit candidate's <code>when</code> list can use. Each rule reads a marker's
+<span class="xref">Crawl3.Levels.Marker.Tags</span>. Register a rule before the first level builds, because kits are checked when they load.
+The rules are process-wide for the same reason: kits are loaded once per process. Registering returns a handle
+that restores the rule it replaced, so a test writes <code>using var rule = KitRules.Register(...)</code>.</p>
+
+</dd><dt> <a href='Crawl3.Levels.LevelBuild.html'>LevelBuild</a>  </dt>
+<dd>
+
+
+<p>What a pass gets: the level, its rooms, hazards and fill, the markers, the node to build under and the level seed.
+A pass that adds markers before the <code>kit</code> pass has them placed with the rest. A pass after it
+places its own with <span class="xref">Crawl3.Levels.LevelBuild.Place(Crawl3.Levels.Marker)</span>.</p>
+
+</dd><dt> <a href='Crawl3.Levels.LevelEnvironments.html'>LevelEnvironments</a>  </dt>
+<dd>
+
+
+<p>Loads the two level environments from the <code>environments/</code> folder in <span class="xref">Crawl3.Levels.LookSheets.Folder</span>,
+one file each: <code>dungeon.yaml</code> and <code>nature.yaml</code>.</p>
+
+</dd><dt> <a href='Crawl3.Levels.LevelKit.html'>LevelKit</a>  </dt>
+<dd>
+
+
+<p>A kit: for each marker kind, the ordered models that can stand for it, from one file in the <code>kits/</code> folder,
+such as <code>kits/kaykit_dungeon.yaml</code>. <code>look/models.yaml</code> names the kit levels use.</p>
+
+</dd><dt> <a href='Crawl3.Levels.LevelKits.html'>LevelKits</a>  </dt>
+<dd>
+
+
+<p>Loads kits from the <code>kits/</code> folder.</p>
+
+</dd><dt> <a href='Crawl3.Levels.LevelLinkVisuals.html'>LevelLinkVisuals</a>  </dt>
+<dd>
+
+
+<p>Shows the secondary level links of one floor: drop holes, shortcut ladders and hatches, and secret stairs.</p>
+
+</dd><dt> <a href='Crawl3.Levels.LevelLook.html'>LevelLook</a>  </dt>
+<dd>
+
+
+<p>The level look's global settings from the <code>look/</code> folder: one file each for the model pack folders, model
+tints, torches, the sun, the screen swatches and occlusion, one file per role in <code>figures/</code> for the figures
+that stand in rooms for enemies, guardians and people, and one file per role in <code>props/</code> for the props that
+stand for loot and other fill. Every file and key is optional and defaults to the values in this file. The
+environments, room themes and towns have folders of their own (see <span class="xref">Crawl3.Levels.LookSheets</span>).</p>
+
+</dd><dt> <a href='Crawl3.Levels.LevelMarkers.html'>LevelMarkers</a>  </dt>
+<dd>
+
+
+<p>Turns a level's cells into markers: floors, walls, doorways, gates, posts, torches, stairs, pits, basins, bridges,
+barriers, hazards and cave mouths. It reads only the level, so it decides what goes where and leaves every model
+to the kit.</p>
+
+</dd><dt> <a href='Crawl3.Levels.LevelPass.html'>LevelPass</a>  </dt>
+<dd>
+
+
+<p>One step of building a level's look, such as placing the kit's models or scattering nature, made from a
+name and a method.</p>
+
+</dd><dt> <a href='Crawl3.Levels.LevelPasses.html'>LevelPasses</a>  </dt>
+<dd>
+
+
+<p>The ordered passes every level build runs. The built-in passes, in order: <code>flood</code>, <code>layout</code>,
+<code>markers</code>, <code>kit</code>, <code>ground</code>, <code>forest</code>, <code>shade</code>, <code>water</code>, <code>caves</code>,
+<code>shadows</code>, <code>moss</code>, <code>fountains</code>, <code>slots</code>, <code>braziers</code>, <code>nature</code>, <code>decor</code> and
+<code>atmosphere</code>. The room fill is shown after them. Game code adds and replaces passes before the next build.
+The list is process-wide, because the environment and room files that switch passes are checked against it and
+loaded once per process. Registering returns a handle that undoes the change, so a test or a scene that adds a pass
+for a while writes <code>using var pass = LevelPasses.Register(...)</code> and needs no reset.</p>
+
+</dd><dt> <a href='Crawl3.Levels.LookFigure.html'>LookFigure</a>  </dt>
+<dd>
+
+
+<p>The figure that stands for one filled room slot, from a file in <code>look/figures/</code>.</p>
+
+</dd><dt> <a href='Crawl3.Levels.LookModels.html'>LookModels</a>  </dt>
+<dd>
+
+
+<p>Where the level look finds its model packs, from <code>look/models.yaml</code>.</p>
+
+</dd><dt> <a href='Crawl3.Levels.LookOcclusion.html'>LookOcclusion</a>  </dt>
+<dd>
+
+
+<p>How occluders between the camera and the party fade, from <code>look/occlusion.yaml</code>.</p>
+
+</dd><dt> <a href='Crawl3.Levels.LookPalette.html'>LookPalette</a>  </dt>
+<dd>
+
+
+<p>The sRGB swatches used to recolour the 3D view, from <code>look/palette.yaml</code>.</p>
+
+</dd><dt> <a href='Crawl3.Levels.LookProp.html'>LookProp</a>  </dt>
+<dd>
+
+
+<p>The models that stand for one filled room slot of the loot or prop role, from a file in
+<code>look/props/</code>.</p>
+
+</dd><dt> <a href='Crawl3.Levels.LookPropPiece.html'>LookPropPiece</a>  </dt>
+<dd>
+
+
+<p>One model of a fill prop, from a prop's <code>pieces</code> in a file in <code>look/props/</code>.</p>
+
+</dd><dt> <a href='Crawl3.Levels.LookSheets.html'>LookSheets</a>  </dt>
+<dd>
+
+
+<p>Finds and reads the YAML files that set the level look. The files live in one folder, <code>res://data/presentation</code>
+by default, in six subfolders: <span class="xref">Crawl3.Levels.LookSheets.Look</span>, <span class="xref">Crawl3.Levels.LookSheets.Kits</span>, <span class="xref">Crawl3.Levels.LookSheets.Environments</span>, <span class="xref">Crawl3.Levels.LookSheets.Themes</span>,
+<span class="xref">Crawl3.Levels.LookSheets.Rooms</span> and <span class="xref">Crawl3.Levels.LookSheets.Towns</span>. Each holds small files: one per look block, kit, environment, room
+theme, room template or town style. Set the
+<code>crawl/levels/look_folder</code> project setting to read them from another folder.</p>
+
+</dd><dt> <a href='Crawl3.Levels.LookSun.html'>LookSun</a>  </dt>
+<dd>
+
+
+<p>Sun and paint settings, from <code>look/sun.yaml</code>.</p>
+
+</dd><dt> <a href='Crawl3.Levels.LookTints.html'>LookTints</a>  </dt>
+<dd>
+
+
+<p>Albedo factors for the building models, from <code>look/tints.yaml</code>.</p>
+
+</dd><dt> <a href='Crawl3.Levels.LookTorches.html'>LookTorches</a>  </dt>
+<dd>
+
+
+<p>Wall torch and brazier settings, from <code>look/torches.yaml</code>. A room theme can override the range and
+energy (<span class="xref">Crawl3.Levels.DungeonTheme.TorchRange</span>).</p>
+
+</dd><dt> <a href='Crawl3.Levels.Marker.html'>Marker</a>  </dt>
+<dd>
+
+
+<p>One thing the level look places: a kind, such as <code>wall</code>, on a cell, facing a side for wall pieces. A kit
+(<span class="xref">Crawl3.Levels.LevelKit</span>) turns each marker into models.</p>
+
+</dd><dt> <a href='Crawl3.Levels.MarkerSource.html'>MarkerSource</a>  </dt>
+<dd>
+
+
+<p>Where <span class="xref">Crawl3.Levels.LevelMarkers.Emit(Crawl3.Levels.MarkerSource)</span> reads the level from.</p>
+
+</dd><dt> <a href='Crawl3.Levels.MarkerTags.html'>MarkerTags</a>  </dt>
+<dd>
+
+
+<p>What a level cell is, as kit rules see it. <span class="xref">Crawl3.Levels.LevelMarkers.Emit(Crawl3.Levels.MarkerSource)</span> fills it from the level and the
+room themes.</p>
+
+</dd><dt> <a href='Crawl3.Levels.DungeonVisuals.MethodName.html'>DungeonVisuals.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Levels.IsometricCamera.MethodName.html'>IsometricCamera.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Levels.LevelLinkVisuals.MethodName.html'>LevelLinkVisuals.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Levels.DungeonLighting.MethodName.html'>DungeonLighting.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Levels.TownVisuals.MethodName.html'>TownVisuals.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Levels.PieceBuilder.html'>PieceBuilder</a>  </dt>
+<dd>
+
+
+<p>Builds one piece of a level or town in code, such as a decor prop, a kit candidate, a building or a
+landmark, from a name and a method.</p>
+
+</dd><dt> <a href='Crawl3.Levels.PieceBuilders.html'>PieceBuilders</a>  </dt>
+<dd>
+
+
+<p>The builders that YAML can name. Room theme decor and kit candidates name one in place of a model, and town styles
+name one per style and building kind. Register builders before the first level or town builds, because the files
+are checked against this registry when they load. The registry is process-wide for the same reason: the files are
+loaded once per process. Registering returns a handle that restores the builder it replaced, so a test that adds a
+builder for a while writes <code>using var builder = PieceBuilders.Register(...)</code> and needs no reset.</p>
+
+</dd><dt> <a href='Crawl3.Levels.PieceRequest.html'>PieceRequest</a>  </dt>
+<dd>
+
+
+<p>What a builder gets. The node's origin is where the piece stands, on the ground: the centre of a building's
+footprint, a landmark's cell, a slot's cell, or 0.3 m out from a wall's foot for decor. Its +Z axis faces the street
+or the room.</p>
+
+</dd><dt> <a href='Crawl3.Levels.PlacedPiece.html'>PlacedPiece</a>  </dt>
+<dd>
+
+
+<p>One model the kit attached in a build.</p>
+
+</dd><dt> <a href='Crawl3.Levels.DungeonLighting.PropertyName.html'>DungeonLighting.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Levels.DungeonVisuals.PropertyName.html'>DungeonVisuals.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Levels.IsometricCamera.PropertyName.html'>IsometricCamera.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Levels.TownVisuals.PropertyName.html'>TownVisuals.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Levels.LevelLinkVisuals.PropertyName.html'>LevelLinkVisuals.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Levels.RoomLook.html'>RoomLook</a>  </dt>
+<dd>
+
+
+<p>The look of one room template wherever it is placed, from <code>rooms/&lt;template-id&gt;.yaml</code>, or of one placed
+room, from a <span class="xref">Crawl3.Levels.RoomLooks.Override(System.Func{Crawl.Dungeon.PlacedRoom,Crawl3.Levels.RoomLook})</span> hook. Every key is optional.</p>
+
+</dd><dt> <a href='Crawl3.Levels.RoomLooks.html'>RoomLooks</a>  </dt>
+<dd>
+
+
+<p>Room template look files from the <code>rooms/</code> folder, and code hooks for single placed rooms. A room's look
+resolves through layers, nearest wins: <code>look/</code>, the environment, the theme, the room template's file, then the
+hooks. The hooks are process-wide, like the files. <span class="xref">Crawl3.Levels.RoomLooks.Override(System.Func{Crawl.Dungeon.PlacedRoom,Crawl3.Levels.RoomLook})</span> returns a handle that removes its hook, so
+a test or a set piece that changes rooms for a while writes <code>using var hook = RoomLooks.Override(...)</code>.</p>
+
+</dd><dt> <a href='Crawl3.Levels.DungeonLighting.SignalName.html'>DungeonLighting.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Levels.DungeonVisuals.SignalName.html'>DungeonVisuals.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Levels.IsometricCamera.SignalName.html'>IsometricCamera.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Levels.LevelLinkVisuals.SignalName.html'>LevelLinkVisuals.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Levels.TownVisuals.SignalName.html'>TownVisuals.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Levels.TownVisuals.StyleColours.html'>TownVisuals.StyleColours</a>  </dt>
+<dd>
+
+
+<p>The colours of one building style.</p>
+
+</dd><dt> <a href='Crawl3.Levels.ThemeDecor.html'>ThemeDecor</a>  </dt>
+<dd>
+
+
+<p>One decoration placed against a wall by a <span class="xref">Crawl3.Levels.DungeonTheme</span>.</p>
+
+</dd><dt> <a href='Crawl3.Levels.ThemeFlood.html'>ThemeFlood</a>  </dt>
+<dd>
+
+
+<p>A room theme's <code>flood</code> block: broad shallow water laid over part of the room's grass, with broken KayKit
+dungeon pieces standing in and around it. The water is presentation only: the gameplay cells stay plain floor, and
+the cells on the paths between doorways, to the room's middle and around stairs, fill and hazards stay dry.</p>
+
+</dd><dt> <a href='Crawl3.Levels.ThemeNature.html'>ThemeNature</a>  </dt>
+<dd>
+
+
+<p>A room theme's <code>nature</code> block: which KayKit forest models <span class="xref">Crawl3.Levels.DungeonVisuals</span> scatters in the room and
+how they are coloured. Models are file names in <span class="xref">Crawl3.Levels.DungeonModels.ForestFolder</span> without the <code>_Color1.gltf</code> suffix,
+such as <code>Tree_1_A</code>. Colours are pairs of RGB triples from 0 to 2: the light end of a gradient, then the dark end.</p>
+
+</dd><dt> <a href='Crawl3.Levels.TownModel.html'>TownModel</a>  </dt>
+<dd>
+
+
+<p>A model that stands in for a building kind or a landmark, from its file in <code>towns/models/</code>, named for
+the kind or landmark id, such as <code>well.yaml</code>.</p>
+
+</dd><dt> <a href='Crawl3.Levels.TownSlab.html'>TownSlab</a>  </dt>
+<dd>
+
+
+<p>The cut side of the slab a town stands on, from the <code>slab</code> block of <code>towns/town.yaml</code>.</p>
+
+</dd><dt> <a href='Crawl3.Levels.TownStyle.html'>TownStyle</a>  </dt>
+<dd>
+
+
+<p>The colours and shape of one building style, from its file in <code>towns/styles/</code>, such as <code>timber.yaml</code>.
+Colours are RGB triples from 0 to 2.</p>
+
+</dd><dt> <a href='Crawl3.Levels.TownStyles.html'>TownStyles</a>  </dt>
+<dd>
+
+
+<p>The town look from the <code>towns/</code> folder: <code>town.yaml</code> holds the ground colours by tile, the slab, storey
+height, tree theme and fallback style, <code>styles/</code> one file per building style, and <code>models/</code> one file per
+building kind or landmark a model replaces. Every key of <code>town.yaml</code> is optional, and <code>models/</code> may be
+empty or missing.</p>
+
+</dd><dt> <a href='Crawl3.Levels.TownVisuals.html'>TownVisuals</a>  </dt>
+<dd>
+
+
+<p>Builds a town field from a <span class="xref">Crawl.Fields.TownLayout</span> as a painted diorama: a slab of ground with roads, the square,
+water, walls and gates, buildings built from primitives in the layout's style, landmarks, and trees from the nature
+theme. Timber-style buildings are tall half-timbered houses with overhanging upper storeys, dark frames and steep
+gable roofs facing the street, as on the reference board.</p>
+
+</dd></dl><h3 class='section'>Structs</h3><dl class='parameters'><dt> <a href='Crawl3.Levels.ForestColours.html'>ForestColours</a>  </dt>
+<dd>
+
+
+<p>The colours of the three bands of the KayKit forest atlas: leaves and grass, trunks, and stone. Each band is a
+gradient from a light colour at the top of a model's part to a dark one at its foot.
+<span class="xref">Crawl3.Levels.DungeonModels.ForestMeshes(System.String,Crawl3.Levels.ForestColours,System.Int32)</span> paints a forest model with an atlas built from these, so one model can grow
+green leaves in one room and autumn leaves in the next.</p>
+
+</dd><dt> <a href='Crawl3.Levels.NatureItem.html'>NatureItem</a>  </dt>
+<dd>
+
+
+<p>One KayKit forest model or water plant that <span class="xref">Crawl3.Levels.DungeonVisuals</span> scattered in a room.</p>
+
+</dd></dl><h3 class='section'>Enums</h3><dl class='parameters'><dt> <a href='Crawl3.Levels.LevelEnvironment.html'>LevelEnvironment</a>  </dt>
+<dd>
+
+
+<p>Which of the two looks <span class="xref">Crawl3.Levels.DungeonVisuals</span> builds a level in. The generator, cells, heights,
+stairs and fill are the same in both, and only the presentation and the room theme pool differ.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

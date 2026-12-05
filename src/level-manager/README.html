@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>LevelManager | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="LevelManager | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="levelmanager">LevelManager</h1>
+
+<p>Use <code>LevelManager</code> to adjust future combat rooms when the party's health and recent damage depart from the level's
+pacing plan. <code>Decide</code> updates the room fill plan. Submit <code>LevelManagerCheck</code> to apply the changes to live entities.</p>
+<h2 id="example">Example</h2>
+<p>With clingo installed, generate an arena level and observe the party at 20 percent health after heavy damage. <code>Decide</code>
+takes the scene's random stream for the preference ranks it gives fill entries.</p>
+<pre><code class="lang-csharp">using Crawl.LevelManager;
+using Crawl.Dungeon;
+using Crawl.World;
+
+var level = new ArenaGenerator(RoomLibrary.Default()).Generate(new DungeonSpec(), seed: 2);
+var fill = RoomFiller.Fill(level.Rooms, FillCatalog.Default(), levelIndex: 0, seed: 2);
+var levelManager = new LevelManager(level.Graph, level.Rooms, fill, FillCatalog.Default(), levelIndex: 0);
+var hurt = new PartyObservation(Area: 0, Meter: 0.2, RecentDamage: 0.8, StepsSinceLastPeak: 0,
+  Locked: new HashSet&lt;int&gt; { 0 });
+var decision = levelManager.Decide(hurt, SessionRandom.Seeded(2).Random);
+Console.WriteLine($&quot;{decision.Mode}, stress {decision.Stress}&quot;);
+foreach (var swap in decision.Swaps)
+{
+  Console.WriteLine($&quot;area {swap.Area}: {string.Join(&quot;, &quot;, swap.OldEntries)} -&gt; {string.Join(&quot;, &quot;, swap.NewEntries)}, threat {swap.OldThreat} -&gt; {swap.NewThreat}&quot;);
+}
+</code></pre>
+<pre><code class="lang-text">Ease, stress 100
+area 2: bandit-ambush, barricade-cover -&gt; goblin-scouts, weapon-rack, threat 2 -&gt; 1
+</code></pre>
+<p><code>levelManager.Fill</code> now contains the replacement encounter in area 2. To spawn the replacement residents in a world,
+use the action in <a href="#play-it-in-a-world">Play it in a world</a>.</p>
+<h2 id="how-a-decision-is-made">How a decision is made</h2>
+<ol>
+<li><strong>Plan.</strong> The constructor runs <code>PartySimulation</code> along the main path. <code>PlannedMeter[i]</code> is the meter fraction the
+pacing expects after main-path step <code>i</code>. A branch area reads the step it hangs from.</li>
+<li><strong>Stress.</strong> <code>StressOf</code> compares the party with the plan, in percent. The party's intensity is its missing meter
+plus <code>DamageWeight</code> (0.5) times its recent damage. Stress is that intensity less the planned intensity, less
+<code>CruisePenalty</code> (10) for each observation past <code>CruiseSteps</code> (2) without a peak while the meter is at least
+<code>CruiseMeter</code> (0.8).</li>
+<li><strong>Rules.</strong> <a href="https://github.com/cmaguranis/crawl/blob/main/src/level-manager/Rules/level-manager.lp"><code>Rules/level-manager.lp</code></a> eases at a stress of <code>EaseAt</code> (15) or more, and intensifies at
+<code>-IntensifyAt</code> (-5) or less. It refills up to <code>MaxRooms</code> (2) combat rooms, nearest first, moving each room's threat
+budget by one point. The new fill follows the room fill rules: members on free slots of kinds they accept, enemies
+spending the budget exactly, at most two props, a unique entry once per level, and no enemy group on two consecutive
+main-path areas.</li>
+<li><strong>Bounds.</strong> A room changes only when it is a combat room at least <code>MinDistance</code> (2) connection steps from the party
+and not in <code>Locked</code>. Its budget stays within <code>MaxOffset</code> (2) of the authored one and above zero. Purposes, geometry,
+hazards, the goal and its guardian never change.</li>
+</ol>
+<pre><code class="lang-mermaid">flowchart TD
+  observe[&quot;Observe party and locked rooms&quot;] --&gt; stress[&quot;Compare party stress with the pacing plan&quot;]
+  plan[&quot;Planned meter at the current area&quot;] --&gt; stress
+  stress --&gt; mode{&quot;Stress threshold&quot;}
+  mode --&gt;|At or above EaseAt| ease[&quot;Ease future combat&quot;]
+  mode --&gt;|At or below negative IntensifyAt| intensify[&quot;Intensify future combat&quot;]
+  mode --&gt;|Between thresholds| hold[&quot;Keep current fill&quot;]
+  ease --&gt; eligible[&quot;Refill eligible rooms, nearest first&quot;]
+  intensify --&gt; eligible
+</code></pre>
+<p>Replay the same observations on a freshly seeded random stream to reproduce a decision. Run <a href="#measure-it">the report</a> to measure
+decision cost for the current build.</p>
+<h2 id="play-it-in-a-world">Play it in a world</h2>
+<p><code>PartyMonitor</code> reads the party's <code>Health</code> and remembers entered areas. Pass a room-lock function to its constructor.
+The monitor calls it with the active world and party area on every observation. The returned areas are locked for
+that observation only. In Crawl's dungeon scenes, this prevents changing a room visible through an open passage or
+one with an engaged or cleared group or opened chest. A peak is damage of at least 10 percent of the meter, or a
+meter at or below half.</p>
+<p><code>LevelManagerCheck(party, area)</code> needs a <code>LevelManager</code>, a <code>PartyMonitor</code> and a <code>SessionRandom</code> in the scene's services.
+It observes, decides, spawns each room's new fill with <code>PopulationSpawner</code>, emits <code>RoomRefilled</code> with the area, mode,
+stress, old and new entries and threats, and destroys the room's old residents. Submit it when the party enters a room,
+and when an encounter, hazard or rest resolves.</p>
+<p>Outside Godot, put the level manager, a monitor and a seeded <code>SessionRandom</code> in the machine's services and step the check
+until the machine is idle. This example continues the one above, with <code>using</code> directives for <code>Crawl.Capabilities</code>, <code>Crawl.Identity</code>,
+<code>Crawl.Population</code> and <code>Crawl.World</code> added, and has a party at a fifth of its health enter area 0. This host has no other room locks, so the function returns an
+empty sequence. It needs clingo installed.</p>
+<pre><code class="lang-csharp">var allocator = new UidAllocator();
+var world = new WorldState(allocator);
+PopulationSpawner.Spawn(world, fill);
+var party = world.Entities.Create().Id;
+world.Entities.Set(party, new Health(4, 20, 0));
+var liveManager = new LevelManager(level.Graph, level.Rooms, fill, FillCatalog.Default(), levelIndex: 0);
+var monitor = new PartyMonitor((_, _) =&gt; []);
+var services = ActionServices.Empty.With(liveManager).With(monitor).With(SessionRandom.Seeded(2));
+var machine = new ActionStackMachine(world, allocator, services);
+machine.Run(new LevelManagerCheck(party, Area: 0));
+var events = new List&lt;IGameEvent&gt;();
+while (machine.Status == MachineStatus.Running)
+{
+  events.AddRange(machine.Step().Select(e =&gt; e.Event));
+}
+
+foreach (var adjusted in events.OfType&lt;RoomRefilled&gt;())
+{
+  Console.WriteLine($&quot;{adjusted.Mode} area {adjusted.Area}: threat {adjusted.OldThreat} -&gt; {adjusted.NewThreat}&quot;);
+}
+</code></pre>
+<pre><code class="lang-text">Ease area 2: threat 2 -&gt; 1
+</code></pre>
+<p>Keep one machine, level manager and monitor for the level, because the monitor remembers the areas entered and the last
+health it saw. <code>LevelManagerModule</code> in <a href="../../scenes/dungeon/README.html">scenes/dungeon</a> wires it into
+a level scene.</p>
+<p>In a run of floors, add a <code>FloorLevelManagers</code> service. Pass a factory that creates the manager and monitor
+for a floor's depth.
+Submit <code>LevelManagerCheck(party, area, floor)</code> to use that floor's manager and monitor. Both are created on first
+use, so their swaps, observations and entered areas do not carry over to other floors. <code>RunModule</code> in <a href="../../scenes/dungeon/README.html#walk-a-run-of-floors">scenes/dungeon</a> adds it.</p>
+<pre><code class="lang-csharp">var levelManagers = new FloorLevelManagers(floor =&gt;
+  (new LevelManager(levels[floor].Graph, levels[floor].Rooms, fills[floor], FillCatalog.Default(), levelIndex: floor),
+   new PartyMonitor((_, _) =&gt; [])));
+var floorServices = ActionServices.Empty.With(levelManagers).With(SessionRandom.Seeded(2));
+// Submit new LevelManagerCheck(party, area, Floor: 1) on floor 1.
+</code></pre>
+<h2 id="measure-it">Measure it</h2>
+<p>The report plays a weak party (it takes 1.3 times each planned cost) and a strong party (0.5 times) along the main
+path of many levels, with and without the level manager:</p>
+<pre><code class="lang-sh">dotnet run --project src/tools/dungeon-report -c Release -- level-manager 500
+</code></pre>
+<p>Results are in <a href="../../docs/procgen/level-manager-results.html">level manager results</a>.</p>
+<h2 id="rules-and-relations">Rules and relations</h2>
+<table>
+<thead>
+<tr>
+<th>Program</th>
+<th>Rule set</th>
+<th>Input facts</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/cmaguranis/crawl/blob/main/src/level-manager/Rules/level-manager.lp"><code>Rules/level-manager.lp</code></a></td>
+<td><code>LevelManager.Rules</code></td>
+<td>relations in <code>LevelManager.Reads</code></td>
+<td><code>LevelManager.Mode</code>, <code>LevelManager.Pick</code>, <code>RoomFiller.At</code></td>
+</tr>
+</tbody>
+</table>
+<p>The program reads the fill relations of <code>RoomFiller</code> for the catalog, the candidate rooms and their slots, plus
+<code>stress</code>, the thresholds, <code>candidate</code>, <code>distance</code>, <code>offset</code> and <code>current</code>. <code>offset</code> and <code>max_offset</code> are bounded by
+<code>LevelManager.MaxBudgetOffset</code> (9), and <code>stress</code> by -100..100. A fact outside its range throws <code>ArgumentException</code>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

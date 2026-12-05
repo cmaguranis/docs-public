@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Dungeon quality baseline | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Dungeon quality baseline | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="dungeon-quality-baseline">Dungeon quality baseline</h1>
+
+<p>Compare a new generator run against these recorded scores and the quality metrics in
+<a href="what-makes-dungeons-fun.html">What makes a dungeon fun</a>. <code>LevelAnalysis</code> measures levels built on one map, and
+<code>ArenaAnalysis</code> measures levels of separate arenas. <code>PartySimulation</code> walks a party through each level and records its
+meter. Regenerate these tables after you change the generators, the room templates or the pacing rules, and compare.</p>
+<pre><code class="lang-sh">dotnet run --project src/tools/dungeon-report -c Release -- arenas 500
+dotnet run --project src/tools/dungeon-report -c Release -- quality 500
+</code></pre>
+<p>The dated tables below are historical measurements, not a guarantee of current results. The targets come from the research page. Many of its sources were cited without being opened, so treat each target
+as a starting point to confirm in play. Passing every metric means a level avoids the known failure shapes. It does
+not prove the level is fun: only play tests can.</p>
+<p>The first three tables cover arenas, levels on one map, and cave floors. Later sections record changes since the first baseline, multi-floor runs, and open issues.</p>
+<h2 id="arena-levels-26-november-2026">Arena levels, 26 November 2026</h2>
+<p>Separate authored arenas joined by passages, as in Hades. Default <code>DungeonSpec</code> (main path 7, 3 branches, up to 3
+loops). The generator measures each candidate and keeps the first that meets every metric, so this table shows what
+players get. Spatial metrics (route ratio, corridors, safe area) do not apply.</p>
+<p>500 seeds, main path 7, branches 3, loops 3, level index 0</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Target</th>
+<th>p10</th>
+<th>Median</th>
+<th>p90</th>
+<th>Pass rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>main path share</td>
+<td>0.5 to 0.75</td>
+<td>0.58</td>
+<td>0.64</td>
+<td>0.7</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>choice points per 3 main areas</td>
+<td>&gt;= 1</td>
+<td>1.71</td>
+<td>2.14</td>
+<td>2.57</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>meaningful choice rate</td>
+<td>0.7 to 1</td>
+<td>0.75</td>
+<td>0.83</td>
+<td>1</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>dead-end ratio</td>
+<td>0.1 to 0.3</td>
+<td>0.1</td>
+<td>0.18</td>
+<td>0.27</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>reward-at-dead-end rate</td>
+<td>1 to 1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>loops</td>
+<td>1 to 3</td>
+<td>2</td>
+<td>3</td>
+<td>3</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>median loop length</td>
+<td>4 to 6</td>
+<td>4</td>
+<td>4</td>
+<td>5</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>backtracking cost</td>
+<td>0.5 to 1.5</td>
+<td>1</td>
+<td>1.33</td>
+<td>1.5</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>template repetition</td>
+<td>1 to 2</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>room size variation</td>
+<td>0.3 to 0.8</td>
+<td>0.35</td>
+<td>0.45</td>
+<td>0.59</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>tension peaks</td>
+<td>2 to 4</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>valley after every peak</td>
+<td>1 to 1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>rising tension</td>
+<td>1 to 1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>shortest gap between rests</td>
+<td>2 to 6</td>
+<td>3</td>
+<td>5</td>
+<td>5</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>longest stretch without a camp</td>
+<td>2 to 6</td>
+<td>3</td>
+<td>5</td>
+<td>5</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>leniency</td>
+<td>-0.4 to 0.1</td>
+<td>-0.21</td>
+<td>-0.21</td>
+<td>-0.14</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>meter minimum (main path)</td>
+<td>0.15 to 0.4</td>
+<td>0.3</td>
+<td>0.35</td>
+<td>0.4</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>big recoveries</td>
+<td>&gt;= 1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>meter minimum (full clear)</td>
+<td>0 to 0.2</td>
+<td>0.05</td>
+<td>0.15</td>
+<td>0.2</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>same challenge twice in a row</td>
+<td>0 to 0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>cross-seed template novelty (Jaccard distance)</td>
+<td>&gt;= 0.5</td>
+<td>0.6</td>
+<td>0.71</td>
+<td>0.83</td>
+<td>98%</td>
+</tr>
+</tbody>
+</table>
+<p>Levels passing every metric: 500 of 500.</p>
+<h2 id="levels-on-one-map-26-november-2026">Levels on one map, 26 November 2026</h2>
+<p>Rooms placed on one grid and joined by corridors. Default <code>DungeonSpec</code>, where 10 percent of rooms are generated caves
+(9.5 percent over these seeds) and some rooms hold pools. Rooms sit at height levels 0 through 3, joined by stairs
+(<code>HeightChance</code> 40 percent), and every metric walks with the height rules. Like the arena generator, the generator measures each valid
+layout and keeps the first that meets every metric. Generation takes 337 ms at the median and 2.1 s at p99 over 500
+seeds on a busy Apple Silicon Mac, because about half the layouts are measured and discarded. Arena levels take 74 ms
+at the median and 405 ms at p99.</p>
+<p>500 seeds, main path 7, branches 3, loops 3, level index 0, cave chance 10%</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Target</th>
+<th>p10</th>
+<th>Median</th>
+<th>p90</th>
+<th>Pass rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>route ratio (first trip)</td>
+<td>1.5 to 3</td>
+<td>1.7</td>
+<td>2.14</td>
+<td>2.75</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>main path share</td>
+<td>0.5 to 0.75</td>
+<td>0.58</td>
+<td>0.64</td>
+<td>0.7</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>choice points per 3 main areas</td>
+<td>&gt;= 1</td>
+<td>1.29</td>
+<td>1.71</td>
+<td>2.14</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>meaningful choice rate</td>
+<td>0.7 to 1</td>
+<td>0.75</td>
+<td>1</td>
+<td>1</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>dead-end ratio</td>
+<td>0.1 to 0.3</td>
+<td>0.17</td>
+<td>0.2</td>
+<td>0.27</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>reward-at-dead-end rate</td>
+<td>1 to 1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>loops</td>
+<td>1 to 3</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>median loop length</td>
+<td>4 to 6</td>
+<td>4</td>
+<td>4.5</td>
+<td>5</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>lowest loop gain</td>
+<td>&gt;= 2.5</td>
+<td>2.81</td>
+<td>3.7</td>
+<td>5.82</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>backtracking cost</td>
+<td>0.5 to 1.5</td>
+<td>0.91</td>
+<td>1.22</td>
+<td>1.43</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>corridor share</td>
+<td>0.1 to 0.3</td>
+<td>0.1</td>
+<td>0.11</td>
+<td>0.13</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>longest corridor</td>
+<td>0 to 18</td>
+<td>14</td>
+<td>16</td>
+<td>18</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>room size variation</td>
+<td>0.3 to 0.8</td>
+<td>0.33</td>
+<td>0.43</td>
+<td>0.55</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>room size buckets</td>
+<td>2 to 3</td>
+<td>2</td>
+<td>2</td>
+<td>3</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>template repetition</td>
+<td>1 to 2</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>tension peaks</td>
+<td>2 to 4</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>valley after every peak</td>
+<td>1 to 1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>rising tension</td>
+<td>1 to 1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>shortest gap between rests</td>
+<td>2 to 6</td>
+<td>3</td>
+<td>5</td>
+<td>5</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>longest stretch without a camp</td>
+<td>2 to 6</td>
+<td>3</td>
+<td>5</td>
+<td>5</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>leniency</td>
+<td>-0.4 to 0.1</td>
+<td>-0.21</td>
+<td>-0.21</td>
+<td>-0.14</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>meter minimum (main path)</td>
+<td>0.15 to 0.4</td>
+<td>0.3</td>
+<td>0.35</td>
+<td>0.4</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>big recoveries</td>
+<td>&gt;= 1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>meter minimum (full clear)</td>
+<td>0 to 0.2</td>
+<td>0.05</td>
+<td>0.15</td>
+<td>0.2</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>same challenge twice in a row</td>
+<td>0 to 0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>safe area share</td>
+<td>0.15 to 0.35</td>
+<td>0.16</td>
+<td>0.17</td>
+<td>0.2</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>rooms with doorways and slots connected</td>
+<td>1 to 1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>cross-seed template novelty (Jaccard distance)</td>
+<td>&gt;= 0.5</td>
+<td>0.67</td>
+<td>0.79</td>
+<td>0.9</td>
+<td>99%</td>
+</tr>
+</tbody>
+</table>
+<p>Levels passing every metric: 500 of 500.</p>
+<p>Larger levels: main path 8 with 3 branches passes 100 of 100. Main path 10 with 4 branches passes 88 of 100, and the
+misses are safe area share and tension peaks at the edge of their ranges.</p>
+<h2 id="cave-floors-26-november-2026">Cave floors, 26 November 2026</h2>
+<p><code>quality 200 7 3 85</code> scores levels where 85 percent of rooms are caves, as on a cave floor of a run. Caves are joined
+by winding tunnels and hold pools, streams and waterfalls. 82.9 percent of rooms were caves. Generation takes 559 ms at
+the median and 4.2 s at p99. A run gives a cave floor twice the attempts, which is why every cave floor in the run
+baseline below passes.</p>
+<p>200 seeds, main path 7, branches 3, loops 3, level index 0, cave chance 85%</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Target</th>
+<th>p10</th>
+<th>Median</th>
+<th>p90</th>
+<th>Pass rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>route ratio (first trip)</td>
+<td>1.5 to 3</td>
+<td>1.64</td>
+<td>2.08</td>
+<td>2.8</td>
+<td>99%</td>
+</tr>
+<tr>
+<td>main path share</td>
+<td>0.5 to 0.75</td>
+<td>0.58</td>
+<td>0.64</td>
+<td>0.7</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>choice points per 3 main areas</td>
+<td>&gt;= 1</td>
+<td>1.29</td>
+<td>1.71</td>
+<td>2.14</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>meaningful choice rate</td>
+<td>0.7 to 1</td>
+<td>0.75</td>
+<td>1</td>
+<td>1</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>dead-end ratio</td>
+<td>0.1 to 0.3</td>
+<td>0.1</td>
+<td>0.18</td>
+<td>0.27</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>reward-at-dead-end rate</td>
+<td>1 to 1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>loops</td>
+<td>1 to 3</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>median loop length</td>
+<td>4 to 6</td>
+<td>4</td>
+<td>4.5</td>
+<td>5.5</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>lowest loop gain</td>
+<td>&gt;= 2.5</td>
+<td>2.79</td>
+<td>3.5</td>
+<td>5.29</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>backtracking cost</td>
+<td>0.5 to 1.5</td>
+<td>0.85</td>
+<td>1.16</td>
+<td>1.42</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>corridor share</td>
+<td>0.1 to 0.3</td>
+<td>0.1</td>
+<td>0.11</td>
+<td>0.12</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>longest corridor</td>
+<td>0 to 18</td>
+<td>14</td>
+<td>17</td>
+<td>18</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>room size variation</td>
+<td>0.3 to 0.8</td>
+<td>0.32</td>
+<td>0.4</td>
+<td>0.51</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>room size buckets</td>
+<td>2 to 3</td>
+<td>2</td>
+<td>2</td>
+<td>3</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>template repetition</td>
+<td>1 to 2</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>tension peaks</td>
+<td>2 to 4</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>valley after every peak</td>
+<td>1 to 1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>rising tension</td>
+<td>1 to 1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>shortest gap between rests</td>
+<td>2 to 6</td>
+<td>3</td>
+<td>5</td>
+<td>5</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>longest stretch without a camp</td>
+<td>2 to 6</td>
+<td>3</td>
+<td>5</td>
+<td>5</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>leniency</td>
+<td>-0.4 to 0.1</td>
+<td>-0.21</td>
+<td>-0.21</td>
+<td>-0.14</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>meter minimum (main path)</td>
+<td>0.15 to 0.4</td>
+<td>0.25</td>
+<td>0.35</td>
+<td>0.4</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>big recoveries</td>
+<td>&gt;= 1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>meter minimum (full clear)</td>
+<td>0 to 0.2</td>
+<td>0.05</td>
+<td>0.15</td>
+<td>0.2</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>same challenge twice in a row</td>
+<td>0 to 0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>safe area share</td>
+<td>0.15 to 0.35</td>
+<td>0.15</td>
+<td>0.17</td>
+<td>0.21</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>rooms with doorways and slots connected</td>
+<td>1 to 1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>cross-seed template novelty (Jaccard distance)</td>
+<td>&gt;= 0.5</td>
+<td>0.95</td>
+<td>1</td>
+<td>1</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table>
+<p>Levels passing every metric: 199 of 200.</p>
+<h2 id="what-changed-since-the-first-baseline">What changed since the first baseline</h2>
+<p>The first baseline (commit <code>de702708</code>) passed 0 of 500 levels on one map. Its problems and the fixes:</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Straight routes (route ratio 1.13)</td>
+<td>The main path keeps a heading that turns and doubles back. Loops are shortcuts that open from the far side, so the first trip still winds. Layouts under 1.4 are rejected.</td>
+</tr>
+<tr>
+<td>Loops that saved nothing (gain 1.05)</td>
+<td>Cycles are planned before placement, as in Unexplored, and the later room is placed next to its partner. A loop is added only if it saves 2.5 times its length, as in Brogue.</td>
+</tr>
+<tr>
+<td>77-cell corridors</td>
+<td>Rooms sit 3 to 7 cells apart and corridors are capped at 18 cells.</td>
+</tr>
+<tr>
+<td>Dead ends without rewards</td>
+<td>Every branch end is a discovery or an NPC.</td>
+</tr>
+<tr>
+<td>Flat, lenient pacing</td>
+<td>Combat, hazard and NPC areas cost meter points, the goal's guardian costs 6, a camp needs a drained stretch before it, NPCs count as tense, and the main path must drain 12 to 17 of 20 points between camps.</td>
+</tr>
+<tr>
+<td>Full clears that killed the party</td>
+<td>The budget covers branches and the goal, and a full clear must stay within 19 of 20 points.</td>
+</tr>
+<tr>
+<td>Repeated templates</td>
+<td>13 more templates, and the generator prefers templates not yet used in the level.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="runs-of-floors">Runs of floors</h2>
+<p><code>dotnet run --project src/tools/dungeon-report -c Release -- run 100 3</code> generates 100 runs of 3 floors and scores the
+run metrics of <code>RunAnalysis</code> (see <a href="../../src/dungeon/README.html#runs-of-floors">runs of floors</a>). It also counts cave
+floors and cave rooms by depth, and the water features per run:</p>
+<p>100 runs of 3 floors, drop 75%, shortcut 75%, secret stair 35% per floor pair</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Target</th>
+<th>p10</th>
+<th>Median</th>
+<th>p90</th>
+<th>Pass rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>floors reached by the main stairs</td>
+<td>1 to 1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>link ends in a valid room</td>
+<td>1 to 1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>drops that keep both stairs reachable</td>
+<td>1 to 1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>shortcuts that open from below only</td>
+<td>1 to 1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>difficulty rise per floor</td>
+<td>&gt;= 0.5</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>secondary links per floor pair</td>
+<td>&gt;= 1</td>
+<td>1</td>
+<td>2</td>
+<td>2.5</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>floors meeting every level metric</td>
+<td>1 to 1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table>
+<p>Runs passing every metric: 100 of 100.
+Links per run (mean): Stairs 2, Drop 1.6, Shortcut 1.44, SecretStair 0.57.
+Run time ms: min 328 p50 2261 p99 12775 max 12775.</p>
+<table>
+<thead>
+<tr>
+<th>Depth</th>
+<th>Cave floors</th>
+<th>Cave rooms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0%</td>
+<td>9.5%</td>
+</tr>
+<tr>
+<td>1</td>
+<td>25%</td>
+<td>35.4%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>50%</td>
+<td>55.6%</td>
+</tr>
+</tbody>
+</table>
+<p>Per run (mean): 5.25 rooms with water, 2.62 streams, 2.62 waterfalls, 7.29 tunnels.</p>
+<p>A cave floor's caves make it slower to generate, so the run time tail grew from 6 s to 12.8 s at p99.</p>
+<h2 id="open-issues">Open issues</h2>
+<ul>
+<li>Cross-seed template novelty is 96% at the default size but 69% for main path 10 with 4 branches. Larger levels need
+more templates.</li>
+<li>Generation time for levels on one map has a long tail (1.1 s at p99). Generate the next level while the player is
+still in the current one.</li>
+<li>Streams stay inside their cave. A stream does not yet continue through a tunnel into the next cave, and no waterfall
+pool or well is a link to the floor below.</li>
+<li>Tunnels wind but stay one cell wide, because the corridor metrics measure every corridor cell.</li>
+<li>Passing every metric does not prove a level is fun. Play-test, then adjust the targets.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

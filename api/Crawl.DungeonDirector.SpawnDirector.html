@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class SpawnDirector | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class SpawnDirector | Crawl3 ">
+      
+      <meta name="description" content="The dungeon spawn director, a variant of the  core. It watches the party&#39;s damage and
+nearby enemies, and at each tick picks one option by utility: wait, spawn wanderers, reinforce, spawn relief, despawn,
+or spawn an encounter. It also moves its approaching groups toward the party.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector' data-commentid='T:Crawl.DungeonDirector.SpawnDirector' id='Crawl_DungeonDirector_SpawnDirector'>Class SpawnDirector    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L28'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.DungeonDirector.html'>Crawl.DungeonDirector</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl.DungeonDirector.dll</dd></dl>
+</div><p>The dungeon spawn director, a variant of the <span class="xref">Crawl.Director.Director`1</span> core. It watches the party's damage and
+nearby enemies, and at each tick picks one option by utility: wait, spawn wanderers, reinforce, spawn relief, despawn,
+or spawn an encounter. It also moves its approaching groups toward the party.</p>
+<pre><code class='lang-csharp'>public sealed class SpawnDirector : IDirector</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.DungeonDirector.SpawnDirector.html'>SpawnDirector</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='Crawl.Director.IDirector.html'>IDirector</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Remarks</h2><p><span class="xref">Crawl.DungeonDirector.SpawnDirector.Decide(Crawl.DungeonDirector.SpawnObservation,System.Random)</span> reads a <span class="xref">Crawl.DungeonDirector.SpawnObservation</span> and never touches a world. The
+<code>Rules/sites.lp</code> program finds the sites, and the core scores each option from the profile's
+<span class="xref">Crawl.Director.OptionSettings</span>. The same observations on the same random stream always give the same
+decisions.</p>
+<p>As an <span class="xref">Crawl.Director.IDirector</span> in a <span class="xref">Crawl.Director.DirectorRunner</span>, it observes the world with
+<span class="xref">Crawl.DungeonDirector.SpawnDirector.Observe(Crawl.World.WorldState,Crawl.Entities.EntityId,Crawl.Dungeon.Cell,System.Double)</span> and pushes an <span class="xref">Crawl.DungeonDirector.ApplySpawnDecision</span> on the director's own stack.</p>
+<h2 class='section'>Constructors</h2><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.#ctor(Crawl.Dungeon.Dungeon,Crawl.Dungeon.FillCatalog,System.Int32,Crawl.Director.DirectorProfile{Crawl.DungeonDirector.SpawnSettings})' data-commentid='M:Crawl.DungeonDirector.SpawnDirector.#ctor(Crawl.Dungeon.Dungeon,Crawl.Dungeon.FillCatalog,System.Int32,Crawl.Director.DirectorProfile{Crawl.DungeonDirector.SpawnSettings})' id='Crawl_DungeonDirector_SpawnDirector__ctor_Crawl_Dungeon_Dungeon_Crawl_Dungeon_FillCatalog_System_Int32_Crawl_Director_DirectorProfile_Crawl_DungeonDirector_SpawnSettings__'>SpawnDirector(Dungeon, FillCatalog, int, DirectorProfile&lt;SpawnSettings&gt;?)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L128'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Creates a spawn director for one generated level.</p>
+<pre><code class='lang-csharp'>public SpawnDirector(Dungeon dungeon, FillCatalog catalog, int floor, DirectorProfile&lt;SpawnSettings&gt;? profile = null)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>dungeon</code> <a href='Crawl.Dungeon.Dungeon.html'>Dungeon</a>  </dt>
+<dd>
+
+
+<p>The level.</p>
+
+</dd><dt><code>catalog</code> <a href='Crawl.Dungeon.FillCatalog.html'>FillCatalog</a>  </dt>
+<dd>
+
+
+<p>The fill entries the director spawns from, such as <span class="xref">Crawl.Dungeon.FillCatalog.Default</span>.</p>
+
+</dd><dt><code>floor</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The level's depth in a run, from 0. Each floor adds <span class="xref">Crawl.DungeonDirector.SpawnSettings.ThreatPerFloor</span>
+to the threat budget.</p>
+
+</dd><dt><code>profile</code> <a href='Crawl.Director.DirectorProfile-1.html'>DirectorProfile</a>&lt;<a href='Crawl.DungeonDirector.SpawnSettings.html'>SpawnSettings</a>&gt;?  </dt>
+<dd>
+
+
+<p>The tuning, such as one from <span class="xref">Crawl.DungeonDirector.SpawnDirector.Profiles</span>, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> for
+<span class="xref">Crawl.DungeonDirector.SpawnDirector.Defaults</span>.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception'>ArgumentOutOfRangeException</a>  </dt>
+<dd>
+
+
+<p><code class="paramref">floor</code> is negative.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentexception'>ArgumentException</a>  </dt>
+<dd>
+
+
+<p>The profile's option settings do not match <span class="xref">Crawl.DungeonDirector.SpawnDirector.Options</span>.</p>
+
+</dd></dl><h2 class='section'>Fields</h2><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.Adjacent' data-commentid='F:Crawl.DungeonDirector.SpawnDirector.Adjacent' id='Crawl_DungeonDirector_SpawnDirector_Adjacent'>Adjacent    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L44'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>adjacent(A, B)</code>: a connection joins areas <code>A</code> and <code>B</code>. Each connection is given both ways.</p>
+<pre><code class='lang-csharp'>public static readonly Relation Adjacent</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.Approaching' data-commentid='F:Crawl.DungeonDirector.SpawnDirector.Approaching' id='Crawl_DungeonDirector_SpawnDirector_Approaching'>Approaching    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L71'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>approaching(G)</code>: group <code>G</code> is still moving toward the party.</p>
+<pre><code class='lang-csharp'>public static readonly Relation Approaching</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.Area' data-commentid='F:Crawl.DungeonDirector.SpawnDirector.Area' id='Crawl_DungeonDirector_SpawnDirector_Area'>Area    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L38'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>area(A)</code>: area <code>A</code> exists.</p>
+<pre><code class='lang-csharp'>public static readonly Relation Area</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.Despawn' data-commentid='F:Crawl.DungeonDirector.SpawnDirector.Despawn' id='Crawl_DungeonDirector_SpawnDirector_Despawn'>Despawn    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L89'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The answer <code>despawn(G)</code>: the director may remove group <code>G</code>.</p>
+<pre><code class='lang-csharp'>public static readonly Relation Despawn</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.Engaged' data-commentid='F:Crawl.DungeonDirector.SpawnDirector.Engaged' id='Crawl_DungeonDirector_SpawnDirector_Engaged'>Engaged    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L65'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>engaged(G)</code>: a party has started an encounter with enemy group <code>G</code>.</p>
+<pre><code class='lang-csharp'>public static readonly Relation Engaged</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.Goal' data-commentid='F:Crawl.DungeonDirector.SpawnDirector.Goal' id='Crawl_DungeonDirector_SpawnDirector_Goal'>Goal    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L41'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>goal(A)</code>: area <code>A</code> is the level's goal.</p>
+<pre><code class='lang-csharp'>public static readonly Relation Goal</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.Group' data-commentid='F:Crawl.DungeonDirector.SpawnDirector.Group' id='Crawl_DungeonDirector_SpawnDirector_Group'>Group    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L62'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>group(G, A)</code>: live group <code>G</code>, an index into <span class="xref">Crawl.DungeonDirector.SpawnObservation.Groups</span>, is in area <code>A</code>.</p>
+<pre><code class='lang-csharp'>public static readonly Relation Group</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.MaxGroupIndex' data-commentid='F:Crawl.DungeonDirector.SpawnDirector.MaxGroupIndex' id='Crawl_DungeonDirector_SpawnDirector_MaxGroupIndex'>MaxGroupIndex    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L33'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The highest group index the relations allow, so an observation holds at most this many groups plus one.</p>
+<pre><code class='lang-csharp'>public const int MaxGroupIndex = 999</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.MaxSteps' data-commentid='F:Crawl.DungeonDirector.SpawnDirector.MaxSteps' id='Crawl_DungeonDirector_SpawnDirector_MaxSteps'>MaxSteps    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L77'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>max_steps(N)</code>: see <span class="xref">Crawl.DungeonDirector.SpawnSettings.MaxSteps</span>.</p>
+<pre><code class='lang-csharp'>public static readonly Relation MaxSteps</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.MinSteps' data-commentid='F:Crawl.DungeonDirector.SpawnDirector.MinSteps' id='Crawl_DungeonDirector_SpawnDirector_MinSteps'>MinSteps    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L74'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>min_steps(N)</code>: see <span class="xref">Crawl.DungeonDirector.SpawnSettings.MinSteps</span>.</p>
+<pre><code class='lang-csharp'>public static readonly Relation MinSteps</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.OnMain' data-commentid='F:Crawl.DungeonDirector.SpawnDirector.OnMain' id='Crawl_DungeonDirector_SpawnDirector_OnMain'>OnMain    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L53'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>on_main(A)</code>: area <code>A</code> is on the main path.</p>
+<pre><code class='lang-csharp'>public static readonly Relation OnMain</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.Owned' data-commentid='F:Crawl.DungeonDirector.SpawnDirector.Owned' id='Crawl_DungeonDirector_SpawnDirector_Owned'>Owned    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L68'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>owned(G)</code>: the director spawned enemy group <code>G</code>.</p>
+<pre><code class='lang-csharp'>public static readonly Relation Owned</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.PartyProgress' data-commentid='F:Crawl.DungeonDirector.SpawnDirector.PartyProgress' id='Crawl_DungeonDirector_SpawnDirector_PartyProgress'>PartyProgress    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L56'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>party_progress(I)</code>: the progress of the party's area.</p>
+<pre><code class='lang-csharp'>public static readonly Relation PartyProgress</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.Progress' data-commentid='F:Crawl.DungeonDirector.SpawnDirector.Progress' id='Crawl_DungeonDirector_SpawnDirector_Progress'>Progress    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L50'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>progress(A, I)</code>: the main-path index of area <code>A</code>, or of the main area its branch hangs from.</p>
+<pre><code class='lang-csharp'>public static readonly Relation Progress</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.ReinforceFrom' data-commentid='F:Crawl.DungeonDirector.SpawnDirector.ReinforceFrom' id='Crawl_DungeonDirector_SpawnDirector_ReinforceFrom'>ReinforceFrom    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L83'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The answer <code>reinforce_from(G, A)</code>: reinforcements for engaged group <code>G</code> may arrive from area <code>A</code>.</p>
+<pre><code class='lang-csharp'>public static readonly Relation ReinforceFrom</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.ReliefSite' data-commentid='F:Crawl.DungeonDirector.SpawnDirector.ReliefSite' id='Crawl_DungeonDirector_SpawnDirector_ReliefSite'>ReliefSite    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L86'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The answer <code>relief_site(A)</code>: relief may spawn in area <code>A</code>.</p>
+<pre><code class='lang-csharp'>public static readonly Relation ReliefSite</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.Seen' data-commentid='F:Crawl.DungeonDirector.SpawnDirector.Seen' id='Crawl_DungeonDirector_SpawnDirector_Seen'>Seen    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L59'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>seen(A)</code>: the party sees part of area <code>A</code>.</p>
+<pre><code class='lang-csharp'>public static readonly Relation Seen</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.SpawnSite' data-commentid='F:Crawl.DungeonDirector.SpawnDirector.SpawnSite' id='Crawl_DungeonDirector_SpawnDirector_SpawnSite'>SpawnSite    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L80'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The answer <code>spawn_site(A)</code>: a new group may spawn in area <code>A</code>.</p>
+<pre><code class='lang-csharp'>public static readonly Relation SpawnSite</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.Steps' data-commentid='F:Crawl.DungeonDirector.SpawnDirector.Steps' id='Crawl_DungeonDirector_SpawnDirector_Steps'>Steps    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L47'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>steps(A, D)</code>: area <code>A</code> is <code>D</code> connection steps from the party.</p>
+<pre><code class='lang-csharp'>public static readonly Relation Steps</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.Defaults' data-commentid='P:Crawl.DungeonDirector.SpawnDirector.Defaults' id='Crawl_DungeonDirector_SpawnDirector_Defaults'>Defaults    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L147'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The code defaults: the tuning the <code>default</code> profile in <code>Data/director-profiles.yaml</code> spells out.</p>
+<pre><code class='lang-csharp'>public static DirectorProfile&lt;SpawnSettings&gt; Defaults { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Director.DirectorProfile-1.html'>DirectorProfile</a>&lt;<a href='Crawl.DungeonDirector.SpawnSettings.html'>SpawnSettings</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.Dungeon' data-commentid='P:Crawl.DungeonDirector.SpawnDirector.Dungeon' id='Crawl_DungeonDirector_SpawnDirector_Dungeon'>Dungeon    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L177'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The level.</p>
+<pre><code class='lang-csharp'>public Dungeon Dungeon { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Dungeon.Dungeon.html'>Dungeon</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.Floor' data-commentid='P:Crawl.DungeonDirector.SpawnDirector.Floor' id='Crawl_DungeonDirector_SpawnDirector_Floor'>Floor    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L180'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The level's depth in a run.</p>
+<pre><code class='lang-csharp'>public int Floor { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.Intensity' data-commentid='P:Crawl.DungeonDirector.SpawnDirector.Intensity' id='Crawl_DungeonDirector_SpawnDirector_Intensity'>Intensity    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L192'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The party's intensity, from 0 to 1.</p>
+<pre><code class='lang-csharp'>public double Intensity { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.Options' data-commentid='P:Crawl.DungeonDirector.SpawnDirector.Options' id='Crawl_DungeonDirector_SpawnDirector_Options'>Options    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L141'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The options in score order, one for each <span class="xref">Crawl.DungeonDirector.SpawnOption</span>.</p>
+<pre><code class='lang-csharp'>public static IReadOnlyList&lt;DirectorOption&lt;SpawnContext&gt;&gt; Options { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Director.DirectorOption-1.html'>DirectorOption</a>&lt;<a href='Crawl.DungeonDirector.SpawnContext.html'>SpawnContext</a>&gt;&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.Party' data-commentid='P:Crawl.DungeonDirector.SpawnDirector.Party' id='Crawl_DungeonDirector_SpawnDirector_Party'>Party    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L195'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The party entity <span class="xref">Crawl.DungeonDirector.SpawnDirector.Tick(Crawl.World.ActionContext,System.Double)</span> watches. It needs a <span class="xref">Crawl.Capabilities.Health</span> and a <span class="xref">Crawl.Entities.Position</span>.</p>
+<pre><code class='lang-csharp'>public EntityId? Party { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Entities.EntityId.html'>EntityId</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.Phase' data-commentid='P:Crawl.DungeonDirector.SpawnDirector.Phase' id='Crawl_DungeonDirector_SpawnDirector_Phase'>Phase    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L189'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The current tempo phase.</p>
+<pre><code class='lang-csharp'>public DirectorPhase Phase { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Director.DirectorPhase.html'>DirectorPhase</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.Profile' data-commentid='P:Crawl.DungeonDirector.SpawnDirector.Profile' id='Crawl_DungeonDirector_SpawnDirector_Profile'>Profile    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L183'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The tuning.</p>
+<pre><code class='lang-csharp'>public DirectorProfile&lt;SpawnSettings&gt; Profile { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Director.DirectorProfile-1.html'>DirectorProfile</a>&lt;<a href='Crawl.DungeonDirector.SpawnSettings.html'>SpawnSettings</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.Program' data-commentid='P:Crawl.DungeonDirector.SpawnDirector.Program' id='Crawl_DungeonDirector_SpawnDirector_Program'>Program    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L99'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The sites program's text.</p>
+<pre><code class='lang-csharp'>public static string Program { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.Reads' data-commentid='P:Crawl.DungeonDirector.SpawnDirector.Reads' id='Crawl_DungeonDirector_SpawnDirector_Reads'>Reads    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L92'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Every relation the sites program reads.</p>
+<pre><code class='lang-csharp'>public static IReadOnlyList&lt;Relation&gt; Reads { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Grounding.Relation.html'>Relation</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.Rules' data-commentid='P:Crawl.DungeonDirector.SpawnDirector.Rules' id='Crawl_DungeonDirector_SpawnDirector_Rules'>Rules    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L106'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The sites program loaded as a rule set that reads <span class="xref">Crawl.DungeonDirector.SpawnDirector.Reads</span> and shows <span class="xref">Crawl.DungeonDirector.SpawnDirector.Shows</span>.</p>
+<pre><code class='lang-csharp'>public static RuleSet Rules { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.RuleSet.html'>RuleSet</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.dllnotfoundexception'>DllNotFoundException</a>  </dt>
+<dd>
+
+
+<p>The native clingo library is missing.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.Settings' data-commentid='P:Crawl.DungeonDirector.SpawnDirector.Settings' id='Crawl_DungeonDirector_SpawnDirector_Settings'>Settings    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L186'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The spawn director's own numbers from <span class="xref">Crawl.DungeonDirector.SpawnDirector.Profile</span>.</p>
+<pre><code class='lang-csharp'>public SpawnSettings Settings { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.DungeonDirector.SpawnSettings.html'>SpawnSettings</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.Shows' data-commentid='P:Crawl.DungeonDirector.SpawnDirector.Shows' id='Crawl_DungeonDirector_SpawnDirector_Shows'>Shows    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L96'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Every relation the sites program shows.</p>
+<pre><code class='lang-csharp'>public static IReadOnlyList&lt;Relation&gt; Shows { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Grounding.Relation.html'>Relation</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.SinceSpawn' data-commentid='P:Crawl.DungeonDirector.SpawnDirector.SinceSpawn' id='Crawl_DungeonDirector_SpawnDirector_SinceSpawn'>SinceSpawn    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L201'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The seconds since the director last spawned or reinforced anything.</p>
+<pre><code class='lang-csharp'>public double SinceSpawn { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.ThreatBudget' data-commentid='P:Crawl.DungeonDirector.SpawnDirector.ThreatBudget' id='Crawl_DungeonDirector_SpawnDirector_ThreatBudget'>ThreatBudget    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L198'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The most threat the director's live enemy groups hold at once on this floor.</p>
+<pre><code class='lang-csharp'>public int ThreatBudget { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.Decide(Crawl.DungeonDirector.SpawnObservation,System.Random)' data-commentid='M:Crawl.DungeonDirector.SpawnDirector.Decide(Crawl.DungeonDirector.SpawnObservation,System.Random)' id='Crawl_DungeonDirector_SpawnDirector_Decide_Crawl_DungeonDirector_SpawnObservation_System_Random_'>Decide(SpawnObservation, Random)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L213'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Advances the clock by one tick, updates intensity and phase, and decides what to do.</p>
+<pre><code class='lang-csharp'>public SpawnDecision Decide(SpawnObservation observation, Random random)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>observation</code> <a href='Crawl.DungeonDirector.SpawnObservation.html'>SpawnObservation</a>  </dt>
+<dd>
+
+
+<p>What the director knows now.</p>
+
+</dd><dt><code>random</code> <a href='https://learn.microsoft.com/dotnet/api/system.random'>Random</a>  </dt>
+<dd>
+
+
+<p>The random stream for the tick's picks, normally the scene's
+<span class="xref">Crawl.World.SessionRandom</span>.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.DungeonDirector.SpawnDecision.html'>SpawnDecision</a>  </dt>
+<dd>
+
+
+<p>The decision. The caller applies it to the world.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentnullexception'>ArgumentNullException</a>  </dt>
+<dd>
+
+
+<p><code class="paramref">observation</code> or <code class="paramref">random</code> is
+<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception'>ArgumentOutOfRangeException</a>  </dt>
+<dd>
+
+
+<p>The observation's elapsed time is negative, or it holds more groups
+than <span class="xref">Crawl.DungeonDirector.SpawnDirector.MaxGroupIndex</span> allows.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.dllnotfoundexception'>DllNotFoundException</a>  </dt>
+<dd>
+
+
+<p>The native clingo library is missing.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.NameOf(Crawl.DungeonDirector.SpawnOption)' data-commentid='M:Crawl.DungeonDirector.SpawnDirector.NameOf(Crawl.DungeonDirector.SpawnOption)' id='Crawl_DungeonDirector_SpawnDirector_NameOf_Crawl_DungeonDirector_SpawnOption_'>NameOf(SpawnOption)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L174'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The option name profiles use for a <span class="xref">Crawl.DungeonDirector.SpawnOption</span>, such as <code>spawn_wanderers</code>.</p>
+<pre><code class='lang-csharp'>public static string NameOf(SpawnOption option)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>option</code> <a href='Crawl.DungeonDirector.SpawnOption.html'>SpawnOption</a>  </dt>
+<dd>
+
+
+<p>The option.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>Its name.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.Observe(Crawl.World.WorldState,Crawl.Entities.EntityId,Crawl.Dungeon.Cell,System.Double)' data-commentid='M:Crawl.DungeonDirector.SpawnDirector.Observe(Crawl.World.WorldState,Crawl.Entities.EntityId,Crawl.Dungeon.Cell,System.Double)' id='Crawl_DungeonDirector_SpawnDirector_Observe_Crawl_World_WorldState_Crawl_Entities_EntityId_Crawl_Dungeon_Cell_System_Double_'>Observe(WorldState, EntityId, Cell, double)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L247'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Observes the world at one tick, remembering the party's last meter and area.</p>
+<pre><code class='lang-csharp'>public SpawnObservation Observe(WorldState world, EntityId party, Cell cell, double elapsed)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>world</code> <a href='Crawl.World.WorldState.html'>WorldState</a>  </dt>
+<dd>
+
+
+<p>The world.</p>
+
+</dd><dt><code>party</code> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+<p>The party entity. It needs a <span class="xref">Crawl.Capabilities.Health</span>.</p>
+
+</dd><dt><code>cell</code> <a href='Crawl.Dungeon.Cell.html'>Cell</a>  </dt>
+<dd>
+
+
+<p>The party's cell.</p>
+
+</dd><dt><code>elapsed</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>The seconds since the previous tick.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.DungeonDirector.SpawnObservation.html'>SpawnObservation</a>  </dt>
+<dd>
+
+
+<p>The observation. It reads the party's <span class="xref">Crawl.Capabilities.Health</span>, every <span class="xref">Crawl.Population.EnemyGroup</span>, every NPC with
+a <span class="xref">Crawl.DungeonDirector.DirectorOwned</span>, the <span class="xref">Crawl.Entities.Position</span> of every <span class="xref">Crawl.Population.Resident</span>, and the areas a
+<span class="xref">Crawl.DungeonDirector.SightMap</span> sees from <code class="paramref">cell</code> within <span class="xref">Crawl.DungeonDirector.SpawnSettings.SightRange</span>.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.keynotfoundexception'>KeyNotFoundException</a>  </dt>
+<dd>
+
+
+<p>The party has no <span class="xref">Crawl.Capabilities.Health</span>.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.Profiles' data-commentid='M:Crawl.DungeonDirector.SpawnDirector.Profiles' id='Crawl_DungeonDirector_SpawnDirector_Profiles'>Profiles()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L168'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The profiles built into this assembly from <code>Data/director-profiles.yaml</code>: <code>default</code>,
+<code>gentle</code> and <code>harsh</code>.</p>
+<pre><code class='lang-csharp'>public static DirectorProfileCatalog&lt;SpawnSettings&gt; Profiles()</code></pre><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.Director.DirectorProfileCatalog-1.html'>DirectorProfileCatalog</a>&lt;<a href='Crawl.DungeonDirector.SpawnSettings.html'>SpawnSettings</a>&gt;  </dt>
+<dd>
+
+
+<p>The catalog.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.Sites(Crawl.DungeonDirector.SpawnObservation)' data-commentid='M:Crawl.DungeonDirector.SpawnDirector.Sites(Crawl.DungeonDirector.SpawnObservation)' id='Crawl_DungeonDirector_SpawnDirector_Sites_Crawl_DungeonDirector_SpawnObservation_'>Sites(SpawnObservation)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L307'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Runs the sites program for an observation.</p>
+<pre><code class='lang-csharp'>public SpawnSites Sites(SpawnObservation observation)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>observation</code> <a href='Crawl.DungeonDirector.SpawnObservation.html'>SpawnObservation</a>  </dt>
+<dd>
+
+
+<p>What the director knows now.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.DungeonDirector.SpawnSites.html'>SpawnSites</a>  </dt>
+<dd>
+
+
+<p>The sites. Cleared groups are not live and appear in none of them.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.invalidoperationexception'>InvalidOperationException</a>  </dt>
+<dd>
+
+
+<p>The rules are unsatisfiable, which they never are.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.dllnotfoundexception'>DllNotFoundException</a>  </dt>
+<dd>
+
+
+<p>The native clingo library is missing.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.StepsFrom(System.Int32)' data-commentid='M:Crawl.DungeonDirector.SpawnDirector.StepsFrom(System.Int32)' id='Crawl_DungeonDirector_SpawnDirector_StepsFrom_System_Int32_'>StepsFrom(int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L333'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Connection steps from an area to every area, through every connection of the level graph.</p>
+<pre><code class='lang-csharp'>public IReadOnlyDictionary&lt;int, int&gt; StepsFrom(int from)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>from</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The start area.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>, <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>&gt;  </dt>
+<dd>
+
+
+<p>The step count by area id. Unreachable areas are absent.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.DungeonDirector.SpawnDirector.Tick(Crawl.World.ActionContext,System.Double)' data-commentid='M:Crawl.DungeonDirector.SpawnDirector.Tick(Crawl.World.ActionContext,System.Double)' id='Crawl_DungeonDirector_SpawnDirector_Tick_Crawl_World_ActionContext_System_Double_'>Tick(ActionContext, double)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/SpawnDirector.cs#L292'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Observes the world around <span class="xref">Crawl.DungeonDirector.SpawnDirector.Party</span>, decides, and pushes an <span class="xref">Crawl.DungeonDirector.ApplySpawnDecision</span>.</p>
+<pre><code class='lang-csharp'>public DirectorChoice Tick(ActionContext context, double elapsed)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>context</code> <a href='Crawl.World.ActionContext.html'>ActionContext</a>  </dt>
+<dd>
+
+
+<p>The step on the director's own stack.</p>
+
+</dd><dt><code>elapsed</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>The seconds since the previous tick.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.Director.DirectorChoice.html'>DirectorChoice</a>  </dt>
+<dd>
+
+
+<p>The decision as a core choice.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.invalidoperationexception'>InvalidOperationException</a>  </dt>
+<dd>
+
+
+<p><span class="xref">Crawl.DungeonDirector.SpawnDirector.Party</span> is not set, or the scene has no
+<span class="xref">Crawl.World.SessionRandom</span> service.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.keynotfoundexception'>KeyNotFoundException</a>  </dt>
+<dd>
+
+
+<p>The party has no <span class="xref">Crawl.Capabilities.Health</span> or <span class="xref">Crawl.Entities.Position</span>.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

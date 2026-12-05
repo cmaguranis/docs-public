@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class Activatable | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class Activatable | Crawl3 ">
+      
+      <meta name="description" content="Makes an entity something an actor can activate, such as a door, a chest or a lever, and holds its activation
+state: whether it is enabled, how often it was used and when it can be used again.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.Interactables.Activatable' data-commentid='T:Crawl.Interactables.Activatable' id='Crawl_Interactables_Activatable'>Class Activatable    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/interactables/Components.cs#L68'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.Interactables.html'>Crawl.Interactables</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl.Interactables.dll</dd></dl>
+</div><p>Makes an entity something an actor can activate, such as a door, a chest or a lever, and holds its activation
+state: whether it is enabled, how often it was used and when it can be used again.</p>
+<pre><code class='lang-csharp'>public sealed record Activatable : IComponent, IEquatable&lt;Activatable&gt;</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.Interactables.Activatable.html'>Activatable</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='Crawl.Entities.IComponent.html'>IComponent</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.iequatable-1'>IEquatable&lt;Activatable&gt;</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Remarks</h2><p><span class="xref">Crawl.Interactables.ActivatableFacts</span> projects <code>usable(T)</code> while the entity is enabled and has uses left, and
+<code>requires_tag(T, Tag)</code> for <span class="xref">Crawl.Interactables.Activatable.RequiredTag</span>. The interactions the library ships require
+<code>permitted(actor, target)</code>, which holds when the target is usable and the actor has the required tag.
+Cooldown, ready time and auto delay are in seconds of the world's <span class="xref">Crawl.World.WorldClock</span>, and <span class="xref">Crawl.Interactables.Activatable.ReadyAt</span>
+stores the clock time when the next use may start.</p>
+<h2 class='section'>Constructors</h2><h3 class='section api' data-uid='Crawl.Interactables.Activatable.#ctor(Crawl.Interactables.ActivationMode,System.Boolean,System.Nullable{System.Int32},System.Int32,System.Double,System.Double,System.Double,System.Boolean,System.String,Crawl.Texts.Text,Crawl.Interactables.PromptVisibility,System.Boolean,Crawl.Texts.Text)' data-commentid='M:Crawl.Interactables.Activatable.#ctor(Crawl.Interactables.ActivationMode,System.Boolean,System.Nullable{System.Int32},System.Int32,System.Double,System.Double,System.Double,System.Boolean,System.String,Crawl.Texts.Text,Crawl.Interactables.PromptVisibility,System.Boolean,Crawl.Texts.Text)' id='Crawl_Interactables_Activatable__ctor_Crawl_Interactables_ActivationMode_System_Boolean_System_Nullable_System_Int32__System_Int32_System_Double_System_Double_System_Double_System_Boolean_System_String_Crawl_Texts_Text_Crawl_Interactables_PromptVisibility_System_Boolean_Crawl_Texts_Text_'>Activatable(ActivationMode, bool, int?, int, double, double, double, bool, string?, Text?, PromptVisibility, bool, Text?)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/interactables/Components.cs#L68'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Makes an entity something an actor can activate, such as a door, a chest or a lever, and holds its activation
+state: whether it is enabled, how often it was used and when it can be used again.</p>
+<pre><code class='lang-csharp'>public Activatable(ActivationMode Mode = ActivationMode.Press, bool Enabled = true, int? MaxUses = null, int Uses = 0, double Cooldown = 0, double ReadyAt = 0, double AutoDelay = 0, bool DisableAfterUse = false, string? RequiredTag = null, Text? Prompt = null, PromptVisibility ShowPrompt = PromptVisibility.OnEnter, bool HidePromptAfterUse = false, Text? Denied = null)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>Mode</code> <a href='Crawl.Interactables.ActivationMode.html'>ActivationMode</a>  </dt>
+<dd>
+
+
+<p>Whether the zone activates on a button press, on entry, or both. The default is <span class="xref">Crawl.Interactables.ActivationMode.Press</span>.</p>
+
+</dd><dt><code>Enabled</code> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>Whether activation is allowed. <span class="xref">Crawl.Interactables.SetActivatableEnabled</span> changes it.</p>
+
+</dd><dt><code>MaxUses</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>?  </dt>
+<dd>
+
+
+<p>The number of successful activations allowed, or null for unlimited.</p>
+
+</dd><dt><code>Uses</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The number of successful activations so far.</p>
+
+</dd><dt><code>Cooldown</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>The world-clock seconds after a use before the next use may start.</p>
+
+</dd><dt><code>ReadyAt</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>The world-clock time in seconds from which the next use may start.</p>
+
+</dd><dt><code>AutoDelay</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>The world-clock seconds an actor stays in an automatic zone before it activates.</p>
+
+</dd><dt><code>DisableAfterUse</code> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>Whether a use sets <span class="xref">Crawl.Interactables.Activatable.Enabled</span> to false, so something must enable it again.</p>
+
+</dd><dt><code>RequiredTag</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>?  </dt>
+<dd>
+
+
+<p>A tag the actor needs, such as <code>player</code>, or null so that any actor may activate.</p>
+
+</dd><dt><code>Prompt</code> <a href='Crawl.Texts.Text.html'>Text</a>?  </dt>
+<dd>
+
+
+<p>The Fluent key of the prompt the zone shows, or null for <code>interactable-prompt</code>.</p>
+
+</dd><dt><code>ShowPrompt</code> <a href='Crawl.Interactables.PromptVisibility.html'>PromptVisibility</a>  </dt>
+<dd>
+
+
+<p>When the zone shows the prompt.</p>
+
+</dd><dt><code>HidePromptAfterUse</code> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>Whether the zone hides the prompt for good after the first use.</p>
+
+</dd><dt><code>Denied</code> <a href='Crawl.Texts.Text.html'>Text</a>?  </dt>
+<dd>
+
+
+<p>The Fluent key shown when the requirements are not met, such as a missing key, or null for <code>interactable-denied-requirements</code>.</p>
+
+</dd></dl><h4 class='section'>Remarks</h4><p><span class="xref">Crawl.Interactables.ActivatableFacts</span> projects <code>usable(T)</code> while the entity is enabled and has uses left, and
+<code>requires_tag(T, Tag)</code> for <span class="xref">Crawl.Interactables.Activatable.RequiredTag</span>. The interactions the library ships require
+<code>permitted(actor, target)</code>, which holds when the target is usable and the actor has the required tag.
+Cooldown, ready time and auto delay are in seconds of the world's <span class="xref">Crawl.World.WorldClock</span>, and <span class="xref">Crawl.Interactables.Activatable.ReadyAt</span>
+stores the clock time when the next use may start.</p>
+<h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl.Interactables.Activatable.AutoDelay' data-commentid='P:Crawl.Interactables.Activatable.AutoDelay' id='Crawl_Interactables_Activatable_AutoDelay'>AutoDelay    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/interactables/Components.cs#L103'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The world-clock seconds an actor stays in an automatic zone before it activates.</p>
+<pre><code class='lang-csharp'>public double AutoDelay { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception'>ArgumentOutOfRangeException</a>  </dt>
+<dd>
+
+
+<p>The value is negative.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Interactables.Activatable.Cooldown' data-commentid='P:Crawl.Interactables.Activatable.Cooldown' id='Crawl_Interactables_Activatable_Cooldown'>Cooldown    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/interactables/Components.cs#L97'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The world-clock seconds after a use before the next use may start.</p>
+<pre><code class='lang-csharp'>public double Cooldown { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception'>ArgumentOutOfRangeException</a>  </dt>
+<dd>
+
+
+<p>The value is negative.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Interactables.Activatable.Denied' data-commentid='P:Crawl.Interactables.Activatable.Denied' id='Crawl_Interactables_Activatable_Denied'>Denied    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/interactables/Components.cs#L81'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The Fluent key shown when the requirements are not met, such as a missing key, or null for <code>interactable-denied-requirements</code>.</p>
+<pre><code class='lang-csharp'>public Text? Denied { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Texts.Text.html'>Text</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Interactables.Activatable.DisableAfterUse' data-commentid='P:Crawl.Interactables.Activatable.DisableAfterUse' id='Crawl_Interactables_Activatable_DisableAfterUse'>DisableAfterUse    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/interactables/Components.cs#L76'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether a use sets <span class="xref">Crawl.Interactables.Activatable.Enabled</span> to false, so something must enable it again.</p>
+<pre><code class='lang-csharp'>public bool DisableAfterUse { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Interactables.Activatable.Enabled' data-commentid='P:Crawl.Interactables.Activatable.Enabled' id='Crawl_Interactables_Activatable_Enabled'>Enabled    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/interactables/Components.cs#L70'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether activation is allowed. <span class="xref">Crawl.Interactables.SetActivatableEnabled</span> changes it.</p>
+<pre><code class='lang-csharp'>public bool Enabled { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Interactables.Activatable.HidePromptAfterUse' data-commentid='P:Crawl.Interactables.Activatable.HidePromptAfterUse' id='Crawl_Interactables_Activatable_HidePromptAfterUse'>HidePromptAfterUse    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/interactables/Components.cs#L80'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether the zone hides the prompt for good after the first use.</p>
+<pre><code class='lang-csharp'>public bool HidePromptAfterUse { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Interactables.Activatable.MaxUses' data-commentid='P:Crawl.Interactables.Activatable.MaxUses' id='Crawl_Interactables_Activatable_MaxUses'>MaxUses    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/interactables/Components.cs#L85'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The number of successful activations allowed, or null for unlimited.</p>
+<pre><code class='lang-csharp'>public int? MaxUses { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception'>ArgumentOutOfRangeException</a>  </dt>
+<dd>
+
+
+<p>The value is less than one.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Interactables.Activatable.Mode' data-commentid='P:Crawl.Interactables.Activatable.Mode' id='Crawl_Interactables_Activatable_Mode'>Mode    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/interactables/Components.cs#L69'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether the zone activates on a button press, on entry, or both. The default is <span class="xref">Crawl.Interactables.ActivationMode.Press</span>.</p>
+<pre><code class='lang-csharp'>public ActivationMode Mode { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Interactables.ActivationMode.html'>ActivationMode</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Interactables.Activatable.Prompt' data-commentid='P:Crawl.Interactables.Activatable.Prompt' id='Crawl_Interactables_Activatable_Prompt'>Prompt    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/interactables/Components.cs#L78'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The Fluent key of the prompt the zone shows, or null for <code>interactable-prompt</code>.</p>
+<pre><code class='lang-csharp'>public Text? Prompt { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Texts.Text.html'>Text</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Interactables.Activatable.ReadyAt' data-commentid='P:Crawl.Interactables.Activatable.ReadyAt' id='Crawl_Interactables_Activatable_ReadyAt'>ReadyAt    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/interactables/Components.cs#L74'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The world-clock time in seconds from which the next use may start.</p>
+<pre><code class='lang-csharp'>public double ReadyAt { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Interactables.Activatable.RequiredTag' data-commentid='P:Crawl.Interactables.Activatable.RequiredTag' id='Crawl_Interactables_Activatable_RequiredTag'>RequiredTag    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/interactables/Components.cs#L109'><i class='bi bi-code-slash'></i></a></h3>
+ <p>A tag the actor needs, or null so that any actor may activate.</p>
+<pre><code class='lang-csharp'>public string? RequiredTag { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentexception'>ArgumentException</a>  </dt>
+<dd>
+
+
+<p>The value is not a valid tag name.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Interactables.Activatable.ShowPrompt' data-commentid='P:Crawl.Interactables.Activatable.ShowPrompt' id='Crawl_Interactables_Activatable_ShowPrompt'>ShowPrompt    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/interactables/Components.cs#L79'><i class='bi bi-code-slash'></i></a></h3>
+ <p>When the zone shows the prompt.</p>
+<pre><code class='lang-csharp'>public PromptVisibility ShowPrompt { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Interactables.PromptVisibility.html'>PromptVisibility</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Interactables.Activatable.Usable' data-commentid='P:Crawl.Interactables.Activatable.Usable' id='Crawl_Interactables_Activatable_Usable'>Usable    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/interactables/Components.cs#L117'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether the entity is enabled and has uses left. Cooldown is not part of it.</p>
+<pre><code class='lang-csharp'>public bool Usable { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Interactables.Activatable.UsedUp' data-commentid='P:Crawl.Interactables.Activatable.UsedUp' id='Crawl_Interactables_Activatable_UsedUp'>UsedUp    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/interactables/Components.cs#L114'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether every allowed use is spent.</p>
+<pre><code class='lang-csharp'>public bool UsedUp { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Interactables.Activatable.Uses' data-commentid='P:Crawl.Interactables.Activatable.Uses' id='Crawl_Interactables_Activatable_Uses'>Uses    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/interactables/Components.cs#L91'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The number of successful activations so far.</p>
+<pre><code class='lang-csharp'>public int Uses { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception'>ArgumentOutOfRangeException</a>  </dt>
+<dd>
+
+
+<p>The value is negative.</p>
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl.Interactables.Activatable.Accepts(Crawl.Interactables.ActivationTrigger)' data-commentid='M:Crawl.Interactables.Activatable.Accepts(Crawl.Interactables.ActivationTrigger)' id='Crawl_Interactables_Activatable_Accepts_Crawl_Interactables_ActivationTrigger_'>Accepts(ActivationTrigger)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/interactables/Components.cs#L122'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether a request with this trigger fits <span class="xref">Crawl.Interactables.Activatable.Mode</span>.</p>
+<pre><code class='lang-csharp'>public bool Accepts(ActivationTrigger trigger)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>trigger</code> <a href='Crawl.Interactables.ActivationTrigger.html'>ActivationTrigger</a>  </dt>
+<dd>
+
+
+<p>What started the request.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>True for a press on a press or both zone, and for an entry on an automatic or both zone.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Interactables.Activatable.PromptShown(System.Boolean)' data-commentid='M:Crawl.Interactables.Activatable.PromptShown(System.Boolean)' id='Crawl_Interactables_Activatable_PromptShown_System_Boolean_'>PromptShown(bool)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/interactables/Components.cs#L128'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Tells whether a prompt is shown with an actor inside the zone or outside it.</p>
+<pre><code class='lang-csharp'>public bool PromptShown(bool occupied)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>occupied</code> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>Whether an actor is inside the zone.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>False after a use when <span class="xref">Crawl.Interactables.Activatable.HidePromptAfterUse</span> is set, otherwise what <span class="xref">Crawl.Interactables.Activatable.ShowPrompt</span> says.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

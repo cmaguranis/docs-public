@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Initiative Trial | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Initiative Trial | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="initiative-trial">Initiative Trial</h1>
+
+<p>Run the Initiative field sample to meet a patrol and fight a two-on-two battle on a shared initiative gauge.</p>
+<p><a href="../../addons/crawl/runtime/levels/docs/painted-scenes.html">Apply the painted palette, figure outlines and stepped poses to a scene</a>.</p>
+<h2 id="meet-the-patrol">Meet the patrol</h2>
+<p>Open <a href="https://github.com/cmaguranis/crawl/blob/main/scenes/initiative/InitiativeField.tscn">InitiativeField.tscn</a> in Godot and press <strong>F6</strong>. Move Scout with WASD, the arrow keys
+or the left stick. Warden follows.
+Press <strong>V</strong> or the controller's north face button to switch Scout between blade and bow before contact. The field's
+hint names the keys bound now, so it follows a remap.</p>
+<table>
+<thead>
+<tr>
+<th>Contact</th>
+<th>Opening</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Touch the unaware patrol from behind</td>
+<td>Party advantage</td>
+</tr>
+<tr>
+<td>Meet the patrol head-on after detection</td>
+<td>Normal</td>
+</tr>
+<tr>
+<td>Let the patrol catch Warden or close on Scout from behind</td>
+<td>Enemy advantage</td>
+</tr>
+</tbody>
+</table>
+<p>The disadvantaged side starts at zero initiative. Approach from the east to put the party on the east side of the
+formation. The leader turns red and a ring flashes when it spots Scout. Outrun both enemies to avoid contact. The
+leader returns to its route and normal color when it loses Scout.</p>
+<p>Continue after victory or escape to return to the contact point with two seconds of protection. A field victory
+switches the next patrol between standard and elite. Elite patrols can poison or paralyze the party and prevent escape.
+The field and battle use matte figures and the shared <a href="https://github.com/cmaguranis/crawl/blob/main/data/presentation/look/palette.yaml">woodland swatches</a>. The command interface draws above the palette pass.</p>
+<p>For a direct standard battle, open <a href="https://github.com/cmaguranis/crawl/blob/main/scenes/initiative/InitiativeTrial.tscn">InitiativeTrial.tscn</a> and press <strong>F6</strong>.</p>
+<h2 id="give-orders">Give orders</h2>
+<p>The lower-right gauge shows a named portrait for each living fighter. It fills from <strong>WAIT</strong> to <strong>COM</strong>, where the battle pauses for your order. It resumes while the fighter prepares and starts executing the order at <strong>ACT</strong>. When Scout reaches <strong>COM</strong>, choose <strong>Break</strong>, then select Reaver. Scout runs in, interrupts Reaver's opening
+wind-up if the hit lands before its impact, and returns at 2% initiative after withdrawing. You can click a target in
+the arena or choose its button with mouse, keyboard or gamepad. When cover blocks the attack, the target button tells you whether this fighter can reach a clear attack position this turn. You can still commit a partial approach.</p>
+<p>At the command ring above the fighter, press left or right to cycle choices. Press down for the remaining orders in the lower bar.</p>
+<p>Hold <strong>L</strong> or the controller’s west face button while choosing an order or target to inspect a fighter. When an enemy is approaching around cover, Look checks its remaining Move against the route to its target or committed sweep area. Release Look to return to the choice you highlighted.</p>
+<p>Training a weapon or magic skill speeds up the SP or MP orders that use it. For example, at Blade level four, Sweep gains its first star and takes 0.96 seconds to prepare. Select a target to see the current stars and preparation time.</p>
+<p>Select <strong>Cure → Warden</strong> to spend 2 level-one MP and stop Warden’s poison damage. Safety can use Cure after its Remedy is gone.</p>
+<p>Confusion gives the next two orders to the affected fighter. It can attack another fighter on either side or spend a carried item on them, including healing an enemy.</p>
+<h2 id="assign-companion-tactics">Assign companion tactics</h2>
+<p>Choose <strong>Tactics</strong>, pick an ally or the whole party, then select a tactic. The controller's east face button backs
+out of Look, Tactics or targeting and keeps the current turn.</p>
+<table>
+<thead>
+<tr>
+<th>Tactic</th>
+<th>What the companion does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Manual</strong></td>
+<td>Waits for you to choose its order.</td>
+</tr>
+<tr>
+<td><strong>Play Fair</strong></td>
+<td>Uses Flurry and Break.</td>
+</tr>
+<tr>
+<td><strong>Withdraw</strong></td>
+<td>Braces or takes a short, clear sidestep against a nearby threat, including a Sweep aimed at an ally. Tries to escape a landed charge before it bursts. A defender pinned against the boundary can move inward between attacks.</td>
+</tr>
+<tr>
+<td><strong>Each Own</strong></td>
+<td>Scout rushes distant opponents. Warden intercepts threats to Scout.</td>
+</tr>
+<tr>
+<td><strong>Meanie</strong></td>
+<td>Tries to interrupt an attack or use Feint on an enemy with a teammate. Against a lone enemy it can throw an emberpot to seal magic or cast Miasma to inflict Plague.</td>
+</tr>
+<tr>
+<td><strong>Go Wild</strong></td>
+<td>Spends SP on Sweep if the target is reachable in one order. Otherwise it tries Spark from a clear casting position. If cover prevents both, it advances with a normal attack.</td>
+</tr>
+<tr>
+<td><strong>Safety</strong></td>
+<td>Uses a Remedy to revive a fallen ally with 1 HP and zero initiative. Treats wounds with a dressing first, then Mend for 2 level-one MP, then First Aid for 4 SP. Each treatment restores up to 18 HP. At full party health, it can enhance an ally.</td>
+</tr>
+<tr>
+<td><strong>Power Up</strong></td>
+<td>Gives an unboosted ally 2 m more Move for the encounter. Uses a tonic first, then Bolster for 4 SP, then Enchant for 2 level-one MP.</td>
+</tr>
+</tbody>
+</table>
+<p>Use <strong>Party: Play Fair</strong> at a prompt, or <strong>T</strong> or the controller's north face button between prompts, to automate
+both allies. Press <strong>B</strong>, press the east face button at the main command menu or between prompts, or choose
+<strong>Resume manual orders</strong> to regain control at the next available order. <a href="docs/grandia-combat.html">Grandia combat reference</a></p>
+<h3 id="supplies-and-sp">Supplies and SP</h3>
+<p>Each ally starts with one dressing, one tonic, one remedy and one emberpot. A remedy clears Move Block, Magic Block,
+Poison, Plague, Confusion, Sleep and Paralysis from a living ally. When you use a tonic manually, pick the attribute
+before the recipient. Each dose raises that attribute one step, up to seven for the fight.</p>
+<table>
+<thead>
+<tr>
+<th>Tonic attribute</th>
+<th>Gain per step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Move</td>
+<td>2 m more per order.</td>
+</tr>
+<tr>
+<td>Attack or Defense</td>
+<td>2 points.</td>
+</tr>
+<tr>
+<td>Agility</td>
+<td>Faster initiative and 2.5 percentage points more weapon dodge chance, including while standing still.</td>
+</tr>
+<tr>
+<td>Max HP</td>
+<td>2 more maximum HP.</td>
+</tr>
+</tbody>
+</table>
+<p>Each fighter starts with 12 SP. Sweep costs 4 SP on commitment. Taking damage from an opponent or landing a Flurry
+hit restores 1 SP. Landing Break restores 2 SP. SP gains stop at the cap.</p>
+<h2 id="read-results-and-continue">Read results and continue</h2>
+<p>Victory awards gold once and battle XP to surviving allies. The trial defaults to 8 gold and 20 XP. A damaging melee
+hit earns 1 weapon XP. A damaging MP-funded hit earns 1 magic XP. Escape keeps both kinds of practice XP.</p>
+<ul>
+<li><strong>Loot.</strong> Victory awards one dressing, preferring survivors and then whoever has the fewest dressings. When every
+member's 12 slots are full, use it on a wounded ally, leave it, or exchange a carried tonic, remedy or emberpot.</li>
+<li><strong>Recovery.</strong> After victory or escape, the results show each ally's weapon, skill XP, HP, SP and MP by tier.
+You can spend a survivor's dressing to heal a wounded survivor by up to 18 HP. The button names the owner and
+patient and shows the pack count.</li>
+<li><strong>Next encounter.</strong> Return to the field with health, SP, MP, inventory, gold, XP, individual tactics and persistent
+disorders. Temporary effects expire. The next contact determines the opening. A direct arena trial starts another
+standard opening.</li>
+<li><strong>Rest and continue.</strong> Also revives fallen allies, clears disorders and refills HP, SP and all MP tiers.</li>
+<li><strong>Rematch.</strong> Starts a fresh trial.</li>
+</ul>
+<h2 id="attack-defend-and-move">Attack, defend and move</h2>
+<ul>
+<li><strong>Escape</strong> spends the order attempting a party retreat. Success ends the encounter. The chance equals the living party’s combined Move divided by the combined Move of everyone still standing. Disable <code>EscapeAllowed</code> for an encounter that requires a fight. The command menu then shows “Escape unavailable in this encounter.”</li>
+<li><strong>Flurry</strong> deals 9 damage per hit, twice, and can set back the target's initiative.</li>
+<li><strong>Break</strong> deals 11 damage and cancels an attack if it lands before impact. The interrupted fighter loses 24 percentage points and restarts at no more than 15% initiative. Against an unguarded fighter still charging, Break sets initiative back by 24 percentage points, down to zero.</li>
+<li><strong>Rush</strong> spends 2 SP and closes distance at 8.4 metres per second for a single hit.</li>
+<li><strong>Sweep</strong> can appear under <strong>Next order</strong> while an enemy is still waiting. Look shows the intended target. If an ally gets a command, Relocate can split the party before the attack. A companion on Withdraw checks whether the swing can reach its current position and seeks a clear destination outside the predicted area. Sweep commits to the target’s position when its wind-up ends. The attacker runs into reach of that spot and deals 10 damage to each exposed opponent within 1.6 m of the attacker at impact. A fighter can draw the attack away or leave the area during the approach.</li>
+<li><strong>Brace</strong> plants the fighter in a blocking stance until the next order is confirmed. It cuts incoming weapon and magic damage to one third (rounded up), divides the chance of receiving a status disorder by three, prevents interruption and restarts the fighter at 22% initiative.</li>
+<li><strong>Relocate</strong> runs toward a floor or rally point. Move the right stick or press keypad 8, 4, 2 and 6 to aim and press confirm while the floor marker is visible, click a destination, or choose a named rally. From the start of the run, the fighter has a Move-dependent chance to dodge weapon strikes (40% for fresh Scout, 35% for Warden) and a 35% chance against other hits until their next order. A physically blocked run is cancelled.</li>
+</ul>
+<p>Move is the distance one order can spend on pursuit or relocation. Scout gets 8 m, Warden 6 m, Reaver 7 m and Sentinel 5 m. A faster attack covers the same allowance sooner. Both Flurry hits share it. If the first hit defeats its target, the second pursues the nearest surviving opponent with the distance left. The target menu estimates travel from the baked route around cover minus weapon reach. It flags routes that exceed Move and still allows the order. Sight lines, other fighters and target movement can change the actual approach.</p>
+<p>A hit during a committed melee swing, before its impact marker, deals 1.5× damage rounded up. For example, Flurry counters for 14 instead of 9. The victim finishes its swing unless the hit also interrupts or defeats it. Ordinary hits set a charging or winding target back by 6 percentage points, down to the start of that phase. An uninterrupted command returns to its authored initiative even if it misses or runs out of Move. Flurry returns at 22%, Break at 2%, Rush at 5%, Sweep at 0%, Brace at 22% and Relocate at 18%. These are Crawl balance values.</p>
+<ul>
+<li><strong>Command pause.</strong> Initiative, movement and combat animations hold while you choose. Enemy nameplates show the target
+and either remaining wind-up, distance to reach or time to impact. Between hits they show <strong>Follow-up pending</strong>,
+then <strong>Recovering</strong> after the last hit. During a melee retreat, Look shows <strong>Pulling back after attack</strong>.</li>
+<li><strong>Specials.</strong> Other fighters hold during attack animations such as Sweep and Spark. Rush and Skipshot each cost
+2 SP and let the others continue moving. A hit resolves at the animation marker and can miss if the target leaves range.</li>
+<li><strong>Camera.</strong> The camera eases toward the command actor, tracks approaches and strikes, and recenters during
+Relocate targeting. It pans at a fixed angle and field of view.</li>
+<li><strong>Enemy spacing.</strong> Fighters make space after attacking and enemies split targets when they have room. Reaver takes
+a close flank and reassesses every 0.36 seconds while waiting. Sentinel can circle to Warden when Scout stands
+between them, back away from an opponent pursuing or striking nearby, or give ground to a committed Sweep aimed at
+its partner. Sentinel reassesses every 0.48 seconds while waiting. Each holds position on arrival until the target,
+threat or position changes.</li>
+<li><strong>Enemy orders.</strong> Enemies weigh walking distance around cover and commit based on the last formation they observed.
+A clear approach lets them read a wind-up, exposed stance or cluster. Reaver prefers Rush across a gap, and Sentinel
+prefers Sweep against a cluster. They take their preferred opening on 75% of rolls, or the other opening on 45%
+when it applies. Against an isolated opponent preparing an attack within 4 m, they choose Break on 45% of rolls and
+Flurry otherwise. Reaver can also choose Flurry on 45% of rolls against an isolated unguarded fighter waiting or
+withdrawing within 5 m. Otherwise they use their signature strike.</li>
+</ul>
+<p>Use <strong>Esc</strong> to go back from targeting or open the pause menu. Choose <strong>Rematch</strong> when either side is defeated.</p>
+<h2 id="choose-or-supply-a-court">Choose or supply a court</h2>
+<p><a href="https://github.com/cmaguranis/crawl/blob/main/scenes/initiative/InitiativeBattle.cs">InitiativeBattle.cs</a> owns the fighters and advances their independent orders in
+<code>_PhysicsProcess</code>. Field encounters default to an open 18 × 12 m court. Set <strong>Battle Layout</strong> on the InitiativeField scene root to <strong>Offset Walls</strong> or <strong>Barricade</strong> before contact to play on cover. Preset courts bake when the encounter starts. The navigation mesh leaves clearance for a fighter’s body at the court edge and any cover. Damage uses Crawl's KayKit animation markers. Godot's
+<a href="https://github.com/cmaguranis/crawl/blob/main/scenes/initiative/InitiativeCamera.cs">InitiativeCamera</a> tracks the command or action, and the HUD projects nameplates from world
+positions every rendered frame. Orders are local to the encounter and can be in flight concurrently.</p>
+<p>For a generated dungeon encounter, call <code>SetEncounterCover</code> on the Godot scene thread before field contact.</p>
+<ul>
+<li><strong>Tiles.</strong> Pass every blocked one-metre tile. Supply X from −9 through 8 and Z from −6 through 5. Each tile adds
+visible cover and a hole in the navigation bake.</li>
+<li><strong>Bake.</strong> The field copies the tiles and bakes immediately. If no walkable floor survives fighter clearance, the
+call throws and keeps the previous layout. The active encounter keeps its own mesh. The next contact uses the
+replacement and reuses it until another call succeeds.</li>
+<li><strong>Formation.</strong> Leave at least 1 m between the four fighter centers. A 2 × 2 m opening bakes to a 1 × 1 m region
+for the centers, so the four fighters fill its corners. The encounter checks spacing on entry. On a split floor,
+living fighters start in the first living roster member's connected area. A marker across a wall moves to the
+reachable end of its route.</li>
+</ul>
+<pre><code class="lang-csharp">field.SetEncounterCover([new Vector2I(3, 3), new Vector2I(3, 4)]);
+// Enter combat to play this layout. After returning to the field,
+// call field.SetEncounterCover([]) for an open court at the next contact.
+</code></pre>
+<p>One encounter-wide <code>ActionStackMachine</code> offers the command choice. Backing out of targeting leaves that choice pending. On confirmation the stack commits the selected ability. Enemies submit decisions to the same stack. At impact it runs <code>ApplyEffects</code>, its reactions and <code>EmitCue</code> in order. A fighter or a projectile holds its own elapsed time between stack submissions. Command selection freezes the shared physics timeline, including every active fuse. Camera and HUD updates continue on render frames.</p>
+<p>Living fighters have a 0.50 m collision radius and a 0.58 m navigation avoidance radius. Godot plots routes through the court and steers around moving bodies. The mover picks a passing side when a fighter occupies its approach. Avoidance looks ahead 0.16 seconds so fighters carry speed through close passes. If a fighter makes too little progress for 0.4 seconds, it cancels the run.</p>
+<p>See the <a href="docs/architecture.html">architecture specification</a> for state ownership, tick ordering and delivery contracts.</p>
+<p>After a fight, choose <strong>Rematch</strong>, <strong>Party advantage</strong> or <strong>Enemy advantage</strong>. To play a particular first encounter, set <strong>Opening</strong> on the trial root in the Godot inspector. An advantaged side starts 2 m farther forward with up to 16 extra initiative points. Its opponents start 1 m tighter with up to 12 fewer points. Standard uses the authored formation.</p>
+<p>On the field, click Scout’s weapon button, press V, or press the controller’s top face button to switch between blade and bow before contact. Scout visibly carries the selected weapon. Equip the optional Combo Ring with the field switch, R or the controller’s west button. Flurry gains a third hit with either weapon. At 5 m on open ground, bow Flurry fires twice without an approach.</p>
+<p>Run <code>Tests/InitiativeBalanceSample.tscn</code> for six player strategies across all three open-ground openings and standard Barricade, with eight seeds per strategy. Each result gives surviving HP, elapsed battle time, distance travelled and maximum displacement from spawn in roster order (Scout, Warden, Reaver, Sentinel), and the player commands used. Pass <code>-- --record-fight</code> to play one complete standard open fight with the mixed policy and live enemies. For companion behavior around cover, run the same scene with <code>-- --companion-tactics --layout OffsetWalls</code> or <code>-- --companion-tactics --layout Barricade</code>. Each run plays 56 fights and reports the selected court before the first encounter.</p>
+<p>Use the <a href="docs/movement.html">arena movement guide</a> to judge approaches, contact, recovery and camera tracking against the Grandia references.</p>
+<h3 id="watch-the-matches">Watch the matches</h3>
+<p>Open <code>Tests/InitiativeMatchSample.tscn</code> to replay the same melee opening on 14 × 8 m and 18 × 12 m open courts, then on the wider court with Barricade and Offset Walls. Pass <code>-- --layout OffsetWalls</code> to record just the 13-second Offset Walls exchange. Enemy movement is live in all three matches. The runner reports each enemy’s travel and maximum distance from spawn. The earlier <a href="../../match-samples/barricade.mp4">barricade</a> and <a href="../../match-samples/offset-walls.mp4">offset-wall</a> recordings show previous layouts.</p>
+<p>The separate <a href="../../match-samples/projectile-proof.mp4">projectile proof</a> uses controlled target positions to demonstrate individual impacts and escape from a blast.</p>
+<h2 id="remap-the-controls">Remap the controls</h2>
+<p>Initiative reads its own controls through InputMap actions in <code>project.godot</code>, so the options menu's input page
+remaps them. <code>InitiativeInputActions</code> holds their names. Movement uses the shared <code>move_*</code> actions, and the Look
+stick reads them too. The arrow keys and D-pad move focus through Godot's <code>ui_*</code> actions. The shared <code>menu_confirm</code> action activates
+the focused choice with Enter, keypad Enter, Space, or the controller's south face button. Back out of a
+prompt with right click, Backspace, or the controller's east face button. The floor aiming hint switches between keyboard and mouse and controller bindings
+as you use them.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Where</th>
+<th>Keyboard or mouse</th>
+<th>Gamepad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>initiative_switch_weapon</code></td>
+<td>Field: Scout's blade or bow</td>
+<td>V</td>
+<td>Y</td>
+</tr>
+<tr>
+<td><code>initiative_toggle_ring</code></td>
+<td>Field: Combo Ring</td>
+<td>R</td>
+<td>X</td>
+</tr>
+<tr>
+<td><code>initiative_previous_resource</code></td>
+<td>Battle: previous party resource</td>
+<td><code>[</code></td>
+<td>Left shoulder</td>
+</tr>
+<tr>
+<td><code>initiative_next_resource</code></td>
+<td>Battle: next party resource</td>
+<td><code>]</code></td>
+<td>Right shoulder</td>
+</tr>
+<tr>
+<td><code>initiative_take_over</code></td>
+<td>Battle: back out, or resume manual orders</td>
+<td>B</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>initiative_hold_look</code></td>
+<td>Battle: hold to inspect fighters</td>
+<td>L</td>
+<td>X</td>
+</tr>
+<tr>
+<td><code>initiative_automate</code></td>
+<td>Battle: Party Play Fair between prompts</td>
+<td>T</td>
+<td>Y</td>
+</tr>
+<tr>
+<td><code>initiative_pick_target</code></td>
+<td>Battle: click a target or floor point</td>
+<td>Left mouse button</td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>initiative_aim_left</code>, <code>_right</code>, <code>_up</code>, <code>_down</code></td>
+<td>Battle: move the floor cursor</td>
+<td>Keypad 4, 6, 8, 2</td>
+<td>Right stick</td>
+</tr>
+<tr>
+<td><code>initiative_place_aim</code></td>
+<td>Battle: confirm the floor cursor</td>
+<td>Keypad Enter</td>
+<td>A</td>
+</tr>
+</tbody>
+</table>
+<p>Keys use physical key codes. The four aim actions have a deadzone of <code>0.18</code> and the others <code>0.2</code>. <code>initiative_pick_target</code> must stay a mouse button, because the battle reads the click
+position. <code>InitiativeFieldSmoke</code> checks that every action exists with its default binding.</p>
+<h3 id="how-the-scenes-read-these-actions">How the scenes read these actions</h3>
+<p><code>InitiativeField.tscn</code> and <code>InitiativeTrial.tscn</code> are <code>BaseGameScene</code>s with no actors, and each has a <code>PlayerInput</code>
+child. The field scene assigns that child to its root's exported player reference. Equipment and party-control
+shortcuts go through <code>PlayerInput</code>, so a press made while the scene session is busy waits in its buffer:</p>
+<table>
+<thead>
+<tr>
+<th>Scene</th>
+<th>Bound through <code>PlayerInput</code></th>
+<th>Read in Godot input handlers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Field</td>
+<td><code>initiative_switch_weapon</code>, <code>initiative_toggle_ring</code>, <code>move_*</code> through <code>PlayerInput.Move</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>Battle</td>
+<td><code>initiative_automate</code>, <code>initiative_take_over</code> between prompts</td>
+<td>Resource keys, Look, back, floor aim, <code>initiative_pick_target</code></td>
+</tr>
+</tbody>
+</table>
+<p>A bound shortcut runs on the scene session's next step, one frame after the press. The handlers on the right change
+only what the HUD shows or need the press and release or the click position, so the battle and HUD read them in
+<code>_Input</code> and <code>_UnhandledInput</code>. During a prompt, <code>initiative_take_over</code> backs out of a menu first, and reaches
+<code>PlayerInput</code> only when there is nothing to back out of.</p>
+<p>The field hint, the Combo Ring switch and the floor aim prompt fill their keys from the current InputMap with
+<code>InputNames</code> from the <a href="../../addons/crawl/runtime/input/README.html#show-the-current-key-in-a-hint">input runtime</a>. The
+field formats them again when it returns from a battle and when the pause menu closes. The aim prompt names gamepad
+bindings when a gamepad is connected and keys otherwise.</p>
+<h3 id="tune-automatic-orders">Tune automatic orders</h3>
+<p>In <code>data/initiative/abilities.yaml</code>, set <code>tactics.minimum_interrupt_distance</code> and
+<code>tactics.pinned_threat_distance</code> in metres. Increase the first to let the default ally policy attempt a
+Break from farther away when an opponent is preparing an order. The equipped Break's reach still sets
+a floor on that threshold. Increase the second to let a withdrawing ally look for an escape route when
+an opponent is farther from the ally at the court edge. Both values must be positive. The defaults are
+<code>4</code> and <code>5</code>. Order selection and execution stay in C#.</p>
+<h2 id="repeat-the-same-rolls">Repeat the same rolls</h2>
+<p>Every roll in a battle comes from one random stream: enemy opportunity choices, evasion and dodges, status blocks,
+plague pulses, confused orders and escape. <code>InitiativeBattle.Rolls</code> holds that stream, a <code>SessionRandom</code> from
+<a href="../../src/world/README.html#draw-random-numbers">Crawl.World</a>.</p>
+<ul>
+<li><strong>Field.</strong> <code>InitiativeField.tscn</code> has a <code>Random</code> child, a <code>RandomModule</code>. Each fresh encounter takes its stream, and
+<strong>Continue</strong>, <strong>Rematch</strong> and the advantage choices pass the same stream to the next battle.</li>
+<li><strong>Direct battle.</strong> <code>InitiativeTrial.tscn</code> has its own <code>Random</code> child. The battle uses it when nothing set <code>Rolls</code>
+before it entered the tree. Otherwise, the battle registers the inherited stream as its scene service too.</li>
+</ul>
+<p>Set <strong>Seed</strong> on the <code>Random</code> node to replay the same rolls for the same orders. The default <code>-1</code> draws a fresh seed
+each run. A test sets the stream itself before the roll it checks:</p>
+<pre><code class="lang-csharp">battle.Rolls = SessionRandom.Seeded(1);              // deterministic stream
+battle.Rolls = ScriptedRandom.Session(0.0);          // the next roll returns 0.0, so an escape succeeds
+</code></pre>
+<p><code>ScriptedRandom</code> lives in <code>Tests/ScriptedRandom.cs</code>. Queue values for the draws in the order the battle makes them.
+Freeze other fighters first (for example in <code>Choosing</code>) so their draws cannot take the queued values.</p>
+<p>The balance and match samples seed one stream per run. Results recorded in <a href="docs/movement.html">the movement guide</a>
+came from the earlier separate streams, so the same seed now plays a different fight.</p>
+<h2 id="author-a-combat-item">Author a combat item</h2>
+<p>Put the item in <code>data/initiative/items/</code> and reference its ID with <code>item</code> in the ability file.
+The ability controls targeting, preparation, delivery and combat cues. The item defines the
+effect payload and the cost. A <code>cast</code> or <code>strike</code> can omit <code>effects</code> to use the item's
+<code>use.effects</code>. A <code>dress</code> does the same with its healing effects. <a href="https://github.com/cmaguranis/crawl/blob/main/data/initiative/items/emberpot.yaml">The emberpot item</a>
+and <a href="https://github.com/cmaguranis/crawl/blob/main/data/initiative/abilities/Emberpot.yaml">its ability</a> show how to share a payload with a lobbed attack.</p>
+<p>Add the item's ID and quantity to a fighter's <code>pack</code> in <code>data/initiative/fighters.yaml</code>, for example <code>pack: { emberpot: 1 }</code>. Consumable items spend one copy
+when the fighter confirms the target. Set <code>use.consume: false</code> for a reusable item. Its command
+is available while the fighter carries or wears it.</p>
+<h2 id="author-a-fighter">Author a fighter</h2>
+<p>Each row in <code>data/initiative/fighters.yaml</code> is one fighter. Besides its ratings and <code>pack</code>, a row sets:</p>
+<ul>
+<li><code>role</code>: <code>scout</code>, <code>warden</code>, <code>reaver</code> or <code>sentinel</code>. The role picks the fighter's battle behavior. Scout lunges from range, Warden breaks attackers of its allies, Reaver flanks wide and presses exposed targets, and Sentinel stays with the group and screens.</li>
+<li><code>weapon</code>: the item equipped by default.</li>
+<li><code>alternate_weapon</code>: a weapon item the fighter wields instead of <code>weapon</code> when the encounter asks for it, with the character <code>preset</code> that holds it and its <code>attack</code> bonus.</li>
+<li><code>accessory</code>: an item worn only when the encounter asks for it.</li>
+</ul>
+<p>The encounter chooses by name key: <code>battle.AlternateWeapons.Add(&quot;initiative-scout&quot;)</code> wields Scout's bow, and <code>battle.Accessories.Add(&quot;initiative-scout&quot;)</code> wears its Combo Ring. The field's weapon and ring buttons set these for Scout. A weapon's effect on the basic attacks (Flurry and Break) comes from <code>weapon_styles</code> in <code>data/initiative/abilities.yaml</code>. For example, <code>scout-bow: { practice: bow, reach: 6, delivery: arrow, cue: arrow }</code> makes the bow shoot arrows from 6 m.</p>
+<h2 id="author-an-ability-or-spell">Author an ability or spell</h2>
+<p>Add a file under <code>data/initiative/abilities/</code>. Its filename supplies the command ID. The trial loads each <code>.yaml</code> file on entry and rematch after the built-in catalog. For a custom scene catalog such as <code>res://combat/orders.yaml</code>, place additional commands in the sibling <code>res://combat/orders/</code> directory. Duplicate IDs fail at startup.</p>
+<p>For example, create <code>data/initiative/abilities/Arc.yaml</code>:</p>
+<pre><code class="lang-yaml">label: initiative-arc
+procedure: cast
+windup: 1.4
+reach: 5
+radius: 2
+cue: cast
+impact_cue: spark-impact
+effects: [{ effect: damage, amount: 8 }]
+</code></pre>
+<p>Add its localized messages in a new feature file, for example <code>data/text/en/arc.ftl</code>:</p>
+<pre><code class="lang-ftl"># Arc spell
+initiative-arc = Arc
+initiative-arc-help = Strike a target and nearby opponents with lightning.
+</code></pre>
+<p>Rebuild the Godot C# project after changing embedded Fluent messages, then relaunch.</p>
+<p>Arc approaches until it has a clear shot within five metres, then deals eight damage at the animation marker. Other opponents within two metres of the target and in clear sight of it also take damage. The caster holds position afterward.</p>
+<table>
+<thead>
+<tr>
+<th>Procedure</th>
+<th>Target and behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>strike</td>
+<td>Select an opponent, approach, attack, then withdraw. Radius measures from the attacker.</td>
+</tr>
+<tr>
+<td>cast</td>
+<td>Select an opponent, approach to casting reach, cast, then hold position. Radius measures from the target.</td>
+</tr>
+<tr>
+<td>guard</td>
+<td>Brace immediately after wind-up.</td>
+</tr>
+<tr>
+<td>relocate</td>
+<td>Select a walkable point and run there after wind-up.</td>
+</tr>
+</tbody>
+</table>
+<p>Every entry requires a label, procedure, positive wind-up in seconds and an actor cue. For a strike or cast, give an ordered <code>effects</code> list and an <code>impact_cue</code>. The binder resolves each effect through Crawl's effect kinds. At each impact the world resolver applies the list to each target. Use <code>{ effect: damage, amount: 8 }</code> to remove HP and <code>{ effect: interrupt }</code> to attempt to cancel a committed order. Bind a new effect spec and its handler to extend that vocabulary.</p>
+<p>Define cue IDs under <code>actor</code> in <code>data/initiative/cues.yaml</code>. A strike or cast starts its <code>cue</code> on the attacker and waits for its animation marker. Its <code>impact_cue</code> plays on each target hit. Guard, relocation and impact cues use media only. To create a distinct spell impact, add an actor mapping such as <code>arc-hit: { vfx: arc-flash }</code>, then add <code>arc-flash: { duration: 0.4, color: &quot;#70D0FFFF&quot;, radius: 1.2 }</code> under <code>vfx</code> in <code>data/initiative/media.yaml</code>. Select the mapping with <code>impact_cue: arc-hit</code>. Each scene can supply its own ability, cue and media sheets.</p>
+<p>Set <code>concurrent_execution: true</code> on an offensive command to keep other fighters moving during its execution. For a cast that spends magic points, set <code>mp_level</code> (1–3) and a positive <code>mp_cost</code>. Spark costs 2 level-one MP. Fighters start the trial with 6, 4 and 2 MP respectively. The command spends points from its own level on commitment. Look shows the three balances.</p>
+<p>To inflict a command block on a damaging hit, set <code>block</code> to <code>move</code> or <code>magic</code> and give <code>block_chance</code> a probability greater than zero and at most one. Each recipient rolls separately. Brace reduces the chance to one third.</p>
+<p>A <code>dress</code> heals through its <code>effects</code>, for example <code>effects: [{ effect: heal, amount: 18 }]</code> on Mend and First Aid. A <code>dress</code> that names an <code>item</code> and omits <code>effects</code> heals by the item's <code>use.effects</code>, as Dressing does.</p>
+<p>Set <code>recovery_ip</code> to the fraction of the gauge restored after the order (default 0, below the 0.66 command threshold). Set <code>sp_gain</code> on a strike or cast to restore that many SP to the attacker for each damaging hit (default 0). Flurry restores 1 and Break 2. Optional ability fields include <code>enemy_windup</code> (seconds), <code>reach</code> (metres, default 1.4), <code>speed</code> (metres per second, default 6), <code>hits</code> (default 1) and <code>radius</code> (metres, default 0). Each hit uses its own impact marker. Bind offensive entries to the <code>reaver</code>, <code>sentinel</code>, <code>clustered</code>, <code>distant</code>, <code>preparing</code>, <code>preparing_fallback</code> and <code>exposed</code> entries in <code>enemy_orders</code> to give enemies the same abilities.</p>
+<h3 id="projectile-deliveries">Projectile deliveries</h3>
+<p>Choose a delivery independently of the effects or actor cue. The animation marker releases the shot. Released shots retain their original ability while the shooter recovers or selects another command.</p>
+<table>
+<thead>
+<tr>
+<th>Delivery</th>
+<th>YAML fields</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>direct</code> (default)</td>
+<td>optional <code>radius</code></td>
+<td>Applies effects at the animation marker.</td>
+</tr>
+<tr>
+<td><code>ricochet</code></td>
+<td><code>projectile_speed</code>, <code>bounces</code>, <code>bounce_reach</code></td>
+<td>The arrow travels to its target, then picks the nearest living, unhit opponent with a clear path inside bounce reach. Bounces counts additional hits.</td>
+</tr>
+<tr>
+<td><code>lob</code></td>
+<td><code>projectile_speed</code>, <code>fuse</code>, <code>radius</code>, <code>burst_cue</code></td>
+<td>Locks the selected opponent’s ground position at release. The fuse starts on landing. The world cue plays at detonation even on a miss. Opponents within radius and clear of cover at that instant receive the effects and impact cue.</td>
+</tr>
+</tbody>
+</table>
+<p>For a projectile using the shipped presentation, keep these exact cue IDs on your new row:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Ricochet</th>
+<th>Delayed blast</th>
+<th>Recipient</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cue</code></td>
+<td><code>swing</code></td>
+<td><code>swing</code></td>
+<td>Attacker, with a release marker</td>
+</tr>
+<tr>
+<td><code>impact_cue</code></td>
+<td><code>impact</code></td>
+<td><code>heavy-impact</code></td>
+<td>Each struck actor</td>
+</tr>
+<tr>
+<td><code>burst_cue</code></td>
+<td>omit</td>
+<td><code>detonate</code></td>
+<td>Ground position, including when the blast misses</td>
+</tr>
+</tbody>
+</table>
+<p>These mappings already exist. Adding commands with this presentation requires only the new ability and Fluent files. Open the trial to check the catalog. A missing cue reports the YAML field and whether its mapping belongs to the actor or world.</p>
+<p>Speed is in metres per second, distance in metres and fuse time in seconds. Use <code>data/initiative/abilities/Skipshot.yaml</code> and <code>Emberpot.yaml</code> as examples. Create a new file per command and put the new messages in a feature Fluent file. A new command can reuse every existing cue and media recipe. For a delayed area spell, set the fuse and radius. Its <code>burst_cue</code> names a mapping under <code>world</code> in the cue sheet. Each affected fighter also receives its own <code>impact_cue</code>.</p>
+<p>Run the delivery smoke at fixed FPS to verify the projectile checks without waiting for real-time combat pacing:</p>
+<pre><code class="lang-sh">&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/InitiativeDeliverySmoke.tscn
+</code></pre>
+<p>Expect <code>CRAWL3_INITIATIVE_DELIVERY_OK</code>. The smoke checks that one arrow can hit two opponents in sequence and
+that a lob can miss its original target but still hit the fighter that stayed in the blast.</p>
+<p>Set <code>practice: bow</code> on a damaging order to award Bow experience on each successful impact. Skipshot can award two points by hitting two different enemies. At 100 Bow XP, the first Bow level gain adds two Strength and one maximum HP. Other supported tracks are <code>blade</code> and <code>spark</code>. Blade adds one Strength and two Wit. Spark adds one Wit. Omit the field when the order trains no skill.</p>
+<p>Use the controller shoulder buttons or the left and right bracket keys to cycle party badges through HP, SP and the three MP tiers. The shortcut works during movement and while choosing a target. Enemy badges continue to show HP.</p>
+<p>The <a href="docs/combat-acceptance.html">combat acceptance checks</a> map the field, commands, tactics and ailments to their runtime tests.</p>
+<h2 id="reuse-the-combat-framework">Reuse the combat framework</h2>
+<p>The <a href="../../src/combat/README.html">initiative combat library</a> runs without Godot. Use the <a href="../../src/combat/docs/procedures.html">procedure recipes</a> for a new command implementation, a stronger healing spell, or a different game loop. This scene supplies the Grandia-style rules, fighters and presentation.</p>
+<h2 id="hazard-trial">Hazard trial</h2>
+<p>Run <a href="https://github.com/cmaguranis/crawl/blob/main/scenes/initiative/InitiativeHazardTrial.tscn">InitiativeHazardTrial.tscn</a> to try environmental hazards. Use <strong>Reposition</strong> to
+move a fighter into the fire lane, then into the nearby pool to extinguish them. On the far side of the court,
+cold freezes one pool and an electrode sends electrical pulses through metal and another pool. A gust pushes a
+light physics prop across the court. Environmental time and prop movement hold during command selection.</p>
+<p>Author one YAML file per entity in the <a href="https://github.com/cmaguranis/crawl/tree/main/data/initiative/hazards">trial hazard directory</a>. Put all of the
+entity's components together. For example, <a href="https://github.com/cmaguranis/crawl/blob/main/data/initiative/hazards/brazier.yaml">brazier.yaml</a> gives
+one entity a position in court-local metres, a flame, and an updraft.</p>
+<p>The <a href="https://github.com/cmaguranis/crawl/blob/main/data/initiative/hazard-stimuli.yaml">stimulus sheet</a> sets NPC perception ranges for the shared
+<a href="https://github.com/cmaguranis/crawl/blob/main/data/initiative/cues.yaml">cue mappings</a>. Waiting enemies turn briefly toward perceived hazards and
+combat impacts. To run a perception-only trial, set the stimulus sheet and leave the hazard directory empty.</p>
+<p>See the <a href="../../src/hazards/README.html#physics-hazards">hazards library</a> for the components and how they interact.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

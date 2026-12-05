@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class DungeonModels | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class DungeonModels | Crawl3 ">
+      
+      <meta name="description" content="Loads the building models in  and the nature models in  (the KayKit
+    Dungeon and Forest Nature packs by default, set in look/models.yaml), and places them at dungeon scale.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl3.Levels.DungeonModels' data-commentid='T:Crawl3.Levels.DungeonModels' id='Crawl3_Levels_DungeonModels'>Class DungeonModels    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonModels.cs#L17'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl3.Levels.html'>Crawl3.Levels</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl3.dll</dd></dl>
+</div><p>Loads the building models in <span class="xref">Crawl3.Levels.DungeonModels.Folder</span> and the nature models in <span class="xref">Crawl3.Levels.DungeonModels.ForestFolder</span> (the KayKit
+Dungeon and Forest Nature packs by default, set in <code>look/models.yaml</code>), and places them at dungeon scale.</p>
+<pre><code class='lang-csharp'>public static class DungeonModels</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl3.Levels.DungeonModels.html'>DungeonModels</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone'>object.MemberwiseClone()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Remarks</h2><p>A model's meshes are read once and shared, so placing a model adds plain <span class="xref">Godot.MeshInstance3D</span> nodes
+without instancing its glTF scene. Each placed mesh is its own node, because the Compatibility renderer lights a
+mesh with at most eight lights, and one multimesh for a whole level would get eight torches in total.
+Every placed mesh gets the painted version of its material from <span class="xref">Crawl3.Levels.DungeonModels.Painted(Godot.Material,System.Nullable{Godot.Color})</span>, so the
+models share one look with the floors and rock. Call <span class="xref">Crawl3.Levels.DungeonModels.MakePainted(Godot.Node,System.Single)</span> on figures built elsewhere, such as
+KayKit characters.</p>
+<h2 class='section'>Fields</h2><h3 class='section api' data-uid='Crawl3.Levels.DungeonModels.ForestSway' data-commentid='F:Crawl3.Levels.DungeonModels.ForestSway' id='Crawl3_Levels_DungeonModels_ForestSway'>ForestSway    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonModels.cs#L246'><i class='bi bi-code-slash'></i></a></h3>
+ <p>How far forest leaves sway in the wind: the sideways offset per model unit of height above the trunk's
+first metre, set as the painted shader's <code>sway</code> uniform on forest materials.</p>
+<pre><code class='lang-csharp'>public const float ForestSway = 0.025</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonModels.KayKitScale' data-commentid='F:Crawl3.Levels.DungeonModels.KayKitScale' id='Crawl3_Levels_DungeonModels_KayKitScale'>KayKitScale    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonModels.cs#L26'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Metres per KayKit unit for heights and props. It matches the 0.75 scale of the KayKit adventurers in
+<code>data/presentation/characters.yaml</code>, so a 4-unit wall is 3 m tall next to a 1.9 m Knight, as the pack intends.</p>
+<pre><code class='lang-csharp'>public const float KayKitScale = 0.75</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonModels.PaintedShaderPath' data-commentid='F:Crawl3.Levels.DungeonModels.PaintedShaderPath' id='Crawl3_Levels_DungeonModels_PaintedShaderPath'>PaintedShaderPath    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonModels.cs#L39'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The painted surface shader that every placed KayKit model, figure and primitive prop uses.</p>
+<pre><code class='lang-csharp'>public const string PaintedShaderPath = &quot;res://addons/crawl/runtime/levels/shaders/painted.gdshader&quot;</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonModels.TileUnits' data-commentid='F:Crawl3.Levels.DungeonModels.TileUnits' id='Crawl3_Levels_DungeonModels_TileUnits'>TileUnits    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonModels.cs#L29'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The width of a KayKit floor tile and wall, in KayKit units, measured from <code>floor_tile_large</code> and <code>wall</code>.</p>
+<pre><code class='lang-csharp'>public const float TileUnits = 4</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl3.Levels.DungeonModels.DirtFloorTint' data-commentid='P:Crawl3.Levels.DungeonModels.DirtFloorTint' id='Crawl3_Levels_DungeonModels_DirtFloorTint'>DirtFloorTint    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonModels.cs#L51'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The albedo tint for dirt floor tiles, the models named <code>floor_dirt_*</code>. The KayKit dirt is pale grey, so it
+reads as bright squares among the stone. This tint darkens it to an earthy brown.</p>
+<pre><code class='lang-csharp'>public static Color DirtFloorTint { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> Color  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonModels.Folder' data-commentid='P:Crawl3.Levels.DungeonModels.Folder' id='Crawl3_Levels_DungeonModels_Folder'>Folder    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonModels.cs#L20'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The folder that holds the imported dungeon pack models, their texture and the pack licence.</p>
+<pre><code class='lang-csharp'>public static string Folder { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonModels.ForestFolder' data-commentid='P:Crawl3.Levels.DungeonModels.ForestFolder' id='Crawl3_Levels_DungeonModels_ForestFolder'>ForestFolder    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonModels.cs#L61'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The folder that holds the imported forest pack models (<code>Tree_1_A_Color1.gltf</code> and so on), their
+atlas and the pack licence.</p>
+<pre><code class='lang-csharp'>public static string ForestFolder { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonModels.GridScale' data-commentid='P:Crawl3.Levels.DungeonModels.GridScale' id='Crawl3_Levels_DungeonModels_GridScale'>GridScale    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonModels.cs#L36'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Metres per KayKit unit across the floor grid: one 4-unit tile fills one level cell of
+<span class="xref">Crawl.Dungeon.Cell.Size</span> metres, so this is 0.5. Floors, walls and doorways use it horizontally and
+<span class="xref">Crawl3.Levels.DungeonModels.KayKitScale</span> vertically.</p>
+<pre><code class='lang-csharp'>public static float GridScale { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonModels.StoneFloorTint' data-commentid='P:Crawl3.Levels.DungeonModels.StoneFloorTint' id='Crawl3_Levels_DungeonModels_StoneFloorTint'>StoneFloorTint    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonModels.cs#L45'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The albedo tint for stone floor tiles, the models named <code>floor_tile_*</code>. The KayKit stone is close to white,
+so in daylight its pattern washes out. This tint darkens it slightly and warms it.</p>
+<pre><code class='lang-csharp'>public static Color StoneFloorTint { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> Color  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonModels.WallTint' data-commentid='P:Crawl3.Levels.DungeonModels.WallTint' id='Crawl3_Levels_DungeonModels_WallTint'>WallTint    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonModels.cs#L57'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The albedo tint for walls, the models named <code>wall*</code>. The KayKit stone is a cool grey, which reads blue-grey in
+shade. This tint warms it towards sandstone ruins.</p>
+<pre><code class='lang-csharp'>public static Color WallTint { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> Color  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl3.Levels.DungeonModels.Bounds(System.ValueTuple{Godot.Mesh,Godot.Transform3D}[])' data-commentid='M:Crawl3.Levels.DungeonModels.Bounds(System.ValueTuple{Godot.Mesh,Godot.Transform3D}[])' id='Crawl3_Levels_DungeonModels_Bounds_System_ValueTuple_Godot_Mesh_Godot_Transform3D____'>Bounds((Mesh Mesh, Transform3D Local)[])    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonModels.cs#L253'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets the box around a model's meshes, as <span class="xref">Crawl3.Levels.DungeonModels.Meshes(System.String)</span> lists them.</p>
+<pre><code class='lang-csharp'>public static Aabb Bounds((Mesh Mesh, Transform3D Local)[] meshes)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>meshes</code> (Mesh <a href='https://learn.microsoft.com/dotnet/api/system.valuetuple-godot.mesh,godot.transform3d-.mesh'>Mesh</a>, Transform3D <a href='https://learn.microsoft.com/dotnet/api/system.valuetuple-godot.mesh,godot.transform3d-.local'>Local</a>)[]  </dt>
+<dd>
+
+
+<p>The meshes and their local transforms. There must be at least one.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> Aabb  </dt>
+<dd>
+
+
+<p>The merged bounding box in the model's space.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonModels.BuildFigure(Crawl3.Characters.CharacterPreset)' data-commentid='M:Crawl3.Levels.DungeonModels.BuildFigure(Crawl3.Characters.CharacterPreset)' id='Crawl3_Levels_DungeonModels_BuildFigure_Crawl3_Characters_CharacterPreset_'>BuildFigure(CharacterPreset)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonModels.cs#L130'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Builds a rigged KayKit figure with painted surfaces and a one-pixel depth outline on its body and attachments.</p>
+<pre><code class='lang-csharp'>public static CharacterRoot BuildFigure(CharacterPreset preset)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>preset</code> <a href='Crawl3.Characters.CharacterPreset.html'>CharacterPreset</a>  </dt>
+<dd>
+
+
+<p>The character model, rig, attachments and animation clips.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl3.Characters.CharacterRoot.html'>CharacterRoot</a>  </dt>
+<dd>
+
+
+<p>An animated figure ready to parent to the scene.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.invalidoperationexception'>InvalidOperationException</a>  </dt>
+<dd>
+
+
+<p>The preset or one of its resources is invalid.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonModels.ForestMeshes(System.String,Crawl3.Levels.ForestColours,System.Int32)' data-commentid='M:Crawl3.Levels.DungeonModels.ForestMeshes(System.String,Crawl3.Levels.ForestColours,System.Int32)' id='Crawl3_Levels_DungeonModels_ForestMeshes_System_String_Crawl3_Levels_ForestColours_System_Int32_'>ForestMeshes(string, ForestColours, int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonModels.cs#L215'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Lists a forest pack model's meshes, painted with an atlas recoloured to <code class="paramref">colours</code>, with their
+transforms relative to the model's origin. Each model and colour set loads once, so placements share meshes, and a
+<span class="xref">Godot.MultiMesh</span> can use them.</p>
+<pre><code class='lang-csharp'>public static (Mesh Mesh, Transform3D Local)[] ForestMeshes(string model, ForestColours colours, int variant = 0)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>model</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The model's name without the colour suffix and extension, such as <code>Tree_1_A</code> or <code>Bush_2_C</code>.</p>
+
+</dd><dt><code>colours</code> <a href='Crawl3.Levels.ForestColours.html'>ForestColours</a>  </dt>
+<dd>
+
+
+<p>The gradients for the leaf, trunk and stone bands.</p>
+
+</dd><dt><code>variant</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>For trees, which of the <span class="xref">Crawl3.Levels.ClumpCanopy.Variants</span> canopy and trunk shapes to grow,
+from 0. Other models ignore it.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> (Mesh <a href='https://learn.microsoft.com/dotnet/api/system.valuetuple-godot.mesh,godot.transform3d-.mesh'>Mesh</a>, Transform3D <a href='https://learn.microsoft.com/dotnet/api/system.valuetuple-godot.mesh,godot.transform3d-.local'>Local</a>)[]  </dt>
+<dd>
+
+
+<p>The meshes and their local transforms.</p>
+
+</dd></dl><h4 class='section'>Remarks</h4><p>Every forest model reads one atlas in three bands: leaves and grass at the top, trunks below, and
+stone below that. <span class="xref">Crawl3.Levels.ForestColours</span> gives each band its own light-to-dark gradient.</p>
+<h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.invalidoperationexception'>InvalidOperationException</a>  </dt>
+<dd>
+
+
+<p>The model is not imported or has no mesh.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonModels.HasForestModel(System.String)' data-commentid='M:Crawl3.Levels.DungeonModels.HasForestModel(System.String)' id='Crawl3_Levels_DungeonModels_HasForestModel_System_String_'>HasForestModel(string)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonModels.cs#L200'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether a forest pack model is imported.</p>
+<pre><code class='lang-csharp'>public static bool HasForestModel(string model)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>model</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The model's name without the colour suffix and extension, such as <code>Tree_1_A</code>.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> when <code>&lt;model&gt;_Color1.gltf</code> in <span class="xref">Crawl3.Levels.DungeonModels.ForestFolder</span> is imported.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonModels.HasModel(System.String)' data-commentid='M:Crawl3.Levels.DungeonModels.HasModel(System.String)' id='Crawl3_Levels_DungeonModels_HasModel_System_String_'>HasModel(string)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonModels.cs#L310'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether a building model is imported.</p>
+<pre><code class='lang-csharp'>public static bool HasModel(string model)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>model</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>A model name or path, as for <span class="xref">Crawl3.Levels.DungeonModels.ModelPath(System.String)</span>.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> when the model's resource exists.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonModels.MakePainted(Godot.Node,System.Single)' data-commentid='M:Crawl3.Levels.DungeonModels.MakePainted(Godot.Node,System.Single)' id='Crawl3_Levels_DungeonModels_MakePainted_Godot_Node_System_Single_'>MakePainted(Node, float)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonModels.cs#L140'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gives every mesh under a node painted materials with <span class="xref">Crawl3.Levels.DungeonModels.Painted(Godot.Material,System.Nullable{Godot.Color})</span>, as surface overrides.</p>
+<pre><code class='lang-csharp'>public static void MakePainted(Node root, float outlinePixels = 0)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>root</code> Node  </dt>
+<dd>
+
+
+<p>The node to walk, such as a character figure.</p>
+
+</dd><dt><code>outlinePixels</code> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+<p>Width of the figure silhouette in postprocess pixels. Zero leaves the outline off.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonModels.Meshes(System.String)' data-commentid='M:Crawl3.Levels.DungeonModels.Meshes(System.String)' id='Crawl3_Levels_DungeonModels_Meshes_System_String_'>Meshes(string)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonModels.cs#L261'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Lists a model's meshes with their transforms relative to the model's origin, loading the model once.</p>
+<pre><code class='lang-csharp'>public static (Mesh Mesh, Transform3D Local)[] Meshes(string model)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>model</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The model's file name in <span class="xref">Crawl3.Levels.DungeonModels.Folder</span> without extension, or a <code>res://</code> path (see
+<span class="xref">Crawl3.Levels.DungeonModels.ModelPath(System.String)</span>).</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> (Mesh <a href='https://learn.microsoft.com/dotnet/api/system.valuetuple-godot.mesh,godot.transform3d-.mesh'>Mesh</a>, Transform3D <a href='https://learn.microsoft.com/dotnet/api/system.valuetuple-godot.mesh,godot.transform3d-.local'>Local</a>)[]  </dt>
+<dd>
+
+
+<p>The meshes and their local transforms.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.invalidoperationexception'>InvalidOperationException</a>  </dt>
+<dd>
+
+
+<p>The model is not imported or has no mesh.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonModels.ModelPath(System.String)' data-commentid='M:Crawl3.Levels.DungeonModels.ModelPath(System.String)' id='Crawl3_Levels_DungeonModels_ModelPath_System_String_'>ModelPath(string)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonModels.cs#L304'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The resource path of a building model.</p>
+<pre><code class='lang-csharp'>public static string ModelPath(string model)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>model</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>A file name in <span class="xref">Crawl3.Levels.DungeonModels.Folder</span> without <code>.gltf</code>, such as <code>shelves</code>, or a full
+<code>res://</code> path to a <code>.glb</code>, <code>.gltf</code> or <code>.tscn</code> anywhere in the project.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The path to load.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonModels.Painted(Godot.Material,System.Nullable{Godot.Color})' data-commentid='M:Crawl3.Levels.DungeonModels.Painted(Godot.Material,System.Nullable{Godot.Color})' id='Crawl3_Levels_DungeonModels_Painted_Godot_Material_System_Nullable_Godot_Color__'>Painted(Material, Color?)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonModels.cs#L84'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets the painted version of a material: <code>painted.gdshader</code> with the material's albedo texture and colour,
+times a tint. It shades model planes with one lit tone and one shadow tone under the sun. Props with the same
+source material and tint share the result.</p>
+<pre><code class='lang-csharp'>public static Material Painted(Material material, Color? tint = null)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>material</code> Material  </dt>
+<dd>
+
+
+<p>The material to copy. Only <span class="xref">Godot.BaseMaterial3D</span> materials change.</p>
+
+</dd><dt><code>tint</code> Color?  </dt>
+<dd>
+
+
+<p>A factor on the albedo colour, such as <span class="xref">Crawl3.Levels.DungeonModels.StoneFloorTint</span>. Defaults to white.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> Material  </dt>
+<dd>
+
+
+<p>The painted material, or <code class="paramref">material</code> itself when it is not a <span class="xref">Godot.BaseMaterial3D</span>.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonModels.Painted(Godot.Color)' data-commentid='M:Crawl3.Levels.DungeonModels.Painted(Godot.Color)' id='Crawl3_Levels_DungeonModels_Painted_Godot_Color_'>Painted(Color)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonModels.cs#L113'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets a painted material of one flat colour, for primitive props such as the well's posts.</p>
+<pre><code class='lang-csharp'>public static ShaderMaterial Painted(Color colour)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>colour</code> Color  </dt>
+<dd>
+
+
+<p>The albedo colour.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> ShaderMaterial  </dt>
+<dd>
+
+
+<p>The shared painted material for this colour. Do not change it; call Duplicate first when a prop needs its
+own copy.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonModels.Place(Godot.Node3D,System.String,Godot.Transform3D)' data-commentid='M:Crawl3.Levels.DungeonModels.Place(Godot.Node3D,System.String,Godot.Transform3D)' id='Crawl3_Levels_DungeonModels_Place_Godot_Node3D_System_String_Godot_Transform3D_'>Place(Node3D, string, Transform3D)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonModels.cs#L184'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Adds a model's meshes under a parent.</p>
+<pre><code class='lang-csharp'>public static MeshInstance3D Place(Node3D parent, string model, Transform3D transform)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>parent</code> Node3D  </dt>
+<dd>
+
+
+<p>The node the meshes go under.</p>
+
+</dd><dt><code>model</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The model's file name in <span class="xref">Crawl3.Levels.DungeonModels.Folder</span> without extension, such as <code>wall</code> or
+<code>chest</code>, or a <code>res://</code> path (see <span class="xref">Crawl3.Levels.DungeonModels.ModelPath(System.String)</span>).</p>
+
+</dd><dt><code>transform</code> Transform3D  </dt>
+<dd>
+
+
+<p>Where the model's origin goes, relative to <code class="paramref">parent</code>, with its scale.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> MeshInstance3D  </dt>
+<dd>
+
+
+<p>The first mesh added, which stands for the model in checks.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.invalidoperationexception'>InvalidOperationException</a>  </dt>
+<dd>
+
+
+<p>The model is not imported or has no mesh.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

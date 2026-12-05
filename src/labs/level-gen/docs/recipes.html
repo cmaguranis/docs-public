@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Recipes for game integration | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Recipes for game integration | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../index.html">
+            <img id="logo" class="svg" src="../../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="recipes-for-game-integration">Recipes for game integration</h1>
+
+<p>Use these C# and CLI recipes to generate validated dungeons, read realized geometry and gameplay features into a game host, and evaluate quality metrics across seed sweeps.</p>
+<h2 id="recipe-1-end-to-end-dungeon-generation">Recipe 1: End-to-end dungeon generation</h2>
+<p>Combine machine expansion (see <a href="machines.html#how-machines-are-selected">How machines are selected</a> for how <code>LevelPipeline</code> draws the machines), phase topology bias, section theme partitioning, and <code>EnvelopeWalkRealizer</code> into a single deterministic pipeline.</p>
+<pre><code class="lang-csharp">using Crawl.Labs.LevelGen;
+
+static (SemanticGraph Graph, RealizedMap Map) GenerateDungeon(int seed)
+{
+  SemanticNode[] placeholders =
+  [
+    new(&quot;e0&quot;, &quot;Entry&quot;, SemanticPhase.Start, &quot;&quot;),
+    new(&quot;s1&quot;, &quot;atmosphere&quot;, SemanticPhase.Start, &quot;environment&quot;, ApproachTag: &quot;exploration&quot;),
+    new(&quot;s2&quot;, &quot;evidence&quot;, SemanticPhase.Start, &quot;trail&quot;, ApproachTag: &quot;exploration&quot;),
+    new(&quot;s3&quot;, &quot;interlude&quot;, SemanticPhase.Start, &quot;assembly&quot;, ApproachTag: &quot;preparation&quot;),
+    new(&quot;d0&quot;, &quot;discovery&quot;, SemanticPhase.Encounter, &quot;key&quot;),
+    new(&quot;g0&quot;, &quot;barrier&quot;, SemanticPhase.Encounter, &quot;lock&quot;),
+    new(&quot;r1&quot;, &quot;reward&quot;, SemanticPhase.End, &quot;repository&quot;),
+    new(&quot;r2&quot;, &quot;transition&quot;, SemanticPhase.End, &quot;passage&quot;),
+    new(&quot;x0&quot;, &quot;Exit&quot;, SemanticPhase.End, &quot;&quot;)
+  ];
+
+  SemanticEdge[] edges =
+  [
+    new(&quot;e0&quot;, &quot;s1&quot;, Reversible: true),
+    new(&quot;s1&quot;, &quot;s2&quot;, Reversible: true),
+    new(&quot;s2&quot;, &quot;d0&quot;, Reversible: true),
+    new(&quot;e0&quot;, &quot;s3&quot;, Reversible: true),
+    new(&quot;s3&quot;, &quot;d0&quot;, Reversible: true),
+    new(&quot;d0&quot;, &quot;g0&quot;, Reversible: true),
+    new(&quot;g0&quot;, &quot;r1&quot;, Reversible: false),
+    new(&quot;r1&quot;, &quot;r2&quot;, Reversible: false),
+    new(&quot;r2&quot;, &quot;x0&quot;, Reversible: false)
+  ];
+
+  // The gate sits on the barrier node and its key vault claims the earlier discovery node.
+  MachineExpansion[] expansions =
+  [
+    new(
+      InstanceId: &quot;locked-progression@g0&quot;,
+      MachineId: &quot;locked-progression&quot;,
+      VariantId: &quot;flat&quot;,
+      Phase: SemanticPhase.Encounter,
+      RoleNodes: new Dictionary&lt;string, string?&gt; { [&quot;gate&quot;] = &quot;g0&quot;, [&quot;key-vault&quot;] = &quot;d0&quot; },
+      RoleBlueprints: new Dictionary&lt;string, string&gt; { [&quot;gate&quot;] = &quot;lock&quot;, [&quot;key-vault&quot;] = &quot;key&quot; },
+      LaneAfterAnchor: [],
+      LaneExit: null)
+  ];
+
+  var expanded = MachineCatalog.Default.ExpandMachines(placeholders, edges, expansions);
+  var biased = SemanticGraph.WithPhaseTopologyBias(expanded, seed);
+  var themed = ThemePartitioner.Partition(biased, seed);
+
+  var map = RealizationCatalog.Get(&quot;envelope-walk&quot;).Realize(themed, seed);
+  RealizationValidator.Validate(themed, map);
+  BrogueMachineAnalyzer.Validate(themed, map);
+  return (themed, map);
+}
+
+var (graph, map) = GenerateDungeon(seed: 7);
+Console.WriteLine($&quot;{graph.Nodes.Count} sites, {map.Rooms.Count} rooms&quot;);
+// 9 sites, 9 rooms
+</code></pre>
+<h2 id="recipe-2-rasterize-realizedmap-into-a-game-tilemap">Recipe 2: Rasterize <code>RealizedMap</code> into a game tilemap</h2>
+<p>Read <code>RealizedRoom</code> tiles, <code>RealizedCorridor</code> centerlines and widened cells, <code>SemanticNode.Theme</code>, <code>SemanticNode.Features</code>, and <code>SemanticGraph.Machines</code> to populate your game world. A map can have several floors: each room and corridor has an <code>Elevation</code>, so rasterize one floor at a time, and read <code>RealizedMap.Links</code> for the ways between floors (see <a href="machines.html#links">Links</a>).</p>
+<pre><code class="lang-csharp">using Crawl.Labs.LevelGen;
+
+static char[,] RasterizeTiles(RealizedMap map, int floor)
+{
+  var grid = new char[map.Width, map.Height];
+  for (var y = 0; y &lt; map.Height; y++)
+  {
+    for (var x = 0; x &lt; map.Width; x++)
+    {
+      grid[x, y] = ' ';
+    }
+  }
+
+  // 1. Stamp room shells and interior tiles.
+  foreach (var room in map.Rooms.Where(room =&gt; room.Elevation == floor))
+  {
+    for (var ly = 0; ly &lt; room.Height; ly++)
+    {
+      var row = room.Tiles[ly];
+      for (var lx = 0; lx &lt; row.Length; lx++)
+      {
+        if (row[lx] != ' ')
+        {
+          grid[room.X + lx, room.Y + ly] = row[lx];
+        }
+      }
+    }
+  }
+
+  // 2. Carve corridor doorways, centerlines, and widened floor cells.
+  foreach (var corridor in map.Corridors.Where(corridor =&gt; corridor.Elevation == floor))
+  {
+    foreach (var cell in corridor.ExpandCells())
+    {
+      grid[cell.X, cell.Y] = '.';
+    }
+
+    foreach (var extra in corridor.WidenedTiles)
+    {
+      grid[extra.X, extra.Y] = '.';
+    }
+  }
+
+  return grid;
+}
+</code></pre>
+<p>To spawn gameplay entities and link switches/keys to gates, join <code>map.Rooms</code> with <code>graph.NodesById</code> and <code>graph.Machines</code>:</p>
+<pre><code class="lang-csharp">using Crawl.Labs.LevelGen;
+
+static void SpawnContent(SemanticGraph graph, RealizedMap map)
+{
+  foreach (var room in map.Rooms)
+  {
+    var node = graph.NodesById[room.Id];
+    var theme = node.Theme; // Architectural or Cavern tileset
+    var enemies = node.Features?.EnemyList ?? [];
+    var traps = node.Features?.TrapList ?? [];
+    var hazards = node.Features?.HazardList ?? [];
+    var rewards = node.Features?.RewardList ?? [];
+    // Spawn content using room.Tiles symbol markers ('o', '!', '*', 's', 'k', '+').
+  }
+
+  foreach (var machine in graph.Machines)
+  {
+    // Wire activation tile (machine.ActivationSymbol in machine.ActivationNodeId)
+    // to gate tile ('+' in machine.GateNodeId).
+  }
+}
+</code></pre>
+<h2 id="recipe-3-load-custom-yaml-catalogs-in-a-game-project">Recipe 3: Load custom YAML catalogs in a game project</h2>
+<p>A game built on the framework can supply its own <code>machines.yaml</code> and <code>themes.yaml</code> without editing library code:</p>
+<pre><code class="lang-csharp">using Crawl.Labs.LevelGen;
+
+static SemanticGraph Generate(
+  string dataDirectory,
+  IReadOnlyList&lt;SemanticNode&gt; placeholders,
+  IReadOnlyList&lt;SemanticEdge&gt; edges,
+  IReadOnlyList&lt;MachineExpansion&gt; expansions)
+{
+  var machines = MachineCatalog.Load(dataDirectory);
+  var themes = ThemeCatalog.Load(Path.Combine(dataDirectory, &quot;themes.yaml&quot;));
+
+  var expanded = machines.ExpandMachines(placeholders, edges, expansions);
+  return ThemePartitioner.Partition(expanded, seed: 7, themes);
+}
+</code></pre>
+<h2 id="recipe-4-benchmark-quality-metrics-across-a-seed-sweep">Recipe 4: Benchmark quality metrics across a seed sweep</h2>
+<p>Start the Level Lab host and run <code>realization_metrics.py</code> to measure area, aspect ratio, room floor percentage, single-file stretches, planarity, and per-span loop bias across all 12 authored encounters and every machine variant:</p>
+<pre><code class="lang-sh">dotnet run --project src/tools/level-gen
+</code></pre>
+<p>In a second terminal:</p>
+<pre><code class="lang-sh">python3 src/tools/level-gen/realization_metrics.py --samples 10
+</code></pre>
+<p>Check the output for:</p>
+<ul>
+<li><code>S+E loops</code> higher than <code>E+End loops</code> and <code>S+E cyc</code> higher than <code>E+End cyc</code></li>
+<li>No <code>FAILED:</code> line and exit code <code>0</code>: the script counts every map the realizer could not build and exits <code>1</code> (the realizer runs <code>RealizationValidator.Validate</code> and <code>BrogueMachineAnalyzer.Validate</code> on every candidate)</li>
+<li>Planarity, room floor %, and worst 1-tile run URL for any outlier seed you want to inspect visually</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

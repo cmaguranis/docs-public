@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Director | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Director | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="director">Director</h1>
+
+<p>Use <code>Crawl.Director</code> to pace a system over time by tracking intensity, advancing tempo phases, and choosing the
+highest-scoring option per tick. The <a href="../dungeon-director/README.html">dungeon director</a> uses this core to pace enemy spawns
+and relief. <a href="../../docs/guide/directors.html">Directors and brains</a> explains when to use a director or an NPC brain.</p>
+<h2 id="example">Example</h2>
+<p>Run the core with a <code>wait</code> option and a <code>drip</code> option. The YAML profile makes a drip more likely as the room
+stays quiet and sets a two-second cooldown between drips.</p>
+<pre><code class="lang-csharp">using Crawl.Content;
+using Crawl.Director;
+
+DirectorOption&lt;Room&gt;[] options = [new Sound(&quot;wait&quot;), new Sound(&quot;drip&quot;, &quot;quiet&quot;)];
+var defaults = new DirectorProfile&lt;RoomSettings&gt;(new TempoSettings(), new RoomSettings(), new Dictionary&lt;string, OptionSettings&gt;
+{
+  [&quot;wait&quot;] = new(Weight: 0.3),
+  [&quot;drip&quot;] = new(Weight: 0.8, Cooldown: 3, Considerations: [new(&quot;quiet&quot;, Max: 10)]),
+});
+var profiles = DirectorProfileCatalog&lt;RoomSettings&gt;.Compile([new ContentSource(&quot;rooms.yaml&quot;, &quot;&quot;&quot;
+  profiles:
+    damp:
+      options:
+        drip: {weight: 1, cooldown: 2, considerations: [{input: quiet, max: 4}]}
+  &quot;&quot;&quot;)], defaults, options);
+
+var director = new Director&lt;Room&gt;(profiles.Get(&quot;damp&quot;).Tempo, profiles.Get(&quot;damp&quot;).Options, options);
+var random = new Random(1);
+for (int second = 1; second &lt;= 6; second++)
+{
+  director.Advance(elapsed: 1, rise: 0);
+  var choice = director.Choose(new Room(Quiet: second), random);
+  Console.WriteLine($&quot;{second}s: {choice.Option} ({string.Join(&quot;, &quot;, choice.Scores.Select(s =&gt; $&quot;{s.Option} {s.Score:F2} {s.Blocked}&quot;))})&quot;);
+}
+
+sealed record Room(double Quiet);
+
+sealed record RoomSettings(double Damp = 1);
+
+sealed class Sound(string name, params string[] inputs) : DirectorOption&lt;Room&gt;(name, inputs)
+{
+  public override double Read(string input, Room room) =&gt; room.Quiet;
+}
+</code></pre>
+<pre><code class="lang-text">1s: wait (wait 0.30 None, drip 0.25 None)
+2s: drip (wait 0.30 None, drip 0.50 None)
+3s: wait (wait 0.30 None, drip 0.00 Cooldown)
+4s: drip (wait 0.30 None, drip 1.00 None)
+5s: wait (wait 0.30 None, drip 0.00 Cooldown)
+6s: drip (wait 0.30 None, drip 1.00 None)
+</code></pre>
+<p>The <code>damp</code> profile maps <code>quiet</code> from 0 to 4 seconds, so <code>drip</code> scores 0.25 after one second and 1 after four. Each
+score records why an option was blocked, and each consideration's raw and normalized input.</p>
+<h2 id="how-a-tick-works">How a tick works</h2>
+<p><code>Director&lt;TContext&gt;</code> is the core. Each tick you call two methods:</p>
+<ol>
+<li><code>Advance(elapsed, rise)</code> adds the seconds to <code>Clock</code> and updates intensity and the phase.
+<ul>
+<li>Intensity rises by <code>rise</code> and stays between 0 and 1. After <code>DecayDelay</code> (3) seconds with no rise, it drops by
+<code>DecayRate</code> (0.05) per second.</li>
+<li>Build up turns into sustain when intensity reaches <code>PeakAt</code> (0.8). Sustain turns into fade after <code>SustainTime</code> (5)
+seconds. Fade turns into relax when intensity drops below <code>RelaxAt</code> (0.3). Relax turns back into build up after
+<code>RelaxTime</code> (30) seconds.</li>
+</ul>
+</li>
+<li><code>Choose(context, random)</code> scores every option, picks the highest, starts its cooldown and calls its <code>Run</code>. The
+<code>random</code> stream breaks ties.
+<ul>
+<li>An option scores 0 when the phase is not in its <code>Phases</code>, its <code>Cooldown</code> has not run out, or its <code>CanRun</code> returns
+<code>false</code>. <code>DirectorScore.Blocked</code> says which.</li>
+<li>Otherwise it scores <code>Weight</code> times <code>UtilityMath.Combine</code> of its considerations. Each consideration reads a raw
+input, maps it from <code>Min</code> (0) to <code>Max</code> (1) onto 0 to 1, and scores it with a <a href="../scoring/README.html"><code>ResponseCurve</code></a> from
+<code>Crawl.Scoring</code>, the same math the AI library uses.</li>
+<li>The random stream you pass in breaks ties, including when every score is zero. It is normally the scene's
+<a href="../world/README.html"><code>SessionRandom</code></a>. Give an always-available <code>wait</code> option a positive weight so an option
+blocked at zero cannot win.</li>
+</ul>
+</li>
+</ol>
+<h2 id="define-a-variant">Define a variant</h2>
+<p>A variant supplies four things:</p>
+<ul>
+<li>A context type, such as <code>Room</code> above. It holds what the variant observed this tick, and options write their plan
+into it.</li>
+<li>One <code>DirectorOption&lt;TContext&gt;</code> subclass for each option. The constructor names the option and its inputs. <code>Read</code>
+returns a raw input, <code>CanRun</code> says whether the option can do anything now, and <code>Run</code> writes the plan.</li>
+<li>A settings record for the variant's own numbers, with code defaults, such as the dungeon director's threat budget.</li>
+<li>A <code>DirectorProfile&lt;TSettings&gt;</code> of code defaults: the tempo, the settings and every option's <code>OptionSettings</code>.</li>
+</ul>
+<p>Keep conditions in C#. A profile only fills in numbers, curves and phase lists.</p>
+<h2 id="tune-with-yaml-profiles">Tune with YAML profiles</h2>
+<p><code>DirectorProfileCatalog&lt;TSettings&gt;.Compile(sources, defaults, options)</code> compiles profile sheets. A sheet holds one
+<code>profiles</code> mapping from profile name to three optional fields:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Left out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tempo</code></td>
+<td><code>TempoSettings</code></td>
+<td>Code defaults</td>
+</tr>
+<tr>
+<td><code>settings</code></td>
+<td>Your settings record</td>
+<td>Code defaults</td>
+</tr>
+<tr>
+<td><code>options</code></td>
+<td>Option name to <code>OptionSettings</code></td>
+<td>Each option keeps its code defaults. A listed option replaces its own.</td>
+</tr>
+</tbody>
+</table>
+<p>Use underscores in binder fields and enum values, such as <code>peak_at</code>, <code>x_shift</code>, and <code>build_up</code>. The following
+entry belongs under a profile’s <code>options</code> mapping.</p>
+<pre><code class="lang-yaml">spawn_wanderers:
+  weight: 0.85
+  cooldown: 10
+  phases: [build_up]
+  considerations:
+    - {input: since_spawn, max: 30, curve: {kind: logistic, slope: 10, x_shift: 0.3}}
+    - {input: headroom}
+</code></pre>
+<p>An unknown field, option or input throws a <code>FormatException</code> that names the file and line:</p>
+<pre><code class="lang-text">spawns.yaml, line 2, profile 'odd': Unknown option 'spawn_dragons'. Expected one of 'wait', 'spawn_wanderers', 'reinforce', 'spawn_relief', 'despawn', 'spawn_encounter'.
+</code></pre>
+<p>Because the errors are <code>FormatException</code>s, a game's <a href="../tools/contentcheck/README.html">content check</a> project can call
+<code>Compile</code> on its profile sheets and report them like any other content error.</p>
+<h2 id="run-directors-beside-the-game">Run directors beside the game</h2>
+<p>Use a <code>DirectorRunner</code> to give directors their own action stack over the game's shared world. In a Godot scene, add a
+<code>DirectorsModule</code> with <code>WorldClockModule</code> and <code>RandomModule</code> and add your directors to its <code>Runner.Roster</code> once the
+scene is ready. The module ticks the runner on each world clock tick. See
+<a href="../../addons/crawl/README.html#directors">Directors</a>.</p>
+<p>For a host of your own over a <code>SceneSession</code>, build the runner beside the session, which passes the session's machine and
+ID allocator to your factory:</p>
+<pre><code class="lang-csharp">var runner = session.CreateBeside((game, ids) =&gt; new DirectorRunner(game, ids, services));
+</code></pre>
+<ul>
+<li><code>IDirector.Tick(context, elapsed)</code> observes <code>context.World</code>, chooses with
+<code>context.Service&lt;SessionRandom&gt;().Random</code>, and pushes ordinary actions that apply the choice. It returns the
+<code>DirectorChoice</code>.</li>
+<li><code>DirectorRoster</code> holds the scene's directors by key.</li>
+<li><code>TickDirector(key, elapsed)</code> runs one director and emits <code>DirectorPhaseChanged</code> and <code>DirectorChose</code>, with every
+option's score.</li>
+<li><code>DirectorRunner</code> owns the directors' <code>ActionStackMachine</code>. It shares the game's <code>WorldState</code> and <code>UidAllocator</code>, and
+<code>Tick(elapsed)</code> ticks every director in roster order and runs their actions to completion.</li>
+</ul>
+<p>Tick the runner only at a safe point, when the game machine is idle between player steps. <code>Tick</code> throws an
+<code>InvalidOperationException</code> while the game machine is running or waiting for a choice. The directors' events come back
+from <code>Tick</code> on their own sequence, so the scene can present them. They never join the game's sequence or reach its
+reactions. A director never offers a choice. When a director's action offers one, <code>Tick</code> throws.</p>
+<p>This example continues the one above. It adds <code>using Crawl.Identity;</code> and <code>using Crawl.World;</code>, and these types:</p>
+<pre><code class="lang-csharp">sealed class DripDirector(Director&lt;Room&gt; core) : IDirector
+{
+  private double quiet;
+
+  public DirectorChoice Tick(ActionContext context, double elapsed)
+  {
+    quiet += elapsed;
+    core.Advance(elapsed, rise: 0);
+    var choice = core.Choose(new Room(quiet), context.Service&lt;SessionRandom&gt;().Random);
+    if (choice.Option == &quot;drip&quot;)
+    {
+      quiet = 0;
+      context.Push(new PlayDrip());
+    }
+
+    return choice;
+  }
+}
+
+sealed record DripPlayed : IGameEvent;
+
+sealed record PlayDrip : GameAction
+{
+  public override StepResult Execute(ActionContext context)
+  {
+    context.Emit(new DripPlayed());
+    return StepResult.Done;
+  }
+}
+</code></pre>
+<p>Then it ticks the runner beside an idle game machine. The runner takes the scene's services, so its directors read the
+same <code>SessionRandom</code> the scene does:</p>
+<pre><code class="lang-csharp">var allocator = new UidAllocator();
+var game = new ActionStackMachine(new WorldState(allocator), allocator);
+var runner = new DirectorRunner(game, allocator, ActionServices.Empty.With(SessionRandom.Seeded(1)));
+runner.Roster.Set(&quot;drips&quot;, new DripDirector(new Director&lt;Room&gt;(new TempoSettings(), defaults.Options, options)));
+for (int second = 1; second &lt;= 4; second++)
+{
+  foreach (var e in runner.Tick(elapsed: 1))
+  {
+    Console.WriteLine(e.Event is DirectorChose c ? $&quot;{second}s: #{e.Seq} {c.Director} chose {c.Choice.Option}&quot; : $&quot;{second}s: #{e.Seq} {e.Event.GetType().Name}&quot;);
+  }
+}
+
+Console.WriteLine($&quot;game: {game.Status}&quot;);
+</code></pre>
+<pre><code class="lang-text">1s: #1 drips chose wait
+2s: #2 drips chose wait
+3s: #3 drips chose wait
+4s: #4 drips chose drip
+4s: #5 DripPlayed
+game: Idle
+</code></pre>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

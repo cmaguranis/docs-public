@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Namespace Crawl.Platforms | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Namespace Crawl.Platforms | Crawl3 ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.Platforms' data-commentid='N:Crawl.Platforms' id='Crawl_Platforms'>Namespace Crawl.Platforms   </h1>
+ <h3 class='section'>Classes</h3><dl class='parameters'><dt> <a href='Crawl.Platforms.AdvancePlatform.html'>AdvancePlatform</a>  </dt>
+<dd>
+
+
+<p>Moves one platform to its next stop now, whether or not it is running or its wait has run out. Use it for
+turn-based platforms and call buttons. A finished <span class="xref">Crawl.Platforms.PlatformCycle.Once</span> platform does not move.</p>
+
+</dd><dt> <a href='Crawl.Platforms.BoardPlatform.html'>BoardPlatform</a>  </dt>
+<dd>
+
+
+<p>Steps an entity onto a platform's deck so the platform carries it. The rider hops straight to the deck's standing
+point at the platform's current stop, without asking the pathfinder, because the moving deck is not part of the
+navigation mesh.</p>
+
+</dd><dt> <a href='Crawl.Platforms.LeavePlatform.html'>LeavePlatform</a>  </dt>
+<dd>
+
+
+<p>Steps a rider off its platform onto walkable ground within reach. The scene's <span class="xref">Crawl.Navigation.IPathfinder</span> confirms
+the landing point is on the navigation mesh, and the rider hops straight there.</p>
+
+</dd><dt> <a href='Crawl.Platforms.Platform.html'>Platform</a>  </dt>
+<dd>
+
+
+<p>Makes an entity a moving platform: its authored stops, cycle mode and speed. Actions keep the entity's position
+(<span class="xref">Crawl.Entities.Position</span>) on its current stop and track progress in its state (<span class="xref">Crawl.Platforms.PlatformState</span>).</p>
+
+</dd><dt> <a href='Crawl.Platforms.PlatformBoarded.html'>PlatformBoarded</a>  </dt>
+<dd>
+
+
+<p>An entity stepped onto a platform and now rides it. The <span class="xref">Crawl.Navigation.PathFollowed</span> for its hop onto the deck follows.</p>
+
+</dd><dt> <a href='Crawl.Platforms.PlatformLeft.html'>PlatformLeft</a>  </dt>
+<dd>
+
+
+<p>An entity stepped off a platform and no longer rides it.</p>
+
+</dd><dt> <a href='Crawl.Platforms.PlatformMoved.html'>PlatformMoved</a>  </dt>
+<dd>
+
+
+<p>A platform moved from one stop to another and carried its riders. The platform's and riders' positions are already
+committed. Presentation moves the deck and the riders' figures together over <span class="xref">Crawl.Platforms.PlatformMoved.Duration</span>.</p>
+
+</dd><dt> <a href='Crawl.Platforms.PlatformReversed.html'>PlatformReversed</a>  </dt>
+<dd>
+
+
+<p>A platform turned around. Its next move goes the new way.</p>
+
+</dd><dt> <a href='Crawl.Platforms.PlatformRunningChanged.html'>PlatformRunningChanged</a>  </dt>
+<dd>
+
+
+<p>A platform started or stopped moving on its own.</p>
+
+</dd><dt> <a href='Crawl.Platforms.PlatformState.html'>PlatformState</a>  </dt>
+<dd>
+
+
+<p>Where a platform is on its route and whether it moves on its own. Platform actions write it.</p>
+
+</dd><dt> <a href='Crawl.Platforms.PlatformStop.html'>PlatformStop</a>  </dt>
+<dd>
+
+
+<p>One authored stop of a platform: where its deck stands and how long it waits there.</p>
+
+</dd><dt> <a href='Crawl.Platforms.PlatformTimers.html'>PlatformTimers</a>  </dt>
+<dd>
+
+
+<p>Counts platform waits down as the world clock advances, so running platforms move on their own.</p>
+
+</dd><dt> <a href='Crawl.Platforms.ResetPlatform.html'>ResetPlatform</a>  </dt>
+<dd>
+
+
+<p>Sends a platform straight back to its start stop with its riders, and restores its start direction, running flag
+and wait. A finished <span class="xref">Crawl.Platforms.PlatformCycle.Once</span> platform can move again afterwards.</p>
+
+</dd><dt> <a href='Crawl.Platforms.ReversePlatform.html'>ReversePlatform</a>  </dt>
+<dd>
+
+
+<p>Turns a platform around, so its next move goes back the way it came.</p>
+
+</dd><dt> <a href='Crawl.Platforms.RiderCarried.html'>RiderCarried</a>  </dt>
+<dd>
+
+
+<p>One rider a platform carried, with its committed positions before and after the move.</p>
+
+</dd><dt> <a href='Crawl.Platforms.Riding.html'>Riding</a>  </dt>
+<dd>
+
+
+<p>Marks an entity as standing on a platform, so the platform carries it. <span class="xref">Crawl.Platforms.BoardPlatform</span> sets it and <span class="xref">Crawl.Platforms.LeavePlatform</span> removes it.</p>
+
+</dd><dt> <a href='Crawl.Platforms.StartPlatform.html'>StartPlatform</a>  </dt>
+<dd>
+
+
+<p>Lets a platform move on its own again. It continues its wait where it stopped. A finished platform stays stopped.</p>
+
+</dd><dt> <a href='Crawl.Platforms.StopPlatform.html'>StopPlatform</a>  </dt>
+<dd>
+
+
+<p>Stops a platform from moving on its own. It keeps its stop, direction, riders and remaining wait.</p>
+
+</dd></dl><h3 class='section'>Enums</h3><dl class='parameters'><dt> <a href='Crawl.Platforms.PlatformCycle.html'>PlatformCycle</a>  </dt>
+<dd>
+
+
+<p>How a platform picks its next stop when it reaches the first or last stop.</p>
+
+</dd><dt> <a href='Crawl.Platforms.PlatformDirection.html'>PlatformDirection</a>  </dt>
+<dd>
+
+
+<p>Which way a platform walks its list of stops.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

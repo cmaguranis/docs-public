@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Write efficient code | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Write efficient code | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="write-efficient-code">Write efficient code</h1>
+
+<p>Start by measuring the path that repeats each frame, action step, solve or NPC tick. Reuse buffers and Godot
+resources where that path allocates, then compare the same workload before and after the change.</p>
+<h2 id="hot-paths">Hot paths</h2>
+<p>These run often enough that an allocation per call adds up:</p>
+<ul>
+<li><code>_Process</code> on a scene node, such as <code>DungeonVisuals</code>, <code>DungeonLighting</code> and <code>IsometricCamera</code>.</li>
+<li><code>ActionStackMachine.Step</code> and the reactions and effect countdowns it runs for each event.</li>
+<li><code>WorldSolver.Solve</code> captures the world, builds a <code>FactSnapshot</code> and marshals atoms into clingo. This work repeats
+when a brain queries rules or an action offers solver-gated interactions.</li>
+<li><code>EntityStore.Query&lt;T&gt;</code>, which brains, perception and the spawn director call every tick.</li>
+<li>Cue playback, which runs for every hit and footstep cue.</li>
+<li>Level generation inside its retry loops. <code>DungeonGenerator</code> tries about 55 layouts for a level, and about 230 for
+a level of caves. Each layout routes every corridor with an A* search, tries loop corridors, and walks the level
+for <code>LevelAnalysis.Measure</code>. A level takes about 0.35 s (1.8 s for caves), so a one-off cost in a search runs
+thousands of times.</li>
+</ul>
+<h2 id="reuse-instead-of-allocating">Reuse instead of allocating</h2>
+<ul>
+<li><p>Pool short-lived nodes with <code>NodePool&lt;T&gt;</code> from <code>Crawl3.Presentation</code>. Take a node under its parent and return it
+when it finishes:</p>
+<pre><code class="lang-csharp">var pool = new NodePool&lt;AudioStreamPlayer&gt;(holder, () =&gt; new AudioStreamPlayer());
+var player = pool.Take(anchor, &quot;CueSound&quot;);
+player.Finished += () =&gt; pool.Return(player);
+</code></pre>
+<p>Idle nodes wait hidden under <code>holder</code>, so free the holder with the scene. <code>CueMedia</code> pools its sound players and
+pulse meshes this way.</p>
+</li>
+<li><p>Rent temporary arrays from <code>ArrayPool&lt;T&gt;.Shared</code> and return them in a <code>finally</code>, as <code>EntityStore.Query&lt;T&gt;</code> does.</p>
+</li>
+<li><p>Keep a list as a field and <code>Clear</code> it each frame instead of building a new one, as <code>DungeonVisuals.SightPoints</code> does.</p>
+</li>
+<li><p>Keep path search state in a pooled flat array indexed by cell instead of a <code>Dictionary&lt;Cell, int&gt;</code>, as
+<code>DungeonGenerator.ShortestPath</code> and <code>LevelAnalysis.Distances</code> do. Loop over <code>Sides.All</code> instead of
+<code>Enum.GetValues&lt;Side&gt;()</code>, which allocates a new array on every call.</p>
+</li>
+<li><p>Use <code>stackalloc</code> for small fixed buffers, as <code>SymbolMarshal.ToNative</code> does for function arguments.</p>
+</li>
+<li><p>Use plain loops instead of LINQ and lambdas that capture locals. LINQ is fine in level builds and tests.</p>
+</li>
+</ul>
+<h2 id="share-godot-resources">Share Godot resources</h2>
+<ul>
+<li>Cache a material or mesh that many nodes use in a <code>static readonly Lazy&lt;T&gt;</code>, or in a dictionary keyed by its
+parameters, such as <code>DungeonVisuals.FlameMaterials</code> keyed by tint and speed. Shared materials let the renderer
+batch draws. Never change a shared material: call <code>Duplicate</code> first, as the occlusion fade does.</li>
+<li><code>DungeonModels.Painted(Color)</code> and <code>PieceRequest.Paint</code> return one shared material per colour.</li>
+<li>Load each resource path once. <code>GD.Load</code> in a loop over cells repeats the cache lookup and path parsing.</li>
+<li>Turn off shadows on small props and give lights a range and a distance fade.</li>
+</ul>
+<h2 id="name-godot-members-once">Name Godot members once</h2>
+<p>A string passed to a Godot method that takes a <code>StringName</code> or <code>NodePath</code> converts and allocates on every call.
+Cache the name in a static field:</p>
+<pre><code class="lang-csharp">private static readonly StringName PaintTint = &quot;paint_tint&quot;;
+
+RenderingServer.GlobalShaderParameterSet(PaintTint, tint);
+</code></pre>
+<p>This applies to <code>SetShaderParameter</code>, <code>GlobalShaderParameterSet</code>, <code>Input.GetVector</code> and <code>IsActionPressed</code>,
+<code>AnimationTree.Set</code> and <code>Get</code>, and <code>Tween.TweenProperty</code>, which takes a <code>NodePath</code>.</p>
+<h2 id="skip-work-when-nothing-changed">Skip work when nothing changed</h2>
+<p>Compare the inputs of a per-frame update with last frame's and return early when they match. <code>IsometricCamera</code>
+skips <code>LookAt</code> while its target and angles stay put, and <code>DungeonLighting</code> stops writing the environment and shader
+globals once the colours reach the room palette.</p>
+<h2 id="measure">Measure</h2>
+<p>A speed-up in level generation must keep every seed's level the same. Before and after the change, generate a few
+levels with <code>Dungeon.Render</code> and <code>Dungeon.RenderHeights</code> and compare the text.</p>
+<p>After changing projection, relations or the solver, run the <a href="../../src/grounding/docs/load-baseline.html">world facts load test</a>:</p>
+<pre><code class="lang-sh">dotnet run --project src/tools/loadtest -c Release
+</code></pre>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

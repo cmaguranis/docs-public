@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Give NPCs exclusive approach places | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Give NPCs exclusive approach places | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="give-npcs-exclusive-approach-places">Give NPCs exclusive approach places</h1>
+
+<p>Use <code>move_to_approach_slot</code> to spread NPCs around the same target. Put it before
+<code>attack_target</code> in the same state and set <code>require_approach_slot: true</code> to let an NPC strike
+after it reaches its place.</p>
+<pre><code class="lang-yaml">brains:
+  - id: guard
+    states:
+      - name: approach
+        actions:
+          - { block: target_nearest, args: { filter: player, radius: 12 } }
+          - { block: move_to_approach_slot, args: { count: 6, radius: 2, offset_yaw: 0 } }
+          - { block: attack_target, args: { damage: 1, reach: 2.5, require_approach_slot: true } }
+</code></pre>
+<p>On a flat, walkable surface, six guards can claim six positions 2 m from the target. A seventh guard holds
+its current position until one of the places is free and reachable. The attack uses the same 3D range check and
+damage handler as <code>attack_target</code>. The action stack commits the approach before the strike, so the NPC can strike
+in the same think it reaches the slot. At the strike step, the stack checks the current target, reservation,
+route, arrival, and range. With <code>once_per_entry: true</code>, a denied strike leaves the attack available.</p>
+<h2 id="set-up-the-scene">Set up the scene</h2>
+<p>In Godot, add a <code>BrainsModule</code> and a pathfinder such as <code>NavMeshRoutesModule</code>. For attacks, supply an
+<code>EffectResolver</code> with a <code>DamageHandler</code>. The example uses Crawl's <code>player</code> target filter. If you supply your own
+set of <code>BrainBlocks</code>, register the filter with <code>.Filter(&quot;player&quot;, ...)</code>. <a href="../README.html#use-brains-in-a-godot-scene">Use brains in a Godot scene</a></p>
+<p>If you host the action stack in .NET, register the same <code>ApproachReservations</code> instance as an action service and
+a reaction. Use the same <code>BrainRoster</code> for the catalog instances and the action service. <code>routes</code> is your
+scene's <code>IPathfinder</code> and <code>world</code> uses the allocator <code>ids</code>.</p>
+<pre><code class="lang-csharp">using Crawl.AI;
+using Crawl.Capabilities;
+using Crawl.Navigation;
+using Crawl.World;
+
+var slots = new ApproachReservations();
+var services = ActionServices.Empty
+  .With(roster)
+  .With&lt;IPathfinder&gt;(routes)
+  .With(slots)
+  .With(new EffectResolver(new DamageHandler()));
+var machine = new ActionStackMachine(world, ids, services, reactions: [slots]);
+
+machine.Run(new Think(npc, BrainMode.OnDemand, TimeSpan.Zero));
+while (machine.Status == MachineStatus.Running)
+{
+  machine.Step();
+}
+</code></pre>
+<p>For an interaction you implement in C#, call
+<code>context.Service&lt;ApproachReservations&gt;().CanUse(context, actor, target, reach)</code> in the step that executes it.
+This checks the current owner and target, revalidates the route and slot occupancy, and checks 3D reach.
+Keep the interaction's own requirements in that step.</p>
+<h2 id="place-the-slots">Place the slots</h2>
+<p>Choose one layout per <code>move_to_approach_slot</code> block.</p>
+<table>
+<thead>
+<tr>
+<th>Layout</th>
+<th>Arguments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Evenly spaced ring</td>
+<td><code>count</code> (at least one), <code>radius</code> (positive metres), optional <code>offset_yaw</code> (radians, default 0). Slots begin at +Z at zero offset and advance toward +X.</td>
+</tr>
+<tr>
+<td>Authored places</td>
+<td><code>points</code>, a list of distinct <code>[x, y, z]</code> offsets in metres. Each entry needs a nonzero horizontal offset.</td>
+</tr>
+</tbody>
+</table>
+<p>For example, use <code>args: { points: [[0, 0, 2], [-2, 0, 1]], follow_yaw: true }</code> to place two approaches in
+front of a door. Both layouts follow the target's position. With <code>follow_yaw: true</code>, they rotate with
+the target's <code>Facing</code>. The default is scene-aligned offsets. A target without <code>Facing</code> uses zero yaw.
+In C#, pass <code>ApproachLayout.Ring(6, 2)</code> or <code>new ApproachLayout(points, followYaw: false)</code> to
+<code>MoveToApproachSlot</code>. For either layout, <code>followYaw</code> is optional and defaults to <code>false</code>.</p>
+<p>An NPC keeps its slot index while its intent and route remain valid. For a new claim, the action tries nearer
+authored places first by straight-line 3D distance, using authored order to break ties. It checks the path with
+<code>PathCheck</code> and rejects conflicting projected destinations (within 5 cm horizontally and 15 cm vertically).
+A slot can be used within 1 cm of its current resolved endpoint. When an actor is already there, a nonempty
+path containing only its current position confirms arrival. This uses the authoritative world position that
+<code>GoTo</code> commits when it emits <code>PathFollowed</code>. The scene client handles presentation and blocking when figures
+animate the path.</p>
+<p>Leaving the state or switching away from the approach utility option cancels its claim. Retargeting, stopping or
+replacing the brain, stun, death, and removal make the previous claim unavailable for use and available for reuse
+when its place is reachable. Moving the target can invalidate a previously valid route. An NPC with no suitable
+place waits where it is and tries again on a later think. Start waiting NPCs outside the approach area when designing
+a fixture. These reservations control access to a position. Attack pacing still comes from the brain's cadence and
+attack settings.</p>
+<p>Reservations live in the action service. Build a fresh service and roster on scene startup or when you restore a
+world checkpoint. The checkpoint retains entity positions, so a restored NPC can already be standing at an
+approach place and must establish a new claim before using it.</p>
+<h2 id="inspect-the-approaches">Inspect the approaches</h2>
+<p>Open the <a href="https://github.com/cmaguranis/crawl/blob/main/Tests/ApproachSlotsSmoke.tscn">20-NPC demo</a> in Godot and press <strong>F6</strong>. Use the
+<a href="../../../addons/crawl_ai/README.html#inspect-approaches-in-world">world-space overlay controls</a> to see owners,
+waiting NPCs, and target-relative facing.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

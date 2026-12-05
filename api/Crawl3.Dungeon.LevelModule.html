@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class LevelModule | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class LevelModule | Crawl3 ">
+      
+      <meta name="description" content="Generates a level from a spec and a seed, and spawns its party, passages, hazards and room fill into the world.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl3.Dungeon.LevelModule' data-commentid='T:Crawl3.Dungeon.LevelModule' id='Crawl3_Dungeon_LevelModule'>Class LevelModule    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/LevelModule.cs#L26'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl3.Dungeon.html'>Crawl3.Dungeon</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl3.dll</dd></dl>
+</div><p>Generates a level from a spec and a seed, and spawns its party, passages, hazards and room fill into the world.</p>
+<pre><code class='lang-csharp'>public sealed class LevelModule : PopulatedLevel, ISceneModule</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.Population.PopulatedLevel.html'>PopulatedLevel</a>
+</div>
+<div>
+<a href='Crawl3.Dungeon.LevelModule.html'>LevelModule</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='Crawl3.Framework.ISceneModule.html'>ISceneModule</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='Crawl.Population.PopulatedLevel.html#Crawl_Population_PopulatedLevel_Spec'>PopulatedLevel.Spec</a>
+</div>
+<div>
+<a href='Crawl.Population.PopulatedLevel.html#Crawl_Population_PopulatedLevel_Seed'>PopulatedLevel.Seed</a>
+</div>
+<div>
+<a href='Crawl.Population.PopulatedLevel.html#Crawl_Population_PopulatedLevel_Catalog'>PopulatedLevel.Catalog</a>
+</div>
+<div>
+<a href='Crawl.Population.PopulatedLevel.html#Crawl_Population_PopulatedLevel_Map'>PopulatedLevel.Map</a>
+</div>
+<div>
+<a href='Crawl.Population.PopulatedLevel.html#Crawl_Population_PopulatedLevel_Arenas'>PopulatedLevel.Arenas</a>
+</div>
+<div>
+<a href='Crawl.Population.PopulatedLevel.html#Crawl_Population_PopulatedLevel_Graph'>PopulatedLevel.Graph</a>
+</div>
+<div>
+<a href='Crawl.Population.PopulatedLevel.html#Crawl_Population_PopulatedLevel_Rooms'>PopulatedLevel.Rooms</a>
+</div>
+<div>
+<a href='Crawl.Population.PopulatedLevel.html#Crawl_Population_PopulatedLevel_Placements'>PopulatedLevel.Placements</a>
+</div>
+<div>
+<a href='Crawl.Population.PopulatedLevel.html#Crawl_Population_PopulatedLevel_Fill'>PopulatedLevel.Fill</a>
+</div>
+<div>
+<a href='Crawl.Population.PopulatedLevel.html#Crawl_Population_PopulatedLevel_FillCatalog'>PopulatedLevel.FillCatalog</a>
+</div>
+<div>
+<a href='Crawl.Population.PopulatedLevel.html#Crawl_Population_PopulatedLevel_Occupied'>PopulatedLevel.Occupied</a>
+</div>
+<div>
+<a href='Crawl.Population.PopulatedLevel.html#Crawl_Population_PopulatedLevel_EnemyGroups'>PopulatedLevel.EnemyGroups</a>
+</div>
+<div>
+<a href='Crawl.Population.PopulatedLevel.html#Crawl_Population_PopulatedLevel_Hazards'>PopulatedLevel.Hazards</a>
+</div>
+<div>
+<a href='Crawl.Population.PopulatedLevel.html#Crawl_Population_PopulatedLevel_PassageEntities'>PopulatedLevel.PassageEntities</a>
+</div>
+<div>
+<a href='Crawl.Population.PopulatedLevel.html#Crawl_Population_PopulatedLevel_SpawnContents_Crawl_World_WorldState_'>PopulatedLevel.SpawnContents(WorldState)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Remarks</h2><p>The constructor generates the level, places its hazards with <span class="xref">Crawl.Hazards.HazardPlacer</span> and fills its rooms with
+<span class="xref">Crawl.Dungeon.RoomFiller</span>, so a scene can build geometry from <span class="xref">Crawl.Population.PopulatedLevel.Rooms</span> before <code>base._Ready()</code>. The same
+spec and seed always give the same level.</p>
+<p><span class="xref">Crawl3.Dungeon.LevelModule.InitializeWorld(Crawl3.Framework.BaseGameScene,Crawl.World.WorldState,System.Collections.Generic.IReadOnlyList{Crawl3.Framework.SpawnedActor})</span> gives the first actor full health and the party's tags, then
+spawns the passages, the fill and the hazards. Add a <span class="xref">Crawl3.Dungeon.HazardsModule</span> with the same <span class="xref">Crawl.Population.PopulatedLevel.Catalog</span> for
+the hazard rules, the solver and the effect handlers that <span class="xref">Crawl.Population.Rest</span> and the hazard actions need.</p>
+<h2 class='section'>Constructors</h2><h3 class='section api' data-uid='Crawl3.Dungeon.LevelModule.#ctor(Crawl.Dungeon.DungeonSpec,System.Int32,Crawl.Dungeon.LevelLayout,Crawl.Hazards.HazardCatalog,Crawl.Dungeon.FillCatalog)' data-commentid='M:Crawl3.Dungeon.LevelModule.#ctor(Crawl.Dungeon.DungeonSpec,System.Int32,Crawl.Dungeon.LevelLayout,Crawl.Hazards.HazardCatalog,Crawl.Dungeon.FillCatalog)' id='Crawl3_Dungeon_LevelModule__ctor_Crawl_Dungeon_DungeonSpec_System_Int32_Crawl_Dungeon_LevelLayout_Crawl_Hazards_HazardCatalog_Crawl_Dungeon_FillCatalog_'>LevelModule(DungeonSpec, int, LevelLayout, HazardCatalog?, FillCatalog?)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/LevelModule.cs#L36'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Generates the level, its hazards and its room fill.</p>
+<pre><code class='lang-csharp'>public LevelModule(DungeonSpec spec, int seed, LevelLayout layout = LevelLayout.Map, HazardCatalog? catalog = null, FillCatalog? fill = null)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>spec</code> <a href='Crawl.Dungeon.DungeonSpec.html'>DungeonSpec</a>  </dt>
+<dd>
+
+
+<p>The level spec. <span class="xref">Crawl.Dungeon.DungeonSpec.LevelIndex</span> sets the depth.</p>
+
+</dd><dt><code>seed</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The level seed.</p>
+
+</dd><dt><code>layout</code> <a href='Crawl.Dungeon.LevelLayout.html'>LevelLayout</a>  </dt>
+<dd>
+
+
+<p>Whether to build one map or separate arenas.</p>
+
+</dd><dt><code>catalog</code> <a href='Crawl.Hazards.HazardCatalog.html'>HazardCatalog</a>?  </dt>
+<dd>
+
+
+<p>The hazard kinds, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> for <span class="xref">Crawl.Hazards.HazardCatalog.Default</span>.</p>
+
+</dd><dt><code>fill</code> <a href='Crawl.Dungeon.FillCatalog.html'>FillCatalog</a>?  </dt>
+<dd>
+
+
+<p>The fill entries, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> for <span class="xref">Crawl.Dungeon.FillCatalog.Default</span>.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.invalidoperationexception'>InvalidOperationException</a>  </dt>
+<dd>
+
+
+<p>No hazard placement or room fill satisfies the rules for this seed.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.dllnotfoundexception'>DllNotFoundException</a>  </dt>
+<dd>
+
+
+<p>The native clingo library is missing.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.LevelModule.#ctor(Crawl.Dungeon.DungeonSpec,System.Int32,Crawl.Dungeon.Dungeon,Crawl.Hazards.HazardCatalog,Crawl.Dungeon.FillCatalog)' data-commentid='M:Crawl3.Dungeon.LevelModule.#ctor(Crawl.Dungeon.DungeonSpec,System.Int32,Crawl.Dungeon.Dungeon,Crawl.Hazards.HazardCatalog,Crawl.Dungeon.FillCatalog)' id='Crawl3_Dungeon_LevelModule__ctor_Crawl_Dungeon_DungeonSpec_System_Int32_Crawl_Dungeon_Dungeon_Crawl_Hazards_HazardCatalog_Crawl_Dungeon_FillCatalog_'>LevelModule(DungeonSpec, int, Dungeon, HazardCatalog?, FillCatalog?)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/LevelModule.cs#L49'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Places the hazards and room fill of a level on one map that is already generated, such as a floor of a <span class="xref">Crawl.Dungeon.DungeonRun</span>.</p>
+<pre><code class='lang-csharp'>public LevelModule(DungeonSpec spec, int seed, Dungeon map, HazardCatalog? catalog = null, FillCatalog? fill = null)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>spec</code> <a href='Crawl.Dungeon.DungeonSpec.html'>DungeonSpec</a>  </dt>
+<dd>
+
+
+<p>The spec the level was generated with. <span class="xref">Crawl.Dungeon.DungeonSpec.LevelIndex</span> sets the depth.</p>
+
+</dd><dt><code>seed</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The seed the level was generated from. It also seeds the hazards and the fill.</p>
+
+</dd><dt><code>map</code> <a href='Crawl.Dungeon.Dungeon.html'>Dungeon</a>  </dt>
+<dd>
+
+
+<p>The generated level.</p>
+
+</dd><dt><code>catalog</code> <a href='Crawl.Hazards.HazardCatalog.html'>HazardCatalog</a>?  </dt>
+<dd>
+
+
+<p>The hazard kinds, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> for <span class="xref">Crawl.Hazards.HazardCatalog.Default</span>.</p>
+
+</dd><dt><code>fill</code> <a href='Crawl.Dungeon.FillCatalog.html'>FillCatalog</a>?  </dt>
+<dd>
+
+
+<p>The fill entries, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> for <span class="xref">Crawl.Dungeon.FillCatalog.Default</span>.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.invalidoperationexception'>InvalidOperationException</a>  </dt>
+<dd>
+
+
+<p>No hazard placement or room fill satisfies the rules for this seed.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.dllnotfoundexception'>DllNotFoundException</a>  </dt>
+<dd>
+
+
+<p>The native clingo library is missing.</p>
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl3.Dungeon.LevelModule.Party' data-commentid='P:Crawl3.Dungeon.LevelModule.Party' id='Crawl3_Dungeon_LevelModule_Party'>Party    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/LevelModule.cs#L55'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The party entity, set by <span class="xref">Crawl3.Dungeon.LevelModule.InitializeWorld(Crawl3.Framework.BaseGameScene,Crawl.World.WorldState,System.Collections.Generic.IReadOnlyList{Crawl3.Framework.SpawnedActor})</span>.</p>
+<pre><code class='lang-csharp'>public EntityId Party { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.LevelModule.Projectors' data-commentid='P:Crawl3.Dungeon.LevelModule.Projectors' id='Crawl3_Dungeon_LevelModule_Projectors'>Projectors    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/LevelModule.cs#L61'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Projects residents and enemy groups for the rules.</p>
+<pre><code class='lang-csharp'>public IEnumerable&lt;IFactProjector&gt; Projectors { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1'>IEnumerable</a>&lt;<a href='Crawl.Grounding.IFactProjector.html'>IFactProjector</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.LevelModule.Reactions' data-commentid='P:Crawl3.Dungeon.LevelModule.Reactions' id='Crawl3_Dungeon_LevelModule_Reactions'>Reactions    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/LevelModule.cs#L58'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Updates cleared rooms after a group member dies.</p>
+<pre><code class='lang-csharp'>public IEnumerable&lt;IReaction&gt; Reactions { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1'>IEnumerable</a>&lt;<a href='Crawl.World.IReaction.html'>IReaction</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl3.Dungeon.LevelModule.InitializeWorld(Crawl3.Framework.BaseGameScene,Crawl.World.WorldState,System.Collections.Generic.IReadOnlyList{Crawl3.Framework.SpawnedActor})' data-commentid='M:Crawl3.Dungeon.LevelModule.InitializeWorld(Crawl3.Framework.BaseGameScene,Crawl.World.WorldState,System.Collections.Generic.IReadOnlyList{Crawl3.Framework.SpawnedActor})' id='Crawl3_Dungeon_LevelModule_InitializeWorld_Crawl3_Framework_BaseGameScene_Crawl_World_WorldState_System_Collections_Generic_IReadOnlyList_Crawl3_Framework_SpawnedActor__'>InitializeWorld(BaseGameScene, WorldState, IReadOnlyList&lt;SpawnedActor&gt;)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/LevelModule.cs#L68'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gives the first actor health and tags, and creates the passage, resident and hazard entities.</p>
+<pre><code class='lang-csharp'>public void InitializeWorld(BaseGameScene scene, WorldState world, IReadOnlyList&lt;SpawnedActor&gt; actors)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>scene</code> <a href='Crawl3.Framework.BaseGameScene.html'>BaseGameScene</a>  </dt>
+<dd>
+
+
+<p>The scene, unused.</p>
+
+</dd><dt><code>world</code> <a href='Crawl.World.WorldState.html'>WorldState</a>  </dt>
+<dd>
+
+
+<p>The world to fill.</p>
+
+</dd><dt><code>actors</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl3.Framework.SpawnedActor.html'>SpawnedActor</a>&gt;  </dt>
+<dd>
+
+
+<p>The spawned actors. The first is the party.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentexception'>ArgumentException</a>  </dt>
+<dd>
+
+
+<p>The scene spawned no actors.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Measure projection and solving | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Measure projection and solving | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="measure-projection-and-solving">Measure projection and solving</h1>
+
+<p>Run the load test after a change to world fact projection or solving. Install the native clingo library and run
+from the repository root.</p>
+<pre><code class="lang-sh">dotnet run --project src/tools/loadtest -c Release
+</code></pre>
+<p>Compare the two workload reports with the <a href="../../grounding/docs/load-baseline.html">world facts load baseline</a>.
+Each workload uses 2, 32, and 256 entities, with 10 warm-up solves and 200 timed samples per size.</p>
+<p>In the base-only workload, half the entities have a marker and belong to one encounter. On alternating samples,
+one marked entity leaves or rejoins. The smallest world alternates between 4 and 5 input facts and between zero
+and one shown atom. The driver fails if the fact count or shown membership differs from the expected result.</p>
+<p>The projection measurement includes world capture and fact snapshot construction. The complete solve measurement
+includes capture, projection, a fresh native control, adding the facts and rule set, grounding, solving, answer decoding, and disposal.
+Each stage reports nearest-rank p50, p95, p99, and maximum in milliseconds. Membership edits and result
+checks are outside the timed intervals.</p>
+<p>The first workload uses a fresh control on every solve. The donor baseline at
+<code>docs/smart-objects/loadtest-baseline.md</code> in <code>032390bf</code> measured per-actor combat offers with control reuse
+when facts stayed unchanged. Use the current world facts baseline for comparisons with this driver.</p>
+<h2 id="measure-interaction-grounding">Measure interaction grounding</h2>
+<p>The driver then builds a second workload at the same sizes. Every entity joins one encounter and is passed to
+the solver as an actor. Half the entities carry a marker component and the <code>armoured</code> tag, and one marked
+entity leaves and rejoins the encounter on alternating samples. The driver compiles three interactions from
+inline YAML: <code>strike</code> takes a marked actor and an armoured opponent in the same encounter, <code>rally</code> takes a
+marked actor and a marked ally in the same encounter, and <code>brace</code> takes only a marked actor. Each solve uses
+model limit 1 and grounds the actor part once per entity.</p>
+<p>Each iteration compares the whole shown candidate set with the candidates counted in plain C# from the world,
+and decodes the first actor's candidates through <code>Answer.Candidates</code> to check its count. The <code>candidates=absent/present</code> field reports those counts with the alternating entity out of the
+encounter and back in it. The timed stages are the same as for the first workload.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

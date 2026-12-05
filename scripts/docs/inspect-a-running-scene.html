@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Inspect a running scene | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Inspect a running scene | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="inspect-a-running-scene">Inspect a running scene</h1>
+
+<p>Press <strong>F3</strong> in a debug build to open the Dear ImGui workbench. It runs in the game window, including when you
+launch a scene directly with <strong>F6</strong>.</p>
+<ul>
+<li><strong>Debugger</strong> runs a scene's registered debug actions, steps the action stack, and answers choices. Open
+<code>scenes/world/World.tscn</code>, press <strong>F6</strong>, and run <code>crawl_submit action:set-counter</code> followed by <code>crawl_step</code>. The debugger reports
+<code>CounterSet(12)</code>. In other framework scenes, enable <strong>Manual stepping</strong> to drive the client one update at a time,
+then turn it off to resume automatic processing. <a href="drive-a-scene-from-the-terminal.html">Walk through choices and presentation waits</a>.</li>
+<li><strong>Profiler</strong> plots the last 240 process frame deltas and reports engine process and physics time, draw calls, object
+counts and managed memory. For a framework session it also shows the latest action step and asynchronous presentation
+wait. If the scene records solves it shows query duration, submitted atoms, and model count.</li>
+<li><strong>World analyzer</strong> captures a framework session's entities, resources, solves and presented events. Open the
+<a href="https://github.com/cmaguranis/crawl/blob/main/Tests/ExchangeFixture.tscn">exchange fixture</a>, select <strong>Start exchange</strong>, then press <strong>Capture world</strong>
+after the offer appears. <strong>Solves</strong> shows the rule program, submitted atoms with their origins, warnings and
+shown models. <strong>Entities</strong> shows components, positions, encounters, effects and the latest facts for the selected
+entity. Use the session picker if the current scene owns several sessions. The selected session determines
+which scene panels and terminal commands are available.</li>
+<li><strong>Initiative combat</strong> shows live gauge, phase, order, position, target and resources for each fighter.</li>
+<li><strong>Dungeon generation</strong> and <strong>Arena generation</strong> show the seed, current area, generation and setup time, fill,
+hazards, exits or floor links, and recorded pacing decisions.</li>
+<li><strong>NPC brains</strong> inspects state transitions and utility scores and can pause, step, force a state or reload a
+brain sheet. <a href="../../addons/crawl_ai/README.html">Debug the sentry</a>.</li>
+<li><strong>Content</strong> runs the generated game's content-check tool and shows its output in the workbench.
+<a href="../../addons/crawl/README.html#check-content">Configure the tool</a>.</li>
+</ul>
+<h2 id="add-inspection-to-a-scene">Add inspection to a scene</h2>
+<p>In debug builds, <code>BaseGameScene.Solves</code> retains the latest 20 solve attempts. Add an <code>InspectorModule</code> child
+to capture committed events and figure paths and to log action and event lines to Godot Output.
+Press <strong>Capture world</strong> again to refresh all views together.</p>
+<p>Console tools can read the same data from <code>SceneInspection.Capture(session.ReadWorld(), solves, events)</code>.
+It returns an <code>InspectionReport</code> without a Godot dependency. See <a href="../../src/scene/README.html#inspect-a-scene">Inspect a scene</a>
+for a runnable example. The module still answers remote <code>crawl:request</code> with <code>crawl:snapshot</code>; run
+<code>Tests/EditorDebuggerRoundTrip.gd</code> to exercise that transport.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

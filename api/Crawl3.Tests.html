@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Namespace Crawl3.Tests | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Namespace Crawl3.Tests | Crawl3 ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl3.Tests' data-commentid='N:Crawl3.Tests' id='Crawl3_Tests'>Namespace Crawl3.Tests   </h1>
+ <h3 class='section'>Classes</h3><dl class='parameters'><dt> <a href='Crawl3.Tests.ApproachSlotsSmoke.html'>ApproachSlotsSmoke</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.ArenaSmoke.html'>ArenaSmoke</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.CameraSmoke.html'>CameraSmoke</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.DungeonSmoke.html'>DungeonSmoke</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.DungeonVisualsSmoke.html'>DungeonVisualsSmoke</a>  </dt>
+<dd>
+
+
+<p>Builds the KayKit visuals for three levels on one map and one arena, and checks that each open cell has a floor
+tile one cell wide at its centre, that walls and torches were placed, that the fill added figures, and that the
+Compatibility stand-ins for ambient occlusion and volumetric light are there: contact shadows, halos, blob shadows,
+pit mist, room dust and cave light shafts. Floors and walls use the painted shaders, and the lighting applies the
+default palette and adds the screen pass. Each level uses at least three room themes, and theme decor stays off the paths between
+doorways. The dungeon environment has no nature or flooded ruins rooms and a landscape of bare rock with no forest, the nature
+environment is organic ground everywhere with a forest, clump canopies, ponds and cave mouths for its stairs down,
+flooded ruins rooms with shallow water off the paths and fill slots that blends into pools, and tilted ruin pieces,
+with a barred gate in an outdoor shortcut's mouth and bushes hiding an outdoor secret stair's mouth,
+a tree fades only when a sight line crosses it, and the isometric cutaway lowers only walls on the camera side.
+Prints <code>CRAWL3_DUNGEON_VISUALS_OK</code>. Needs clingo installed.</p>
+
+</dd><dt> <a href='Crawl3.Tests.ExchangeFixture.html'>ExchangeFixture</a>  </dt>
+<dd>
+
+
+<p>The development exchange: its solver, interaction catalog and editor controls, as a scene module. The actors' components
+and the encounter kind come from <code>objects.yaml</code> and <code>encounters.yaml</code> in the fixture directory.</p>
+
+</dd><dt> <a href='Crawl3.Tests.ExchangeFixtureSmoke.html'>ExchangeFixtureSmoke</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.FrameworkArenaSmoke.html'>FrameworkArenaSmoke</a>  </dt>
+<dd>
+
+
+<p>Exercises the live Maaack menu, mixed arena, and fresh session on re-entry.</p>
+
+</dd><dt> <a href='Crawl3.Tests.FrameworkArenaSmokeRunner.html'>FrameworkArenaSmokeRunner</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeTrialSmoke.GodotInternal.html'>InitiativeTrialSmoke.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeTrialRunner.GodotInternal.html'>InitiativeTrialRunner.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeTimingSmoke.GodotInternal.html'>InitiativeTimingSmoke.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeDeliverySmoke.GodotInternal.html'>InitiativeDeliverySmoke.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeEvasionSmoke.GodotInternal.html'>InitiativeEvasionSmoke.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeTacticsSmoke.GodotInternal.html'>InitiativeTacticsSmoke.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.FrameworkArenaSmokeRunner.GodotInternal.html'>FrameworkArenaSmokeRunner.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeMatchSample.GodotInternal.html'>InitiativeMatchSample.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeHazardsSmoke.GodotInternal.html'>InitiativeHazardsSmoke.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeFieldSmoke.GodotInternal.html'>InitiativeFieldSmoke.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeCrowdSmoke.GodotInternal.html'>InitiativeCrowdSmoke.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeContactSmoke.GodotInternal.html'>InitiativeContactSmoke.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeBalanceSample.GodotInternal.html'>InitiativeBalanceSample.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.LootSmoke.GodotInternal.html'>LootSmoke.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InputActionsStage.GodotInternal.html'>InputActionsStage.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.WorldFactsSmoke.GodotInternal.html'>WorldFactsSmoke.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.SmokeRunner.GodotInternal.html'>SmokeRunner.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.SceneCompositionSmoke.GodotInternal.html'>SceneCompositionSmoke.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.SceneCompositionFixture.GodotInternal.html'>SceneCompositionFixture.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.RunSmoke.GodotInternal.html'>RunSmoke.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.RespawnStage.GodotInternal.html'>RespawnStage.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.RespawnSmokeRunner.GodotInternal.html'>RespawnSmokeRunner.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.RespawnSmoke.GodotInternal.html'>RespawnSmoke.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InputActionsSmoke.GodotInternal.html'>InputActionsSmoke.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.NpcBrainStage.GodotInternal.html'>NpcBrainStage.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.NpcBrainSmoke.GodotInternal.html'>NpcBrainSmoke.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.NavigationStage.GodotInternal.html'>NavigationStage.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.NavigationSmoke.GodotInternal.html'>NavigationSmoke.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.MovingPlatformStage.GodotInternal.html'>MovingPlatformStage.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.MovingPlatformSmoke.GodotInternal.html'>MovingPlatformSmoke.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.LootStageModule.GodotInternal.html'>LootStageModule.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.LocalizationSmoke.GodotInternal.html'>LocalizationSmoke.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.KaykitStage.GodotInternal.html'>KaykitStage.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.KaykitSmoke.GodotInternal.html'>KaykitSmoke.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InteractablesStage.GodotInternal.html'>InteractablesStage.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InteractablesSmoke.GodotInternal.html'>InteractablesSmoke.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.ExchangeFixture.GodotInternal.html'>ExchangeFixture.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.ExchangeFixtureSmoke.GodotInternal.html'>ExchangeFixtureSmoke.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.DungeonVisualsSmoke.GodotInternal.html'>DungeonVisualsSmoke.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.ApproachSlotsSmoke.GodotInternal.html'>ApproachSlotsSmoke.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.FrameworkArenaSmoke.GodotInternal.html'>FrameworkArenaSmoke.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.ArenaSmoke.GodotInternal.html'>ArenaSmoke.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.CameraSmoke.GodotInternal.html'>CameraSmoke.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.DungeonSmoke.GodotInternal.html'>DungeonSmoke.GodotInternal</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeBalanceSample.html'>InitiativeBalanceSample</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeContactSmoke.html'>InitiativeContactSmoke</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeCrowdSmoke.html'>InitiativeCrowdSmoke</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeDeliverySmoke.html'>InitiativeDeliverySmoke</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeEvasionSmoke.html'>InitiativeEvasionSmoke</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeFieldSmoke.html'>InitiativeFieldSmoke</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeHazardsSmoke.html'>InitiativeHazardsSmoke</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeMatchSample.html'>InitiativeMatchSample</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeTacticsSmoke.html'>InitiativeTacticsSmoke</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeTimingSmoke.html'>InitiativeTimingSmoke</a>  </dt>
+<dd>
+
+
+<p>Checks committed melee lanes, lateral evasion, and the Break/Flurry timing tradeoff.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeTrialRunner.html'>InitiativeTrialRunner</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeTrialSmoke.html'>InitiativeTrialSmoke</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InputActionsSmoke.html'>InputActionsSmoke</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InputActionsStage.html'>InputActionsStage</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InteractablesSmoke.html'>InteractablesSmoke</a>  </dt>
+<dd>
+
+
+<p>Walks a hero body into three activation zones: it opens a locked door with its key, empties a chest, and flips an
+automatic lever by standing in its zone. Prints <code>CRAWL3_INTERACTABLES_OK</code>.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InteractablesStage.html'>InteractablesStage</a>  </dt>
+<dd>
+
+
+<p>A hero body and three activation zones: a locked iron door, a chest and an automatic lever. A hazards module shares
+the scene's solver with the interactables module.</p>
+
+</dd><dt> <a href='Crawl3.Tests.KaykitSmoke.html'>KaykitSmoke</a>  </dt>
+<dd>
+
+
+<p>Runs character cue assertions headlessly or loops the same cue action visibly in the editor.</p>
+
+</dd><dt> <a href='Crawl3.Tests.KaykitStage.html'>KaykitStage</a>  </dt>
+<dd>
+
+
+<p>Composes actors and records cue delivery without changing the playback adapter.</p>
+
+</dd><dt> <a href='Crawl3.Tests.LocalizationSmoke.html'>LocalizationSmoke</a>  </dt>
+<dd>
+
+
+<p>Checks that the LocalizationModule autoload configures GameText from the Fluent files embedded in the game assembly.</p>
+
+</dd><dt> <a href='Crawl3.Tests.LootSmoke.html'>LootSmoke</a>  </dt>
+<dd>
+
+
+<p>Kills a slime, sees its pickup spawn, walks the hero to it and picks it up into the hero's pack.</p>
+
+</dd><dt> <a href='Crawl3.Tests.LootStageModule.html'>LootStageModule</a>  </dt>
+<dd>
+
+
+<p>Sets up the loot stage: a hero with a five-space pack and a slime that drops the <code>slime</code> table on death. The tables and entries are in <code>Tests/fixtures/loot/</code>.</p>
+
+</dd><dt> <a href='Crawl3.Tests.CameraSmoke.MethodName.html'>CameraSmoke.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InteractablesStage.MethodName.html'>InteractablesStage.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.LootSmoke.MethodName.html'>LootSmoke.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.LocalizationSmoke.MethodName.html'>LocalizationSmoke.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.KaykitStage.MethodName.html'>KaykitStage.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.KaykitSmoke.MethodName.html'>KaykitSmoke.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InteractablesSmoke.MethodName.html'>InteractablesSmoke.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.LootStageModule.MethodName.html'>LootStageModule.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InputActionsStage.MethodName.html'>InputActionsStage.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeTrialSmoke.MethodName.html'>InitiativeTrialSmoke.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeTrialRunner.MethodName.html'>InitiativeTrialRunner.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeTimingSmoke.MethodName.html'>InitiativeTimingSmoke.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeTacticsSmoke.MethodName.html'>InitiativeTacticsSmoke.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeMatchSample.MethodName.html'>InitiativeMatchSample.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeHazardsSmoke.MethodName.html'>InitiativeHazardsSmoke.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InputActionsSmoke.MethodName.html'>InputActionsSmoke.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.MovingPlatformSmoke.MethodName.html'>MovingPlatformSmoke.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.MovingPlatformStage.MethodName.html'>MovingPlatformStage.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.NavigationSmoke.MethodName.html'>NavigationSmoke.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.WorldFactsSmoke.MethodName.html'>WorldFactsSmoke.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.SmokeRunner.MethodName.html'>SmokeRunner.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.SceneCompositionSmoke.MethodName.html'>SceneCompositionSmoke.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.SceneCompositionFixture.MethodName.html'>SceneCompositionFixture.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.RunSmoke.MethodName.html'>RunSmoke.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.RespawnStage.MethodName.html'>RespawnStage.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.RespawnSmokeRunner.MethodName.html'>RespawnSmokeRunner.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.RespawnSmoke.MethodName.html'>RespawnSmoke.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.NpcBrainStage.MethodName.html'>NpcBrainStage.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.NpcBrainSmoke.MethodName.html'>NpcBrainSmoke.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.NavigationStage.MethodName.html'>NavigationStage.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeFieldSmoke.MethodName.html'>InitiativeFieldSmoke.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeEvasionSmoke.MethodName.html'>InitiativeEvasionSmoke.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.DungeonSmoke.MethodName.html'>DungeonSmoke.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.ExchangeFixtureSmoke.MethodName.html'>ExchangeFixtureSmoke.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.FrameworkArenaSmoke.MethodName.html'>FrameworkArenaSmoke.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.FrameworkArenaSmokeRunner.MethodName.html'>FrameworkArenaSmokeRunner.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeBalanceSample.MethodName.html'>InitiativeBalanceSample.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeContactSmoke.MethodName.html'>InitiativeContactSmoke.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.ExchangeFixture.MethodName.html'>ExchangeFixture.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeCrowdSmoke.MethodName.html'>InitiativeCrowdSmoke.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.ArenaSmoke.MethodName.html'>ArenaSmoke.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.DungeonVisualsSmoke.MethodName.html'>DungeonVisualsSmoke.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.ApproachSlotsSmoke.MethodName.html'>ApproachSlotsSmoke.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeDeliverySmoke.MethodName.html'>InitiativeDeliverySmoke.MethodName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the methods contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.MovingPlatformSmoke.html'>MovingPlatformSmoke</a>  </dt>
+<dd>
+
+
+<p>A rogue boards a back-and-forth ferry, rides it two stops across a gap and steps off on the far pad. Checks the
+committed positions, that the figure and the deck end on the ferry's last stop, that the platform does not carry
+someone who left, that boarding a deck still travelling waits for it to arrive, that a looping carousel wraps from
+its last stop to its first along the closed curve, that a riderless shuttle runs on the world clock, and that a lever
+starts and stops a lift.</p>
+
+</dd><dt> <a href='Crawl3.Tests.MovingPlatformStage.html'>MovingPlatformStage</a>  </dt>
+<dd>
+
+
+<p>Two floor pads with a gap between them. A back-and-forth ferry with three stops crosses the gap, and a second,
+riderless shuttle runs on its own beside it. A looping carousel with three stops stands still until advanced, and a
+lift runs while its lever is on. The rider spawns on the west pad. A <span class="xref">Crawl3.Framework.WorldClockModule</span> drives the clock.</p>
+
+</dd><dt> <a href='Crawl3.Tests.NavigationSmoke.html'>NavigationSmoke</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.NavigationStage.html'>NavigationStage</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.NpcBrainSmoke.html'>NpcBrainSmoke</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.NpcBrainStage.html'>NpcBrainStage</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InteractablesSmoke.PropertyName.html'>InteractablesSmoke.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InputActionsStage.PropertyName.html'>InputActionsStage.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InputActionsSmoke.PropertyName.html'>InputActionsSmoke.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InteractablesStage.PropertyName.html'>InteractablesStage.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeTrialRunner.PropertyName.html'>InitiativeTrialRunner.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeTimingSmoke.PropertyName.html'>InitiativeTimingSmoke.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.KaykitSmoke.PropertyName.html'>KaykitSmoke.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeTrialSmoke.PropertyName.html'>InitiativeTrialSmoke.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.KaykitStage.PropertyName.html'>KaykitStage.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeTacticsSmoke.PropertyName.html'>InitiativeTacticsSmoke.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.LocalizationSmoke.PropertyName.html'>LocalizationSmoke.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.LootSmoke.PropertyName.html'>LootSmoke.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.LootStageModule.PropertyName.html'>LootStageModule.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.MovingPlatformSmoke.PropertyName.html'>MovingPlatformSmoke.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.MovingPlatformStage.PropertyName.html'>MovingPlatformStage.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeMatchSample.PropertyName.html'>InitiativeMatchSample.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeFieldSmoke.PropertyName.html'>InitiativeFieldSmoke.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.ApproachSlotsSmoke.PropertyName.html'>ApproachSlotsSmoke.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.ArenaSmoke.PropertyName.html'>ArenaSmoke.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.CameraSmoke.PropertyName.html'>CameraSmoke.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.DungeonSmoke.PropertyName.html'>DungeonSmoke.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.DungeonVisualsSmoke.PropertyName.html'>DungeonVisualsSmoke.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.ExchangeFixture.PropertyName.html'>ExchangeFixture.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.ExchangeFixtureSmoke.PropertyName.html'>ExchangeFixtureSmoke.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.FrameworkArenaSmoke.PropertyName.html'>FrameworkArenaSmoke.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.FrameworkArenaSmokeRunner.PropertyName.html'>FrameworkArenaSmokeRunner.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeBalanceSample.PropertyName.html'>InitiativeBalanceSample.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeContactSmoke.PropertyName.html'>InitiativeContactSmoke.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeCrowdSmoke.PropertyName.html'>InitiativeCrowdSmoke.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeDeliverySmoke.PropertyName.html'>InitiativeDeliverySmoke.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeEvasionSmoke.PropertyName.html'>InitiativeEvasionSmoke.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeHazardsSmoke.PropertyName.html'>InitiativeHazardsSmoke.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.NavigationSmoke.PropertyName.html'>NavigationSmoke.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.RespawnStage.PropertyName.html'>RespawnStage.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.WorldFactsSmoke.PropertyName.html'>WorldFactsSmoke.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.RunSmoke.PropertyName.html'>RunSmoke.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.SmokeRunner.PropertyName.html'>SmokeRunner.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.SceneCompositionFixture.PropertyName.html'>SceneCompositionFixture.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.SceneCompositionSmoke.PropertyName.html'>SceneCompositionSmoke.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.NpcBrainSmoke.PropertyName.html'>NpcBrainSmoke.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.RespawnSmokeRunner.PropertyName.html'>RespawnSmokeRunner.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.NavigationStage.PropertyName.html'>NavigationStage.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.RespawnSmoke.PropertyName.html'>RespawnSmoke.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.NpcBrainStage.PropertyName.html'>NpcBrainStage.PropertyName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the properties and fields contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.RespawnSmoke.html'>RespawnSmoke</a>  </dt>
+<dd>
+
+
+<p>Starts <span class="xref">Crawl3.Tests.RespawnSmokeRunner</span> under the tree root, so it keeps running when game over changes the
+scene to the main menu.</p>
+
+</dd><dt> <a href='Crawl3.Tests.RespawnSmokeRunner.html'>RespawnSmokeRunner</a>  </dt>
+<dd>
+
+
+<p>The player body walks into checkpoints 1 and 2, a respawnable enemy dies and leaves the world, then the player dies and
+respawns at checkpoint 2 with full health and one life fewer, and the enemy comes back with the same ID and its figure
+at its start. A separate enemy respawns only after the scene's world clock reaches its deadline. Two more player
+deaths end the game, and game over opens Maaack's main menu.</p>
+
+</dd><dt> <a href='Crawl3.Tests.RespawnStage.html'>RespawnStage</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.RunSmoke.html'>RunSmoke</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.SceneCompositionFixture.html'>SceneCompositionFixture</a>  </dt>
+<dd>
+
+
+<p>The scene that <span class="xref">Crawl3.Tests.SceneCompositionSmoke</span> exercises: one actor with a counter, plus the hooks the smoke
+uses to hold presentation, record events and attach the Debug Terminal.</p>
+
+</dd><dt> <a href='Crawl3.Tests.SceneCompositionSmoke.html'>SceneCompositionSmoke</a>  </dt>
+<dd>
+
+
+<p>Runs two <span class="xref">Crawl3.Tests.SceneCompositionFixture</span> scenes side by side and checks their isolation, moves, cues, module
+lifecycle and the full Debug Terminal walk. Pass <code>--manual-steps</code> after <code>--</code> in a debug build to open one
+fixture for manual stepping, or <code>--check-move-catalog</code> to only compile the fixture's move sheet.</p>
+
+</dd><dt> <a href='Crawl3.Tests.ScriptedRandom.html'>ScriptedRandom</a>  </dt>
+<dd>
+
+
+<p>A <span class="xref">System.Random</span> for tests that must force one outcome from the scene's single random stream.</p>
+
+</dd><dt> <a href='Crawl3.Tests.NavigationStage.Sentinel.html'>NavigationStage.Sentinel</a>  </dt>
+<dd>
+
+
+
+</dd><dt> <a href='Crawl3.Tests.InputActionsSmoke.SignalName.html'>InputActionsSmoke.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeTrialSmoke.SignalName.html'>InitiativeTrialSmoke.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.RespawnStage.SignalName.html'>RespawnStage.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeTimingSmoke.SignalName.html'>InitiativeTimingSmoke.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeTacticsSmoke.SignalName.html'>InitiativeTacticsSmoke.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.RunSmoke.SignalName.html'>RunSmoke.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeMatchSample.SignalName.html'>InitiativeMatchSample.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.RespawnSmokeRunner.SignalName.html'>RespawnSmokeRunner.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeTrialRunner.SignalName.html'>InitiativeTrialRunner.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeHazardsSmoke.SignalName.html'>InitiativeHazardsSmoke.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeFieldSmoke.SignalName.html'>InitiativeFieldSmoke.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.SceneCompositionSmoke.SignalName.html'>SceneCompositionSmoke.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeEvasionSmoke.SignalName.html'>InitiativeEvasionSmoke.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeDeliverySmoke.SignalName.html'>InitiativeDeliverySmoke.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeCrowdSmoke.SignalName.html'>InitiativeCrowdSmoke.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.SceneCompositionFixture.SignalName.html'>SceneCompositionFixture.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InputActionsStage.SignalName.html'>InputActionsStage.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.NavigationSmoke.SignalName.html'>NavigationSmoke.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.MovingPlatformStage.SignalName.html'>MovingPlatformStage.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.NavigationStage.SignalName.html'>NavigationStage.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.MovingPlatformSmoke.SignalName.html'>MovingPlatformSmoke.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.LootStageModule.SignalName.html'>LootStageModule.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.LootSmoke.SignalName.html'>LootSmoke.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.LocalizationSmoke.SignalName.html'>LocalizationSmoke.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.KaykitStage.SignalName.html'>KaykitStage.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.NpcBrainSmoke.SignalName.html'>NpcBrainSmoke.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.KaykitSmoke.SignalName.html'>KaykitSmoke.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.NpcBrainStage.SignalName.html'>NpcBrainStage.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InteractablesStage.SignalName.html'>InteractablesStage.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.RespawnSmoke.SignalName.html'>RespawnSmoke.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InteractablesSmoke.SignalName.html'>InteractablesSmoke.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeContactSmoke.SignalName.html'>InitiativeContactSmoke.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.SmokeRunner.SignalName.html'>SmokeRunner.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.ArenaSmoke.SignalName.html'>ArenaSmoke.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.ApproachSlotsSmoke.SignalName.html'>ApproachSlotsSmoke.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.FrameworkArenaSmoke.SignalName.html'>FrameworkArenaSmoke.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.ExchangeFixtureSmoke.SignalName.html'>ExchangeFixtureSmoke.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.CameraSmoke.SignalName.html'>CameraSmoke.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.DungeonSmoke.SignalName.html'>DungeonSmoke.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.ExchangeFixture.SignalName.html'>ExchangeFixture.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.DungeonVisualsSmoke.SignalName.html'>DungeonVisualsSmoke.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.FrameworkArenaSmokeRunner.SignalName.html'>FrameworkArenaSmokeRunner.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.WorldFactsSmoke.SignalName.html'>WorldFactsSmoke.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.InitiativeBalanceSample.SignalName.html'>InitiativeBalanceSample.SignalName</a>  </dt>
+<dd>
+
+
+<p>Cached StringNames for the signals contained in this class, for fast lookup.</p>
+
+</dd><dt> <a href='Crawl3.Tests.SmokeRunner.html'>SmokeRunner</a>  </dt>
+<dd>
+
+
+<p>Base node for a headless smoke. Override <span class="xref">Crawl3.Tests.SmokeRunner.Run</span> and <span class="xref">Crawl3.Tests.SmokeRunner.OkLine</span>. The node runs
+<span class="xref">Crawl3.Tests.SmokeRunner.Run</span> when it enters the tree, prints <span class="xref">Crawl3.Tests.SmokeRunner.OkLine</span> and exits with code 0 when <span class="xref">Crawl3.Tests.SmokeRunner.Run</span>
+completes, and pushes an error with <span class="xref">Crawl3.Tests.SmokeRunner.FailPrefix</span> and exits with code 1 when it throws.</p>
+
+</dd><dt> <a href='Crawl3.Tests.WorldFactsSmoke.html'>WorldFactsSmoke</a>  </dt>
+<dd>
+
+
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

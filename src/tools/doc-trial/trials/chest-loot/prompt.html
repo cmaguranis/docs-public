@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Ticket: treasure chests | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Ticket: treasure chests | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../../index.html">
+            <img id="logo" class="svg" src="../../../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="ticket-treasure-chests">Ticket: treasure chests</h1>
+
+<p>Our dungeon has treasure chests. When a hero opens one for the first time, the chest rolls a loot table and the items
+go straight into the hero's inventory. Nothing drops on the floor. If the hero's inventory is full, what does not fit
+stays in the chest. Royal chests can also hold a crown, which ordinary chests never give.</p>
+<p>Some chests are stocked by hand instead of rolling a table. Every time a hero opens any chest, the player sees one
+report of what they took and what stayed behind, never two, and an empty chest says that it holds nothing.</p>
+<h2 id="what-to-build">What to build</h2>
+<p>Work in <code>scratch/</code>. Names in <strong>bold</strong> are fixed, because a test you do not see uses them. Choose every other name
+yourself.</p>
+<ol>
+<li>Author the loot in YAML, using the framework's loot format, under <code>scratch/</code> (for example <code>scratch/data/loot/</code>).
+Make sure the YAML is available when the tests run from the build output.</li>
+<li>Add a public static class <strong><code>ChestLoot</code></strong> in the global namespace with five methods:
+<ul>
+<li><strong><code>public static LootEntries Entries()</code></strong> compiles your loot YAML. Item IDs are <strong><code>coin</code></strong> and <strong><code>crown</code></strong>.</li>
+<li><strong><code>public static LootTables Tables(LootEntries entries)</code></strong> returns the loot tables for a scene, with one table
+whose ID is <strong><code>chest-loot</code></strong>: 2 to 5 coins with weight 1, and one crown with weight 3 that only a royal chest can
+roll. Author the table in YAML too.</li>
+<li><strong><code>public static EntityId SpawnChest(WorldState world, bool royal)</code></strong> creates a closed chest that rolls
+<code>chest-loot</code> the first time it opens. A royal chest is one for which <code>royal</code> is true.</li>
+<li><strong><code>public static EntityId SpawnStockedChest(WorldState world, int coins)</code></strong> creates a closed chest with no loot
+table that already holds <code>coins</code> coins.</li>
+<li><strong><code>public static IReadOnlyList&lt;Text&gt; Open(ActionStackMachine machine, EntityId hero, EntityId chest)</code></strong> opens the
+chest for the hero with the framework's action, runs the machine until it is idle, and returns the player messages
+for what the hero took, built with the framework's loot messages.</li>
+</ul>
+</li>
+<li>Write your own tests in <code>scratch/</code> that use a fixed seed: open chests with the framework's action for taking a
+chest's contents, and check that the items reach the hero's inventory, that an ordinary chest never gives a crown,
+that a royal chest gives a crown about 3 times in 4, that coins that do not fit stay in the chest, and that a
+stocked chest opened with a full pack leaves coins behind and gives one report.</li>
+</ol>
+<h2 id="done-when">Done when</h2>
+<ul>
+<li><code>dotnet test</code> in <code>scratch/</code> passes.</li>
+<li>In a scene with the loot services and reaction registered and a seeded random stream, a hero with an inventory who
+opens a chest from <code>SpawnChest</code> gets the rolled items in their inventory, the chest rolls only once, overflow stays in
+the chest, and only royal chests give crowns.</li>
+<li><code>Open</code> returns one report per opening for rolled and stocked chests: a message for each kind of item taken, then one
+message for what stayed behind when the pack was full, or a single &quot;found nothing&quot; message for an empty chest.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

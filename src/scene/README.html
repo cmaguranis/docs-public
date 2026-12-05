@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Scene | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Scene | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="scene">Scene</h1>
+
+<p>Use <code>Crawl.Scene</code> to run a scene's actions and deliver their numbered events to presentation code one at a time. A console program or test can host a scene without Godot.</p>
+<h2 id="what-it-does">What it does</h2>
+<p><code>SceneSession</code> owns the scene's <code>WorldState</code> and its <code>ActionStackMachine</code>. You create it with a callback that fills
+the world, queue root actions with <code>Submit</code>, and run them with <code>Step</code>. <code>Submit</code> takes several actions, which run in
+order as one submission. An optional list of <code>IReaction</code> values sees each
+step's events and can push more actions. <code>Step</code> returns the step's events as
+<code>SequencedEvent</code>s. The session also gives read-only views of the world: <code>ReadWorld()</code>, <code>ReadPositions()</code> (each
+positioned entity's ID and <code>Position</code>), and <code>TryRead&lt;T&gt;()</code>. <code>ReadWorld()</code> returns a <code>WorldSnapshot</code> whose entities are a
+list, so read one entity's component with <code>TryRead&lt;T&gt;(id, out var value)</code>.</p>
+<p><code>SceneClient</code> sits on top of a session and decides when an action can start and when an event is presented. Each
+<code>Update()</code> either steps the session and queues the step's events, or services the events already queued. It
+calls every recipient you registered for each event, in registration order, and holds the next event until the
+tasks that recipients passed to <code>PresentationContext.WaitFor</code> complete. The client accepts a new action only when
+the session is idle and nothing is waiting to be presented. <code>UpdateWithin(budget)</code> calls <code>Update()</code> until the session
+is idle, waits for a choice or presentation, or the time budget is spent, and returns the number of steps it ran. It
+always runs at least one <code>Update()</code>, so one long step can run past the budget.</p>
+<p><code>CueRouter</code> is a recipient that handles <code>CueTriggered</code> events (from <code>Crawl.World</code>). An action emits a cue by ID, such as
+<code>counter.confirmed</code>, and the router passes it to the callback registered for the cue's <code>Target</code> entity. If the cue
+has no target, the router uses its <code>Source</code>. If it has neither, the router uses the optional world callback. A cue
+with no callback finishes immediately.</p>
+<p>The optional <a href="../scene-inspection/README.html"><code>Crawl.Scene.Inspection</code> library</a> adds full inspection reports without
+making the scene runtime depend on the solver.</p>
+<p>The Godot host is <code>BaseGameScene</code> (<a href="https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/framework/BaseGameScene.cs">source</a>). It creates the session and
+client from the scene's modules (<code>ISceneModule</code>) and calls <code>UpdateWithin</code> once per frame with its
+<strong>Step Budget Milliseconds</strong> (4 by default). The <code>InspectorModule</code> node sets
+<code>SceneSession.DebugOutput</code> and sends an <code>InspectionReport</code>'s contents to the editor's Crawl tab, only in debug builds and
+only when the scene has that module. See <a href="../../scripts/docs/inspect-a-running-scene.html">Inspect a running scene</a>. Your own host decides for itself: <code>DebugOutput</code> is null until it assigns a handler.</p>
+<h2 id="check-that-every-cue-has-a-mapping">Check that every cue has a mapping</h2>
+<p>Content that names a cue records a <code>CueUsage</code> (from <code>Crawl.World</code>) with the cue ID, the place in the content that names it, and whether the
+procedure that emits it gives it a source or target (<code>Addressed</code>, set by <code>[AddressedCue]</code> on the argument). Each module
+returns its usages from <code>ISceneModule.UsedCues</code>, and the scene collects them into the <code>CueUsages</code> service. The module
+that maps cues calls <code>CueMappingCheck.Require(usages.Used, actorMappedIds, worldMappedIds)</code> while the scene starts.
+<code>CueRouter</code> sends a cue with a source or target to the actor recipient and any other cue to the world recipient, so
+<code>Require</code> looks for an addressed cue only in the actor IDs and for any other cue only in the world IDs. The check
+compares cue IDs ordinally, so case matters. When every used cue has a mapping, <code>Require</code> returns without output. When a
+cue is missing, it throws an <code>InvalidOperationException</code> that lists every unmapped cue and where the content names it, so
+the scene fails at startup instead of dropping the cue.</p>
+<p>This program checks two used cues against one mapping and prints the error.</p>
+<pre><code class="lang-csharp">using Crawl.Scene;
+using Crawl.World;
+
+var usages = new CueUsages([
+  new CueUsage(&quot;exchange.recoil&quot;, &quot;interactions.yaml, interactions entry 1 ('exchange'), field 'cue'&quot;, Addressed: true),
+  new CueUsage(&quot;counter.confirmed&quot;, &quot;moves.yaml, moves entry 2 ('demo.counter'), field 'cue'&quot;),
+]);
+var worldIds = new[] { &quot;counter.confirmed&quot; };
+
+try
+{
+  CueMappingCheck.Require(usages.Used, [], worldIds);
+}
+catch (InvalidOperationException error)
+{
+  Console.WriteLine(error.Message);
+}
+</code></pre>
+<p>It prints this exact message.</p>
+<pre><code class="lang-text">interactions.yaml, interactions entry 1 ('exchange'), field 'cue': cue 'exchange.recoil' is emitted with a source or target, so it needs a mapping under actor:.
+</code></pre>
+<h2 id="key-types">Key types</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SceneSession</code></td>
+<td>Owns the world and action machine. <code>Create(initialize, createServices, reactions)</code>, <code>Submit</code>, <code>Step</code>, <code>CreateBeside</code>, <code>Select</code>, <code>Pause</code>, <code>Resume</code>, <code>IsPaused</code>, <code>Status</code>, <code>PendingChoice</code>, <code>ReadWorld</code>, <code>ReadPositions</code>, <code>ReadClock</code> (the world clock's game time), <code>TryRead&lt;T&gt;</code>, <code>IsInAnyEncounter</code>, <code>TryResolveIdPrefix</code>, <code>DebugOutput</code>, <code>DebugOutputShowsClockSteps</code>, <code>Dispose</code>, <code>IsDisposed</code>.</td>
+</tr>
+<tr>
+<td><code>SceneClient</code></td>
+<td>Orders commands and presentation. <code>Submit</code>, <code>Select</code>, <code>Update</code>, <code>UpdateWithin</code>, <code>StopPresentation</code>, and the gates <code>CanSubmit</code>, <code>AvailableChoice</code>, <code>HasPendingPresentation</code>, <code>IsPresentationReady</code>.</td>
+</tr>
+<tr>
+<td><code>InputBuffer</code></td>
+<td>Holds one player press while <code>CanSubmit</code> is false and submits it once the client can take it. <code>new InputBuffer(client, holdSeconds)</code>, <code>Press(create)</code>, <code>Update(elapsedSeconds)</code>, <code>Clear</code>, <code>IsHolding</code>. The press expires after <code>holdSeconds</code>. <a href="../../addons/crawl/runtime/input/README.html#hold-a-press-while-the-session-is-busy">Input actions</a></td>
+</tr>
+<tr>
+<td><code>PresentationContext</code></td>
+<td>Passed to each recipient. <code>WaitFor(task)</code> holds the next event until the task completes. Only <code>SceneClient</code> creates it.</td>
+</tr>
+<tr>
+<td><code>CueTriggered</code> (in <code>Crawl.World</code>)</td>
+<td>Event that asks the scene to present a cue by <code>Cue</code> ID, with an optional <code>Source</code> and <code>Target</code> entity.</td>
+</tr>
+<tr>
+<td><code>CueRouter</code></td>
+<td>Recipient that sends each <code>CueTriggered</code> to one callback. Register its <code>Handle</code> method with the client.</td>
+</tr>
+<tr>
+<td><code>InspectionReport</code>, <code>InspectedEntity</code>, <code>InspectedSolve</code></td>
+<td>A detached copy of the entities (with their facts from the latest solve), the resources, the solve history (newest first), and the event lines.</td>
+</tr>
+<tr>
+<td><code>Cleanup</code></td>
+<td><code>RunAll(steps)</code> runs every cleanup step and returns the exceptions instead of stopping at the first. <code>ThrowIfAny(errors, message)</code> rethrows one error as is or several as an <code>AggregateException</code>.</td>
+</tr>
+<tr>
+<td><code>EventLog</code></td>
+<td><code>new EventLog(capacity = 200)</code> keeps the newest event lines, oldest first. <code>Add(entry)</code> stores <code>EventLog.DescribeEvent(entry)</code> and <code>Lines</code> reads them.</td>
+</tr>
+</tbody>
+</table>
+<p>An action that pushes children or returns a continuation keeps the session <code>Running</code>. Call <code>Update</code> until
+<code>HasPendingPresentation</code> is false and <code>session.Status</code> is <code>Idle</code> to run the whole tree. A choice leaves the session <code>Suspended</code> until you call <code>Select</code>. A recipient that throws, or a task that faults, stops the client and surfaces as an <code>InvalidOperationException</code>
+from <code>Update</code>. The session keeps the committed state. See
+<a href="docs/change-presentation-delivery.html">Change presentation delivery</a> for the rules.</p>
+<p>To run something on its own action stack over the session's world, such as a director runner, build it with
+<code>CreateBeside</code>. It passes the session's machine and ID allocator to your factory:</p>
+<pre><code class="lang-csharp">var runner = session.CreateBeside((game, ids) =&gt; new DirectorRunner(game, ids, services));
+</code></pre>
+<p>The factory may read the machine's <code>Status</code> and <code>World</code>, but never runs or selects on it. Queue game work with
+<code>Submit</code> instead. <a href="../director/README.html#run-directors-beside-the-game">Run directors beside the game</a></p>
+<h2 id="example">Example</h2>
+<p>This program creates a session with one counter entity, submits an action that emits a cue and an event, and drives
+the client until the recipient's playback completes. It then prints the entity's inspection text.</p>
+<pre><code class="lang-csharp">using Crawl.Entities;
+using Crawl.Scene;
+using Crawl.World;
+
+EntityId counter = default;
+using var session = SceneSession.Create(world =&gt;
+{
+  counter = world.Entities.Create().Id;
+  world.Entities.Set(counter, new Counter(0));
+});
+
+var playback = new TaskCompletionSource();
+var router = new CueRouter(new Dictionary&lt;EntityId, Action&lt;CueTriggered, PresentationContext&gt;&gt;
+{
+  [counter] = (cue, context) =&gt;
+  {
+    Console.WriteLine($&quot;cue {cue.Cue} reached the counter&quot;);
+    context.WaitFor(playback.Task);
+  },
+});
+var client = new SceneClient(session, [
+  router.Handle,
+  (entry, _) =&gt; Console.WriteLine($&quot;event {entry.Seq}: {entry.Event.GetType().Name}&quot;),
+]);
+
+client.Submit(new ConfirmCounter(counter, 12));
+for (var update = 1; update &lt;= 4; update++)
+{
+  if (update == 3)
+  {
+    playback.SetResult();
+  }
+
+  var events = client.Update();
+  Console.WriteLine($&quot;update {update}: {events?.Count.ToString() ?? &quot;no step&quot;}, pending {client.HasPendingPresentation}&quot;);
+}
+
+session.TryRead&lt;Counter&gt;(counter, out var confirmed);
+Console.WriteLine(confirmed);
+
+sealed record Counter(int Value) : IComponent;
+sealed record CounterSet(int Value) : IGameEvent;
+
+sealed record ConfirmCounter(EntityId Target, int Value) : GameAction
+{
+  public override StepResult Execute(ActionContext context)
+  {
+    context.World.Entities.Set(Target, new Counter(Value));
+    context.Emit(new CueTriggered(&quot;counter.confirmed&quot;, Target: Target));
+    context.Emit(new CounterSet(Value));
+    return StepResult.Done;
+  }
+}
+</code></pre>
+<p>The program prints:</p>
+<pre><code class="lang-text">cue counter.confirmed reached the counter
+event 1: CueTriggered
+update 1: 2, pending True
+update 2: no step, pending True
+event 2: CounterSet
+update 3: no step, pending False
+update 4: no step, pending False
+Counter { Value = 12 }
+</code></pre>
+<p>Update 1 commits the whole step, so the counter is already <code>12</code>, and the client delivers the cue. The recipient holds
+event 2 until <code>playback</code> completes. Update 2 finds the wait still open. Update 3 finds it complete and delivers
+<code>CounterSet</code>.</p>
+<p>To log what the session does, assign <code>session.DebugOutput = Console.WriteLine</code>. The session then prints one line when
+an action starts, one when a choice is selected, and one for each committed event. <code>Dispose</code> clears it. Steps that
+run <code>AdvanceClock</code> are left out, because a real-time scene runs several each second. Set
+<code>session.DebugOutputShowsClockSteps = true</code> to log them too.</p>
+<h2 id="run-a-session-until-it-is-idle">Run a session until it is idle</h2>
+<p><code>SceneSession.Step</code> runs one step and returns that step's events as <code>SequencedEvent</code> values. Read the game event from
+each one with <code>entry.Event</code>. This program submits an action and steps until the machine stops running.</p>
+<pre><code class="lang-csharp">using Crawl.Scene;
+using Crawl.World;
+
+using var session = SceneSession.Create(_ =&gt; { });
+session.Submit(new Announce());
+var events = new List&lt;IGameEvent&gt;();
+while (session.Status == MachineStatus.Running)
+{
+  events.AddRange(session.Step().Select(entry =&gt; entry.Event));
+}
+
+Console.WriteLine(string.Join(&quot;, &quot;, events.Select(e =&gt; e.GetType().Name)));
+
+sealed record Announce : GameAction
+{
+  public override StepResult Execute(ActionContext context)
+  {
+    context.Emit(new Announced());
+    return StepResult.Done;
+  }
+}
+
+sealed record Announced : IGameEvent;
+</code></pre>
+<p>It prints <code>Announced</code>. A choice makes the status <code>Suspended</code> instead of <code>Idle</code>, so the loop ends at the offer.</p>
+<h2 id="inspect-a-scene">Inspect a scene</h2>
+<p>Use the optional <a href="../scene-inspection/README.html">scene inspection library</a> to format a world snapshot and attach
+solver and event history. To record only committed events, use <code>EventLog</code> from <code>Crawl.Scene</code>.</p>
+<h2 id="guides">Guides</h2>
+<ul>
+<li><a href="docs/scene-session-lifecycle.html">Work with a scene session</a> to trace commands, pause, failure, and disposal.</li>
+<li><a href="docs/change-presentation-delivery.html">Change presentation delivery</a> to trace an event into playback and its waits.</li>
+<li><a href="../../scripts/docs/present-a-cue.html">Present a cue</a> to map cues to animation and sound in the Godot client.</li>
+<li><a href="../../scripts/docs/attach-a-scene-client.html">Attach a scene client</a> to compose a scene in Godot.</li>
+<li><a href="../../scripts/docs/inspect-a-running-scene.html">Inspect a running scene</a> in the editor's Crawl tab.</li>
+<li><a href="../world/docs/step-an-action.html">Write an action</a> to emit a cue or an event from an action.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

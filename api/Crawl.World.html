@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Namespace Crawl.World | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Namespace Crawl.World | Crawl3 ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.World' data-commentid='N:Crawl.World' id='Crawl_World'>Namespace Crawl.World   </h1>
+ <h3 class='section'>Classes</h3><dl class='parameters'><dt> <a href='Crawl.World.ActionContext.html'>ActionContext</a>  </dt>
+<dd>
+
+
+<p>Gives one action step access to the world, services, and output.</p>
+
+</dd><dt> <a href='Crawl.World.ActionServices.html'>ActionServices</a>  </dt>
+<dd>
+
+
+<p>Services the host gives every action, keyed by type. Immutable: <span class="xref">Crawl.World.ActionServices.With``1(``0)</span>
+returns a new bag. Actions read them through <span class="xref">Crawl.World.ActionContext.Service``1</span>.
+Services are host objects such as a pathfinder, solver or effect resolver, never game state, because they are not
+captured in snapshots, not projected as facts and not visible to rules. The machine also publishes the world's
+<span class="xref">Crawl.World.SessionRandom</span> stream through this bag so existing actions can read it.</p>
+
+</dd><dt> <a href='Crawl.World.ActionStackMachine.html'>ActionStackMachine</a>  </dt>
+<dd>
+
+
+<p>Runs one action step at a time against a world, numbers the events it emits, and runs reactions to them.</p>
+
+</dd><dt> <a href='Crawl.World.ActiveEffect.html'>ActiveEffect</a>  </dt>
+<dd>
+
+
+<p>One registered ongoing effect and the lifetime it has left.</p>
+
+</dd><dt> <a href='Crawl.World.EffectTarget.Actor.html'>EffectTarget.Actor</a>  </dt>
+<dd>
+
+
+<p>Targets one actor entity.</p>
+
+</dd><dt> <a href='Crawl.World.AddressedCueAttribute.html'>AddressedCueAttribute</a>  </dt>
+<dd>
+
+
+<p>Marks a constructor parameter of a content argument record whose <span class="xref">Crawl.World.CueName</span> values the procedure emits
+with a source or target entity. The binder records those cues as <span class="xref">Crawl.World.CueUsage.Addressed</span>.</p>
+
+</dd><dt> <a href='Crawl.World.AdvanceClock.html'>AdvanceClock</a>  </dt>
+<dd>
+
+
+<p>Moves the world's game time forward and tells every timed system about it.</p>
+
+</dd><dt> <a href='Crawl.World.AdvanceClockOn-1.html'>AdvanceClockOn&lt;TEvent&gt;</a>  </dt>
+<dd>
+
+
+<p>Advances the world clock by a fixed step on each committed event of a turn-based game's turn event type.</p>
+
+</dd><dt> <a href='Crawl.World.ApplyEffect.html'>ApplyEffect</a>  </dt>
+<dd>
+
+
+<p>Applies one effect through the scene's registered resolver.</p>
+
+</dd><dt> <a href='Crawl.World.Choice.html'>Choice</a>  </dt>
+<dd>
+
+
+<p>An option with display metadata and the action to run when selected.</p>
+
+</dd><dt> <a href='Crawl.World.ChoiceAction.html'>ChoiceAction</a>  </dt>
+<dd>
+
+
+<p>Offers options and suspends the machine until the host selects one.</p>
+
+</dd><dt> <a href='Crawl.World.ChoiceInfo.html'>ChoiceInfo</a>  </dt>
+<dd>
+
+
+<p>The display data for one option in an offer.</p>
+
+</dd><dt> <a href='Crawl.World.ChoicesOffered.html'>ChoicesOffered</a>  </dt>
+<dd>
+
+
+<p>An ordered offer that waits for a selection.</p>
+
+</dd><dt> <a href='Crawl.World.ClockAdvanced.html'>ClockAdvanced</a>  </dt>
+<dd>
+
+
+<p>Reports that <span class="xref">Crawl.World.AdvanceClock</span> moved the world's game time forward.</p>
+
+</dd><dt> <a href='Crawl.World.ConsumeEffect.html'>ConsumeEffect</a>  </dt>
+<dd>
+
+
+<p>Records one use of an ongoing effect, and expires it when that was its last use.</p>
+
+</dd><dt> <a href='Crawl.World.CueTriggered.html'>CueTriggered</a>  </dt>
+<dd>
+
+
+<p>A request to present a system-authored cue at its target, source, or world address.</p>
+
+</dd><dt> <a href='Crawl.World.CueUsage.html'>CueUsage</a>  </dt>
+<dd>
+
+
+<p>A cue ID that authored content names, and where the content names it.</p>
+
+</dd><dt> <a href='Crawl.World.Destroy.html'>Destroy</a>  </dt>
+<dd>
+
+
+<p>Removes an entity from the world. It leaves every encounter and loses every effect that targets it.</p>
+
+</dd><dt> <a href='Crawl.World.DisplayValue.html'>DisplayValue</a>  </dt>
+<dd>
+
+
+<p>Formats any value as JSON text for debug output, so inspection never fails because a value cannot be shown.</p>
+
+</dd><dt> <a href='Crawl.World.EffectApplied.html'>EffectApplied</a>  </dt>
+<dd>
+
+
+<p>Reports that a handler completed an effect application.</p>
+
+</dd><dt> <a href='Crawl.World.EffectContext.html'>EffectContext</a>  </dt>
+<dd>
+
+
+<p>Gives a handler access to the world and event sink for one synchronous application or hook.</p>
+
+</dd><dt> <a href='Crawl.World.EffectExpired.html'>EffectExpired</a>  </dt>
+<dd>
+
+
+<p>Reports that an ongoing effect was removed from the world.</p>
+
+</dd><dt> <a href='Crawl.World.EffectHandler-1.html'>EffectHandler&lt;TEffect&gt;</a>  </dt>
+<dd>
+
+
+<p>Adapts a typed handler to the scene's dispatch table.</p>
+
+</dd><dt> <a href='Crawl.World.EffectLifetime.html'>EffectLifetime</a>  </dt>
+<dd>
+
+
+<p>Determines when a registered ongoing effect expires.</p>
+
+</dd><dt> <a href='Crawl.World.EffectRequest.html'>EffectRequest</a>  </dt>
+<dd>
+
+
+<p>Binds an effect specification to one application in a world.</p>
+
+</dd><dt> <a href='Crawl.World.EffectResolver.html'>EffectResolver</a>  </dt>
+<dd>
+
+
+<p>Validates requests against the current world and dispatches them to the scene's handlers.</p>
+
+</dd><dt> <a href='Crawl.World.EffectSpec.html'>EffectSpec</a>  </dt>
+<dd>
+
+
+<p>Deeply immutable data describing a system-defined effect.</p>
+
+</dd><dt> <a href='Crawl.World.EffectTarget.html'>EffectTarget</a>  </dt>
+<dd>
+
+
+<p>The entity or encounter an effect applies to.</p>
+
+</dd><dt> <a href='Crawl.World.EffectTarget.Encounter.html'>EffectTarget.Encounter</a>  </dt>
+<dd>
+
+
+<p>Targets one encounter.</p>
+
+</dd><dt> <a href='Crawl.World.EncounterKind-1.html'>EncounterKind&lt;TMember&gt;</a>  </dt>
+<dd>
+
+
+<p>Declares the authored name and member data type for a family of encounters.</p>
+
+</dd><dt> <a href='Crawl.World.EncounterMemberSnapshot.html'>EncounterMemberSnapshot</a>  </dt>
+<dd>
+
+
+<p>A captured encounter member.</p>
+
+</dd><dt> <a href='Crawl.World.EncounterSnapshot.html'>EncounterSnapshot</a>  </dt>
+<dd>
+
+
+<p>An encounter's authored kind and membership at the time of capture.</p>
+
+</dd><dt> <a href='Crawl.World.EndEncounter.html'>EndEncounter</a>  </dt>
+<dd>
+
+
+<p>Ends an encounter and expires every effect that targets it or lasts until it ends.</p>
+
+</dd><dt> <a href='Crawl.World.EntityDestroyed.html'>EntityDestroyed</a>  </dt>
+<dd>
+
+
+<p>Reports that the <span class="xref">Crawl.World.Destroy</span> action removed an entity from the world.</p>
+
+</dd><dt> <a href='Crawl.World.EntityRestored.html'>EntityRestored</a>  </dt>
+<dd>
+
+
+<p>Reports that the <span class="xref">Crawl.World.Restore</span> action put a stored entity back into the world.</p>
+
+</dd><dt> <a href='Crawl.World.EntityStored.html'>EntityStored</a>  </dt>
+<dd>
+
+
+<p>Reports that the <span class="xref">Crawl.World.Store</span> action took an entity out of the world.</p>
+
+</dd><dt> <a href='Crawl.World.GameAction.html'>GameAction</a>  </dt>
+<dd>
+
+
+<p>An action can continue on the stack by returning its next step.</p>
+
+</dd><dt> <a href='Crawl.World.OngoingEffect.html'>OngoingEffect</a>  </dt>
+<dd>
+
+
+<p>Stores deeply immutable effect data so later actions can use an effect applied earlier.</p>
+
+</dd><dt> <a href='Crawl.World.ReactionContext.html'>ReactionContext</a>  </dt>
+<dd>
+
+
+<p>Gives a reaction access to the world and services, and collects the actions it pushes.</p>
+
+</dd><dt> <a href='Crawl.World.RemoveEffect.html'>RemoveEffect</a>  </dt>
+<dd>
+
+
+<p>Removes an ongoing effect, however much lifetime it has left.</p>
+
+</dd><dt> <a href='Crawl.World.Restore.html'>Restore</a>  </dt>
+<dd>
+
+
+<p>Brings an entity that the <span class="xref">Crawl.World.Store</span> action took out of the world back into it, with the same ID and
+components.</p>
+
+</dd><dt> <a href='Crawl.World.SequencedEvent.html'>SequencedEvent</a>  </dt>
+<dd>
+
+
+<p>An event delivered by a scene session in emission order.</p>
+
+</dd><dt> <a href='Crawl.World.SessionRandom.html'>SessionRandom</a>  </dt>
+<dd>
+
+
+<p>Holds the scene's one random stream. Actions read it with <code>context.Service&lt;SessionRandom&gt;().Random</code>.</p>
+
+</dd><dt> <a href='Crawl.World.Store.html'>Store</a>  </dt>
+<dd>
+
+
+<p>Takes an entity out of the world and keeps it in the <span class="xref">Crawl.World.StoredEntities</span> resource, so it can come
+back later with the same ID and components. It leaves every encounter and loses every effect that targets it.</p>
+
+</dd><dt> <a href='Crawl.World.StoredEntities.html'>StoredEntities</a>  </dt>
+<dd>
+
+
+<p>The world resource that holds the entities the <span class="xref">Crawl.World.Store</span> action took out of the world.</p>
+
+</dd><dt> <a href='Crawl.World.EffectLifetime.UntilEncounterEnds.html'>EffectLifetime.UntilEncounterEnds</a>  </dt>
+<dd>
+
+
+<p>Expires when the designated encounter ends.</p>
+
+</dd><dt> <a href='Crawl.World.EffectLifetime.UntilEvent-1.html'>EffectLifetime.UntilEvent&lt;TEvent&gt;</a>  </dt>
+<dd>
+
+
+<p>Expires after a number of committed events of one type, counted by the machine's built-in countdown.</p>
+
+</dd><dt> <a href='Crawl.World.EffectLifetime.UntilRemoved.html'>EffectLifetime.UntilRemoved</a>  </dt>
+<dd>
+
+
+<p>Stays active until explicitly removed or its target encounter ends.</p>
+
+</dd><dt> <a href='Crawl.World.EffectLifetime.Uses.html'>EffectLifetime.Uses</a>  </dt>
+<dd>
+
+
+<p>Expires after a fixed number of uses.</p>
+
+</dd><dt> <a href='Crawl.World.WorldCheckpoint.html'>WorldCheckpoint</a>  </dt>
+<dd>
+
+
+<p>An in-memory world checkpoint captured with <span class="xref">Crawl.World.ActionStackMachine.CaptureWorldCheckpoint</span>.</p>
+
+</dd><dt> <a href='Crawl.World.WorldClock.html'>WorldClock</a>  </dt>
+<dd>
+
+
+<p>The world resource that holds the game time elapsed in this world. Every timed system reads it.</p>
+
+</dd><dt> <a href='Crawl.World.WorldResources.html'>WorldResources</a>  </dt>
+<dd>
+
+
+<p>The world's singleton resources, at most one of each type. Reached through <span class="xref">Crawl.World.WorldState.Resources</span>.</p>
+
+</dd><dt> <a href='Crawl.World.WorldSnapshot.html'>WorldSnapshot</a>  </dt>
+<dd>
+
+
+<p>The world at the time of capture.</p>
+
+</dd><dt> <a href='Crawl.World.WorldState.html'>WorldState</a>  </dt>
+<dd>
+
+
+<p>The mutable state owned by one scene session.</p>
+
+</dd></dl><h3 class='section'>Structs</h3><dl class='parameters'><dt> <a href='Crawl.World.ActionId.html'>ActionId</a>  </dt>
+<dd>
+
+
+<p>Identifies an action within one session.</p>
+
+</dd><dt> <a href='Crawl.World.ChoiceId.html'>ChoiceId</a>  </dt>
+<dd>
+
+
+<p>Identifies a pending choice offer within one session.</p>
+
+</dd><dt> <a href='Crawl.World.CueName.html'>CueName</a>  </dt>
+<dd>
+
+
+<p>A cue ID as authored in YAML. Reading one records it as a <span class="xref">Crawl.World.CueUsage</span> for the startup mapping check.</p>
+
+</dd><dt> <a href='Crawl.World.EffectId.html'>EffectId</a>  </dt>
+<dd>
+
+
+<p>Identifies one ongoing effect in its issuing world.</p>
+
+</dd><dt> <a href='Crawl.World.EncounterId.html'>EncounterId</a>  </dt>
+<dd>
+
+
+<p>Identifies one encounter in its issuing world.</p>
+
+</dd><dt> <a href='Crawl.World.MoveId.html'>MoveId</a>  </dt>
+<dd>
+
+
+<p>Identifies a move execution within one session.</p>
+
+</dd><dt> <a href='Crawl.World.RandomState.html'>RandomState</a>  </dt>
+<dd>
+
+
+<p>The four 64-bit words of a seeded <span class="xref">Crawl.World.SessionRandom</span> stream, enough to resume it exactly.</p>
+
+</dd><dt> <a href='Crawl.World.StepResult.html'>StepResult</a>  </dt>
+<dd>
+
+
+<p>What one step of a <span class="xref">Crawl.World.GameAction</span> decided: it is finished (<span class="xref">Crawl.World.StepResult.Done</span>), or it stays
+on the stack as <code class="paramref">Next</code> and runs again once everything it pushed has finished.</p>
+
+</dd></dl><h3 class='section'>Interfaces</h3><dl class='parameters'><dt> <a href='Crawl.World.IDescribedEvent.html'>IDescribedEvent</a>  </dt>
+<dd>
+
+
+<p>An event that writes its own one-line description for logs, terminals, and inspectors.</p>
+
+</dd><dt> <a href='Crawl.World.IEffectHandler.html'>IEffectHandler</a>  </dt>
+<dd>
+
+
+<p>Applies one exact effect type. Use <span class="xref">Crawl.World.EffectHandler`1</span> to implement a typed handler.</p>
+
+</dd><dt> <a href='Crawl.World.IEncounterMemberData.html'>IEncounterMemberData</a>  </dt>
+<dd>
+
+
+<p>Deeply immutable data a gameplay system assigns to one member of an encounter.</p>
+
+</dd><dt> <a href='Crawl.World.IGameEvent.html'>IGameEvent</a>  </dt>
+<dd>
+
+
+<p>An event emitted by an action for the scene to present.</p>
+
+</dd><dt> <a href='Crawl.World.IMoveAction.html'>IMoveAction</a>  </dt>
+<dd>
+
+
+<p>Marks a new action frame as the root of a move.</p>
+
+</dd><dt> <a href='Crawl.World.IReaction.html'>IReaction</a>  </dt>
+<dd>
+
+
+<p>Watches the events each step commits and may push actions in response. Register reactions on the
+<span class="xref">Crawl.World.ActionStackMachine</span> or the scene session. They are called in registration order.</p>
+
+</dd><dt> <a href='Crawl.World.IWorldResource.html'>IWorldResource</a>  </dt>
+<dd>
+
+
+<p>Deeply immutable data the world holds once, outside any entity, such as the weather or the current turn.</p>
+
+</dd></dl><h3 class='section'>Enums</h3><dl class='parameters'><dt> <a href='Crawl.World.EffectExpiredReason.html'>EffectExpiredReason</a>  </dt>
+<dd>
+
+
+<p>Why an ongoing effect left the registry.</p>
+
+</dd><dt> <a href='Crawl.World.EffectStacking.html'>EffectStacking</a>  </dt>
+<dd>
+
+
+<p>What happens when an ongoing effect is registered and the target already has one of the same type.</p>
+
+</dd><dt> <a href='Crawl.World.MachineStatus.html'>MachineStatus</a>  </dt>
+<dd>
+
+
+<p>Whether the action machine has work to step.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

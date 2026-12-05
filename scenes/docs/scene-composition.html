@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Compose a scene | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Compose a scene | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="compose-a-scene">Compose a scene</h1>
+
+<p>Attach <code>BaseGameScene</code> to the root of a Godot scene, add actor spawn markers, and attach one child module per feature.
+The root creates a fresh <code>SceneSession</code> and <code>SceneClient</code> on entry and disposes the session on exit.</p>
+<p>Open the <a href="https://github.com/cmaguranis/crawl/blob/main/scenes/world/World.tscn">mixed arena</a> in Godot and press <strong>F6</strong>. The sample starts an idle Rogue and Knight
+at markers 1.5 metres apart, adds the mixed layout's pillar and ledge, and leaves the action stack idle.
+Its root has <code>Figures</code> (<code>FiguresModule</code>), <code>NavMeshRoutes</code> (<code>NavMeshRoutesModule</code>), <code>Inspector</code> (<code>InspectorModule</code>),
+and <code>CounterDemo</code> children.</p>
+<pre><code class="lang-mermaid">flowchart TD
+  root[&quot;BaseGameScene&quot;] --&gt; actors[&quot;SceneActor resources&quot;]
+  actors --&gt; markers[&quot;Spawn markers&quot;]
+  root --&gt; modules[&quot;ISceneModule children and CreateModules&quot;]
+  modules --&gt; setup[&quot;World setup, services, reactions and recipients&quot;]
+  setup --&gt; session[&quot;SceneSession&quot;]
+  setup --&gt; client[&quot;SceneClient&quot;]
+  session --&gt; world[&quot;WorldState and action stack&quot;]
+  client --&gt; session
+</code></pre>
+<h2 id="add-actors">Add actors</h2>
+<ol>
+<li>Add a <code>Marker3D</code> for each starting position. Put the marker under the scene root and set its position in metres.</li>
+<li>Add a <code>SceneActor</code> resource under the root's <strong>Actors</strong> array. Its optional <strong>Object</strong> field names an object definition from the scene's objects YAML that a module applies to the entity.</li>
+<li>Set <strong>Marker Path</strong> to the marker's path from the root, such as <code>Spawn/Player</code>.</li>
+<li>Add a child <code>Node</code> to the root and attach <code>addons/crawl/runtime/characters/FiguresModule.cs</code>. Set its <strong>Character Preset Sheet</strong> to a <code>res://</code> YAML path. Set <strong>Visual Preset</strong> on the actor to an id in that sheet. See <a href="add-a-character-preset.html">Add a character preset</a> for the YAML and export settings.</li>
+<li>For an actor with a mesh placed in the scene, leave <strong>Visual Preset</strong> empty. A scene with no preset-backed actors needs no <code>FiguresModule</code>.</li>
+<li>To give an NPC a brain, add a new <code>ActorBrain</code> to the actor's <strong>Extensions</strong> array, set its <strong>Brain Sheet</strong> to a brain YAML file and <strong>Brain Id</strong> to a brain in it, then add a child <code>Node</code> with <code>addons/crawl_ai/runtime/BrainsModule.cs</code>. See <a href="../../src/ai/README.html">Give an NPC a brain</a>.</li>
+</ol>
+<p>The scene converts the marker's global position to scene-local X, Y, and Z in metres, with Y vertical.
+A marker's rotation also controls the visual's facing. The arena points the two fighters toward each other.</p>
+<p>A scene with no starting actors can leave the <code>Actors</code> line out of its <code>.tscn</code>. The property defaults to an empty array,
+and the scene creates no actor entities. The <a href="https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/DungeonScene.tscn">dungeon scene</a> leaves it out.</p>
+<h2 id="extend-a-scene">Extend a scene</h2>
+<p>Add a scene module for each feature the scene needs. A module is a node that implements <code>ISceneModule</code>, added as a child of the root or returned from a <code>BaseGameScene</code> subclass's <code>CreateModules()</code>. The scene collects the child nodes in tree order, then the <code>CreateModules()</code> modules, and calls these members on each, all optional.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Use</th>
+<th>Why use it?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>InitializeWorld</code></td>
+<td>Add components or encounter memberships after the scene creates the actors and sets their positions.</td>
+<td>Give each actor starting state, such as the smoke's counter at zero, or join actors to a patrol.</td>
+</tr>
+<tr>
+<td><code>Projectors</code></td>
+<td>Contribute fact projectors for rule queries.</td>
+<td>Let a clingo rule set read your components.</td>
+</tr>
+<tr>
+<td><code>RuleSets</code></td>
+<td>Return the loaded rule sets the module's actions solve.</td>
+<td>Let actions from several modules share the one <code>ISolver</code> the scene builds. A module never adds its own solver.</td>
+</tr>
+<tr>
+<td><code>RegisterServices</code></td>
+<td>Register scene services and declare required types.</td>
+<td>Use the initialized world and catch duplicate or missing services before the client starts.</td>
+</tr>
+<tr>
+<td><code>Reactions</code></td>
+<td>Return <code>IReaction</code> values for committed events.</td>
+<td>Run rules such as damage over time.</td>
+</tr>
+<tr>
+<td><code>Recipients</code></td>
+<td>Return the client's event handlers in delivery order.</td>
+<td>Update a display after the counter changes.</td>
+</tr>
+<tr>
+<td><code>IsPresentationReady</code></td>
+<td>Report whether the client can advance or accept input.</td>
+<td>Hold the next step while a handler's presentation is busy.</td>
+</tr>
+<tr>
+<td><code>Started</code></td>
+<td>Run once the session and client exist.</td>
+<td>Bind to the session, or set <code>DrivesClientAutomatically</code> to false for a scene that supplies its own driver, such as the manual terminal fixture.</td>
+</tr>
+<tr>
+<td><code>Release</code></td>
+<td>Free what the module created.</td>
+<td>Dispose services and stop playback. It runs in reverse module order on exit.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../../scripts/docs/write-a-scene-module.html">Write a scene module</a> shows a module for each of these.</p>
+<p>A scene owns its actions, move catalog, and presentation. Compile any authored moves during scene startup
+before making the session available. Submit a plain action or a root built by the catalog through
+<code>Client.Submit</code>. A module that compiles content also returns <code>catalog.Cues</code> from its <code>UsedCues</code> member, so
+<code>CuePlaybackModule</code> can fail the scene at startup when a sheet names a cue with no mapping. <a href="../../scripts/docs/attach-a-scene-client.html">Attach a scene client</a> · <a href="../../src/content/README.html">Run a YAML-defined move</a></p>
+<p>Use <code>Session.ReadWorld()</code> to capture entity, encounter, and ongoing-effect state. The session owns the live
+world, action stack, and pending choice. Retained captures stay usable after <code>_ExitTree</code> disposes the
+session. <a href="../../src/scene/docs/scene-session-lifecycle.html">Session lifecycle</a></p>
+<p>To watch a scene while it runs, add a child <code>Node</code> with <code>addons/crawl/runtime/debug/InspectorModule.cs</code>. In a debug build it prints
+the session's actions and events to <strong>Output</strong> and sends its entities, resources, solves and events to the <strong>Crawl</strong> tab
+in the editor's Debugger panel. <a href="../../scripts/docs/inspect-a-running-scene.html">Inspect a running scene</a></p>
+<h3 id="worked-example">Worked example</h3>
+<p>The composition smoke uses a spawn marker at <code>(3, 1.25, -2)</code> and leaves its visual preset empty. Both
+instances store those coordinates even when the second root has a global offset. The scene returns one
+module, <code>Composition</code>, from <code>CreateModules()</code>. Its <code>InitializeWorld</code> sets <code>Counter(0)</code> and joins the actor to a
+patrol and a rescue. Its <code>RegisterServices</code> provides the replacement value and its <code>Recipients</code> collects the action's event.
+<a href="https://github.com/cmaguranis/crawl/blob/main/Tests/SceneCompositionFixture.tscn">Scene fixture</a> · <a href="https://github.com/cmaguranis/crawl/blob/main/Tests/SceneCompositionFixture.cs">Scene and module</a></p>
+<p>The first instance captures <code>Counter(0)</code> before and after it submits <code>SetCounter</code>. After the client
+advances the action, it captures <code>Counter(12)</code>. The second instance stays at <code>0</code> until its own action
+changes the value to <code>19</code>.
+Each instance then runs its own move and selects a branch. <a href="../../src/content/README.html">Move smoke walkthrough</a></p>
+<p>To adapt the fixture, follow <a href="../../src/entities/docs/add-a-component.html">Add a component</a> and
+<a href="../../src/world/docs/initialize-a-world.html">Initialize a world</a>.</p>
+<h2 id="add-navigation">Add navigation</h2>
+<p>To give a second scene its own navigation map, duplicate the <a href="https://github.com/cmaguranis/crawl/blob/main/scenes/world/World.tscn">mixed arena</a> as a new scene and keep its <code>NavMeshRoutes</code> child, which has the <code>NavMeshRoutesModule</code> script. In the Inspector, set <strong>Geometry</strong> to the paths of the <code>MeshInstance3D</code> nodes that supply the bake. The paths resolve relative to the module node, so in the arena they read <code>../Ground/Mesh</code>, <code>../Pillar/Mesh</code>, and <code>../Ledge/Mesh</code>. The floor mesh measures 15 × 25 metres and sets the floor bounds. Use the visible floor mesh for the bake and reserve the larger collision box for physics.</p>
+<p>Attach the <code>NavMeshLink</code> script to a <code>Node3D</code> for each bidirectional connection. In the arena, <code>Navigation/LedgeLink</code> has identity transform relative to the root. Set <strong>Start Position</strong> to <code>(0, 0, -0.4)</code> on the floor beside the ledge and <strong>End Position</strong> to <code>(0, 1, -1.2)</code> on its top. Add <code>../Navigation/LedgeLink</code> to the module's <strong>Links</strong> array. Enter heights on the visible surfaces. The bake projects the link endpoints onto nearby navigation polygons. The path query identifies link traversals from the departure point’s Godot link metadata and records them as incoming legs on the path points. The figure hops across those links in either direction and follows ordinary walkable slopes along their path points.</p>
+<p>A module of your own can call <code>NavMeshRoutes.Bake(scene, geometry, links)</code> in <code>RegisterServices</code> with those node instances, then add the result with <code>services.Register&lt;IPathfinder&gt;(routes)</code>. Own the routes for the scene lifetime and dispose them in <code>Release</code>. <code>NavMeshRoutesModule</code> does this. A module that only needs the pathfinder calls <code>services.Require&lt;IPathfinder&gt;()</code> and gets a clear error when the scene has no navigation module. See the <a href="https://github.com/cmaguranis/crawl/blob/main/Tests/NavigationStage.cs">custom navigation fixture</a>.</p>
+<p>The synchronous bake uses 0.05 m cells, a 0.30 m agent radius, 1.80 m agent height, a 0.25 m climb limit, and a 45° maximum slope. The selected mesh vertices and link endpoints are transformed from their local frames through world space into the scene's coordinate frame. Each scene uses a private navigation map with scene-local Y up and metres as its scale. Playback converts each delivered point through the scene transform to place the figure under its actual parent, so moving or yawing the scene root preserves the local path.</p>
+<p>The pathfinder removes the 0.10 m bake rise from the returned surface heights. Each input must be within 0.10 m horizontal distance and 0.15 m vertical distance of its normalized projection. The path must match both accepted projections within 0.001 m. A horizontal start correction is also checked against the bake-source faces before playback applies the snap.</p>
+<p>Check your geometry in this order.</p>
+<ol>
+<li>Submit a go-to across the floor with a pillar between the actor and the destination.</li>
+<li>Move the pillar and restart the scene. The path points should follow the new clearance.</li>
+<li>Remove the ledge's link from <strong>Links</strong> and restart. A request for <code>(0, 1, -2)</code> from the floor should keep the actor
+in place and emit no <code>PathFollowed</code> event.</li>
+</ol>
+<p>The headless fixture runs the same linked and detached-island checks with its own layout.
+<a href="../../src/navigation/docs/go-to-a-destination.html">Queue a go-to from a procedure</a> · <a href="https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/navigation/NavMeshRoutes.cs">Bake source</a> · <a href="https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/navigation/NavMeshRoutesModule.cs">Module source</a></p>
+<h3 id="rebuild-routes-for-a-generated-layout">Rebuild routes for a generated layout</h3>
+<p>Build the room and corridor meshes first. Keep a reference to the scene's <code>NavMeshRoutesModule</code>, and call it on
+the Godot scene thread when the replacement layout is ready and movement playback has settled.</p>
+<pre><code class="lang-csharp">// floor, pillar, and ledge are MeshInstance3D nodes positioned under the scene root.
+routesModule.Rebuild([floor, pillar, ledge], [ledgeLink]);
+// The next GoTo uses this layout through the existing IPathfinder service.
+</code></pre>
+<ul>
+<li>Pass the complete replacement set on each call. Supply meshes with real floor and obstacle faces in their final
+transforms. Include floor edges, holes, and solid walls in the geometry. Omit decorative meshes and moving actors.
+Pass an empty link list if all walkable surfaces connect through ordinary movement.</li>
+<li>The exploration bake uses a 0.30 m radius, 1.80 m height, 0.25 m step, and 45° maximum slope. Give a single
+traveller more than 0.60 m of raw corridor width so the 0.05 m bake grid has room to inset both walls. For encounters
+with live body avoidance, leave room for two fighters to pass. The initiative trial uses a 0.50 m body radius and a
+0.58 m avoidance radius. Its 2.16 m geometric minimum leaves no room for steering error.</li>
+<li>Disconnected surfaces need link endpoints near both intended surfaces. An empty layout with no links clears all routes. A link with no walkable floor or an endpoint that misses the surface throws and
+leaves the previous route map active. Keep the previous physical layout in place until the replacement bake succeeds.</li>
+<li>The call returns with the new map ready. It affects future route queries. A <code>PathFollowed</code> event already delivered
+to a figure still carries the original waypoints, so finish that movement before changing the geometry.</li>
+</ul>
+<p>For a custom scene owner, call <code>NavMeshRoutes.Bake(scene, geometry, links)</code> for the first layout,
+<code>routes.Rebuild(scene, geometry, links)</code> after regeneration, and <code>routes.Dispose()</code> on release.
+Run <code>Tests/NavigationSmoke.tscn</code> headlessly to verify a route changes after a bake, survives a rejected
+replacement, and changes again on the same service. <code>Tests/SceneCompositionSmoke.tscn</code> also builds two rooms and a corridor from separate meshes. Removing the corridor disconnects the rooms. Moving it one metre sideways and including it in the next bake restores the route through the new opening. <a href="https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/navigation/NavMeshRoutes.cs">Bake source</a></p>
+<h2 id="run-the-arena">Run the arena</h2>
+<p>Run these commands from the repository root.</p>
+<pre><code class="lang-bash">GODOT=/Applications/Godot_mono.app/Contents/MacOS/Godot
+dotnet build Crawl3.slnx
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --import
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/FrameworkArenaSmoke.tscn
+</code></pre>
+<p>The smoke enters the live menu, opens the arena, checks both actors and the graybox geometry, opens and closes pause, returns to the menu, and enters again. Success prints <code>CRAWL3_FRAMEWORK_ARENA_OK</code> and exits with code 0.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

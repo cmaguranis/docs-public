@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Namespace Crawl.Interactables | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Namespace Crawl.Interactables | Crawl3 ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.Interactables' data-commentid='N:Crawl.Interactables' id='Crawl_Interactables'>Namespace Crawl.Interactables   </h1>
+ <h3 class='section'>Classes</h3><dl class='parameters'><dt> <a href='Crawl.Interactables.Activatable.html'>Activatable</a>  </dt>
+<dd>
+
+
+<p>Makes an entity something an actor can activate, such as a door, a chest or a lever, and holds its activation
+state: whether it is enabled, how often it was used and when it can be used again.</p>
+
+</dd><dt> <a href='Crawl.Interactables.ActivatableEnabledChanged.html'>ActivatableEnabledChanged</a>  </dt>
+<dd>
+
+
+<p>An interactable was enabled or disabled.</p>
+
+</dd><dt> <a href='Crawl.Interactables.ActivatableFacts.html'>ActivatableFacts</a>  </dt>
+<dd>
+
+
+<p>Projects <span class="xref">Crawl.Interactables.Activatable</span> as <code>usable(T)</code> and <code>requires_tag(T, Tag)</code>.</p>
+
+</dd><dt> <a href='Crawl.Interactables.Activate.html'>Activate</a>  </dt>
+<dd>
+
+
+<p>Activates an interactable for an actor: checks the trigger and the cooldown, asks the solver which interaction the
+actor can take on the target, records the use and runs that interaction's procedure.</p>
+
+</dd><dt> <a href='Crawl.Interactables.Activated.html'>Activated</a>  </dt>
+<dd>
+
+
+<p>An actor activated an interactable, and its interaction's procedure runs next.</p>
+
+</dd><dt> <a href='Crawl.Interactables.ActivationDenied.html'>ActivationDenied</a>  </dt>
+<dd>
+
+
+<p>An activation request was refused. Show <span class="xref">Crawl.Interactables.ActivationDenied.Message</span> as feedback.</p>
+
+</dd><dt> <a href='Crawl.Interactables.AdvanceSelector.html'>AdvanceSelector</a>  </dt>
+<dd>
+
+
+<p>Turns a <span class="xref">Crawl.Interactables.Selector</span> to its next position, from the last back to the first.</p>
+
+</dd><dt> <a href='Crawl.Interactables.Container.html'>Container</a>  </dt>
+<dd>
+
+
+<p>A chest or crate whose contents are the entity's <code>Inventory</code>.</p>
+
+</dd><dt> <a href='Crawl.Interactables.ContainerFacts.html'>ContainerFacts</a>  </dt>
+<dd>
+
+
+<p>Projects <span class="xref">Crawl.Interactables.ContainerFacts.Container</span> as <code>container(T, open)</code> or <code>container(T, closed)</code>.</p>
+
+</dd><dt> <a href='Crawl.Interactables.ContainerOpened.html'>ContainerOpened</a>  </dt>
+<dd>
+
+
+<p>A container was opened for the first time. Its transfers follow as <code>InventoryChanged</code> events. For a
+container with a <span class="xref">Crawl.Interactables.Container.Table</span>, the <code>Crawl.Loot</code> reaction rolls the table first.</p>
+
+</dd><dt> <a href='Crawl.Interactables.Controls.html'>Controls</a>  </dt>
+<dd>
+
+
+<p>Reads the position of a control: a <span class="xref">Crawl.Interactables.Switch</span>, whose positions are <span class="xref">Crawl.Interactables.Controls.On</span> and
+<span class="xref">Crawl.Interactables.Controls.Off</span>, or a <span class="xref">Crawl.Interactables.Selector</span>, whose positions are its own names.</p>
+
+</dd><dt> <a href='Crawl.Interactables.Door.html'>Door</a>  </dt>
+<dd>
+
+
+<p>A door or gate that is open or closed.</p>
+
+</dd><dt> <a href='Crawl.Interactables.DoorChanged.html'>DoorChanged</a>  </dt>
+<dd>
+
+
+<p>A door opened or closed.</p>
+
+</dd><dt> <a href='Crawl.Interactables.DoorControl.html'>DoorControl</a>  </dt>
+<dd>
+
+
+<p>Makes a door follow a control: the door is open while the control is at <span class="xref">Crawl.Interactables.DoorControl.OpenAt</span> and closed at
+every other position.</p>
+
+</dd><dt> <a href='Crawl.Interactables.DoorControls.html'>DoorControls</a>  </dt>
+<dd>
+
+
+<p>Opens or closes every door with a <span class="xref">Crawl.Interactables.DoorControl</span> when its control moves.</p>
+
+</dd><dt> <a href='Crawl.Interactables.DoorFacts.html'>DoorFacts</a>  </dt>
+<dd>
+
+
+<p>Projects <span class="xref">Crawl.Interactables.DoorFacts.Door</span> as <code>door(T, open)</code> or <code>door(T, closed)</code>.</p>
+
+</dd><dt> <a href='Crawl.Interactables.InteractableContent.html'>InteractableContent</a>  </dt>
+<dd>
+
+
+<p>The pieces a scene registers to use interactables: component keys for object sheets, fact projectors, the
+derived relations and the compiled interactions.</p>
+
+</dd><dt> <a href='Crawl.Interactables.KeyLock.html'>KeyLock</a>  </dt>
+<dd>
+
+
+<p>A lock that a key item opens, on a door, a chest or a gate.</p>
+
+</dd><dt> <a href='Crawl.Interactables.LockFacts.html'>LockFacts</a>  </dt>
+<dd>
+
+
+<p>Projects a locked <span class="xref">Crawl.Interactables.KeyLock</span> as <code>locked(T, Key)</code>.</p>
+
+</dd><dt> <a href='Crawl.Interactables.OpenDoor.html'>OpenDoor</a>  </dt>
+<dd>
+
+
+<p>Opens a <span class="xref">Crawl.Interactables.Door</span>, first unlocking its <span class="xref">Crawl.Interactables.KeyLock</span> with the actor's key when it is locked.</p>
+
+</dd><dt> <a href='Crawl.Interactables.PlatformSwitch.html'>PlatformSwitch</a>  </dt>
+<dd>
+
+
+<p>Links a <span class="xref">Crawl.Interactables.Switch</span> to a moving platform: on starts the platform, off stops it.</p>
+
+</dd><dt> <a href='Crawl.Interactables.PlatformSwitches.html'>PlatformSwitches</a>  </dt>
+<dd>
+
+
+<p>Starts or stops the linked platform each time a switch with a <span class="xref">Crawl.Interactables.PlatformSwitch</span> toggles.</p>
+
+</dd><dt> <a href='Crawl.Interactables.Selector.html'>Selector</a>  </dt>
+<dd>
+
+
+<p>A dial, a multi-stop lever or a water level control: a control with named positions and the position it is at.</p>
+
+</dd><dt> <a href='Crawl.Interactables.SelectorChanged.html'>SelectorChanged</a>  </dt>
+<dd>
+
+
+<p>A selector moved to another position.</p>
+
+</dd><dt> <a href='Crawl.Interactables.SelectorFacts.html'>SelectorFacts</a>  </dt>
+<dd>
+
+
+<p>Projects <span class="xref">Crawl.Interactables.SelectorFacts.Selector</span> as <code>selector(T, Position)</code>.</p>
+
+</dd><dt> <a href='Crawl.Interactables.SetActivatableEnabled.html'>SetActivatableEnabled</a>  </dt>
+<dd>
+
+
+<p>Enables or disables an interactable, as a switch or a script does to a zone.</p>
+
+</dd><dt> <a href='Crawl.Interactables.SetDoor.html'>SetDoor</a>  </dt>
+<dd>
+
+
+<p>Opens or closes a <span class="xref">Crawl.Interactables.Door</span>.</p>
+
+</dd><dt> <a href='Crawl.Interactables.SetSelector.html'>SetSelector</a>  </dt>
+<dd>
+
+
+<p>Turns a <span class="xref">Crawl.Interactables.Selector</span> to a named position.</p>
+
+</dd><dt> <a href='Crawl.Interactables.Switch.html'>Switch</a>  </dt>
+<dd>
+
+
+<p>A lever or button with an on and an off position.</p>
+
+</dd><dt> <a href='Crawl.Interactables.SwitchFacts.html'>SwitchFacts</a>  </dt>
+<dd>
+
+
+<p>Projects <span class="xref">Crawl.Interactables.SwitchFacts.Switch</span> as <code>switch(T, on)</code> or <code>switch(T, off)</code>.</p>
+
+</dd><dt> <a href='Crawl.Interactables.SwitchToggled.html'>SwitchToggled</a>  </dt>
+<dd>
+
+
+<p>A switch changed position.</p>
+
+</dd><dt> <a href='Crawl.Interactables.TakeContents.html'>TakeContents</a>  </dt>
+<dd>
+
+
+<p>Opens a <span class="xref">Crawl.Interactables.Container</span> and gives the actor what fits of its inventory, reporting the take with one
+<span class="xref">Crawl.Content.ItemsTaken</span>.</p>
+
+</dd><dt> <a href='Crawl.Interactables.ToggleSwitch.html'>ToggleSwitch</a>  </dt>
+<dd>
+
+
+<p>Flips a <span class="xref">Crawl.Interactables.Switch</span> to its other position.</p>
+
+</dd><dt> <a href='Crawl.Interactables.Unlocked.html'>Unlocked</a>  </dt>
+<dd>
+
+
+<p>An actor unlocked a lock with its key.</p>
+
+</dd></dl><h3 class='section'>Enums</h3><dl class='parameters'><dt> <a href='Crawl.Interactables.ActivationDenial.html'>ActivationDenial</a>  </dt>
+<dd>
+
+
+<p>Why an activation request did nothing but report a denial.</p>
+
+</dd><dt> <a href='Crawl.Interactables.ActivationMode.html'>ActivationMode</a>  </dt>
+<dd>
+
+
+<p>How an activation zone starts an activation.</p>
+
+</dd><dt> <a href='Crawl.Interactables.ActivationTrigger.html'>ActivationTrigger</a>  </dt>
+<dd>
+
+
+<p>What started an activation request.</p>
+
+</dd><dt> <a href='Crawl.Interactables.PromptVisibility.html'>PromptVisibility</a>  </dt>
+<dd>
+
+
+<p>When the client shows an activatable's prompt.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

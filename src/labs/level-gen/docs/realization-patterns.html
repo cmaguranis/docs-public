@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Realize semantic mission graphs | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Realize semantic mission graphs | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../index.html">
+            <img id="logo" class="svg" src="../../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="realize-semantic-mission-graphs">Realize semantic mission graphs</h1>
+
+<p>Realize consolidated mission graphs into walkable floor plans with <code>EnvelopeWalkRealizer</code>, Brogue-style machine expansion, phase-aware topology bias, and section theme partitioning in the Level Lab preview or from C#.</p>
+<h2 id="open-the-room-realization-tab">Open the Room realization tab</h2>
+<p>Start the Level Lab host from the repository root.</p>
+<pre><code class="lang-sh">dotnet run --project src/tools/level-gen
+</code></pre>
+<p>Open <a href="http://localhost:5088/realizations?encounter=dangerous-passage&amp;seed=42">Room realization</a> on the second tab. Switching between <strong>Level graph creation</strong> and <strong>Room realization</strong> preserves your active encounter, seed, beat choice, and blueprint choice.</p>
+<p>On the <strong>Room realization</strong> tab you can:</p>
+<ul>
+<li>Adjust the live <strong>Map size</strong> slider to inspect the whole dungeon at a glance.</li>
+<li>Walk the realized floor plan with <code>WASD</code> or the arrow keys, collect keys (<code>k</code>) in key vaults to open paired lock gates (<code>+</code>), flip room switches (<code>s</code>), cross bridges (<code>=</code>), and verify one-way doors.</li>
+<li>Toggle <strong>Drunkard walk space</strong> to inspect the Stage-1 rough space outline and see which rooms, prefabs, and corridor nodes stayed inside it or spilled outward.</li>
+<li>Use a control's <code>*</code> in a map with the <code>counterweight</code>, <code>ceiling-breach</code> or <code>light-well</code> variant of <code>remote-gate</code> to open the gates and links that follow it (an open <code>x</code> seal drops you down the column). Add <code>&amp;machine=remote-gate&amp;variant=&lt;variant id&gt;</code> to the URL to require one of them. See <a href="machines.html#controls">Controls</a> and <a href="machines.html#vertical-groups">Vertical groups</a>.</li>
+<li>Toggle <strong>Highlight longest single-file</strong> to locate the longest 1-tile-wide stretch on the map, or toggle <strong>Labels</strong> and <strong>Semantic graph overlay</strong> to inspect traversable edges, causal trigger links, and hazard propagation.</li>
+</ul>
+<p>When a route continues on another story, the initial placement search also tries closer room spacing and reversing the
+preferred growth direction on that story. Both alternatives keep stair landings fixed relative to their connected
+rooms and compete with the ordinary placements using the existing corridor and overpass score.</p>
+<p>With the preview running, verify realization across every encounter.</p>
+<pre><code class="lang-sh">node src/tools/level-gen/check_realizations.mjs 3
+</code></pre>
+<p>If port <code>5088</code> is already in use, set <code>LEVEL_GEN_PORT</code> when starting the host and <code>LEVEL_GEN_URL</code> when running the check. Pass <code>--base-url</code> to <code>realization_metrics.py</code>.</p>
+<p>The check also runs every (encounter, machine, variant) pair the catalog derives with that machine and variant pinned, so each vertical variant is in the sample. On every map it walks the links, keys, gates and controls the map holds with the page's own script: it falls through a drop's seal and refuses to climb back, picks up a key and passes its gate, and uses a control to open the gates and links that follow it (see <a href="machines.html#controls">Controls</a>). <a href="../README.html#verify-changes">Verify changes</a> lists each check.</p>
+<p>For a graph with multiple stacks, the realizer tries up to four placement evaluations with the initial room stamps. When none validates, it tries fresh layouts. If those also fail, it runs the full annealing search on the initial stamps. This keeps a blocked corridor on one layout from delaying an otherwise easy map.</p>
+<h2 id="realize-a-semantic-graph-from-c">Realize a semantic graph from C#</h2>
+<p>Build a <code>SemanticGraph</code> from <code>SemanticNode</code> and <code>SemanticEdge</code> records (or expand multi-room machines with <code>MachineCatalog.Default.ExpandMachines</code>), apply <code>SemanticGraph.WithPhaseTopologyBias</code> and <code>ThemePartitioner.Partition</code>, then pass it to <code>RealizationCatalog.Get(&quot;envelope-walk&quot;)</code>. Nodes with <code>passage</code> or <code>trail</code> blueprints and <code>Approach junction</code> nodes realize directly as corridors and crossroads (<code>SiteRole.CorridorNode</code> and <code>SiteRole.JunctionNode</code>). <code>BrogueMachineAnalyzer.Validate</code> checks that every room is reachable, that each gate's opener comes before the gate, that no gate can be bypassed, and, with an exact state search, that no reachable state softlocks. Prefab glyphs map to framework tiles through <code>LabTiles</code> (see <a href="machines.html#tiles">Tiles</a>), and links between floors are <code>RealizedLink</code> records in <code>RealizedMap.Links</code> (see <a href="machines.html#links">Links</a>).</p>
+<pre><code class="lang-csharp">using Crawl.Labs.LevelGen;
+
+SemanticNode[] nodes =
+[
+  new(&quot;n0&quot;, &quot;Entry&quot;, SemanticPhase.Start, &quot;&quot;),
+  new(&quot;n1&quot;, &quot;evidence&quot;, SemanticPhase.Start, &quot;trail&quot;),
+  new(&quot;n2&quot;, &quot;opposition&quot;, SemanticPhase.Encounter, &quot;strongpoint&quot;),
+  new(&quot;n3&quot;, &quot;transition&quot;, SemanticPhase.End, &quot;passage&quot;),
+  new(&quot;n4&quot;, &quot;Exit&quot;, SemanticPhase.End, &quot;&quot;)
+];
+
+SemanticEdge[] edges =
+[
+  new(&quot;n0&quot;, &quot;n1&quot;, Reversible: true),
+  new(&quot;n1&quot;, &quot;n2&quot;, Reversible: false),
+  new(&quot;n2&quot;, &quot;n3&quot;, Reversible: false),
+  new(&quot;n3&quot;, &quot;n4&quot;, Reversible: false)
+];
+
+var graph = SemanticGraph.WithDerivedSideLinks(nodes, edges);
+var strategy = RealizationCatalog.Get(&quot;envelope-walk&quot;);
+var map = strategy.Realize(graph, seed: 42);
+RealizationValidator.Validate(graph, map);
+
+Console.WriteLine($&quot;{map.PatternId}: {map.Rooms.Count} sites ({map.Metrics.CorridorNodeCount} corridor nodes, {map.Metrics.PrefabCount} prefab)&quot;);
+// envelope-walk: 5 sites (2 corridor nodes, 1 prefab)
+</code></pre>
+<h2 id="realization-pipeline">Realization pipeline</h2>
+<p><code>EnvelopeWalkRealizer</code> runs in two stages driven by each site's <code>SectionTheme</code> (<code>Architectural</code> or <code>Cavern</code>). Stage 1 uses a drunkard's walk to establish rough space, placing required rooms, theme-matched structured YAML prefabs (<code>src/labs/level-gen/prefabs/*.yaml</code>), and corridor-role graph nodes while allowing outer branches to spill past the walk boundary. Stage 2 tunnels any remaining graph connections, widens longer runs with theme-matched <code>TunnelWidthStyle</code> (<code>CutTunnels</code> for architectural links and <code>Caverns</code> for cavern links), and opens enclosed rock pockets.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

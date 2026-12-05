@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Change world grounding | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Change world grounding | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="change-world-grounding">Change world grounding</h1>
+
+<p>Before changing a world query, trace it through capture, projection, symbol conversion, native solve, and model decoding.</p>
+<ol>
+<li><code>RuleSet.Load</code> checks the program once at startup. It adds a generated <code>#defined</code> line for each relation in <code>reads</code>, grounds with no facts, and fails with the source name on a syntax error or an undeclared read. <code>new WorldSolver</code> then checks that a built-in predicate or a projector produces every read.</li>
+<li><code>WorldSolver.Solve</code> checks the rule set is registered and the model limit is valid, then calls <code>WorldState.Capture</code> on the scene's action execution thread. The world owns entity and encounter data.</li>
+<li><code>FactSnapshot</code> creates typed facts from that detached capture. Built-in relations read the entity and encounter records directly. The scene's registered projectors contribute system-specific facts from components, and each relation checks the kinds and ranges of its arguments.</li>
+<li>Each <code>Fact</code> already holds its clingo atom, built with <code>SymbolTerms</code> for entity and encounter IDs. Full GUID string arguments preserve the IDs issued by the world. The solver adds those atoms, the rule set's generated <code>#defined</code> header and its program to a fresh <code>ClingoSession</code>.</li>
+<li><code>ClingoSession</code> grounds the base program, then grounds the actor part once for each requested actor before solving. <code>RuleSet.Decode</code> turns each shown atom into a <code>Fact</code> of one of the rule set's <code>Shows</code>, and throws if an atom is not declared there. <code>WorldSolver</code> disposes the native control when the call returns or fails. The returned <code>Answer</code> is managed data that the action can interpret after disposal. All mutations stay in C#.</li>
+</ol>
+<p>The capture and facts are detached from later world changes. Use the returned answer to decide what the action does
+next, then apply any changes in C#.</p>
+<h2 id="correlate-a-solve-with-an-action">Correlate a solve with an action</h2>
+<p>In a Godot scene, <code>BaseGameScene</code> creates the <code>SolveInspection</code> in debug builds and passes it to the one solver, so read <code>BaseGameScene.Solves</code>. A plain .NET host creates one and passes it as the last argument of <code>new WorldSolver(world, rules, projectors, inspection)</code>. From an action, call <code>context.Service&lt;ISolver&gt;().Solve(context.ActionId, rules, [], 1)</code>. <code>SolveInspection</code> keeps the last 20 attempts by default (<code>new SolveInspection(capacity)</code> changes that). <code>History</code> lists them oldest first, <code>Latest</code> is the newest, and <code>Total</code> counts every attempt, including the ones dropped from <code>History</code>. Each <code>SolveAttempt</code> has a <code>Number</code> that starts at one and counts all attempts, so <code>Total</code> equals the latest <code>Number</code>. Before the first call, <code>inspection.Latest</code> is null. After the call the new attempt contains that action's ID, the rule set's program text without the generated <code>#defined</code> lines, prepared input atoms with their origins, warnings, and shown models or an error. Inspect <code>InputAtoms</code> for the submitted world facts and <code>Models</code> for the program's shown atoms.</p>
+<p>The solver prepares one symbol sequence from one world capture. It supplies that sequence to <code>ClingoSession.AddFacts</code> and uses it to format the input display. It copies available warnings before disposing the native session. A new call adds a record even when it fails, and a record already held by a reader keeps its original values. A solver with no <code>SolveInspection</code> skips provenance. It can construct its <code>WorldSolver</code> before native clingo is available, but it cannot build a <code>RuleSet</code> without it.</p>
+<p>To diagnose an unexpected answer, inspect the input atoms first, then the warnings and shown models.</p>
+<h2 id="extend-the-fixtures-marker">Extend the fixture's marker</h2>
+<p>In the <a href="https://github.com/cmaguranis/crawl/blob/main/Tests/WorldFactsSmoke.cs">world facts smoke</a>, give <code>Marker</code> an integer <code>Rating</code> parameter and initialize it with <code>new Marker(3)</code>. Declare the <code>marker</code> relation with <code>Arg.Entity, Arg.Number(1, 3)</code> and emit <code>Fact.Of(MarkerRelation, entity, component.Rating)</code>.</p>
+<p>Change the rule to <code>marked_member(E, Enc, Rating) :- marker(E, Rating), in_encounter(E, Enc).</code>, declare <code>marked_member</code> with <code>Arg.Entity, Arg.Encounter, Arg.Number(1, 3)</code> and show <code>marked_member/3</code>. Extend the check to read <code>row.Number(2)</code> and expect 3. Build and run the fixture with clingo installed using the <a href="../../../README.html#query-world-facts">fixture command</a>. The shown row ends with <code>,3)</code>, and the existing membership removal assertion still passes. Change both the starting rating and the expected value to 2 and verify the row ends with <code>,2)</code>.</p>
+<p>Run the focused checks with clingo installed:</p>
+<pre><code class="lang-sh">dotnet test src/tests/grounding.Tests/grounding.Tests.csproj
+</code></pre>
+<p>The tests remove the final membership between calls on the same solver. The next model is empty and the entity still exists. Other tests check that a broken program fails at <code>RuleSet.Load</code>, that a read with no producer fails when the <code>WorldSolver</code> is created, and that two rule sets on one solver see only their own shown atoms. If you change ID encoding, update <code>SymbolTerms</code> and the fact text together and run the GUID round-trip test.</p>
+<h2 id="verify-startup-without-the-native-library">Verify startup without the native library</h2>
+<p>On macOS with clingo installed, use a fresh Godot process for each run. This macOS sandbox profile denies shared-library reads by filename at the app, Homebrew and fallback search paths. Keep the installed library in place.</p>
+<pre><code class="lang-sh">GODOT=/Applications/Godot_mono.app/Contents/MacOS/Godot
+profile='(version 1) (allow default) (deny file-read* (regex #&quot;(^|/)libclingo([.][^/]*)?$&quot;))'
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/WorldFactsSmoke.tscn
+sandbox-exec -p &quot;$profile&quot; &quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/WorldFactsSmoke.tscn -- --expect-missing-clingo
+sandbox-exec -p &quot;$profile&quot; &quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/FrameworkArenaSmoke.tscn
+sandbox-exec -p &quot;$profile&quot; &quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/NavigationSmoke.tscn
+</code></pre>
+<p>Expect <code>CRAWL3_WORLD_FACTS_OK</code> from the unrestricted run. Under the profile, expect <code>CRAWL3_MANAGED_SYMBOLS_OK</code> after the fixture constructs, encodes, decodes and formats real symbols. The fixture then reports <code>CRAWL3_CLINGO_UNAVAILABLE</code> when its first <code>RuleSet.Load</code> reaches the native loader. Both arena and navigation still report success. This checks denied library access in fresh macOS processes with the installed library kept in place. Run the installed-native tests separately.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

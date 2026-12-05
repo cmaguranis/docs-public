@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Population | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Population | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="population">Population</h1>
+
+<p>Spawn a generated room's <a href="../dungeon/README.html#room-fill">fill plan</a> as enemy groups, NPCs, loot, or props, then run
+combat and terrain actions through one world action stack.</p>
+<h2 id="run-a-generated-room-encounter">Run a generated room encounter</h2>
+<p>With clingo installed, create a <code>PopulatedLevel</code> and call <code>SpawnContents</code>. It reserves hazard cells before filling
+rooms, then spawns passages, groups, and hazards in your world. The default generates a corridor map. Choose
+<code>LevelLayout.Arenas</code> to use separate arenas, or pass an existing floor map to the other constructor.</p>
+<pre><code class="lang-csharp">using Crawl.Capabilities;
+using Crawl.Combat;
+using Crawl.Content;
+using Crawl.Dungeon;
+using Crawl.Entities;
+using Crawl.Grounding;
+using Crawl.Hazards;
+using Crawl.Identity;
+using Crawl.Population;
+using Crawl.World;
+
+var ids = new UidAllocator();
+var world = new WorldState(ids);
+var level = new PopulatedLevel(new DungeonSpec(), seed: 4);
+level.SpawnContents(world);
+var rules = HazardRules.Load();
+var solver = new WorldSolver(world, [rules], new FactProjectors(HazardServices.Projectors(level.Catalog)));
+var services = HazardServices.Create(level.Catalog, rules, solver);
+var machine = new ActionStackMachine(world, ids, services, [new EnemyGroupDeaths()]);
+var party = world.Entities.Create().Id;
+world.Entities.Set(party, new Health(20, 20, 0));
+// For a game without authored moves yet, start with an empty move catalog.
+var moves = MoveCatalog&lt;EntityId&gt;.Compile([], new ProcedureRegistry&lt;EntityId&gt;());
+var battle = new CombatSession&lt;EntityId&gt;(moves.Build, machine);
+var events = battle.Run(new StartEncounter(party, level.EnemyGroups[0])).ToList();
+if (battle.PendingChoice is { } offer)
+{
+  int fight = offer.Options.Select((option, index) =&gt; (option, index))
+    .Single(pair =&gt; pair.option.Label.Key == &quot;encounter-fight&quot;).index;
+  events.AddRange(battle.Select(offer.ChoiceId, fight));
+}
+
+var started = events.Select(entry =&gt; entry.Event).OfType&lt;EncounterStarted&gt;().Single();
+Console.WriteLine(started.Approach); // Fight
+</code></pre>
+<pre><code class="lang-mermaid">flowchart TD
+  subgraph spawn[&quot;Populate the generated layout&quot;]
+    plans[&quot;Reserve hazard cells&quot;] --&gt; fill[&quot;Fill remaining slots&quot;]
+    fill --&gt; contents[&quot;Spawn passages, hazards and residents&quot;]
+  end
+
+  subgraph encounter[&quot;Resolve an encounter&quot;]
+    start[&quot;StartEncounter on an enemy group&quot;] --&gt;|Can talk| choice{&quot;Fight or talk?&quot;}
+    start --&gt;|Fight only| engage[&quot;EngageGroup creates the encounter&quot;]
+    choice --&gt;|Fight| engage
+    choice --&gt;|Talk| talk[&quot;Host runs dialogue&quot;]
+    engage --&gt; stack[&quot;Run moves and terrain actions on one stack&quot;]
+    stack --&gt;|Last enemy dies| clear[&quot;Clear group and end encounter&quot;]
+  end
+
+  contents --&gt; start
+</code></pre>
+<p>Select the Fight choice by its Fluent key, <code>encounter-fight</code>. <code>StartEncounter</code> runs <code>EngageGroup</code> immediately
+when the group has no talk option, or after the player answers when it does. The fight action joins the party and
+living enemies to a world encounter, attaches <code>RoomFight</code> to the group, and emits <code>EncounterStarted</code>. Read the
+group's <code>RoomFight.Encounter</code> for the world encounter ID.</p>
+<ul>
+<li>To attack, compile your game's YAML moves into the catalog and call <code>battle.Execute(moveId, target)</code> for an enemy in <code>started.Members</code>. The <a href="../combat/README.html">combat guide</a> shows how to register a move procedure.</li>
+<li>To fire terrain during the fight, call <code>battle.Run(new TriggerHazard(hazardId, victim))</code>. Both commands return the next events on the same sequence. To select a room hazard, look for a placement with <code>Passage is null</code> in the fight's area and take the corresponding ID from <code>level.Hazards</code>. A non-blocking passage hazard can still break a bridge and emit <code>PassageChanged</code>. For arbitrary specs or catalogs, check the generated lists before indexing and skip optional terrain when the room has none.</li>
+<li><code>HazardServices.Create</code> adds the placement catalog, the resolution rule set, the solver you pass, and an effect resolver with damage, healing and stun handlers. The host builds one solver and can register other systems' rule sets and projectors with it too, such as interactables. To add a game effect, pass <code>ActionServices.Empty.With(HealthEffects.Resolver(customHandler))</code> to it.</li>
+<li><code>EnemyGroupDeaths</code> reacts to <code>Died</code>. The final enemy death emits <code>EnemyGroupCleared</code>, removes <code>RoomFight</code> and ends the encounter, expiring its scoped effects. Dead members retain their entity IDs and zero health. Hazards can clear an unengaged group too. Party death or <code>LeaveRoomFight(group)</code> releases the party and leaves survivors available. Both Godot level layouts install the reaction automatically.</li>
+</ul>
+<h2 id="example">Example</h2>
+<pre><code class="lang-csharp">using Crawl.Dungeon;
+using Crawl.Identity;
+using Crawl.Population;
+using Crawl.World;
+
+var level = new ArenaGenerator(RoomLibrary.Default()).Generate(new DungeonSpec(), seed: 5);
+var fill = RoomFiller.Fill(level.Rooms, FillCatalog.Default(), levelIndex: 0, seed: 5);
+var world = new WorldState(new UidAllocator());
+var groups = PopulationSpawner.Spawn(world, fill).Groups;
+var rooms = groups.Select(g =&gt; world.Entities.Get(g).Get&lt;EnemyGroup&gt;().Area).Distinct().Count();
+Console.WriteLine($&quot;{groups.Count} groups in {rooms} rooms&quot;);
+</code></pre>
+<pre><code class="lang-text">2 groups in 2 rooms
+</code></pre>
+<p>Needs clingo installed. Seed 5 has one combat room and the goal. A room can hold more than one group, such as a
+guardian and its escort.</p>
+<p><code>Spawn</code> returns a <code>SpawnedFill</code> with the group entities in <code>Groups</code> and every member entity in <code>Members</code>. To add
+members to a group that already exists, such as reinforcements, call <code>PopulationSpawner.SpawnMembers(world, slots)</code>. It
+creates the members and returns their ids, with no <code>EnemyGroup</code> entity, and you add the ids to the group yourself.</p>
+<h2 id="what-each-role-becomes">What each role becomes</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Components</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>every member</td>
+<td><code>Resident(Entry, Role, Area)</code>, <code>Position</code> at the slot's centre (cells are 2 m), <code>DisplayName</code> keyed <code>fill-ENTRY</code> in <a href="https://github.com/cmaguranis/crawl/blob/main/data/text/en/fill.ftl">fill.ftl</a></td>
+</tr>
+<tr>
+<td><code>enemies</code>, <code>guardian</code></td>
+<td><code>Health</code> from <code>PopulationSpawner.MemberHealth</code>, <code>Faction(&quot;monsters&quot;)</code>, and the tag <code>can-talk</code> when the entry allows talk. The members of one entry in one room share an <code>EnemyGroup</code> entity with its threat, talk flag, members and <code>Cleared</code> state.</td>
+</tr>
+<tr>
+<td><code>loot</code></td>
+<td>A closed interactables <code>Container</code> with the fill entry's optional <code>table</code>, an empty unbounded <code>Inventory</code>, and a press <code>Activatable</code>. An activation zone opens it with <code>Activate</code>, or an action opens it directly with <code>TakeContents</code>. Either way the <a href="../loot/README.html#roll-loot-when-a-chest-opens">loot</a> <code>LootDrops</code> reaction rolls the table into the opener's pack</td>
+</tr>
+<tr>
+<td><code>npc</code></td>
+<td><code>Npc(Trades, MayTurnHostile)</code> and <code>Faction(&quot;neutral&quot;)</code></td>
+</tr>
+<tr>
+<td><code>rest</code></td>
+<td><code>RestSpot</code>. Its area is the <code>Resident.Area</code> on the same entity, which <code>Rest</code> takes</td>
+</tr>
+<tr>
+<td><code>well</code></td>
+<td><code>Well(Drawn)</code>. A level has at most one</td>
+</tr>
+<tr>
+<td><code>prop</code></td>
+<td>nothing more</td>
+</tr>
+</tbody>
+</table>
+<p><code>ResidentFacts</code> projects <code>resident(E, Area)</code> and <code>resident_role(E, Role)</code>. <code>EnemyGroupFacts</code> projects
+<code>enemy_group(G, Area)</code>, <code>can_talk(G)</code> and <code>cleared(G)</code>. No shipped rule reads them yet. The host chooses when to start
+an encounter, run combat moves or run dialogue.</p>
+<h2 id="actions">Actions</h2>
+<p>Three actions let a scene play the population, and interactables' <code>TakeContents</code> opens room-fill loot. <code>StartEncounter</code> continues with <code>EngageGroup</code>, described in
+<a href="#run-a-generated-room-encounter">Run a generated room encounter</a>. Each needs only the world, except <code>Rest</code> and
+<code>DrawFromWell</code>, which heal through the scene's <code>EffectResolver</code> with a <code>HealHandler</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What it does</th>
+<th>Event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Rest(actor, area, tuning)</code></td>
+<td>At a <code>RestSpot</code>, heals to full. In a room whose enemy groups are all cleared, heals <code>PacingTuning.ClearedRest</code> once per room and records the area in <code>RestedAreas</code>. Elsewhere it throws <code>InvalidOperationException</code>. <code>Rest.Where(entities, actor, area)</code> says which applies.</td>
+<td><code>Rested</code></td>
+</tr>
+<tr>
+<td><code>DrawFromWell(actor, well, tuning)</code></td>
+<td>Heals <code>PacingTuning.WellRestore</code> (5) the first time and marks <code>Well.Drawn</code>. A drawn well heals nothing.</td>
+<td><code>DrewFromWell</code> with the amount, 0 when drawn</td>
+</tr>
+<tr>
+<td><code>StartEncounter(actor, group)</code></td>
+<td>Offers <strong>Fight</strong> or <strong>Talk</strong> through a <code>ChoiceAction</code> when the group can talk, otherwise fights. The chosen <code>EngageGroup</code> marks <code>EnemyGroup.Engaged</code>. A cleared or engaged group does nothing.</td>
+<td><code>EncounterStarted</code></td>
+</tr>
+</tbody>
+</table>
+<p>The host selects combat moves or runs dialogue after <code>EncounterStarted</code>. Dialogue sets <code>EnemyGroup.Cleared</code> when the group is talked down. Choice labels are in
+<a href="https://github.com/cmaguranis/crawl/blob/main/data/text/en/population.ftl">population.ftl</a>.</p>
+<p>This example starts an encounter with the first group of seed 5, picks <strong>Fight</strong>, and rests at the camp in area 5.
+It needs clingo installed.</p>
+<pre><code class="lang-csharp">using Crawl.Capabilities;
+using Crawl.Dungeon;
+using Crawl.Identity;
+using Crawl.Population;
+using Crawl.World;
+
+var level = new ArenaGenerator(RoomLibrary.Default()).Generate(new DungeonSpec(), seed: 5);
+var fill = RoomFiller.Fill(level.Rooms, FillCatalog.Default(), levelIndex: 0, seed: 5);
+var allocator = new UidAllocator();
+var world = new WorldState(allocator);
+var groups = PopulationSpawner.Spawn(world, fill).Groups;
+var party = world.Entities.Create().Id;
+world.Entities.Set(party, new Health(12, 20, 0));
+var machine = new ActionStackMachine(world, allocator, ActionServices.Empty.With(new EffectResolver(new HealHandler())));
+
+machine.Run(new StartEncounter(party, groups[0]));
+while (machine.Status == MachineStatus.Running) { machine.Step(); }
+var offer = machine.PendingChoice!;
+Console.WriteLine(string.Join(&quot;, &quot;, offer.Options.Select(o =&gt; o.Label.Key)));
+machine.Select(offer.ChoiceId, 0);
+while (machine.Status == MachineStatus.Running) { machine.Step(); }
+Console.WriteLine($&quot;engaged: {world.Entities.Get(groups[0]).Get&lt;EnemyGroup&gt;().Engaged}&quot;);
+
+machine.Run(new Rest(party, Area: 5));
+while (machine.Status == MachineStatus.Running) { machine.Step(); }
+Console.WriteLine($&quot;health after the camp: {world.Entities.Get(party).Get&lt;Health&gt;().Current}&quot;);
+</code></pre>
+<pre><code class="lang-text">encounter-fight, encounter-talk
+engaged: True
+health after the camp: 20
+</code></pre>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

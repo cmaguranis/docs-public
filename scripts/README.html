@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Godot client | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Godot client | Crawl3 ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="godot-client">Godot client</h1>
+
+<p>Attach <code>BaseGameScene</code> to a Godot scene to submit Crawl3 actions and play their committed events in order.
+Add a child node that implements <code>ISceneModule</code> for each feature you want the scene to load.</p>
+<p>The reusable client scripts live in the <a href="../addons/crawl/README.html">Crawl addon</a> under <code>addons/crawl/runtime/</code>, which a
+game copies into its own project. <code>scripts/</code> holds this repository's demo and debug code: <code>CounterDemo</code>, the
+<code>SceneTerminal</code> commands for the ImGui workbench, and the main menu's <code>LocalizedGameTitle</code>.</p>
+<h2 id="what-it-does">What it does</h2>
+<p><code>BaseGameScene</code> is the root script of a scene. A feature is a scene module: a child node of the root that implements
+<code>ISceneModule</code>. When the scene enters the tree it collects its modules, creates one entity per spawn marker, lets each
+module add world state, services, fact projectors and reactions, builds a <code>SceneSession</code> and a <code>SceneClient</code>, and asks
+each module for its event recipients. Each frame the scene then calls <code>Client.UpdateWithin(budget)</code>, which steps the
+session until it is idle, waits for presentation or a choice, or the <strong>Step Budget Milliseconds</strong> (4 by default) are
+spent. The client steps the session only when the machine is running and presentation is ready, and delivers each
+committed event to every recipient before the next one. A recipient can hold delivery with <code>PresentationContext.WaitFor(task)</code> until an animation or tween finishes.</p>
+<p>Put scene-specific state in <a href="docs/write-a-scene-module.html">your own module</a>. If you construct modules in code,
+return them from <code>CreateModules()</code>.</p>
+<h2 id="key-types">Key types</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Folder</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BaseGameScene</code></td>
+<td><code>addons/crawl/runtime/framework/</code></td>
+<td>Root node. Collects the modules, creates <code>Session</code>, <code>Client</code> and, in debug builds, the <code>Solves</code> history, and releases the modules and disposes the session on exit.</td>
+</tr>
+<tr>
+<td><code>ISceneModule</code></td>
+<td><code>addons/crawl/runtime/framework/</code></td>
+<td>The interface a feature implements. Every member has a default. See the table below.</td>
+</tr>
+<tr>
+<td><code>SceneActor</code></td>
+<td><code>addons/crawl/runtime/framework/</code></td>
+<td>Resource in the root's <strong>Actors</strong> array: <strong>Marker Path</strong>, optional <strong>Visual Preset</strong>, an optional <strong>Object</strong>, the ID of an object definition that a scene module applies to the actor's entity, and <strong>Extensions</strong>, settings resources that other addons' modules read, such as the AI addon's <code>ActorBrain</code>.</td>
+</tr>
+<tr>
+<td><code>SceneSession</code></td>
+<td><code>src/scene/</code></td>
+<td>Owns the world, action machine, pending choice, and pause state. <code>Submit</code>, <code>Step</code>, <code>Select</code>, <code>ReadWorld</code>, <code>ReadPositions</code>, <code>TryRead&lt;T&gt;</code>. <code>Step</code> returns the numbered events and <code>Status</code> reads the machine status afterwards.</td>
+</tr>
+<tr>
+<td><code>SceneClient</code></td>
+<td><code>src/scene/</code></td>
+<td><code>CanSubmit</code>, <code>Submit</code>, <code>AvailableChoice</code>, <code>Select</code>, <code>Update</code> and <code>UpdateWithin</code>. <code>Update</code> returns the events of the step it committed, or null when none ran. <code>UpdateWithin(budget)</code> repeats <code>Update</code> within a time budget. Gates input and steps on presentation.</td>
+</tr>
+<tr>
+<td><code>PresentationContext</code></td>
+<td><code>src/scene/</code></td>
+<td>Passed to each recipient. <code>WaitFor(task)</code> holds the next event.</td>
+</tr>
+<tr>
+<td><code>CueRouter</code></td>
+<td><code>src/scene/</code></td>
+<td>Routes <code>CueTriggered</code> to a recipient by target, then source, then world.</td>
+</tr>
+<tr>
+<td><code>FiguresModule</code></td>
+<td><code>addons/crawl/runtime/characters/</code></td>
+<td>Builds a KayKit figure for each actor with a <strong>Visual Preset</strong> and provides <code>SceneFigures</code>. Set <strong>Character Preset Sheet</strong>.</td>
+</tr>
+<tr>
+<td><code>CuePlaybackModule</code></td>
+<td><code>addons/crawl/runtime/presentation/</code></td>
+<td>Plays mapped cues on the figures and the world anchor, and checks that every cue the scene's content names has a mapping. Requires <code>SceneFigures</code>. Set <strong>Cue Mapping Sheet</strong>.</td>
+</tr>
+<tr>
+<td><code>NavMeshRoutesModule</code></td>
+<td><code>addons/crawl/runtime/navigation/</code></td>
+<td>Bakes the <strong>Geometry</strong> and <strong>Links</strong> nodes and provides <code>IPathfinder</code>. <code>NavMeshLink</code> authors a two-way link.</td>
+</tr>
+<tr>
+<td><code>InspectorModule</code></td>
+<td><code>addons/crawl/runtime/debug/</code></td>
+<td>In debug builds, prints action and event lines to Output and captures entities, facts, resources, solves and events for the workbench. See <a href="docs/inspect-a-running-scene.html">Inspect a running scene</a>.</td>
+</tr>
+<tr>
+<td><code>CounterDemo</code></td>
+<td><code>scripts/debug/</code></td>
+<td>Debug-only module that gives one actor a counter and attaches <code>SceneTerminal</code>.</td>
+</tr>
+<tr>
+<td><code>CharacterPresets</code></td>
+<td><code>addons/crawl/runtime/characters/</code></td>
+<td>Loads a character preset sheet.</td>
+</tr>
+<tr>
+<td><code>GameText</code></td>
+<td><code>addons/crawl/runtime/text/</code></td>
+<td><code>Format(text)</code> with the current Godot locale. Needs the <code>LocalizationModule</code> autoload.</td>
+</tr>
+<tr>
+<td><code>RespawnModule</code>, <code>CheckpointArea</code></td>
+<td><code>addons/crawl/runtime/respawn/</code></td>
+<td>Checkpoints, lives and respawning for a scene: one checkpoint entity per <code>CheckpointArea</code>, a fade around each player respawn, and game over to Maaack's main menu. Set <strong>Player Marker</strong> and <strong>Maximum Lives</strong>. See <a href="../src/respawn/README.html#use-it-in-a-godot-scene">Respawn</a>.</td>
+</tr>
+<tr>
+<td><code>SceneTerminal</code></td>
+<td><code>addons/crawl/runtime/debug/</code></td>
+<td>Registers <code>crawl_*</code> commands in the ImGui workbench in debug builds. IDs print as 32 hex digits, and <code>crawl_choose</code> takes a prefix of the offered choice ID.</td>
+</tr>
+</tbody>
+</table>
+<p><code>PositionHandler</code>, which moves figures along <code>PathFollowed</code> paths and places them at once on <code>Teleported</code>, is part of <code>FiguresModule</code>.</p>
+<h2 id="scene-modules">Scene modules</h2>
+<p>The scene collects modules from the root's direct child nodes that implement <code>ISceneModule</code>, in tree order, then from
+<code>CreateModules()</code>, a protected virtual method that returns modules built in code. It calls each member on every module
+in that order, and releases the modules in reverse order.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Called</th>
+<th>Use it to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>InitializeWorld(scene, world, actors)</code></td>
+<td>After the scene creates the actors and their <code>Position</code></td>
+<td>Add components and encounters.</td>
+</tr>
+<tr>
+<td><code>Projectors</code></td>
+<td>While the scene builds its service bag</td>
+<td>Contribute <code>IFactProjector</code> values to the <code>FactProjectors</code> service. The scene adds <code>InventoryFacts</code> itself.</td>
+</tr>
+<tr>
+<td><code>ResourceProjectors</code></td>
+<td>While the scene builds its service bag</td>
+<td>Contribute <code>IResourceProjector</code> values to the same <code>FactProjectors</code> service.</td>
+</tr>
+<tr>
+<td><code>RuleSets</code></td>
+<td>After every module registers its services</td>
+<td>Return the loaded <code>RuleSet</code> objects the module's actions solve. The scene builds the one <code>ISolver</code> from every module's rule sets.</td>
+</tr>
+<tr>
+<td><code>RegisterServices(services, world)</code></td>
+<td>After every module initializes the world</td>
+<td>Register a scene service under its consumer type and declare required types. The scene rejects duplicate registrations and checks requirements before starting the client.</td>
+</tr>
+<tr>
+<td><code>UsedCues</code></td>
+<td>After all modules add their services</td>
+<td>Contribute the <code>CueUsage</code> values of the module's content to the <code>CueUsages</code> service, which <code>CuePlaybackModule</code> checks against its sheet.</td>
+</tr>
+<tr>
+<td><code>Reactions</code></td>
+<td>When the session is created</td>
+<td>Return <code>IReaction</code> values that run for each committed event.</td>
+</tr>
+<tr>
+<td><code>Recipients(session, services)</code></td>
+<td>Once, before the client exists</td>
+<td>Return event handlers in delivery order.</td>
+</tr>
+<tr>
+<td><code>IsPresentationReady()</code></td>
+<td>Each time the client checks readiness</td>
+<td>Hold input and steps on extra module state.</td>
+</tr>
+<tr>
+<td><code>Tick(elapsed)</code></td>
+<td>On each world clock tick, from <code>BaseGameScene.TickClock</code>, while the game machine is idle</td>
+<td>Count the tick's game time for the module's timed systems and return the actions to run in that tick. See <a href="docs/write-a-scene-module.html#act-on-the-world-clock">Act on the world clock</a>.</td>
+</tr>
+<tr>
+<td><code>Started(scene, services)</code></td>
+<td>After <code>Session</code> and <code>Client</code> exist</td>
+<td>Bind to the session, or set <code>scene.DrivesClientAutomatically</code> to false to step the client yourself.</td>
+</tr>
+<tr>
+<td><code>Release()</code></td>
+<td>On exit, after the client stops and before the session is disposed, and when <code>_Ready</code> fails</td>
+<td>Stop playback and dispose what the module created.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="example">Example</h2>
+<p>This module gives each actor a counter, sets a world resource with the value to write, lets a button set the first actor's counter, and prints each event. Save it as
+<code>CounterModule.cs</code>. Attach <code>BaseGameScene</code> to a scene root with at least one <code>SceneActor</code>, add a child <code>Node</code> named
+<code>Counter</code>, and attach this script to it.</p>
+<pre><code class="lang-csharp">using System.Collections.Generic;
+using Crawl.Entities;
+using Crawl.Scene;
+using Crawl.World;
+using Crawl3.Framework;
+using Godot;
+
+public partial class CounterModule : Node, ISceneModule
+{
+  private BaseGameScene? scene;
+  private EntityId first;
+
+  public void InitializeWorld(BaseGameScene scene, WorldState world, IReadOnlyList&lt;SpawnedActor&gt; actors)
+  {
+    this.scene = scene;
+    first = actors[0].Entity;
+    foreach (var actor in actors)
+    {
+      world.Entities.Set(actor.Entity, new Counter(0));
+    }
+
+    world.Resources.Set(new CounterValue(12));
+  }
+
+  public IEnumerable&lt;Action&lt;SequencedEvent, PresentationContext&gt;&gt; Recipients(SceneSession session, ActionServices services) =&gt;
+    [Print];
+
+  public void OnSetPressed()
+  {
+    if (scene?.Client.CanSubmit == true)
+    {
+      scene.Client.Submit(new SetCounter(first));
+    }
+  }
+
+  public void Release() =&gt; scene = null;
+
+  private static void Print(SequencedEvent entry, PresentationContext presentation) =&gt;
+    GD.Print($&quot;#{entry.Seq} {entry.Event}&quot;);
+}
+</code></pre>
+<p><code>Counter</code>, <code>CounterValue</code>, <code>CounterSet</code>, and <code>SetCounter</code> are the records from <a href="../src/world/docs/step-an-action.html">Write an action</a>.
+Connect a button's <code>pressed</code> signal to the module's <code>OnSetPressed</code>. The first press prints <code>#1 CounterSet { Value = 12 }</code> on the next frame.</p>
+<h2 id="localized-text">Localized text</h2>
+<p><code>GameText.Format(text)</code> needs a configured localizer, and it throws until one is set. The <code>LocalizationModule</code> autoload
+in <code>project.godot</code> configures it at boot from the Fluent files the game assembly embeds. To add French, create
+<code>data/text/fr/ui.ftl</code> with the keys you translate, rebuild, and call <code>TranslationServer.SetLocale(&quot;fr&quot;)</code>. No code
+changes. Missing keys fall back to the default locale. See
+<a href="../src/localization/docs/add-a-localized-string.html">Add a localized string</a>.</p>
+<h2 id="guides">Guides</h2>
+<ul>
+<li><a href="docs/write-a-scene-module.html">Write a scene module</a> to add state, services, reactions or presentation to a scene.</li>
+<li><a href="docs/attach-a-scene-client.html">Attach a scene client</a> and add an event handler, terminal key, or control.</li>
+<li><a href="docs/present-a-cue.html">Present a cue</a> and report completion.</li>
+<li><a href="docs/drive-a-scene-from-the-terminal.html">Drive a scene from the terminal</a>.</li>
+<li><a href="docs/inspect-a-running-scene.html">Inspect a running scene</a> with the ImGui workbench.</li>
+<li><a href="../src/scene/docs/scene-session-lifecycle.html">Work with a scene session</a> for ownership, pause, failure, and inspection.</li>
+<li><a href="../src/scene/docs/change-presentation-delivery.html">Change presentation delivery</a>.</li>
+<li><a href="docs/change-character-playback.html">Change character playback</a>.</li>
+<li><a href="docs/change-menu-routing.html">Change menu routing</a>.</li>
+<li><a href="../scenes/docs/scene-composition.html">Compose a scene</a> in the Godot editor.</li>
+<li><a href="../docs/guide/action-lifecycle.html">The life of an action</a> from input to presentation.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

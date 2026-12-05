@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Hazards | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Hazards | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="hazards">Hazards</h1>
+
+<p>Use <code>Crawl.Hazards</code> to place hazards in a generated <a href="../dungeon/README.html">dungeon</a> level and resolve them through the world, effects and solver. For physics scenes, it also provides local elemental interactions.</p>
+<p><a href="../population/README.html#run-a-generated-room-encounter">Run a generated room encounter</a> to spawn hazards alongside enemies and use one action machine for both.</p>
+<h2 id="physics-hazards">Physics hazards</h2>
+<p>Use <code>ElementalHazards.Tick</code> from the scene's physics callback, after synchronizing entity positions. Add a source
+component and <code>Position</code> to any entity. Add material capabilities to props and actors that can react. Pass <code>canReach</code>
+when scene geometry should block contact. Nintendo's chemistry engine uses the same distinction between elements and
+materials. <a href="https://www.youtube.com/watch?v=QyMsF31NdNc">Nintendo's GDC talk</a></p>
+<pre><code class="lang-csharp">using Crawl.Entities;
+using Crawl.Hazards;
+using Crawl.Identity;
+using Crawl.World;
+
+var world = new WorldState(new UidAllocator());
+var pool = world.Entities.Create().Id;
+world.Entities.Set(pool, new Position(0, 0, 0));
+world.Entities.Set(pool, new Water(1.25));
+var vent = world.Entities.Create().Id;
+world.Entities.Set(vent, new Position(1, 0, 0));
+world.Entities.Set(vent, new Cold(1.25));
+
+var hazards = new ElementalHazards();
+var changes = hazards.Tick(world, 1.0 / 60); // one MaterialFrozen event for the pool
+</code></pre>
+<p>For a running scene, keep one <code>ElementalHazards</code> instance and one <code>List&lt;IGameEvent&gt;</code>. Clear the list and pass
+it to <code>TickInto</code> every physics tick so the scene and simulation can reuse their buffers. Use <code>Tick</code> when you need
+a result list that stays independent of later ticks.</p>
+<p>The tick resolves interactions in this order.</p>
+<ol>
+<li><strong>Temperature.</strong> <code>Cold</code> freezes water and <code>Freezable</code> materials. <code>Heat</code> and active fire thaw them and take
+precedence where the sources overlap. <code>Frozen</code> persists until thawed. A scene can read it to drive ice
+visuals, collision, or traversal.</li>
+<li><strong>Water and fire.</strong> Liquid <code>Water</code> extinguishes nearby fire and applies <code>Wet</code> to <code>Soakable</code> materials and
+unspent <code>Fuel</code>. Wetness lasts two seconds after water contact. A <code>Flame</code> or burning material ignites dry,
+unfrozen fuel. A new fire spreads and consumes fuel on the next tick. Burning takes one health point per second.</li>
+<li><strong>Electricity.</strong> <code>Electricity</code> discharges once by default. Set <code>RepeatSeconds</code> to make a periodic source.
+A discharge travels through connected <code>Conductor</code>, liquid water, and wet materials. Two relay points connect if
+their distance is within either relay's radius and the scene allows contact. A living entity receives at most
+one electrical damage application per tick, from the strongest pulse that reached it.</li>
+<li><strong>Airflow.</strong> <code>Wind</code> contributes directional acceleration. Add <code>Updraft</code> to a flame or fuel that should lift nearby
+bodies while it burns. A <code>WindResponsive</code> entity receives one summed <code>AirflowApplied</code> event with a world-space
+velocity change in metres per second. Apply that change to the scene's physics body before the next integration.</li>
+</ol>
+<p>Use transition events for cues and <a href="../capabilities/README.html#submit-a-visual-or-audio-stimulus">NPC stimuli</a>. For
+direct effects, register <code>FreezeHandler</code>, <code>ThawHandler</code>, <code>IgniteHandler</code>, and <code>DouseHandler</code> with the scene's
+effect resolver. See the <a href="../../scenes/initiative/README.html#hazard-trial">initiative hazard trial</a> for a Godot host.</p>
+<h2 id="placement">Placement</h2>
+<p><a href="https://github.com/cmaguranis/crawl/blob/main/src/hazards/Rules/placement.lp"><code>Rules/placement.lp</code></a> gives every <code>hazard</code> area one hazard from
+<a href="https://github.com/cmaguranis/crawl/blob/main/src/hazards/Data/hazards.yaml"><code>Data/hazards.yaml</code></a> that fits a slot of its room and its difficulty. A <code>combat</code> area may get one
+non-blocking hazard as terrain for the fight, up to <code>maxAmbient</code> per level. A room with shallow water offers one
+<code>water</code> slot on its first shallow cell, where the <code>water</code> family goes: <code>slippery-moss</code> stuns and <code>leech-pool</code> bites. A set-piece's chasm or barrier is its
+room's hazard, blocking hazards never sit on the main path, and connected areas never share a family.</p>
+<pre><code class="lang-csharp">var level = new DungeonGenerator(RoomLibrary.Default()).Generate(new DungeonSpec(), seed: 4);
+var placements = HazardPlacer.Place(level, HazardCatalog.Default(), seed: 4);
+var hazards = HazardSpawner.Spawn(world, placements); // one entity per placement, with Hazard and Position
+</code></pre>
+<p><code>HazardPlacer.Rules</code> is the program as a grounding rule set, and <code>HazardPlacer.Reads</code> lists the relations it reads.
+<code>FactSolver</code> solves it, as the <a href="../dungeon/README.html#rules-and-relations">dungeon rules</a> describe.</p>
+<h3 id="default-kinds">Default kinds</h3>
+<p><code>HazardCatalog.Default()</code> holds these kinds from <code>Data/hazards.yaml</code>. The approaches in <a href="#resolution">Resolution</a>
+read the family and elements, so the last column says which special approaches apply and the actor tag each needs. Every armed
+non-blocking kind also offers <code>endure</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Family</th>
+<th>Slot</th>
+<th>Trigger</th>
+<th>Blocking</th>
+<th>Damage, stun</th>
+<th>Elements</th>
+<th>Special approaches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pressure-plate-darts</code></td>
+<td>trap</td>
+<td>centre</td>
+<td>step</td>
+<td>no</td>
+<td>2, 0</td>
+<td>mechanical</td>
+<td><code>disarm</code> (nimble)</td>
+</tr>
+<tr>
+<td><code>swinging-blade</code></td>
+<td>trap</td>
+<td>centre</td>
+<td>step</td>
+<td>no</td>
+<td>4, 0</td>
+<td>mechanical</td>
+<td><code>disarm</code> (nimble)</td>
+</tr>
+<tr>
+<td><code>brazier</code></td>
+<td>fire</td>
+<td>corner</td>
+<td>enter</td>
+<td>no</td>
+<td>2, 0</td>
+<td>fire</td>
+<td><code>douse</code> (water)</td>
+</tr>
+<tr>
+<td><code>oil-slick</code></td>
+<td>fire</td>
+<td>centre</td>
+<td>step</td>
+<td>no</td>
+<td>1, 1</td>
+<td>flammable</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>dry-tapestries</code></td>
+<td>fire</td>
+<td>wall</td>
+<td>enter</td>
+<td>no</td>
+<td>0, 0</td>
+<td>flammable</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>spore-vent</code></td>
+<td>gas</td>
+<td>wall</td>
+<td>enter</td>
+<td>no</td>
+<td>1, 1</td>
+<td>gas</td>
+<td><code>wait</code></td>
+</tr>
+<tr>
+<td><code>failing-support</code></td>
+<td>collapse</td>
+<td>centre</td>
+<td>enter</td>
+<td>no</td>
+<td>3, 0</td>
+<td>mechanical</td>
+<td><code>disarm</code> (nimble)</td>
+</tr>
+<tr>
+<td><code>chasm</code></td>
+<td>chasm</td>
+<td>chasm</td>
+<td>step</td>
+<td>yes</td>
+<td>3, 0</td>
+<td>none</td>
+<td><code>jump</code>, <code>bridge</code> (rope)</td>
+</tr>
+<tr>
+<td><code>barricade</code></td>
+<td>barrier</td>
+<td>barrier</td>
+<td>step</td>
+<td>yes</td>
+<td>0, 0</td>
+<td>flammable</td>
+<td><code>smash</code> (strong), <code>burn</code> (torch)</td>
+</tr>
+<tr>
+<td><code>slippery-moss</code></td>
+<td>water</td>
+<td>water</td>
+<td>step</td>
+<td>no</td>
+<td>0, 1</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>leech-pool</code></td>
+<td>water</td>
+<td>water</td>
+<td>step</td>
+<td>no</td>
+<td>1, 0</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>broken-bridge</code></td>
+<td>chasm</td>
+<td>passage</td>
+<td>step</td>
+<td>yes</td>
+<td>3, 0</td>
+<td>none</td>
+<td><code>jump</code>, <code>bridge</code> (rope)</td>
+</tr>
+<tr>
+<td><code>rickety-bridge</code></td>
+<td>chasm</td>
+<td>passage</td>
+<td>step</td>
+<td>no</td>
+<td>2, 0</td>
+<td>collapses</td>
+<td><code>jump</code>, <code>bridge</code> (rope)</td>
+</tr>
+<tr>
+<td><code>collapsed-tunnel</code></td>
+<td>barrier</td>
+<td>passage</td>
+<td>step</td>
+<td>yes</td>
+<td>0, 0</td>
+<td>none</td>
+<td><code>smash</code> (strong)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="passages">Passages</h2>
+<p>A passage hazard sits on the way between two rooms: <code>broken-bridge</code>, <code>rickety-bridge</code> or <code>collapsed-tunnel</code>. The
+placement rules put at most <code>maxGates</code> of them on branch or loop passages that lead to a reward or are shortcuts,
+never on the main path. <code>HazardSpawner.SpawnPassages</code> creates one <code>PassageLink</code> entity per passage, and a passage
+hazard gets a <code>HazardGate</code> pointing at it. That entity is the only record of the passage's state, so both rooms read
+the same <code>Open</code>, <code>Blocked</code> or <code>Broken</code> status through <code>Passages.Between(world, area, other)</code>.</p>
+<p>A rickety bridge that fires breaks its passage for good and becomes a broken bridge. Jumping a broken bridge gets one
+actor across and leaves it broken. A rope (<code>bridge</code>) opens it for everyone, from both sides.</p>
+<pre><code class="lang-csharp">var passages = HazardSpawner.SpawnPassages(world, level);
+var hazards = HazardSpawner.Spawn(world, HazardPlacer.Place(level, catalog, seed), passages);
+var status = Passages.Between(world, 2, 5)?.Link.Status; // the same value from area 5 looking back at 2
+</code></pre>
+<pre><code class="lang-mermaid">flowchart LR
+  rooms[&quot;Room A and Room B&quot;] --&gt;|Passages.Between| passage[&quot;Shared PassageLink entity&quot;]
+  gate[&quot;Passage hazard&quot;] --&gt;|HazardGate refers to| passage
+  passage --&gt; status[&quot;Open, Blocked or Broken&quot;]
+</code></pre>
+<h2 id="resolution">Resolution</h2>
+<p><a href="https://github.com/cmaguranis/crawl/blob/main/src/hazards/Rules/resolution.lp"><code>Rules/resolution.lp</code></a> reads hazard facts from <code>HazardFacts</code> and actor tags. Its base part
+derives <code>ignites(H)</code>: an armed fire hazard sets every flammable hazard in its area burning. Its actor part derives
+<code>approach(a, H, Name)</code>: what this actor can do about a hazard.</p>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>When</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>endure</code></td>
+<td>any armed non-blocking hazard</td>
+<td>the hazard fires on the actor</td>
+</tr>
+<tr>
+<td><code>disarm</code></td>
+<td><code>mechanical</code> element, actor tagged <code>nimble</code></td>
+<td>disarmed</td>
+</tr>
+<tr>
+<td><code>jump</code></td>
+<td>chasm, actor not <code>heavy-armour</code></td>
+<td>the actor crosses, the chasm stays</td>
+</tr>
+<tr>
+<td><code>bridge</code></td>
+<td>chasm family, actor tagged <code>rope</code></td>
+<td>disarmed</td>
+</tr>
+<tr>
+<td><code>smash</code></td>
+<td>barrier family, actor tagged <code>strong</code></td>
+<td>disarmed</td>
+</tr>
+<tr>
+<td><code>burn</code></td>
+<td>flammable blocking hazard, actor tagged <code>torch</code></td>
+<td>disarmed, burning, fire spreads</td>
+</tr>
+<tr>
+<td><code>douse</code></td>
+<td><code>fire</code> element, actor tagged <code>water</code></td>
+<td>disarmed</td>
+</tr>
+<tr>
+<td><code>wait</code></td>
+<td>gas</td>
+<td>the actor passes, the vent stays</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OfferHazardApproaches</code></td>
+<td>Offers each valid approach as a choice using labels from <a href="https://github.com/cmaguranis/crawl/blob/main/data/text/en/hazards.ftl">hazards.ftl</a>.</td>
+</tr>
+<tr>
+<td><code>ResolveHazard</code></td>
+<td>Carries out the chosen approach.</td>
+</tr>
+<tr>
+<td><code>TriggerHazard</code></td>
+<td>Fires the hazard on a victim. Applies damage and stun through <code>ApplyEffect</code>, then runs <code>SpreadFire</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Each action needs <code>HazardCatalog</code>, <code>HazardRuleSet</code>, an <code>ISolver</code> that projects <code>HazardFacts</code>, and an <code>EffectResolver</code>
+with <code>DamageHandler</code> and <code>ApplyStunHandler</code>. The Godot <code>HazardsModule</code> adds them in a scene. Outside Godot, build one
+solver with the projectors from <code>HazardServices.Projectors(catalog)</code> and the rule set from <code>HazardRules.Load()</code>, then
+call <code>HazardServices.Create(catalog, rules, solver)</code>. It adds the catalog, a <code>HazardRuleSet</code> holding <code>rules</code>, your
+solver, and <code>HealthEffects.Resolver()</code> unless the services you pass already hold an <code>EffectResolver</code>.</p>
+<p>An actor that may take damage needs a <code>Health</code> component. <code>endure</code> and <code>TriggerHazard</code> apply damage through
+<code>DamageHandler</code>, which throws <code>InvalidOperationException</code> for a target without <code>Health</code>.</p>
+<p>This example offers the approaches to the first hazard of seed 4. It needs clingo installed.</p>
+<pre><code class="lang-csharp">using Crawl.Capabilities;
+using Crawl.Dungeon;
+using Crawl.Grounding;
+using Crawl.Hazards;
+using Crawl.Identity;
+using Crawl.World;
+
+var level = new DungeonGenerator(RoomLibrary.Default()).Generate(new DungeonSpec(), seed: 4);
+var catalog = HazardCatalog.Default();
+var allocator = new UidAllocator();
+var world = new WorldState(allocator);
+var passages = HazardSpawner.SpawnPassages(world, level);
+var hazards = HazardSpawner.Spawn(world, HazardPlacer.Place(level, catalog, seed: 4), passages);
+var rules = HazardRules.Load();
+var solver = new WorldSolver(world, [rules], new FactProjectors(HazardServices.Projectors(catalog)));
+var services = HazardServices.Create(catalog, rules, solver);
+var machine = new ActionStackMachine(world, allocator, services);
+
+var rogue = world.Entities.Create().Id;
+world.Entities.Set(rogue, new Health(10, 10, 0));
+machine.Run(new OfferHazardApproaches(rogue, hazards[0]));
+while (machine.Status == MachineStatus.Running)
+{
+  machine.Step();
+}
+
+var hazard = world.Entities.Get(hazards[0]).Get&lt;Hazard&gt;();
+Console.WriteLine($&quot;{hazard.Kind}: {string.Join(&quot;, &quot;, machine.PendingChoice!.Options.Select(o =&gt; o.Label.Key))}&quot;);
+</code></pre>
+<pre><code class="lang-text">slippery-moss: hazard-approach-endure
+</code></pre>
+<p>A <code>nimble</code> rogue would also be offered <code>disarm</code> for a mechanical hazard such as a blade trap.</p>
+<p>To place one hazard yourself, create an entity with <code>new Hazard(kind, area)</code> and a <code>Position</code>. <code>Hazard(&quot;pressure-plate-darts&quot;, 1)</code>
+is an armed dart trap in area 1.</p>
+<h3 id="share-the-solver-with-other-rule-sets">Share the solver with other rule sets</h3>
+<p>One machine can run hazard actions next to other systems' actions, such as the interactables' <code>Activate</code>, when they
+share one solver. Build that solver with every system's projectors and rule sets, then pass it to
+<code>HazardServices.Create</code> and add the other systems' services to the result. Register <code>InventoryFacts</code> once when any
+rule set reads <code>carries</code>.</p>
+<pre><code class="lang-csharp">var catalog = HazardCatalog.Default();
+var projectors = new FactProjectors([new InventoryFacts(), .. InteractableContent.Projectors(), .. HazardServices.Projectors(catalog)]);
+var interactions = InteractableContent.Compile(projectors.Relations);
+var hazardRules = HazardRules.Load();
+var solver = new WorldSolver(world, [interactions.Rules(), hazardRules], projectors);
+var services = HazardServices.Create(catalog, hazardRules, solver);
+var machine = new ActionStackMachine(world, allocator, services);
+</code></pre>
+<p><code>machine.Run(new Activate(hero, door, interactions))</code> and <code>machine.Run(new OfferHazardApproaches(rogue, trap))</code> then
+both solve with the same <code>WorldSolver</code>. A scene does this for you: <code>BaseGameScene</code> builds one solver from every
+module's <code>RuleSets</code>.</p>
+<h2 id="add-a-hazard-kind">Add a hazard kind</h2>
+<p><code>HazardCatalog.Parse</code> reads a YAML list with the same fields as the built-in <code>Data/hazards.yaml</code>: <code>id</code>, <code>family</code>,
+<code>slot</code> (<code>wall</code>, <code>corner</code>, <code>centre</code>, <code>chasm</code>, <code>barrier</code>, <code>water</code> or <code>passage</code>), <code>trigger</code>, <code>blocking</code> (default <code>false</code>), <code>damage</code>, <code>stun</code> (default 0), <code>min_difficulty</code> (default 1) and
+<code>elements</code>. YAML field names use snake_case. To add kinds from your own game, join them with the built-in ones:</p>
+<pre><code class="lang-csharp">const string Portcullis = &quot;&quot;&quot;
+  - id: portcullis
+    family: barrier
+    slot: passage
+    trigger: step
+    blocking: true
+    damage: 0
+    elements: []
+  &quot;&quot;&quot;;
+var catalog = new HazardCatalog([.. HazardCatalog.Default().Kinds, .. HazardCatalog.Parse(Portcullis).Kinds]);
+</code></pre>
+<p>The approaches in <a href="#resolution">Resolution</a> match the kind's <code>family</code>, not its <code>slot</code>, so this portcullis can be
+smashed by a <code>strong</code> actor. <code>slot: passage</code> makes it a gate. <code>HazardSpawner.Spawn</code> sets a gated passage to <code>Blocked</code>
+for a blocking kind (<code>Broken</code> for the <code>chasm</code> family) and leaves it <code>Open</code> otherwise. A new passage kind competes with
+the built-in ones for at most <code>maxGates</code> gates per level, so it appears on some seeds, not all.</p>
+<p>A new way to deal with a hazard is a rule in <code>resolution.lp</code> plus a case in <code>ResolveHazard</code> and two Fluent keys. That
+needs the framework source: <code>HazardRules.Load</code> reads only the built-in rules.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

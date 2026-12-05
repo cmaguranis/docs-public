@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Namespace Crawl.Labs.LevelGen | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Namespace Crawl.Labs.LevelGen | Crawl3 ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.Labs.LevelGen' data-commentid='N:Crawl.Labs.LevelGen' id='Crawl_Labs_LevelGen'>Namespace Crawl.Labs.LevelGen   </h1>
+ <h3 class='section'>Classes</h3><dl class='parameters'><dt> <a href='Crawl.Labs.LevelGen.AspAtom.html'>AspAtom</a>  </dt>
+<dd>
+
+
+<p>A parsed ASP predicate atom of the form <code>name(arg1, arg2, ...)</code>.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.LevelPipeline.AuthoredBeat.html'>LevelPipeline.AuthoredBeat</a>  </dt>
+<dd>
+
+
+<p>Represents an authored beat slot in the selected arc sequences before optional-tail filtering.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.BlueprintCatalog.html'>BlueprintCatalog</a>  </dt>
+<dd>
+
+
+<p>Loads the blueprints in <code>blueprints.yaml</code>.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.BlueprintDefinition.html'>BlueprintDefinition</a>  </dt>
+<dd>
+
+
+<p>One blueprint from <code>blueprints.yaml</code>: what must hold in a placed arrangement and how it realizes.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.LevelPipeline.Branch.html'>LevelPipeline.Branch</a>  </dt>
+<dd>
+
+
+<p>Represents one approach or resolution branch attached to the encounter.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.BrogueMachineAnalyzer.html'>BrogueMachineAnalyzer</a>  </dt>
+<dd>
+
+
+<p>Identifies the gates of a <span class="xref">Crawl.Labs.LevelGen.SemanticGraph</span> and validates a <span class="xref">Crawl.Labs.LevelGen.RealizedMap</span> with
+checks that hold for every map: every room reachable, each gate's opener before the gate, gates that cannot be bypassed, and
+the exact state search for softlocks and unneeded controls.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.LevelPipeline.Choice.html'>LevelPipeline.Choice</a>  </dt>
+<dd>
+
+
+<p>Represents a selected solution alongside its total model count and carousel preview.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.ControlRef.html'>ControlRef</a>  </dt>
+<dd>
+
+
+<p>Names the control a gate or a link follows and the control position that opens it.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.CorridorRouter.html'>CorridorRouter</a>  </dt>
+<dd>
+
+
+<p>Routes Stage-2 tunnels and direct doorway joins between positioned <span class="xref">Crawl.Labs.LevelGen.RealizedRoom</span> sites.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.CorridorRoutingOptions.html'>CorridorRoutingOptions</a>  </dt>
+<dd>
+
+
+<p>Tuning parameters for Stage-2 orthogonal corridor tunneling.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.DrunkardWalk.html'>DrunkardWalk</a>  </dt>
+<dd>
+
+
+<p>Seeded drunkard's-walk space generators and spill-out helpers for Stage-1 mission layout.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.DungeonMachine.html'>DungeonMachine</a>  </dt>
+<dd>
+
+
+<p>Describes a gate and what opens it in a semantic graph.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.LevelPipeline.EncounterBranches.html'>LevelPipeline.EncounterBranches</a>  </dt>
+<dd>
+
+
+<p>Groups all generated approach branches, resolution branches, and their high-level route graph.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.EnvelopeWalkRealizer.html'>EnvelopeWalkRealizer</a>  </dt>
+<dd>
+
+
+<p>Realizes a <span class="xref">Crawl.Labs.LevelGen.SemanticGraph</span> by excavating a seeded drunkard's-walk rough territory,
+nesting core rooms and flush corridor-node thresholds inside it while outer branches spill into
+surrounding rock, and tunneling remaining connections with mixed multi-tile profiles.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.FlowDirections.html'>FlowDirections</a>  </dt>
+<dd>
+
+
+<p>Directional helpers for <span class="xref">Crawl.Labs.LevelGen.FlowDirection</span>.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.GeneratorHealth.html'>GeneratorHealth</a>  </dt>
+<dd>
+
+
+<p>Holds generator telemetry for one realization run (Step 1A.2 of the vertical machines plan).</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.GraphControl.html'>GraphControl</a>  </dt>
+<dd>
+
+
+<p>A control of an expanded graph and the node that holds it.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.GraphKey.html'>GraphKey</a>  </dt>
+<dd>
+
+
+<p>A key pickup of an expanded graph and the node that holds it.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.InstantiatedPrefab.html'>InstantiatedPrefab</a>  </dt>
+<dd>
+
+
+<p>The oriented tile grid, doorway ports, and resolved slot placements produced from a <span class="xref">Crawl.Labs.LevelGen.PrefabDefinition</span>.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.LabTiles.html'>LabTiles</a>  </dt>
+<dd>
+
+
+<p>The one table that turns a prefab glyph into a <span class="xref">Crawl.Dungeon.Tile</span>. Glyphs stay the authoring and display format of
+prefabs and stamped rooms. Every walk rule asks the framework (<span class="xref">Crawl.Dungeon.Dungeon.IsWalkable(Crawl.Dungeon.Tile)</span> and
+<span class="xref">Crawl.Dungeon.Dungeon.IsPassable(Crawl.Dungeon.Tile)</span>) about <span class="xref">Crawl.Labs.LevelGen.LabTiles.TileOf(System.Char)</span>, never about the glyph.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.LevelGenRealization.html'>LevelGenRealization</a>  </dt>
+<dd>
+
+
+<p>Converts a realized level and its graph to a constrained WFC realization.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.LevelPipeline.html'>LevelPipeline</a>  </dt>
+<dd>
+
+
+<p>Solves the level pipeline (<code>arcs -&gt; sequences -&gt; beats -&gt; route -&gt; machines -&gt; blueprints</code>) with Clingo.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.LocalSlotPlacement.html'>LocalSlotPlacement</a>  </dt>
+<dd>
+
+
+<p>A resolved slot placement stored in room-local coordinates relative to the site origin.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.LosingState.html'>LosingState</a>  </dt>
+<dd>
+
+
+<p>A forward-reachable state that cannot reach the exit, with the path that leads there.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.MachineAdd.html'>MachineAdd</a>  </dt>
+<dd>
+
+
+<p>Says how a need adds a new node when it claims none.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.LevelPipeline.MachineAssignment.html'>LevelPipeline.MachineAssignment</a>  </dt>
+<dd>
+
+
+<p>Represents a machine drawn by a route node and the nodes its roles sit on.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.MachineCatalog.html'>MachineCatalog</a>  </dt>
+<dd>
+
+
+<p>Loads and validates the machines in <code>machines.yaml</code> and expands drawn machine instances into a
+<span class="xref">Crawl.Labs.LevelGen.SemanticGraph</span>.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.MachineClaim.html'>MachineClaim</a>  </dt>
+<dd>
+
+
+<p>Says which existing route node a need may claim.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.MachineControl.html'>MachineControl</a>  </dt>
+<dd>
+
+
+<p>The control that stands at a machine role's activation site: a switch or a selector, and optionally how it
+is activated.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.MachineDefinition.html'>MachineDefinition</a>  </dt>
+<dd>
+
+
+<p>Declares a machine loaded from <code>machines.yaml</code>: an anchor role, its needs and its variants.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.MachineEdgeDefinition.html'>MachineEdgeDefinition</a>  </dt>
+<dd>
+
+
+<p>Declares an internal traversable or causal edge between two roles of a machine template.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.MachineExpansion.html'>MachineExpansion</a>  </dt>
+<dd>
+
+
+<p>A drawn machine instance to expand into a <span class="xref">Crawl.Labs.LevelGen.SemanticGraph</span>.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.MachineGate.html'>MachineGate</a>  </dt>
+<dd>
+
+
+<p>A gate on a machine role's gate tiles: a door opened by a key or by a control.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.MachineParts.html'>MachineParts</a>  </dt>
+<dd>
+
+
+<p>What a machine role holds besides its room: a control, a gate and a key pickup.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.MachineRoleDefinition.html'>MachineRoleDefinition</a>  </dt>
+<dd>
+
+
+<p>Declares one role of a machine variant: the anchor or a need.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.MachineStateLayout.html'>MachineStateLayout</a>  </dt>
+<dd>
+
+
+<p>Packs the two search masks of the exact tile-state search (<span class="xref">Crawl.Labs.LevelGen.BrogueMachineAnalyzer.SearchStates(Crawl.Labs.LevelGen.SemanticGraph,Crawl.Labs.LevelGen.RealizedMap,Crawl.Labs.LevelGen.StateSearchBudget)</span>) into 64-bit values:
+the persistent facts and the machine state. The verifier, the replay output and the Level Lab state bar all read the masks
+through this type.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.MachineVariant.html'>MachineVariant</a>  </dt>
+<dd>
+
+
+<p>One form of a machine, with the machine's roles and edges and the variant's overrides merged in.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.MultiStoryRoom.html'>MultiStoryRoom</a>  </dt>
+<dd>
+
+
+<p>A physical chamber whose connected floor plans share a section theme.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.NodeStamper.html'>NodeStamper</a>  </dt>
+<dd>
+
+
+<p>Stamps semantic graph nodes as hand-authored prefabs, procedural <span class="xref">Crawl.Labs.LevelGen.RoomFootprints</span> chambers,
+compact junctions, or walkable corridor/trail segments.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.PhaseTopologyBias.html'>PhaseTopologyBias</a>  </dt>
+<dd>
+
+
+<p>Applies seeded phase-aware topology biasing to a <span class="xref">Crawl.Labs.LevelGen.SemanticGraph</span>, favoring cyclic flanking loops
+in <code>Start + Encounter</code> and branching divergence in <code>Encounter + End</code> while preserving all blocking machine cut-sets.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.PipelineGraphBuilder.PipelineBand.html'>PipelineGraphBuilder.PipelineBand</a>  </dt>
+<dd>
+
+
+<p>Represents one parallel stage (band) of lanes in the pipeline graph.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.PipelineGraphBuilder.PipelineEdge.html'>PipelineGraphBuilder.PipelineEdge</a>  </dt>
+<dd>
+
+
+<p>Represents a directed progression or return edge in the assembled pipeline graph.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.PipelineGraphBuilder.html'>PipelineGraphBuilder</a>  </dt>
+<dd>
+
+
+<p>Assembles and consolidates the layered mission route graph produced by <span class="xref">Crawl.Labs.LevelGen.LevelPipeline</span>
+for both semantic expansion and preview diagram rendering.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.PipelineGraphBuilder.PipelineLane.html'>PipelineGraphBuilder.PipelineLane</a>  </dt>
+<dd>
+
+
+<p>Represents one ordered sequence lane inside a <span class="xref">Crawl.Labs.LevelGen.PipelineGraphBuilder.PipelineBand</span>.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.PipelineGraphBuilder.PipelineNode.html'>PipelineGraphBuilder.PipelineNode</a>  </dt>
+<dd>
+
+
+<p>Represents a single site or structural marker in the assembled pipeline graph.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.LevelPipeline.PipelineResult.html'>LevelPipeline.PipelineResult</a>  </dt>
+<dd>
+
+
+<p>Captures the complete generated mission structure, choices, and route branches for a seed.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.PrefabAspCompiler.html'>PrefabAspCompiler</a>  </dt>
+<dd>
+
+
+<p>Parses, validates, evaluates, and compiles declarative AND-only ASP predicates declared on YAML prefabs.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.PrefabAspConstraints.html'>PrefabAspConstraints</a>  </dt>
+<dd>
+
+
+<p>Declarative AND-only ASP relational facts and constraints attached to a prefab.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.PrefabCatalog.html'>PrefabCatalog</a>  </dt>
+<dd>
+
+
+<p>Loads, validates, queries, and exports structured YAML room prefabs from <code>prefabs/*.yaml</code>.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.PrefabDefinition.html'>PrefabDefinition</a>  </dt>
+<dd>
+
+
+<p>A validated, immutable YAML prefab definition ready for selection and instantiation.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.PrefabInstantiationOptions.html'>PrefabInstantiationOptions</a>  </dt>
+<dd>
+
+
+<p>Controls parametric overrides and structural variation during prefab instantiation.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.PrefabInstantiator.html'>PrefabInstantiator</a>  </dt>
+<dd>
+
+
+<p>Instantiates a <span class="xref">Crawl.Labs.LevelGen.PrefabDefinition</span> by evaluating parametric structural variation,
+binding <span class="xref">Crawl.Labs.LevelGen.SemanticNode.Features</span> to declared slots, and transforming tiles, ports, and slots together.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.PrefabParameter.html'>PrefabParameter</a>  </dt>
+<dd>
+
+
+<p>Declares a bounded numeric parameter that controls structural variation during prefab instantiation.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.PrefabPlacement.html'>PrefabPlacement</a>  </dt>
+<dd>
+
+
+<p>Declares selection and placement constraints for matching a prefab to a <span class="xref">Crawl.Labs.LevelGen.SemanticNode</span>.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.PrefabPortZone.html'>PrefabPortZone</a>  </dt>
+<dd>
+
+
+<p>Declares a doorway port zone on a prefab's canonical perimeter.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.PrefabSlotDefinition.html'>PrefabSlotDefinition</a>  </dt>
+<dd>
+
+
+<p>Declares a named slot marker in a prefab's ASCII layout for feature binding or structural variation.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.PrefabTopology.html'>PrefabTopology</a>  </dt>
+<dd>
+
+
+<p>Declares separation and cut-point topology metadata for a prefab.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.PrefabTransforms.html'>PrefabTransforms</a>  </dt>
+<dd>
+
+
+<p>Declares allowed spatial transforms when orienting a prefab to a site's flow.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.RealizationCatalog.html'>RealizationCatalog</a>  </dt>
+<dd>
+
+
+<p>Provides the registered mission-space walk, prefab, and tunneling realization patterns.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.RealizationMetrics.html'>RealizationMetrics</a>  </dt>
+<dd>
+
+
+<p>Dungeon quality, corridor-width, and drunkard-walk spill-out metrics for a realized map.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.RealizationValidator.html'>RealizationValidator</a>  </dt>
+<dd>
+
+
+<p>Verifies spatial, topological, corridor-widening, and semantic blueprint invariants on a <span class="xref">Crawl.Labs.LevelGen.RealizedMap</span>.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.RealizedCorridor.html'>RealizedCorridor</a>  </dt>
+<dd>
+
+
+<p>A tunneled connection or direct doorway threshold joining <code class="paramref">From</code> to <code class="paramref">To</code>.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.RealizedLink.html'>RealizedLink</a>  </dt>
+<dd>
+
+
+<p>A realized way between two floors of a map: one framework link plan plus what the plan cannot hold.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.RealizedMap.html'>RealizedMap</a>  </dt>
+<dd>
+
+
+<p>A complete room, prefab, corridor-node, and tunneled-connector realization of a <span class="xref">Crawl.Labs.LevelGen.SemanticGraph</span>.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.RealizedRoom.html'>RealizedRoom</a>  </dt>
+<dd>
+
+
+<p>A positioned room, prefab, corridor-node, or junction footprint on a shared level grid.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.RealizedSlot.html'>RealizedSlot</a>  </dt>
+<dd>
+
+
+<p>A resolved slot placement in world grid coordinates.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.LevelPipeline.Resolution.html'>LevelPipeline.Resolution</a>  </dt>
+<dd>
+
+
+<p>Represents an authored encounter resolution option in <code>sequences.yaml</code>.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.LevelPipeline.Reveal.html'>LevelPipeline.Reveal</a>  </dt>
+<dd>
+
+
+<p>Declares a foreshadowed subject revealed by a specific beat and blueprint.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.LevelPipeline.RouteGraph.html'>LevelPipeline.RouteGraph</a>  </dt>
+<dd>
+
+
+<p>High-level route graph summarizing approach loops and resolution branches.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.LevelPipeline.RouteLink.html'>LevelPipeline.RouteLink</a>  </dt>
+<dd>
+
+
+<p>A directed link in a <span class="xref">Crawl.Labs.LevelGen.LevelPipeline.RouteGraph</span>.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.LevelPipeline.RouteNode.html'>LevelPipeline.RouteNode</a>  </dt>
+<dd>
+
+
+<p>A node in a <span class="xref">Crawl.Labs.LevelGen.LevelPipeline.RouteGraph</span>.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.SemanticEdge.html'>SemanticEdge</a>  </dt>
+<dd>
+
+
+<p>A directed progression, lateral side, machine spur, or causal connection between two semantic nodes.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.SemanticGraph.html'>SemanticGraph</a>  </dt>
+<dd>
+
+
+<p>A validated semantic mission graph ready for spatial room, prefab, and corridor realization.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.SemanticGraphAdapter.html'>SemanticGraphAdapter</a>  </dt>
+<dd>
+
+
+<p>Adapts a <span class="xref">Crawl.Labs.LevelGen.LevelPipeline.PipelineResult</span> into a machine-expanded, topology-biased,
+theme-partitioned <span class="xref">Crawl.Labs.LevelGen.SemanticGraph</span> ready for spatial realization.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.SemanticNode.html'>SemanticNode</a>  </dt>
+<dd>
+
+
+<p>A consolidated beat or structural site in a mission-space semantic graph.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.LevelPipeline.Sequence.html'>LevelPipeline.Sequence</a>  </dt>
+<dd>
+
+
+<p>Represents an authored sequence entry loaded from <code>sequences.yaml</code>.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.SiteFeatures.html'>SiteFeatures</a>  </dt>
+<dd>
+
+
+<p>Structured gameplay features carried by a semantic site beyond its narrative beat.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.LevelPipeline.Slot.html'>LevelPipeline.Slot</a>  </dt>
+<dd>
+
+
+<p>Represents a single beat or blueprint slot at an ordered position in a phase.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.StateReplayStep.html'>StateReplayStep</a>  </dt>
+<dd>
+
+
+<p>One step of a path the state search replays, with the state it ends in.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.StateSearchBudget.html'>StateSearchBudget</a>  </dt>
+<dd>
+
+
+<p>The limits of one exact tile-state search. The search throws <span class="xref">System.InvalidOperationException</span> with a message that starts
+with <code>state_search_budget:</code> when it passes one of them.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.StateSearchResult.html'>StateSearchResult</a>  </dt>
+<dd>
+
+
+<p>The outcome of one exact tile-state search.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.LevelPipeline.Structure.html'>LevelPipeline.Structure</a>  </dt>
+<dd>
+
+
+<p>Represents a solved beat or blueprint/machine assignment structure.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.ThemeCatalog.html'>ThemeCatalog</a>  </dt>
+<dd>
+
+
+<p>Catalog of section themes, blueprint/sequence affinities, and zone split rules.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.ThemeDefinition.html'>ThemeDefinition</a>  </dt>
+<dd>
+
+
+<p>Affinity weights and metadata for a single <span class="xref">Crawl.Labs.LevelGen.SectionTheme</span> loaded from <code>themes.yaml</code>.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.ThemePartitioner.html'>ThemePartitioner</a>  </dt>
+<dd>
+
+
+<p>Partitions a <span class="xref">Crawl.Labs.LevelGen.SemanticGraph</span> into contiguous <span class="xref">Crawl.Labs.LevelGen.SectionTheme.Architectural</span>
+and <span class="xref">Crawl.Labs.LevelGen.SectionTheme.Cavern</span> zones driven by blueprint/sequence affinities and seeded split rules.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.ThemeSplitProbabilities.html'>ThemeSplitProbabilities</a>  </dt>
+<dd>
+
+
+<p>Probabilities controlling whether a graph receives a single theme or a multi-zone theme split.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.ThemeTransitionSettings.html'>ThemeTransitionSettings</a>  </dt>
+<dd>
+
+
+<p>Constraints governing section theme transitions and minimum contiguous zone sizes.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.TopologyBiasOptions.html'>TopologyBiasOptions</a>  </dt>
+<dd>
+
+
+<p>Configures seeded phase-aware topology biasing for a <span class="xref">Crawl.Labs.LevelGen.SemanticGraph</span>.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.TunnelShaper.html'>TunnelShaper</a>  </dt>
+<dd>
+
+
+<p>Shapes Stage-2 tunneled corridors into multi-tile passages and opens enclosed interior rock pockets.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.VerticalAlignmentSpec.html'>VerticalAlignmentSpec</a>  </dt>
+<dd>
+
+
+<p>Constrains a room's horizontal position relative to a room on another floor.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.WaterLevels.html'>WaterLevels</a>  </dt>
+<dd>
+
+
+<p>Derives the positions of a water selector from the floors the water spans.</p>
+
+</dd></dl><h3 class='section'>Structs</h3><dl class='parameters'><dt> <a href='Crawl.Labs.LevelGen.DoorPort.html'>DoorPort</a>  </dt>
+<dd>
+
+
+<p>A candidate doorway tile on a site wall together with its outward unit normal.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.GridCell3D.html'>GridCell3D</a>  </dt>
+<dd>
+
+
+<p>An integer tile coordinate on a multi-floor realized plan, where <span class="xref">Crawl.Labs.LevelGen.GridCell3D.Z</span> is the floor elevation. Use <span class="xref">Crawl.Dungeon.Cell</span> for a position on one floor.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.LocalDoorPort.html'>LocalDoorPort</a>  </dt>
+<dd>
+
+
+<p>A candidate doorway port stored in room-local coordinates relative to the site origin.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.PrefabRect.html'>PrefabRect</a>  </dt>
+<dd>
+
+
+<p>An integer axis-aligned rectangle in canonical prefab-local coordinates.</p>
+
+</dd></dl><h3 class='section'>Interfaces</h3><dl class='parameters'><dt> <a href='Crawl.Labs.LevelGen.IRealizationStrategy.html'>IRealizationStrategy</a>  </dt>
+<dd>
+
+
+<p>Realizes a mission-space <span class="xref">Crawl.Labs.LevelGen.SemanticGraph</span> into a walkable floor plan of rooms, prefabs, and corridors.</p>
+
+</dd></dl><h3 class='section'>Enums</h3><dl class='parameters'><dt> <a href='Crawl.Labs.LevelGen.AlignmentKind.html'>AlignmentKind</a>  </dt>
+<dd>
+
+
+<p>How a room's vertical footprint relates to another room's.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.ClaimOrder.html'>ClaimOrder</a>  </dt>
+<dd>
+
+
+<p>Where a claimed node sits on the route relative to the machine's anchor.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.CorridorNodeShape.html'>CorridorNodeShape</a>  </dt>
+<dd>
+
+
+<p>Selects the geometry used when carving a <code>passage</code> or <code>trail</code> graph node as a corridor.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.DoorSideConstraint.html'>DoorSideConstraint</a>  </dt>
+<dd>
+
+
+<p>Specifies which half of an oriented site a doorway must connect to.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.EdgeKind.html'>EdgeKind</a>  </dt>
+<dd>
+
+
+<p>The semantic and mechanical kind of a connection between two sites in a semantic graph.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.FlowDirection.html'>FlowDirection</a>  </dt>
+<dd>
+
+
+<p>A cardinal progression direction for orienting room blueprints, prefabs, and corridor runs.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.MachineKind.html'>MachineKind</a>  </dt>
+<dd>
+
+
+<p>Classifies the gate machines identified on a semantic dungeon graph.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.PrefabFeatureCategory.html'>PrefabFeatureCategory</a>  </dt>
+<dd>
+
+
+<p>Identifies a list on <span class="xref">Crawl.Labs.LevelGen.SiteFeatures</span> that a prefab slot can bind to.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.PrefabPortRole.html'>PrefabPortRole</a>  </dt>
+<dd>
+
+
+<p>Classifies the doorway routing role of a declared prefab port zone.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.PrefabSelectionPolicy.html'>PrefabSelectionPolicy</a>  </dt>
+<dd>
+
+
+<p>Controls how aggressively a prefab is chosen over procedural room carving.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.PrefabSlotGrouping.html'>PrefabSlotGrouping</a>  </dt>
+<dd>
+
+
+<p>Controls how multiple tiles sharing the same slot marker vary together.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.PrefabSlotKind.html'>PrefabSlotKind</a>  </dt>
+<dd>
+
+
+<p>Classifies the gameplay or architectural role of a prefab slot marker.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.Primitive.html'>Primitive</a>  </dt>
+<dd>
+
+
+<p>The footprint used to generate a procedural room.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.RoomFixtures.html'>RoomFixtures</a>  </dt>
+<dd>
+
+
+<p>What a procedural room places inside it.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.RoomShape.html'>RoomShape</a>  </dt>
+<dd>
+
+
+<p>The footprint family a procedural room samples from.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.SectionTheme.html'>SectionTheme</a>  </dt>
+<dd>
+
+
+<p>The architectural or natural theme assigned to a contiguous section of a semantic dungeon graph.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.SemanticPhase.html'>SemanticPhase</a>  </dt>
+<dd>
+
+
+<p>The narrative phase of a node in a mission-space semantic graph.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.SemanticRole.html'>SemanticRole</a>  </dt>
+<dd>
+
+
+<p>The spatial realization category implied by a semantic node and its blueprint.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.ShaftCell.html'>ShaftCell</a>  </dt>
+<dd>
+
+
+<p>The role a room's shaft cell plays in a vertical column that crosses its floor.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.SiteRole.html'>SiteRole</a>  </dt>
+<dd>
+
+
+<p>Describes how a semantic graph node was physically realized onto the grid.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.SiteShape.html'>SiteShape</a>  </dt>
+<dd>
+
+
+<p>The shape of a route node's site, decided by its blueprint.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.SliceOccupancy.html'>SliceOccupancy</a>  </dt>
+<dd>
+
+
+<p>What one floor of a multi-floor room holds at its footprint.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.StateStepKind.html'>StateStepKind</a>  </dt>
+<dd>
+
+
+<p>The kind of one step of a replayed path through the state search.</p>
+
+</dd><dt> <a href='Crawl.Labs.LevelGen.TunnelWidthStyle.html'>TunnelWidthStyle</a>  </dt>
+<dd>
+
+
+<p>Width-shaping styles for Stage-2 tunneled connections.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

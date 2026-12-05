@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Coast point crawl | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Coast point crawl | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="coast-point-crawl">Coast point crawl</h1>
+
+<p>Open <code>Coast.tscn</code> in the Godot editor and press <strong>F6</strong>. At Lantern Harbor,
+choose <strong>Explore here</strong> to buy supplies at the chandlery or recover health at the tavern. Return to the map to travel
+to Ash Shoals or the Flooded Vault.</p>
+<p>Each solid line below is a two-way route in <code>coast.yaml</code>. The dotted arrows open services
+inside the harbor. Visiting either service leaves the party at the harbor site.</p>
+<pre><code class="lang-mermaid">flowchart LR
+    harbor[&quot;Lantern Harbor · settlement&quot;] &lt;--&gt; shoals[&quot;Ash Shoals · encounter&quot;]
+    shoals &lt;--&gt; vault[&quot;Flooded Vault · dungeon&quot;]
+    vault &lt;--&gt; harbor
+    harbor -.-&gt; merchant[&quot;Chandlery · buy supplies&quot;]
+    harbor -.-&gt; tavern[&quot;Pilot’s Rest · recover health&quot;]
+</code></pre>
+<p>Move with WASD, the arrow keys, or the left stick. Approach a resident or hazard until its button enables,
+then click it or press <strong>E</strong> or the controller's south face button while walking. Supplies absorb the cost of fighting a raider or crossing
+embers. Helping a traveler earns a coin. Resolve every resident to clear the area. Each cleared vault
+chamber adds one point to the exploration meter. Ascend, retreat or revisit without losing progress.
+The final chamber opens the exit. To end the journey, press <strong>F8</strong> in the Godot editor or close the running
+sample window.</p>
+<p>Use <strong>Tab</strong> or the D-pad to focus a route, shop action, or chamber exit. Confirm with <strong>Enter</strong> or the south
+face button. While walking, the south face button uses <strong>Interact</strong>. Once you open the choices with Tab or
+the D-pad, it can use <strong>Menu Confirm</strong>. <strong>E</strong> also confirms a focused choice. You can remap both actions in
+<strong>Options &gt; Controls</strong>.</p>
+<h2 id="explore-a-generated-site">Explore a generated site</h2>
+<p>From Lantern Harbor, choose <strong>Ash Shoals</strong> to enter an outdoor clearing, then return to the coast
+and choose <strong>Flooded Vault</strong> to enter an underground chamber. The knight moves relative to the camera.
+Walk near the other knight, the rogue or the lit torch to enable the corresponding action.
+Rock and deep water block movement. The route map stays available between sites.</p>
+<p>The journey draws every roll from the scene's one random stream, held by the <code>Random</code> child node, a <code>RandomModule</code>.
+Set <strong>Seed</strong> on that node to repeat the same journey with the same choices. The default of <code>-1</code> starts a fresh journey.
+Each site and chamber keeps its own environment seed, drawn once from that stream.
+Returning restores the same layout and resident positions. Opening a raider encounter keeps the
+party in place, including when you withdraw.</p>
+<p><a href="https://github.com/cmaguranis/crawl/blob/main/scenes/pointcrawl/CoastEnvironment.cs">CoastEnvironment.cs</a> builds the harbor with <code>TownGenerator</code> and <code>TownVisuals</code>.
+The service controls frame the generated shop and tavern. Fields use <code>CaveShaper.Shape</code> and
+<code>DungeonGenerator.SingleRoom</code> for the floor plan, then <code>DungeonVisuals.BuildMap</code> and
+<code>DungeonLighting</code> for the outdoor or underground view. <code>CoastJourney</code> owns travel and encounter
+outcomes. See the <a href="../../addons/crawl/runtime/levels/docs/painted-scenes.html">painted scene guide</a>
+to change the palette or character materials.</p>
+<h2 id="how-dungeon-progress-works">How dungeon progress works</h2>
+<pre><code class="lang-mermaid">flowchart TD
+    enter[&quot;Enter or revisit a vault chamber&quot;] --&gt; saved{&quot;Visited this chamber before?&quot;}
+    saved --&gt;|No| roll[&quot;Draw a chamber name, residents and tide from YAML tables&quot;]
+    saved --&gt;|Yes| resume[&quot;Restore chamber name, tide and remaining residents&quot;]
+    roll --&gt; explore[&quot;Walk and interact&quot;]
+    resume --&gt; explore
+    explore --&gt;|Retreat| coast[&quot;Coast map&quot;]
+    coast --&gt;|Return to vault| enter
+    explore --&gt;|Resolve the last resident| clear[&quot;Count this chamber once&quot;]
+    clear --&gt; full{&quot;Cleared chambers equal depth?&quot;}
+    full --&gt;|No| descend[&quot;Offer descent to the next chamber&quot;]
+    descend --&gt; enter
+    full --&gt;|Yes| finish[&quot;Offer the completed vault exit&quot;]
+    finish --&gt; coast
+</code></pre>
+<p>On revisiting a cleared chamber you can descend immediately. Reopening a completed vault
+shows its exit immediately.</p>
+<h2 id="add-a-route">Add a route</h2>
+<p>To add a route from Lantern Harbor to a reef, add the site and its return route in
+<a href="https://github.com/cmaguranis/crawl/blob/main/data/pointcrawl/coast.yaml">coast.yaml</a>, then give it a player-facing name.</p>
+<ol>
+<li>Add <code>reef: { kind: encounter, exits: [harbor] }</code> under <code>sites</code>.</li>
+<li>Add <code>reef</code> to the harbor's <code>exits</code>.</li>
+<li>Add <code>coast-reef</code> to <a href="https://github.com/cmaguranis/crawl/blob/main/data/text/en/coast.ftl">coast.ftl</a>.</li>
+</ol>
+<p>Restart the game and open Coast. The harbor offers a route to the reef.</p>
+<h2 id="change-what-a-location-draws">Change what a location draws</h2>
+<p>Settlement sites generate a 3D harbor with a shop and a tavern. On first entry to an encounter or a dungeon
+chamber, <a href="https://github.com/cmaguranis/crawl/tree/main/data/pointcrawl/oracles">oracle tables</a> choose a resident bundle and a tide. A dungeon
+also draws its chamber name, and the fog channel draws its destination on first arrival. Set <code>depth</code>
+to the number of chambers needed to finish a dungeon.</p>
+<p>To make a lone traveler possible:</p>
+<ol>
+<li><p>Add <code>lone-traveler: [traveler]</code> under <code>situations</code> in <a href="https://github.com/cmaguranis/crawl/blob/main/data/pointcrawl/coast.yaml">coast.yaml</a>.</p>
+</li>
+<li><p>Add this row under <code>generator.options</code> in <a href="https://github.com/cmaguranis/crawl/blob/main/data/pointcrawl/oracles/situations.yaml">situations.yaml</a>.</p>
+<pre><code class="lang-yaml">- { id: traveler-alone, result: lone-traveler, weight: 2 }
+</code></pre>
+</li>
+</ol>
+<p>With the three current weight-1 options, new locations draw the lone traveler two times out of five on
+average. Within a journey, revisits keep the original rolls.</p>
+<h3 id="group-chamber-names-in-a-child-table">Group chamber names in a child table</h3>
+<ol>
+<li><p>Add a parent option under <code>generator.options</code> in
+<a href="https://github.com/cmaguranis/crawl/blob/main/data/pointcrawl/oracles/chambers.yaml">chambers.yaml</a>.</p>
+<pre><code class="lang-yaml">- { id: cliff-rooms, table: cliff-chambers }
+</code></pre>
+</li>
+<li><p>Save this child as <code>cliffs.yaml</code> under <a href="https://github.com/cmaguranis/crawl/tree/main/data/pointcrawl/oracles">oracles/</a>.</p>
+<pre><code class="lang-yaml">generator:
+  id: cliff-chambers
+  options:
+    - { id: arch, result: arch-room, weight: 3 }
+    - { id: ledge, result: ledge-room }
+</code></pre>
+</li>
+<li><p>Add <code>coast-arch-room = Arch Room</code> and <code>coast-ledge-room = Ledge Room</code> to the English
+<a href="https://github.com/cmaguranis/crawl/blob/main/data/text/en/coast.ftl">coast.ftl</a>.</p>
+</li>
+</ol>
+<p>Coast loads every <code>.yaml</code> file in <code>oracles/</code> when you open the sample. The parent’s <code>table</code> value matches the child’s
+<code>generator.id</code>. Choose the file name and option IDs independently. The parent option has weight 1
+and competes with the existing chamber options.
+Once the child is selected, Arch Room has three times the chance of Ledge Room. Coast supplies
+no facts, so every selectable table needs an unconditional option.</p>
+<h2 id="check-authored-changes">Check authored changes</h2>
+<p>In the full Crawl checkout, run <code>uv run --script src/tools/yaml-lint/lint.py</code> from the repository
+root to check the YAML shape. Rebuild when you edit Fluent because the game embeds its messages.
+Run <code>Coast.tscn</code> to check map references, generator bindings, selectable branches, and English Fluent labels.
+Coast reports invalid content before starting a journey.</p>
+<p>In a .NET starter that already references the packaged Crawl assemblies, preview the chamber
+tables and their English labels from the directory holding <code>data/</code>.</p>
+<pre><code class="lang-csharp">using Crawl.Content;
+using Crawl.Generation;
+using Crawl.Localization;
+using Crawl.Texts;
+
+var sources = Directory.EnumerateFiles(&quot;data/pointcrawl/oracles&quot;, &quot;*.yaml&quot;)
+  .Select(path =&gt; new ContentSource(path, File.ReadAllText(path))).ToArray();
+var catalog = GeneratorCatalog.Compile(sources);
+catalog.ValidateDraw(&quot;coast-chamber&quot;);
+var keys = catalog.ResultKeys(&quot;coast-chamber&quot;);
+
+var fluent = new Catalog(FtlFiles.FromDirectory(&quot;data/text&quot;));
+if (fluent.Errors.Count != 0)
+{
+  throw new FormatException($&quot;Invalid Fluent catalog: {fluent.Errors[0]}&quot;);
+}
+var english = new LinguiniLocalizer(fluent, &quot;en&quot;, strict: true);
+foreach (var key in keys)
+{
+  _ = english.Format(Text.Of($&quot;coast-{key}&quot;), &quot;en&quot;);
+}
+Console.WriteLine(string.Join(&quot;, &quot;, keys));
+</code></pre>
+<p>With the cliff example, this prints <code>cistern, bell-room, smugglers-den, arch-room, ledge-room</code>
+when you append the new parent option. Run the game to validate the full map and its bindings.
+<a href="../../src/generation/README.html">Generator API and authoring guide</a></p>
+<h2 id="system-ownership">System ownership</h2>
+<pre><code class="lang-mermaid">flowchart TB
+    subgraph game[&quot;Coast game&quot;]
+        ui[&quot;Coast controls and movement&quot;] --&gt; journey[&quot;CoastJourney&lt;br/&gt;Tide, residents, chamber progress&quot;]
+        journey --&gt; content[&quot;CoastContent&lt;br/&gt;Site and roll table bindings&quot;]
+    end
+    subgraph framework[&quot;Reusable libraries&quot;]
+        maps[&quot;Crawl.Navigation&lt;br/&gt;TravelMap tracks location and visits&quot;]
+        catalog[&quot;Crawl.Generation&lt;br/&gt;GeneratorCatalog draws oracle results&quot;]
+    end
+    yaml[&quot;coast.yaml&quot;] --&gt; content
+    oracles[&quot;Oracle YAML&quot;] --&gt; catalog
+    journey --&gt;|owns maps| maps
+    content --&gt;|uses| catalog
+</code></pre>
+<p><code>CoastJourney</code> owns coins, health and supplies. The harbor buttons read <code>CanBuySupplies</code> and
+<code>CanRest</code>. The corresponding <code>BuySupplies()</code> and <code>Rest()</code> methods check eligibility before
+charging one coin. A purchase adds one supply, and rest restores full health. Each journey owns one
+<code>TravelMap&lt;string&gt;</code> for the coast and one <code>TravelMap&lt;int&gt;</code> per entered dungeon. See
+<a href="../../src/navigation/README.html#travel-between-locations">travel between locations</a>.</p>
+<p>After building the client, run the coast smoke from the repository root. It prints <code>CRAWL3_COAST_OK</code> after a
+purchase, free movement, encounter interactions, the final chamber and a revisit.</p>
+<pre><code class="lang-sh">GODOT=/Applications/Godot_mono.app/Contents/MacOS/Godot
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 --script res://Tests/CoastSmoke.gd
+# CRAWL3_COAST_OK
+</code></pre>
+<p>The <code>coast-tide</code> table rolls the tide independently of the resident bundle. Flood mirrors the
+resident positions and adds a stream to the generated site. Both results persist until the
+player starts a new journey.</p>
+<p>Each exit is directed. List the return exit on the destination for a two-way route.
+All encounter sites and dungeon chambers draw from the same situation table. The depth
+setting applies to every dungeon. Each dungeon tracks its own explored chambers.</p>
+<p>When you confront a raider, strike to spend a supply or take a wound, pay two coins for passage,
+or withdraw and leave the encounter unresolved.</p>
+<p>Use lowercase site IDs such as <code>gull-rock</code> and a matching <code>coast-gull-rock</code> Fluent key.
+A situation table with one row always selects that row.</p>
+<h2 id="discover-a-site-while-traveling">Discover a site while traveling</h2>
+<p>From Ash Shoals, <strong>Follow the fog channel</strong> draws a site from the <code>coast-fog-channel</code> oracle table.
+Salt Caves opens a dungeon with an onward route to the vault. Wreck Beach opens an encounter with
+a route to the harbor. Looking at the map leaves the channel unexplored.
+After arrival, the map displays the discovered name and every return uses the same site.</p>
+<p>To author another discovery, list its key in an origin's exits and add an entry for it in <code>discoveries</code>.
+Fill in the entry's <code>sites</code> mapping, set its <code>table</code> to the oracle ID and add one option per site
+you want it to draw. Each site supplies its kind and directed exits. Give both the
+unexplored route and each revealed name a <code>coast-&lt;key&gt;</code> Fluent message. The route key remains the
+site identity throughout the journey, including for dungeon progress and resolved residents.</p>
+<pre><code class="lang-mermaid">flowchart TD
+    S[&quot;Ash Shoals&quot;] --&gt; F[&quot;Follow the fog channel&quot;]
+    F --&gt;|First travel rolls one site| C[&quot;Salt Caves or Wreck Beach&quot;]
+    C --&gt;|Chosen row supplies exits| R[&quot;Available onward routes&quot;]
+    S --&gt;|Later travel uses stored site| C
+</code></pre>
+<p>In a dungeon, entering the first chamber or taking <strong>Descend</strong> into an unexplored chamber
+draws its room name from <code>coast-chamber</code>, its occupants from <code>coast-situation</code> and its tide from <code>coast-tide</code>.
+The chamber number identifies the step, even when two chambers draw the same name. Ascending
+and descending again restores the existing chamber. The depth setting still bounds the crawl.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

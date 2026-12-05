@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class SemanticGraph | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class SemanticGraph | Crawl3 ">
+      
+      <meta name="description" content="A validated semantic mission graph ready for spatial room, prefab, and corridor realization.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.Labs.LevelGen.SemanticGraph' data-commentid='T:Crawl.Labs.LevelGen.SemanticGraph' id='Crawl_Labs_LevelGen_SemanticGraph'>Class SemanticGraph    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/SemanticGraph.cs#L420'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.Labs.LevelGen.html'>Crawl.Labs.LevelGen</a></dd></dl><dl><dt>Assembly</dt><dd>labs.dll</dd></dl>
+</div><p>A validated semantic mission graph ready for spatial room, prefab, and corridor realization.</p>
+<pre><code class='lang-csharp'>public sealed class SemanticGraph</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.Labs.LevelGen.SemanticGraph.html'>SemanticGraph</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Constructors</h2><h3 class='section api' data-uid='Crawl.Labs.LevelGen.SemanticGraph.#ctor(System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.SemanticNode},System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.SemanticEdge})' data-commentid='M:Crawl.Labs.LevelGen.SemanticGraph.#ctor(System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.SemanticNode},System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.SemanticEdge})' id='Crawl_Labs_LevelGen_SemanticGraph__ctor_System_Collections_Generic_IReadOnlyList_Crawl_Labs_LevelGen_SemanticNode__System_Collections_Generic_IReadOnlyList_Crawl_Labs_LevelGen_SemanticEdge__'>SemanticGraph(IReadOnlyList&lt;SemanticNode&gt;, IReadOnlyList&lt;SemanticEdge&gt;)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/SemanticGraph.cs#L431'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Initializes and validates a <span class="xref">Crawl.Labs.LevelGen.SemanticGraph</span>.</p>
+<pre><code class='lang-csharp'>public SemanticGraph(IReadOnlyList&lt;SemanticNode&gt; nodes, IReadOnlyList&lt;SemanticEdge&gt; edges)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>nodes</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Labs.LevelGen.SemanticNode.html'>SemanticNode</a>&gt;  </dt>
+<dd>
+
+
+<p>The consolidated semantic nodes.</p>
+
+</dd><dt><code>edges</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Labs.LevelGen.SemanticEdge.html'>SemanticEdge</a>&gt;  </dt>
+<dd>
+
+
+<p>The forward and optional side edges connecting the nodes.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentexception'>ArgumentException</a>  </dt>
+<dd>
+
+
+<p>The nodes or edges violate semantic graph invariants.</p>
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl.Labs.LevelGen.SemanticGraph.CausalEdges' data-commentid='P:Crawl.Labs.LevelGen.SemanticGraph.CausalEdges' id='Crawl_Labs_LevelGen_SemanticGraph_CausalEdges'>CausalEdges    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/SemanticGraph.cs#L544'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets all non-traversable causal edges (triggers, hazard propagation and vertical effects).</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;SemanticEdge&gt; CausalEdges { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Labs.LevelGen.SemanticEdge.html'>SemanticEdge</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.SemanticGraph.Controls' data-commentid='P:Crawl.Labs.LevelGen.SemanticGraph.Controls' id='Crawl_Labs_LevelGen_SemanticGraph_Controls'>Controls    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/SemanticGraph.cs#L526'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets the controls of the graph's machine roles, in node order.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;GraphControl&gt; Controls { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Labs.LevelGen.GraphControl.html'>GraphControl</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.SemanticGraph.ControlsById' data-commentid='P:Crawl.Labs.LevelGen.SemanticGraph.ControlsById' id='Crawl_Labs_LevelGen_SemanticGraph_ControlsById'>ControlsById    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/SemanticGraph.cs#L529'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets the controls indexed by their machine-instance role ID.</p>
+<pre><code class='lang-csharp'>public IReadOnlyDictionary&lt;string, GraphControl&gt; ControlsById { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>, <a href='Crawl.Labs.LevelGen.GraphControl.html'>GraphControl</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.SemanticGraph.Edges' data-commentid='P:Crawl.Labs.LevelGen.SemanticGraph.Edges' id='Crawl_Labs_LevelGen_SemanticGraph_Edges'>Edges    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/SemanticGraph.cs#L538'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets all edges: traversable, causal, and sightline.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;SemanticEdge&gt; Edges { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Labs.LevelGen.SemanticEdge.html'>SemanticEdge</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.SemanticGraph.Entry' data-commentid='P:Crawl.Labs.LevelGen.SemanticGraph.Entry' id='Crawl_Labs_LevelGen_SemanticGraph_Entry'>Entry    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/SemanticGraph.cs#L556'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets the unique entry node.</p>
+<pre><code class='lang-csharp'>public SemanticNode Entry { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Labs.LevelGen.SemanticNode.html'>SemanticNode</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.SemanticGraph.Exit' data-commentid='P:Crawl.Labs.LevelGen.SemanticGraph.Exit' id='Crawl_Labs_LevelGen_SemanticGraph_Exit'>Exit    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/SemanticGraph.cs#L562'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets the primary exit node.</p>
+<pre><code class='lang-csharp'>public SemanticNode Exit { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Labs.LevelGen.SemanticNode.html'>SemanticNode</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.SemanticGraph.Exits' data-commentid='P:Crawl.Labs.LevelGen.SemanticGraph.Exits' id='Crawl_Labs_LevelGen_SemanticGraph_Exits'>Exits    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/SemanticGraph.cs#L559'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets all exit nodes in this graph.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;SemanticNode&gt; Exits { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Labs.LevelGen.SemanticNode.html'>SemanticNode</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.SemanticGraph.ForwardEdges' data-commentid='P:Crawl.Labs.LevelGen.SemanticGraph.ForwardEdges' id='Crawl_Labs_LevelGen_SemanticGraph_ForwardEdges'>ForwardEdges    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/SemanticGraph.cs#L565'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets the same-floor <span class="xref">Crawl.Labs.LevelGen.EdgeKind.Progression</span> and <span class="xref">Crawl.Labs.LevelGen.EdgeKind.MachineSpur</span> edges.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;SemanticEdge&gt; ForwardEdges { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Labs.LevelGen.SemanticEdge.html'>SemanticEdge</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.SemanticGraph.Keys' data-commentid='P:Crawl.Labs.LevelGen.SemanticGraph.Keys' id='Crawl_Labs_LevelGen_SemanticGraph_Keys'>Keys    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/SemanticGraph.cs#L532'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets the key pickups of the graph's machine roles, in node order.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;GraphKey&gt; Keys { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Labs.LevelGen.GraphKey.html'>GraphKey</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.SemanticGraph.Machines' data-commentid='P:Crawl.Labs.LevelGen.SemanticGraph.Machines' id='Crawl_Labs_LevelGen_SemanticGraph_Machines'>Machines    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/SemanticGraph.cs#L523'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets the Brogue-style architectural machines identified on this graph.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;DungeonMachine&gt; Machines { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Labs.LevelGen.DungeonMachine.html'>DungeonMachine</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.SemanticGraph.Nodes' data-commentid='P:Crawl.Labs.LevelGen.SemanticGraph.Nodes' id='Crawl_Labs_LevelGen_SemanticGraph_Nodes'>Nodes    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/SemanticGraph.cs#L535'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets the semantic nodes in graph order.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;SemanticNode&gt; Nodes { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Labs.LevelGen.SemanticNode.html'>SemanticNode</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.SemanticGraph.NodesById' data-commentid='P:Crawl.Labs.LevelGen.SemanticGraph.NodesById' id='Crawl_Labs_LevelGen_SemanticGraph_NodesById'>NodesById    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/SemanticGraph.cs#L553'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets the semantic nodes indexed by ID.</p>
+<pre><code class='lang-csharp'>public IReadOnlyDictionary&lt;string, SemanticNode&gt; NodesById { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>, <a href='Crawl.Labs.LevelGen.SemanticNode.html'>SemanticNode</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.SemanticGraph.Ranks' data-commentid='P:Crawl.Labs.LevelGen.SemanticGraph.Ranks' id='Crawl_Labs_LevelGen_SemanticGraph_Ranks'>Ranks    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/SemanticGraph.cs#L571'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets the longest-path topological rank of each node from <span class="xref">Crawl.Labs.LevelGen.SemanticGraph.Entry</span>.</p>
+<pre><code class='lang-csharp'>public IReadOnlyDictionary&lt;string, int&gt; Ranks { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>, <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.SemanticGraph.SideEdges' data-commentid='P:Crawl.Labs.LevelGen.SemanticGraph.SideEdges' id='Crawl_Labs_LevelGen_SemanticGraph_SideEdges'>SideEdges    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/SemanticGraph.cs#L568'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets the lateral side edges between sibling approaches or exit transitions.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;SemanticEdge&gt; SideEdges { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Labs.LevelGen.SemanticEdge.html'>SemanticEdge</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.SemanticGraph.SightlineEdges' data-commentid='P:Crawl.Labs.LevelGen.SemanticGraph.SightlineEdges' id='Crawl_Labs_LevelGen_SemanticGraph_SightlineEdges'>SightlineEdges    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/SemanticGraph.cs#L550'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets the non-traversable <span class="xref">Crawl.Labs.LevelGen.EdgeKind.Overlook</span> sightline edges between floors.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;SemanticEdge&gt; SightlineEdges { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Labs.LevelGen.SemanticEdge.html'>SemanticEdge</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.SemanticGraph.TraversableEdges' data-commentid='P:Crawl.Labs.LevelGen.SemanticGraph.TraversableEdges' id='Crawl_Labs_LevelGen_SemanticGraph_TraversableEdges'>TraversableEdges    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/SemanticGraph.cs#L541'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets all physically traversable corridor and doorway edges.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;SemanticEdge&gt; TraversableEdges { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Labs.LevelGen.SemanticEdge.html'>SemanticEdge</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.SemanticGraph.VerticalEdges' data-commentid='P:Crawl.Labs.LevelGen.SemanticGraph.VerticalEdges' id='Crawl_Labs_LevelGen_SemanticGraph_VerticalEdges'>VerticalEdges    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/SemanticGraph.cs#L547'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets the drop, stair, and return edges that connect two floors.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;SemanticEdge&gt; VerticalEdges { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Labs.LevelGen.SemanticEdge.html'>SemanticEdge</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl.Labs.LevelGen.SemanticGraph.CausalIncoming(System.String)' data-commentid='M:Crawl.Labs.LevelGen.SemanticGraph.CausalIncoming(System.String)' id='Crawl_Labs_LevelGen_SemanticGraph_CausalIncoming_System_String_'>CausalIncoming(string)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/SemanticGraph.cs#L590'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns non-traversable causal edges entering <code class="paramref">nodeId</code>.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;SemanticEdge&gt; CausalIncoming(string nodeId)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>nodeId</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The target node ID.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Labs.LevelGen.SemanticEdge.html'>SemanticEdge</a>&gt;  </dt>
+<dd>
+
+
+<p>The causal edges targeting <code class="paramref">nodeId</code>.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.SemanticGraph.CausalOutgoing(System.String)' data-commentid='M:Crawl.Labs.LevelGen.SemanticGraph.CausalOutgoing(System.String)' id='Crawl_Labs_LevelGen_SemanticGraph_CausalOutgoing_System_String_'>CausalOutgoing(string)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/SemanticGraph.cs#L595'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns non-traversable causal edges leaving <code class="paramref">nodeId</code>.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;SemanticEdge&gt; CausalOutgoing(string nodeId)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>nodeId</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The source node ID.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Labs.LevelGen.SemanticEdge.html'>SemanticEdge</a>&gt;  </dt>
+<dd>
+
+
+<p>The causal edges originating at <code class="paramref">nodeId</code>.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.SemanticGraph.Incoming(System.String,System.Boolean)' data-commentid='M:Crawl.Labs.LevelGen.SemanticGraph.Incoming(System.String,System.Boolean)' id='Crawl_Labs_LevelGen_SemanticGraph_Incoming_System_String_System_Boolean_'>Incoming(string, bool)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/SemanticGraph.cs#L577'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns traversable edges entering <code class="paramref">nodeId</code>.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;SemanticEdge&gt; Incoming(string nodeId, bool includeSide = false)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>nodeId</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The target node ID.</p>
+
+</dd><dt><code>includeSide</code> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>Whether to include lateral side links.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Labs.LevelGen.SemanticEdge.html'>SemanticEdge</a>&gt;  </dt>
+<dd>
+
+
+<p>The matching incoming edges.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.SemanticGraph.Outgoing(System.String,System.Boolean)' data-commentid='M:Crawl.Labs.LevelGen.SemanticGraph.Outgoing(System.String,System.Boolean)' id='Crawl_Labs_LevelGen_SemanticGraph_Outgoing_System_String_System_Boolean_'>Outgoing(string, bool)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/SemanticGraph.cs#L584'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns traversable edges leaving <code class="paramref">nodeId</code>.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;SemanticEdge&gt; Outgoing(string nodeId, bool includeSide = false)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>nodeId</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The source node ID.</p>
+
+</dd><dt><code>includeSide</code> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>Whether to include lateral side links.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Labs.LevelGen.SemanticEdge.html'>SemanticEdge</a>&gt;  </dt>
+<dd>
+
+
+<p>The matching outgoing edges.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.SemanticGraph.WithDerivedSideLinks(System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.SemanticNode},System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.SemanticEdge})' data-commentid='M:Crawl.Labs.LevelGen.SemanticGraph.WithDerivedSideLinks(System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.SemanticNode},System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.SemanticEdge})' id='Crawl_Labs_LevelGen_SemanticGraph_WithDerivedSideLinks_System_Collections_Generic_IReadOnlyList_Crawl_Labs_LevelGen_SemanticNode__System_Collections_Generic_IReadOnlyList_Crawl_Labs_LevelGen_SemanticEdge__'>WithDerivedSideLinks(IReadOnlyList&lt;SemanticNode&gt;, IReadOnlyList&lt;SemanticEdge&gt;)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/SemanticGraph.cs#L601'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Builds a <span class="xref">Crawl.Labs.LevelGen.SemanticGraph</span> and derives standard lateral side links for parallel approaches and shared exits.</p>
+<pre><code class='lang-csharp'>public static SemanticGraph WithDerivedSideLinks(IReadOnlyList&lt;SemanticNode&gt; nodes, IReadOnlyList&lt;SemanticEdge&gt; forwardEdges)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>nodes</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Labs.LevelGen.SemanticNode.html'>SemanticNode</a>&gt;  </dt>
+<dd>
+
+
+<p>The consolidated semantic nodes.</p>
+
+</dd><dt><code>forwardEdges</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Labs.LevelGen.SemanticEdge.html'>SemanticEdge</a>&gt;  </dt>
+<dd>
+
+
+<p>The forward progression edges.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.Labs.LevelGen.SemanticGraph.html'>SemanticGraph</a>  </dt>
+<dd>
+
+
+<p>The semantic graph including derived lateral side links.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.SemanticGraph.WithPhaseTopologyBias(Crawl.Labs.LevelGen.SemanticGraph,System.Int32,Crawl.Labs.LevelGen.TopologyBiasOptions)' data-commentid='M:Crawl.Labs.LevelGen.SemanticGraph.WithPhaseTopologyBias(Crawl.Labs.LevelGen.SemanticGraph,System.Int32,Crawl.Labs.LevelGen.TopologyBiasOptions)' id='Crawl_Labs_LevelGen_SemanticGraph_WithPhaseTopologyBias_Crawl_Labs_LevelGen_SemanticGraph_System_Int32_Crawl_Labs_LevelGen_TopologyBiasOptions_'>WithPhaseTopologyBias(SemanticGraph, int, TopologyBiasOptions?)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/SemanticGraph.cs#L649'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Applies seeded phase-aware topology biasing to <code class="paramref">graph</code>, favoring cyclic flanking routes in
+<code>Start + Encounter</code> and branching divergence in <code>Encounter + End</code>.</p>
+<pre><code class='lang-csharp'>public static SemanticGraph WithPhaseTopologyBias(SemanticGraph graph, int seed, TopologyBiasOptions? options = null)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>graph</code> <a href='Crawl.Labs.LevelGen.SemanticGraph.html'>SemanticGraph</a>  </dt>
+<dd>
+
+
+<p>The input semantic graph.</p>
+
+</dd><dt><code>seed</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The deterministic seed driving probabilistic topology bias.</p>
+
+</dd><dt><code>options</code> <a href='Crawl.Labs.LevelGen.TopologyBiasOptions.html'>TopologyBiasOptions</a>?  </dt>
+<dd>
+
+
+<p>Optional bias probabilities and limits; defaults to <span class="xref">Crawl.Labs.LevelGen.TopologyBiasOptions.Default</span>.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.Labs.LevelGen.SemanticGraph.html'>SemanticGraph</a>  </dt>
+<dd>
+
+
+<p>A validated <span class="xref">Crawl.Labs.LevelGen.SemanticGraph</span> with phase-aware topology bias applied.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

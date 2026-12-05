@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class RunModule | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class RunModule | Crawl3 ">
+      
+      <meta name="description" content="Generates a run of floors joined by stairs and secondary links, and keeps the world on one floor at a time.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl3.Dungeon.RunModule' data-commentid='T:Crawl3.Dungeon.RunModule' id='Crawl3_Dungeon_RunModule'>Class RunModule    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/RunModule.cs#L27'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl3.Dungeon.html'>Crawl3.Dungeon</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl3.dll</dd></dl>
+</div><p>Generates a run of floors joined by stairs and secondary links, and keeps the world on one floor at a time.</p>
+<pre><code class='lang-csharp'>public sealed class RunModule : ISceneModule</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl3.Dungeon.RunModule.html'>RunModule</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='Crawl3.Framework.ISceneModule.html'>ISceneModule</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Remarks</h2><p>The constructor generates every floor and plans the links with <span class="xref">Crawl.Dungeon.DungeonRun.Generate(Crawl.Dungeon.RunSpec,System.Int32,Crawl.Dungeon.RoomLibrary)</span>. Each floor
+gets a <span class="xref">Crawl3.Dungeon.LevelModule</span> for its hazards and fill when it is first asked for.</p>
+<p><span class="xref">Crawl3.Dungeon.RunModule.InitializeWorld(Crawl3.Framework.BaseGameScene,Crawl.World.WorldState,System.Collections.Generic.IReadOnlyList{Crawl3.Framework.SpawnedActor})</span> gives the first actor <span class="xref">Crawl.Capabilities.Health</span>, <span class="xref">Crawl.Entities.Tags</span> and
+<span class="xref">Crawl.Floors.RunWide</span>, creates the <span class="xref">Crawl.Floors.LevelLink</span> entities, sets <span class="xref">Crawl.Floors.CurrentFloor</span> and
+spawns the start floor. Submit <span class="xref">Crawl.Floors.UseLevelLink</span> to change floors: it stores the floor being left in the world
+and brings in the other, through this module's <span class="xref">Crawl.Floors.IFloorSpawner</span> on a first visit. Each floor has its own
+<span class="xref">Crawl.LevelManager.LevelManager</span> in the <span class="xref">Crawl.LevelManager.FloorLevelManagers</span> service, so submit <code>new LevelManagerCheck(party, area, floor)</code>.</p>
+<p>Add a <span class="xref">Crawl3.Dungeon.HazardsModule</span> with the same <span class="xref">Crawl3.Dungeon.RunModule.Catalog</span>. Do not add a <span class="xref">Crawl3.Dungeon.LevelManagerModule</span>.</p>
+<h2 class='section'>Constructors</h2><h3 class='section api' data-uid='Crawl3.Dungeon.RunModule.#ctor(Crawl.Dungeon.RunSpec,System.Int32,System.Int32,Crawl.Hazards.HazardCatalog,Crawl.Dungeon.FillCatalog,Crawl.LevelManager.LevelManagerTuning)' data-commentid='M:Crawl3.Dungeon.RunModule.#ctor(Crawl.Dungeon.RunSpec,System.Int32,System.Int32,Crawl.Hazards.HazardCatalog,Crawl.Dungeon.FillCatalog,Crawl.LevelManager.LevelManagerTuning)' id='Crawl3_Dungeon_RunModule__ctor_Crawl_Dungeon_RunSpec_System_Int32_System_Int32_Crawl_Hazards_HazardCatalog_Crawl_Dungeon_FillCatalog_Crawl_LevelManager_LevelManagerTuning_'>RunModule(RunSpec, int, int, HazardCatalog?, FillCatalog?, LevelManagerTuning?)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/RunModule.cs#L44'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Generates the run.</p>
+<pre><code class='lang-csharp'>public RunModule(RunSpec spec, int seed, int startFloor = 0, HazardCatalog? catalog = null, FillCatalog? fill = null, LevelManagerTuning? tuning = null)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>spec</code> <a href='Crawl.Dungeon.RunSpec.html'>RunSpec</a>  </dt>
+<dd>
+
+
+<p>The run's sizes.</p>
+
+</dd><dt><code>seed</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The run seed.</p>
+
+</dd><dt><code>startFloor</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The floor the party starts on.</p>
+
+</dd><dt><code>catalog</code> <a href='Crawl.Hazards.HazardCatalog.html'>HazardCatalog</a>?  </dt>
+<dd>
+
+
+<p>The hazard kinds, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> for <span class="xref">Crawl.Hazards.HazardCatalog.Default</span>.</p>
+
+</dd><dt><code>fill</code> <a href='Crawl.Dungeon.FillCatalog.html'>FillCatalog</a>?  </dt>
+<dd>
+
+
+<p>The fill entries, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> for <span class="xref">Crawl.Dungeon.FillCatalog.Default</span>.</p>
+
+</dd><dt><code>tuning</code> <a href='Crawl.LevelManager.LevelManagerTuning.html'>LevelManagerTuning</a>?  </dt>
+<dd>
+
+
+<p>The level manager numbers, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> for the defaults.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception'>ArgumentOutOfRangeException</a>  </dt>
+<dd>
+
+
+<p>The start floor is not a floor of the run, or the spec is out of range.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.invalidoperationexception'>InvalidOperationException</a>  </dt>
+<dd>
+
+
+<p>A floor, its links, hazards or fill cannot be generated for this seed.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.dllnotfoundexception'>DllNotFoundException</a>  </dt>
+<dd>
+
+
+<p>The native clingo library is missing.</p>
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl3.Dungeon.RunModule.Adjustments' data-commentid='P:Crawl3.Dungeon.RunModule.Adjustments' id='Crawl3_Dungeon_RunModule_Adjustments'>Adjustments    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/RunModule.cs#L77'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Every delivered <span class="xref">Crawl.LevelManager.RoomRefilled</span> event with the floor it happened on, in order.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;(int Floor, RoomRefilled Adjusted)&gt; Adjustments { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;(<a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a> <a href='https://learn.microsoft.com/dotnet/api/system.valuetuple-system.int32,crawl.levelmanager.roomrefilled-.floor'>Floor</a>, <a href='Crawl.LevelManager.RoomRefilled.html'>RoomRefilled</a> <a href='https://learn.microsoft.com/dotnet/api/system.valuetuple-system.int32,crawl.levelmanager.roomrefilled-.adjusted'>Adjusted</a>)&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.RunModule.Catalog' data-commentid='P:Crawl3.Dungeon.RunModule.Catalog' id='Crawl3_Dungeon_RunModule_Catalog'>Catalog    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/RunModule.cs#L62'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The hazard kinds every floor uses. Pass it to the scene's <span class="xref">Crawl3.Dungeon.HazardsModule</span>.</p>
+<pre><code class='lang-csharp'>public HazardCatalog Catalog { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Hazards.HazardCatalog.html'>HazardCatalog</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.RunModule.Current' data-commentid='P:Crawl3.Dungeon.RunModule.Current' id='Crawl3_Dungeon_RunModule_Current'>Current    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/RunModule.cs#L68'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The current floor's level module.</p>
+<pre><code class='lang-csharp'>public LevelModule Current { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl3.Dungeon.LevelModule.html'>LevelModule</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.RunModule.CurrentFloor' data-commentid='P:Crawl3.Dungeon.RunModule.CurrentFloor' id='Crawl3_Dungeon_RunModule_CurrentFloor'>CurrentFloor    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/RunModule.cs#L65'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The floor the party is on, as the last delivered <span class="xref">Crawl3.Dungeon.RunModule.FloorEntered</span> event set it.</p>
+<pre><code class='lang-csharp'>public int CurrentFloor { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.RunModule.Links' data-commentid='P:Crawl3.Dungeon.RunModule.Links' id='Crawl3_Dungeon_RunModule_Links'>Links    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/RunModule.cs#L74'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The level link entities by link id, set by <span class="xref">Crawl3.Dungeon.RunModule.InitializeWorld(Crawl3.Framework.BaseGameScene,Crawl.World.WorldState,System.Collections.Generic.IReadOnlyList{Crawl3.Framework.SpawnedActor})</span>.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;EntityId&gt; Links { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Entities.EntityId.html'>EntityId</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.RunModule.Party' data-commentid='P:Crawl3.Dungeon.RunModule.Party' id='Crawl3_Dungeon_RunModule_Party'>Party    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/RunModule.cs#L71'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The party entity, set by <span class="xref">Crawl3.Dungeon.RunModule.InitializeWorld(Crawl3.Framework.BaseGameScene,Crawl.World.WorldState,System.Collections.Generic.IReadOnlyList{Crawl3.Framework.SpawnedActor})</span>.</p>
+<pre><code class='lang-csharp'>public EntityId Party { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.RunModule.Projectors' data-commentid='P:Crawl3.Dungeon.RunModule.Projectors' id='Crawl3_Dungeon_RunModule_Projectors'>Projectors    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/RunModule.cs#L92'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Projects residents, enemy groups and level links for the rules.</p>
+<pre><code class='lang-csharp'>public IEnumerable&lt;IFactProjector&gt; Projectors { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1'>IEnumerable</a>&lt;<a href='Crawl.Grounding.IFactProjector.html'>IFactProjector</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.RunModule.Reactions' data-commentid='P:Crawl3.Dungeon.RunModule.Reactions' id='Crawl3_Dungeon_RunModule_Reactions'>Reactions    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/RunModule.cs#L89'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Updates cleared rooms after a group member dies.</p>
+<pre><code class='lang-csharp'>public IEnumerable&lt;IReaction&gt; Reactions { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1'>IEnumerable</a>&lt;<a href='Crawl.World.IReaction.html'>IReaction</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.RunModule.ResourceProjectors' data-commentid='P:Crawl3.Dungeon.RunModule.ResourceProjectors' id='Crawl3_Dungeon_RunModule_ResourceProjectors'>ResourceProjectors    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/RunModule.cs#L95'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Projects the current floor for the rules.</p>
+<pre><code class='lang-csharp'>public IEnumerable&lt;IResourceProjector&gt; ResourceProjectors { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1'>IEnumerable</a>&lt;<a href='Crawl.Grounding.IResourceProjector.html'>IResourceProjector</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.RunModule.Run' data-commentid='P:Crawl3.Dungeon.RunModule.Run' id='Crawl3_Dungeon_RunModule_Run'>Run    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/RunModule.cs#L59'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The generated run: its floors and links.</p>
+<pre><code class='lang-csharp'>public DungeonRun Run { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Dungeon.DungeonRun.html'>DungeonRun</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl3.Dungeon.RunModule.FillOf(System.Int32)' data-commentid='M:Crawl3.Dungeon.RunModule.FillOf(System.Int32)' id='Crawl3_Dungeon_RunModule_FillOf_System_Int32_'>FillOf(int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/RunModule.cs#L105'><i class='bi bi-code-slash'></i></a></h3>
+ <p>What fills a floor's rooms now, with every level manager swap on that floor applied.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;FilledSlot&gt; FillOf(int depth)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>depth</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The floor's depth.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Dungeon.FilledSlot.html'>FilledSlot</a>&gt;  </dt>
+<dd>
+
+
+<p>The floor's fill.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.RunModule.Floor(System.Int32)' data-commentid='M:Crawl3.Dungeon.RunModule.Floor(System.Int32)' id='Crawl3_Dungeon_RunModule_Floor_System_Int32_'>Floor(int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/RunModule.cs#L100'><i class='bi bi-code-slash'></i></a></h3>
+ <p>A floor's level module, with its hazards and fill.</p>
+<pre><code class='lang-csharp'>public LevelModule Floor(int depth)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>depth</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The floor's depth.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl3.Dungeon.LevelModule.html'>LevelModule</a>  </dt>
+<dd>
+
+
+<p>The floor's level module, created on first use.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.RunModule.InitializeWorld(Crawl3.Framework.BaseGameScene,Crawl.World.WorldState,System.Collections.Generic.IReadOnlyList{Crawl3.Framework.SpawnedActor})' data-commentid='M:Crawl3.Dungeon.RunModule.InitializeWorld(Crawl3.Framework.BaseGameScene,Crawl.World.WorldState,System.Collections.Generic.IReadOnlyList{Crawl3.Framework.SpawnedActor})' id='Crawl3_Dungeon_RunModule_InitializeWorld_Crawl3_Framework_BaseGameScene_Crawl_World_WorldState_System_Collections_Generic_IReadOnlyList_Crawl3_Framework_SpawnedActor__'>InitializeWorld(BaseGameScene, WorldState, IReadOnlyList&lt;SpawnedActor&gt;)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/RunModule.cs#L112'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gives the party health, tags and <span class="xref">Crawl.Floors.RunWide</span>, creates the link entities and spawns the start floor.</p>
+<pre><code class='lang-csharp'>public void InitializeWorld(BaseGameScene scene, WorldState world, IReadOnlyList&lt;SpawnedActor&gt; actors)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>scene</code> <a href='Crawl3.Framework.BaseGameScene.html'>BaseGameScene</a>  </dt>
+<dd>
+
+
+<p>The scene, unused.</p>
+
+</dd><dt><code>world</code> <a href='Crawl.World.WorldState.html'>WorldState</a>  </dt>
+<dd>
+
+
+<p>The world to fill.</p>
+
+</dd><dt><code>actors</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl3.Framework.SpawnedActor.html'>SpawnedActor</a>&gt;  </dt>
+<dd>
+
+
+<p>The spawned actors. The first is the party.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentexception'>ArgumentException</a>  </dt>
+<dd>
+
+
+<p>The scene spawned no actors.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.RunModule.Recipients(Crawl.Scene.SceneSession,Crawl.World.ActionServices)' data-commentid='M:Crawl3.Dungeon.RunModule.Recipients(Crawl.Scene.SceneSession,Crawl.World.ActionServices)' id='Crawl3_Dungeon_RunModule_Recipients_Crawl_Scene_SceneSession_Crawl_World_ActionServices_'>Recipients(SceneSession, ActionServices)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/RunModule.cs#L135'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns the callback that tracks the current floor and records level manager adjustments.</p>
+<pre><code class='lang-csharp'>public IEnumerable&lt;Action&lt;SequencedEvent, PresentationContext&gt;&gt; Recipients(SceneSession session, ActionServices services)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>session</code> <a href='Crawl.Scene.SceneSession.html'>SceneSession</a>  </dt>
+<dd>
+
+
+<p>The scene session, unused.</p>
+
+</dd><dt><code>services</code> <a href='Crawl.World.ActionServices.html'>ActionServices</a>  </dt>
+<dd>
+
+
+<p>The final services, unused.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1'>IEnumerable</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.action-2'>Action</a>&lt;<a href='Crawl.World.SequencedEvent.html'>SequencedEvent</a>, <a href='Crawl.Scene.PresentationContext.html'>PresentationContext</a>&gt;&gt;  </dt>
+<dd>
+
+
+<p>One callback.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.RunModule.RegisterServices(Crawl3.Framework.SceneRegistration,Crawl.World.WorldState)' data-commentid='M:Crawl3.Dungeon.RunModule.RegisterServices(Crawl3.Framework.SceneRegistration,Crawl.World.WorldState)' id='Crawl3_Dungeon_RunModule_RegisterServices_Crawl3_Framework_SceneRegistration_Crawl_World_WorldState_'>RegisterServices(SceneRegistration, WorldState)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/RunModule.cs#L124'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Registers floor management and spawning and requires scene randomness.</p>
+<pre><code class='lang-csharp'>public void RegisterServices(SceneRegistration services, WorldState world)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>services</code> <a href='Crawl3.Framework.SceneRegistration.html'>SceneRegistration</a>  </dt>
+<dd>
+
+
+<p>The scene registration.</p>
+
+</dd><dt><code>world</code> <a href='Crawl.World.WorldState.html'>WorldState</a>  </dt>
+<dd>
+
+
+<p>The initialized world.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.RunModule.Adjusted' data-commentid='E:Crawl3.Dungeon.RunModule.Adjusted' id='Crawl3_Dungeon_RunModule_Adjusted'>Adjusted    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/RunModule.cs#L80'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Runs for each delivered <span class="xref">Crawl.LevelManager.RoomRefilled</span> event.</p>
+<pre><code class='lang-csharp'>public event Action&lt;RoomRefilled&gt;? Adjusted</code></pre><h4 class='section'>Event Type</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.action-1'>Action</a>&lt;<a href='Crawl.LevelManager.RoomRefilled.html'>RoomRefilled</a>&gt;?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.RunModule.FloorChanged' data-commentid='E:Crawl3.Dungeon.RunModule.FloorChanged' id='Crawl3_Dungeon_RunModule_FloorChanged'>FloorChanged    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/RunModule.cs#L86'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Runs for each delivered <span class="xref">Crawl.Floors.FloorChanged</span> event, after <span class="xref">Crawl3.Dungeon.RunModule.CurrentFloor</span> changes.</p>
+<pre><code class='lang-csharp'>public event Action&lt;FloorChanged&gt;? FloorChanged</code></pre><h4 class='section'>Event Type</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.action-1'>Action</a>&lt;<a href='Crawl.Floors.FloorChanged.html'>FloorChanged</a>&gt;?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.RunModule.FloorEntered' data-commentid='E:Crawl3.Dungeon.RunModule.FloorEntered' id='Crawl3_Dungeon_RunModule_FloorEntered'>FloorEntered    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/RunModule.cs#L83'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Runs for each delivered <span class="xref">Crawl.Floors.FloorEntered</span> event, after <span class="xref">Crawl3.Dungeon.RunModule.CurrentFloor</span> changes, whether a link or a respawn changed the floor.</p>
+<pre><code class='lang-csharp'>public event Action&lt;FloorEntered&gt;? FloorEntered</code></pre><h4 class='section'>Event Type</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.action-1'>Action</a>&lt;<a href='Crawl.Floors.FloorEntered.html'>FloorEntered</a>&gt;?  </dt>
+<dd>
+
+
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

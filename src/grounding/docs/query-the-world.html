@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Register and use a scene solver | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Register and use a scene solver | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="register-and-use-a-scene-solver">Register and use a scene solver</h1>
+
+<p>Load a rule set and give it to the scene's solver so an action can read the typed answer. See the <a href="https://github.com/cmaguranis/crawl/blob/main/Tests/WorldFactsSmoke.cs">world facts smoke</a> for a complete example with a marker projector and a change to encounter membership.</p>
+<p>In a scene module, load each rule set in <code>InitializeWorld</code> so a broken program stops the scene before it is ready. Then return the rule sets from <code>RuleSets</code>. The scene builds the <code>FactProjectors</code> service from every module's <code>Projectors</code>, then adds one <code>ISolver</code> built from the initialized world, those projectors and every module's rule sets, so modules share it. A module never adds an <code>ISolver</code> itself: the scene throws <code>InvalidOperationException</code> if one does.</p>
+<pre><code class="lang-csharp">public IEnumerable&lt;RuleSet&gt; RuleSets =&gt; [rules];
+</code></pre>
+<p>A plain .NET host and a test build the solver themselves. This snippet builds the projectors directly:</p>
+<pre><code class="lang-csharp">var member = new Relation(&quot;member&quot;, Arg.Entity, Arg.Encounter);
+var rules = RuleSet.Load(&quot;member.lp&quot;, &quot;&quot;&quot;
+  member(E, C) :- in_encounter(E, C).
+  #show member/2.
+  &quot;&quot;&quot;, reads: [Relations.InEncounter], shows: [member]);
+
+var projectors = new FactProjectors([markerProjector]);
+var services = ActionServices.Empty.With&lt;ISolver&gt;(new WorldSolver(world, [rules], projectors));
+</code></pre>
+<p>Here <code>markerProjector</code> is your system's <code>IFactProjector</code>. Omit <code>projectors</code> when the rules read only the built-in relations. <code>RuleSet.Load</code> needs the native clingo library. Constructing the <code>WorldSolver</code> does not.</p>
+<p>In your action, fetch <code>ISolver</code> from the action context and pass the rule set. For a world with one current encounter member, the answer is satisfiable and holds one <code>member(E,C)</code> fact:</p>
+<pre><code class="lang-csharp">var answer = context.Service&lt;ISolver&gt;().Solve(context.ActionId, rules, [], modelLimit: 1);
+
+if (answer.Satisfiable)
+{
+  foreach (var fact in answer.Facts(member))
+  {
+    var entity = fact.Entity(0);
+    var encounter = fact.Encounter(1);
+    // Use these typed IDs in the action's C# decisions.
+  }
+}
+</code></pre>
+<p>The rule set shows only <code>member/2</code>. The first argument is the entity and the second is the encounter. After the last member leaves, the same query returns one empty model: <code>answer.Models.Count</code> is 1 and <code>answer.Facts(member)</code> is empty. The generated <code>#defined in_encounter/2</code> line lets a read have no facts. If your program has a constraint that makes every model impossible, <code>Satisfiable</code> is false and <code>Models</code> is empty. To test one specific fact, call <code>answer.Holds(Fact.Of(member, entity, encounter))</code>.</p>
+<p>Use model limit 1 to stop after one model or 0 to read all models. <code>Solve</code> accepts only rule sets that you passed to the <code>WorldSolver</code>. A missing native library raises a loader error from the first live solve. Use a substitute <code>ISolver</code> in tests that exercise action branching with fixed responses. The substitute's <code>Solve</code> needs no clingo, but building the <code>RuleSet</code> it receives does. For native setup, see the <a href="../../clingo/README.html">clingo README</a>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Interactables | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Interactables | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="interactables">Interactables</h1>
+
+<p>Use <code>Crawl.Interactables</code> to give a scene locked doors, chests, levers and other things an actor activates, authored in
+YAML and decided by rules.</p>
+<h2 id="what-it-does">What it does</h2>
+<p>An interactable is an entity with an <code>Activatable</code> component plus one of <code>Door</code>, <code>Switch</code>, <code>Selector</code> or <code>Container</code>,
+and optionally a <code>KeyLock</code>. The <code>Activate</code> action asks the solver which built-in interaction the actor can take on the
+target, records the use and runs that interaction's procedure. When nothing applies, it emits <code>ActivationDenied</code> with a
+reason and a Fluent message.</p>
+<pre><code class="lang-mermaid">flowchart TD
+  zone[&quot;Activation zone&lt;br/&gt;enter or interact press&quot;] --&gt;|Activate| check[&quot;Mode and cooldown&lt;br/&gt;(C#)&quot;]
+  check --&gt; solve[&quot;Solver: candidates for actor&lt;br/&gt;filtered to the target&quot;]
+  solve --&gt;|first row in catalog order| use[&quot;Record use, emit Activated&quot;]
+  use --&gt; proc[&quot;Procedure: OpenDoor, SetDoor, TakeContents,&lt;br/&gt;ToggleSwitch or AdvanceSelector&quot;]
+  solve --&gt;|no candidate| deny[&quot;ActivationDenied&lt;br/&gt;Disabled, UsedUp or Requirements&quot;]
+  check --&gt;|too early| cool[&quot;ActivationDenied&lt;br/&gt;CoolingDown&quot;]
+</code></pre>
+<p>The Godot side is <code>InteractablesModule</code> and <code>InteractableZone</code> in the
+<a href="../../addons/crawl/README.html#interactables">Crawl addon</a>. This library has no Godot dependency.</p>
+<h2 id="example">Example</h2>
+<p>This program authors a locked gate, a hero with the key, and a lever that works twice, then activates them. It needs
+clingo.</p>
+<pre><code class="lang-csharp">using Crawl.Content;
+using Crawl.Grounding;
+using Crawl.Identity;
+using Crawl.Interactables;
+using Crawl.World;
+
+const string yaml = &quot;&quot;&quot;
+  objects:
+    hero:
+      inventory: { items: { brass-key: 1 } }
+    gate:
+      activatable: { denied: interactable-denied-locked }
+      door: {}
+      lock: { key: brass-key, consume: false }
+    lever:
+      activatable: { max_uses: 2 }
+      switch: {}
+  &quot;&quot;&quot;;
+
+var allocator = new UidAllocator();
+var world = new WorldState(allocator);
+var objects = ObjectCatalog.Compile([new ContentSource(&quot;objects.yaml&quot;, yaml)], InteractableContent.Components());
+var hero = world.Entities.Create().Id;
+var gate = world.Entities.Create().Id;
+var lever = world.Entities.Create().Id;
+objects.Apply(&quot;hero&quot;, world.Entities, hero);
+objects.Apply(&quot;gate&quot;, world.Entities, gate);
+objects.Apply(&quot;lever&quot;, world.Entities, lever);
+
+var projectors = new FactProjectors([new InventoryFacts(), .. InteractableContent.Projectors()]);
+var catalog = InteractableContent.Compile(projectors.Relations);
+var solver = new WorldSolver(world, [catalog.Rules()], projectors);
+var machine = new ActionStackMachine(world, allocator, ActionServices.Empty.With&lt;ISolver&gt;(solver));
+
+void Activate(EntityId target)
+{
+  machine.Run(new Activate(hero, target, catalog));
+  while (machine.Status == MachineStatus.Running)
+  {
+    foreach (var entry in machine.Step())
+    {
+      Console.WriteLine(entry.Event switch
+      {
+        Activated a =&gt; $&quot;activated {a.Interaction}, use {a.Uses}&quot;,
+        DoorChanged d =&gt; $&quot;door open: {d.Open}&quot;,
+        SwitchToggled s =&gt; $&quot;switch on: {s.On}&quot;,
+        ActivationDenied d =&gt; $&quot;denied: {d.Reason}&quot;,
+        var other =&gt; other.GetType().Name,
+      });
+    }
+  }
+}
+
+Activate(gate);
+Activate(lever);
+Activate(lever);
+Activate(lever);
+Console.WriteLine($&quot;keys left: {world.Entities.Get(hero).Get&lt;Inventory&gt;().Quantity(&quot;brass-key&quot;)}&quot;);
+</code></pre>
+<pre><code class="lang-text">activated unlock_door, use 1
+Unlocked
+door open: True
+activated toggle_switch, use 1
+switch on: True
+activated toggle_switch, use 2
+switch on: False
+denied: UsedUp
+keys left: 1
+</code></pre>
+<p>The gate opens because the hero carries <code>brass-key</code>, and the key stays because the lock has <code>consume: false</code>. The third
+lever pull is denied because <code>max_uses</code> is 2. <a href="https://github.com/cmaguranis/crawl/blob/main/src/tests/interactables.Tests/ReadmeExampleTests.cs">README example test</a></p>
+<h2 id="components">Components</h2>
+<p>Register the object sheet keys with <code>InteractableContent.Components()</code>. Fields are underscored, as for any object
+sheet. One sheet can define several objects, as in the example above. The <code>inventory</code> key is built in to every
+registry, so <code>Components()</code> adds only the interactable keys.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Fields and defaults</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>activatable</code></td>
+<td><code>Activatable</code></td>
+<td><code>mode</code> (<code>press</code>, <code>auto</code> or <code>both</code>, default <code>press</code>), <code>enabled</code> (true), <code>max_uses</code> (null for unlimited), <code>uses</code> (0), <code>cooldown</code> (0 seconds), <code>ready_at</code> (0), <code>auto_delay</code> (0 seconds), <code>disable_after_use</code> (false), <code>required_tag</code> (null), <code>prompt</code> (Fluent key, null for <code>interactable-prompt</code>), <code>show_prompt</code> (<code>on_enter</code>, <code>always</code> or <code>never</code>), <code>hide_prompt_after_use</code> (false), <code>denied</code> (Fluent key, null for <code>interactable-denied-requirements</code>)</td>
+</tr>
+<tr>
+<td><code>lock</code></td>
+<td><code>KeyLock</code></td>
+<td><code>key</code> (item ID, required), <code>consume</code> (true), <code>locked</code> (true)</td>
+</tr>
+<tr>
+<td><code>door</code></td>
+<td><code>Door</code></td>
+<td><code>open</code> (false)</td>
+</tr>
+<tr>
+<td><code>switch</code></td>
+<td><code>Switch</code></td>
+<td><code>on</code> (false)</td>
+</tr>
+<tr>
+<td><code>selector</code></td>
+<td><code>Selector</code></td>
+<td><code>positions</code> (two or more names of lowercase words joined by hyphens, required), <code>current</code> (one of the positions, required)</td>
+</tr>
+<tr>
+<td><code>container</code></td>
+<td><code>Container</code></td>
+<td><code>opened</code> (false), <code>table</code> (loot table ID rolled on the first opening, null for none). The contents are the entity's <code>inventory</code>.</td>
+</tr>
+<tr>
+<td><code>inventory</code></td>
+<td><code>Inventory</code></td>
+<td>Built in to every registry. <code>capacity</code> (12, null for unbounded), <code>items</code> (item ID to quantity)</td>
+</tr>
+</tbody>
+</table>
+<p>Every interactable needs <code>activatable</code>, even with no fields, because the built-in rows require the target to be usable.</p>
+<p>Without an object sheet, set the same components in C#. Each parameter has the default shown in the table:</p>
+<pre><code class="lang-csharp">var lever = world.Entities.Create().Id;
+world.Entities.Set(lever, new Activatable(MaxUses: 2));
+world.Entities.Set(lever, new Switch());
+
+var gate = world.Entities.Create().Id;
+world.Entities.Set(gate, new Activatable());
+world.Entities.Set(gate, new Door());
+world.Entities.Set(gate, new KeyLock(&quot;brass-key&quot;));
+</code></pre>
+<h2 id="activation-rules">Activation rules</h2>
+<p><code>Activate(actor, target, catalog, trigger)</code> decides in this order. <code>trigger</code> defaults to <code>ActivationTrigger.Press</code>.</p>
+<ol>
+<li>A trigger that <code>mode</code> does not accept does nothing and emits nothing. A zone in <code>press</code> mode ignores entry.</li>
+<li>When the world clock is before <code>ready_at</code>, it emits <code>ActivationDenied</code> with <code>CoolingDown</code>.</li>
+<li>It solves the catalog's rules for the actor and keeps the candidates whose second role is the target. The first in
+catalog order runs. Keep your own rows for one kind of target mutually exclusive.</li>
+<li>With no candidate, it emits <code>ActivationDenied</code> with <code>Disabled</code>, <code>UsedUp</code> or <code>Requirements</code>. Only <code>Requirements</code> uses
+the activatable's <code>denied</code> key.</li>
+<li>Otherwise it adds one use, sets <code>ready_at</code> to the world clock plus <code>cooldown</code>, clears <code>enabled</code> when <code>disable_after_use</code> is
+set, emits <code>Activated</code> and pushes the procedure.</li>
+</ol>
+<p>Cooldown, <code>ready_at</code> and auto delay are in seconds of the <a href="../world/README.html#advance-the-world-clock">world clock</a>.
+A Godot scene advances that clock with <code>WorldClockModule</code>, or by calling <code>scene.TickClock(step)</code> once per turn. A plain
+.NET host can register <code>AdvanceClockOn&lt;TEvent&gt;</code>.
+Without either, the clock stays at zero and a cooldown never ends.
+<code>SetActivatableEnabled(target, enabled)</code> turns an interactable on or off, for example from a reaction to <code>SwitchToggled</code>.
+To make a door follow a switch or a selector, see <a href="#drive-a-door-with-a-control">Drive a door with a control</a>.
+To make a switch start and stop a moving platform, reference the <a href="../platform-switches/README.html">platform switches integration library</a>,
+give the switch a <code>PlatformSwitch(platform)</code> and register the
+<code>PlatformSwitches</code> reaction. See <a href="../platforms/README.html#drive-a-lift-with-a-switch">Drive a lift with a switch</a>.</p>
+<h2 id="built-in-interactions">Built-in interactions</h2>
+<p><a href="https://github.com/cmaguranis/crawl/blob/main/src/interactables/Data/interactions.yaml">Data/interactions.yaml</a> holds seven rows. Each has roles <code>[actor, target]</code> and requires
+<code>permitted(actor, target)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Also requires</th>
+<th>Procedure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unlock_door</code></td>
+<td><code>door(target, closed)</code>, <code>locked(target, ?key)</code>, <code>carries(actor, ?key, _)</code></td>
+<td><code>OpenDoor</code>: unlocks with the key, then opens</td>
+</tr>
+<tr>
+<td><code>open_door</code></td>
+<td><code>door(target, closed)</code>, <code>unlocked(target)</code></td>
+<td><code>OpenDoor</code></td>
+</tr>
+<tr>
+<td><code>close_door</code></td>
+<td><code>door(target, open)</code></td>
+<td><code>SetDoor</code> with <code>Open: false</code></td>
+</tr>
+<tr>
+<td><code>unlock_container</code></td>
+<td><code>container(target, _)</code>, <code>locked(target, ?key)</code>, <code>carries(actor, ?key, _)</code></td>
+<td><code>TakeContents</code>: unlocks, then takes the contents</td>
+</tr>
+<tr>
+<td><code>open_container</code></td>
+<td><code>container(target, _)</code>, <code>unlocked(target)</code></td>
+<td><code>TakeContents</code></td>
+</tr>
+<tr>
+<td><code>toggle_switch</code></td>
+<td><code>switch(target, _)</code></td>
+<td><code>ToggleSwitch</code></td>
+</tr>
+<tr>
+<td><code>advance_selector</code></td>
+<td><code>selector(target, _)</code></td>
+<td><code>AdvanceSelector</code>: the next position, from the last back to the first</td>
+</tr>
+</tbody>
+</table>
+<p>Rows of your own can name the <code>set-selector</code> procedure with <code>args: { position: name }</code>, which builds
+<code>SetSelector(target, name)</code>, for example a button that always drains the water.</p>
+<p><code>TakeContents</code> takes the contents with content's <code>TakeItems</code>, which moves what fits into the actor's pack and emits
+one <code>ItemsTaken</code> with what moved and how many copies stayed in the chest. An unlocked chest always opens, so a chest
+whose loot table rolls on opening can start empty. The first opening and an explicit press can report &quot;You find
+nothing.&quot; through <a href="../content/README.html#items-and-equipment">content's loot messages</a>. Re-entering an automatic
+zone skips the take when its chest is already open and empty. A later refill can be taken again.</p>
+<h3 id="give-a-chest-a-loot-table">Give a chest a loot table</h3>
+<p>Set <code>table</code> on the container to a loot table ID. When <code>TakeContents</code> opens the chest for the first time, the
+<a href="../loot/README.html#roll-loot-when-a-chest-opens">loot</a> library's <code>LootDrops</code> reaction rolls the table into the chest's
+<code>inventory</code>. <code>TakeContents</code> then takes the rolled items with any authored contents, and what does not fit stays in the
+chest. Register <code>LootDrops</code> with the <code>LootTables</code> and
+<code>SessionRandom</code> services, as <code>LootModule</code> does in Godot.</p>
+<pre><code class="lang-yaml">objects:
+  chest:
+    activatable: {}
+    container: { table: chest-common }
+    inventory: { capacity: null }
+</code></pre>
+<p>To add a row of your own, pass more sheets to <code>InteractableContent.Compile(relations, sources, procedures)</code>. Start from
+<code>InteractableContent.Procedures()</code> and add your procedures to it. Your rows can name the derived relations below.
+<a href="../content/docs/author-an-interaction.html">Author an interaction</a></p>
+<p><code>Compile</code> puts the built-in rows first, and <code>Activate</code> runs the first row in catalog order that applies. So a row of
+yours never replaces a built-in one for the same target: a lever that should toggle only for an actor with a crank
+still toggles through <code>toggle_switch</code>. To replace built-in rows, compile only your own sheets, keeping the built-in
+procedures and derived relations:</p>
+<pre><code class="lang-csharp">var catalog = InteractionCatalog.Compile(
+  [mySheet], InteractableContent.Procedures(), relations, derived: [InteractableContent.Rules]);
+</code></pre>
+<p>A row that needs a specific item names it as a constant, and a row that needs whichever key the target's lock asks for
+joins on a variable. Item IDs project with hyphens turned into underscores, so <code>brass-key</code> is <code>brass_key</code>.</p>
+<pre><code class="lang-yaml"># Opens only for an actor that carries the brass key.
+requires:
+  - permitted(actor, target)
+  - door(target, closed)
+  - carries(actor, brass_key, _)
+</code></pre>
+<pre><code class="lang-yaml"># Opens for an actor that carries the key the target's lock needs.
+requires:
+  - permitted(actor, target)
+  - locked(target, ?key)
+  - carries(actor, ?key, _)
+</code></pre>
+<h2 id="facts-and-derived-relations">Facts and derived relations</h2>
+<table>
+<thead>
+<tr>
+<th>Relation</th>
+<th>Source</th>
+<th>Holds when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>usable(T)</code></td>
+<td><code>ActivatableFacts</code></td>
+<td>T is enabled and has uses left</td>
+</tr>
+<tr>
+<td><code>requires_tag(T, Tag)</code></td>
+<td><code>ActivatableFacts</code></td>
+<td>T has a <code>required_tag</code></td>
+</tr>
+<tr>
+<td><code>locked(T, Key)</code></td>
+<td><code>LockFacts</code></td>
+<td>T's lock is locked. <code>Key</code> is the item ID with hyphens turned into underscores</td>
+</tr>
+<tr>
+<td><code>door(T, open\|closed)</code></td>
+<td><code>DoorFacts</code></td>
+<td>T is a door</td>
+</tr>
+<tr>
+<td><code>switch(T, on\|off)</code></td>
+<td><code>SwitchFacts</code></td>
+<td>T is a switch</td>
+</tr>
+<tr>
+<td><code>selector(T, Position)</code></td>
+<td><code>SelectorFacts</code></td>
+<td>T is a selector at Position. Hyphens become underscores, so <code>floor-2</code> is <code>floor_2</code></td>
+</tr>
+<tr>
+<td><code>container(T, open\|closed)</code></td>
+<td><code>ContainerFacts</code></td>
+<td>T is a container, <code>open</code> once opened</td>
+</tr>
+<tr>
+<td><code>carries(E, Item, Qty)</code></td>
+<td><code>InventoryFacts</code> in <code>Crawl.Content</code>. <code>Projectors()</code> leaves it out, so register it once yourself. <code>BaseGameScene</code> does</td>
+<td>E carries Qty copies of Item</td>
+</tr>
+<tr>
+<td><code>unlocked(T)</code></td>
+<td><a href="https://github.com/cmaguranis/crawl/blob/main/src/interactables/Rules/interactables.lp">interactables.lp</a>, base part</td>
+<td>T is usable and not locked</td>
+</tr>
+<tr>
+<td><code>permitted(A, T)</code></td>
+<td>interactables.lp, actor part</td>
+<td>T is usable and needs no tag, or A has the tag</td>
+</tr>
+</tbody>
+</table>
+<p>The rows join <code>locked(T, Key)</code> with <code>carries(A, Key, _)</code> through the variable <code>?key</code>, so they need no rule for &quot;the actor
+carries the key&quot;. The two rules above are what patterns cannot state: <code>unlocked</code> needs negation and <code>permitted</code> needs two
+cases plus negation. They reach interaction patterns through <code>DerivedRelations</code>, which <code>InteractionCatalog.Compile</code>
+appends after the compiled rows. Every actor-part head carries the actor <code>a</code> first, and <code>ActivateTests</code> checks that one actor's key or tag
+never reaches another actor solved in the same session.</p>
+<h2 id="events">Events</h2>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Emitted when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Activated(Actor, Target, Interaction, Uses)</code></td>
+<td>A use is recorded, before the procedure runs</td>
+</tr>
+<tr>
+<td><code>ActivationDenied(Actor, Target, Reason, Message)</code></td>
+<td>A request is refused. Show <code>Message</code> through <code>GameText</code></td>
+</tr>
+<tr>
+<td><code>ActivatableEnabledChanged(Target, Enabled)</code></td>
+<td><code>SetActivatableEnabled</code> changes the flag</td>
+</tr>
+<tr>
+<td><code>Unlocked(Target, Actor, Key, Consumed)</code></td>
+<td>A key opens a lock. A spent key also emits <code>InventoryChanged</code></td>
+</tr>
+<tr>
+<td><code>DoorChanged(Door, Open)</code></td>
+<td>A door opens or closes</td>
+</tr>
+<tr>
+<td><code>SwitchToggled(Switch, On)</code></td>
+<td>A switch flips</td>
+</tr>
+<tr>
+<td><code>SelectorChanged(Selector, Position)</code></td>
+<td><code>AdvanceSelector</code>, or <code>SetSelector</code> to another position</td>
+</tr>
+<tr>
+<td><code>ContainerOpened(Container, Actor)</code></td>
+<td>A container opens for the first time. A container with a <code>table</code> gets its loot roll before the take</td>
+</tr>
+<tr>
+<td><code>ItemsTaken(Actor, Source, Taken, Left)</code> (in <code>Crawl.Content</code>)</td>
+<td>Every <code>TakeContents</code> that opens the container, after its transfers emit <code>InventoryChanged</code></td>
+</tr>
+</tbody>
+</table>
+<p>Player text is in <a href="https://github.com/cmaguranis/crawl/blob/main/data/text/en/interactables.ftl">data/text/en/interactables.ftl</a>.</p>
+<h2 id="drive-a-door-with-a-control">Drive a door with a control</h2>
+<p>Put a <code>DoorControl(control, openAt)</code> on a door and register the <code>DoorControls</code> reaction. The door is open while the
+control is at <code>openAt</code> and closed at every other position. A switch's positions are <code>Controls.On</code> (the default) and
+<code>Controls.Off</code>, and a selector's are its own names, so a water level dial can open a sluice at <code>high</code> only. Several
+doors can follow one control. <code>Controls.TryReadChange(event, out control, out position)</code> reads the same positions for
+a reaction of your own, as the <a href="../link-controls/README.html">link controls</a> library does for level links.</p>
+<p>A held link is a plain switch: the portcullis is open while the lever is on. A latched link comes from the switch:
+give it <code>activatable: { max_uses: 1 }</code>, or <code>mode: auto</code> too for a pressure plate, and the first use opens the door for
+good. Author the door's starting <code>open</code> to match the control, because the door changes only when the control moves.</p>
+<pre><code class="lang-csharp">var lever = world.Entities.Create().Id;
+world.Entities.Set(lever, new Activatable(Mode: ActivationMode.Auto, MaxUses: 1));
+world.Entities.Set(lever, new Switch());
+var hatch = world.Entities.Create().Id;
+world.Entities.Set(hatch, new Door());
+world.Entities.Set(hatch, new DoorControl(lever));
+var machine = new ActionStackMachine(world, allocator, services, reactions: [new DoorControls()]);
+machine.Run(new Activate(hero, lever, catalog, ActivationTrigger.Auto));
+// Activated, SwitchToggled, DoorChanged(hatch, Open: true). A second Activate is denied with UsedUp.
+</code></pre>
+<p><a href="https://github.com/cmaguranis/crawl/blob/main/src/tests/interactables.Tests/ControlTests.cs">Control tests</a></p>
+<h2 id="tests">Tests</h2>
+<pre><code class="lang-sh">dotnet test src/tests/interactables.Tests
+</code></pre>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

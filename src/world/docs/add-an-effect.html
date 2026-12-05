@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Add an effect | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Add an effect | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="add-an-effect">Add an effect</h1>
+
+<p>To apply an effect, define an immutable specification and register its typed handler in the scene.</p>
+<h2 id="define-an-immediate-effect">Define an immediate effect</h2>
+<p>An immediate effect writes components once. <code>AddToCounter(int Amount) : EffectSpec</code> stores just the amount. The
+<code>EffectRequest</code> adds an actor or encounter target and an optional source entity. Use a null source when no entity
+caused the effect. If a change needs player-facing text, put a <code>Text.Of</code> key in your system's event and format it at
+the <a href="../../localization/docs/add-a-localized-string.html">Godot display boundary</a>.</p>
+<p>Derive the handler from <code>EffectHandler&lt;AddToCounter&gt;</code>. Check the target kind, read the required component, and
+validate the amount before writing. Replace the component through <code>context.World.Entities.Set</code>, then report the
+change through <code>context.Emit</code>. Add the handler to an <code>EffectResolver</code> and register the resolver as an action service.
+The <code>ApplyEffect</code> action reads it with <code>context.Service&lt;EffectResolver&gt;()</code>.</p>
+<pre><code class="lang-csharp">using Crawl.Entities;
+using Crawl.Identity;
+using Crawl.World;
+
+var allocator = new UidAllocator();
+var world = new WorldState(allocator);
+var actor = world.Entities.Create().Id;
+world.Entities.Set(actor, new Counter(10));
+
+var services = ActionServices.Empty.With(new EffectResolver(new AddToCounterHandler()));
+var machine = new ActionStackMachine(world, allocator, services);
+var request = new EffectRequest(null, new EffectTarget.Actor(actor), new AddToCounter(3));
+machine.Run(new ApplyEffect(request));
+foreach (var sequenced in machine.Step())
+{
+  Console.WriteLine($&quot;{sequenced.Seq} {sequenced.Event.GetType().Name}&quot;);
+}
+
+Console.WriteLine(world.Entities.Get(actor).Get&lt;Counter&gt;().Value);
+// 1 CounterChanged
+// 2 EffectApplied
+// 13
+
+sealed record Counter(int Value) : IComponent;
+sealed record AddToCounter(int Amount) : EffectSpec;
+sealed record CounterChanged(EntityId Actor, int Before, int After) : IGameEvent;
+
+sealed class AddToCounterHandler : EffectHandler&lt;AddToCounter&gt;
+{
+  public override void Apply(EffectContext context, AddToCounter effect)
+  {
+    if (context.Request.Target is not EffectTarget.Actor actor)
+    {
+      throw new InvalidOperationException(&quot;AddToCounter requires an actor target.&quot;);
+    }
+
+    if (effect.Amount is &lt; 1 or &gt; 3)
+    {
+      throw new ArgumentOutOfRangeException(nameof(effect), &quot;Amount must be from 1 through 3.&quot;);
+    }
+
+    var before = context.World.Entities.Get(actor.Id).Get&lt;Counter&gt;().Value;
+    var after = checked(before + effect.Amount);
+    context.World.Entities.Set(actor.Id, new Counter(after));
+    context.Emit(new CounterChanged(actor.Id, before, after));
+  }
+}
+</code></pre>
+<p>The counter stays at <code>10</code> until the step runs. Both events carry the <code>ApplyEffect</code> frame's action ID. If the resolver is
+not registered, the spec has no handler, or validation fails, the step throws and emits nothing. A handler should check
+everything before its first write, because writes made before a throw stay in the world.</p>
+<h2 id="register-an-ongoing-effect">Register an ongoing effect</h2>
+<p>Use <code>OngoingEffect</code> for data that stays active across steps. Add these types to the example above.</p>
+<pre><code class="lang-csharp">record MarkerEffect(EffectLifetime StartingLifetime) : OngoingEffect(StartingLifetime);
+sealed record MarkerRegistered(EffectId Id) : IGameEvent;
+
+sealed class MarkerEffectHandler : EffectHandler&lt;MarkerEffect&gt;
+{
+  public override void Apply(EffectContext context, MarkerEffect effect)
+  {
+    var active = context.Register();
+    context.Emit(new MarkerRegistered(active.Id));
+  }
+}
+</code></pre>
+<p><code>context.Register()</code> adds the entry to the world and applies the effect's stacking policy. Call it instead of
+<code>WorldState.RegisterEffect</code>, which stacks the same way but emits no event and runs no hook. That method seeds a world
+outside a step, in setup and tests.</p>
+<p>Register <code>new MarkerEffectHandler()</code> alongside <code>new AddToCounterHandler()</code> in the resolver constructor. After the first
+step finishes, run a marker with two uses on the same machine.</p>
+<pre><code class="lang-csharp">var marker = new EffectRequest(null, new EffectTarget.Actor(actor), new MarkerEffect(new EffectLifetime.Uses(2)));
+machine.Run(new ApplyEffect(marker));
+
+var markerStep = machine.Step();
+var id = ((MarkerRegistered)markerStep[0].Event).Id;
+var applied = world.Capture();
+</code></pre>
+<p>The step emits <code>MarkerRegistered</code> followed by <code>EffectApplied</code>. The ID in <code>MarkerRegistered</code> matches
+<code>applied.Effects.Single().Id</code>, and that record's <code>RemainingLifetime</code> is <code>Uses(2)</code>.</p>
+<p>The system decides which action qualifies as a use. Push the <code>ConsumeEffect</code> action with the effect's ID from that
+action.</p>
+<pre><code class="lang-csharp">machine.Run(new ConsumeEffect(id));
+var firstUse = machine.Step();
+machine.Run(new ConsumeEffect(id));
+var lastUse = machine.Step();
+</code></pre>
+<p>The first step emits nothing and leaves the marker with <code>Uses(1)</code>. The second step removes the marker and emits
+<code>EffectExpired(effect, EffectExpiredReason.UsedUp)</code>, whose effect has <code>Uses(0)</code> left. The earlier <code>applied</code> snapshot
+still reports two uses.</p>
+<p>Use <code>EffectLifetime.UntilEncounterEnds(encounter)</code> to expire the marker when a system action pushes
+<code>new EndEncounter(encounter)</code>, even when the target is an actor. The <code>EndEncounter</code> action emits
+<code>EffectExpired(effect, EffectExpiredReason.EncounterEnded)</code> for each effect it removes. The <code>Destroy</code> action does the
+same for effects that target the entity it removes, with the reason <code>TargetDestroyed</code>. A system action can also push
+<code>new RemoveEffect(id)</code> to remove any active effect explicitly, which emits <code>EffectExpired</code> with the reason <code>Removed</code>.</p>
+<p>A handler can also override <code>OnAdded</code> and <code>OnExpired</code> to emit events or change the world when an entry is added or
+expires, and <code>OngoingEffect.Stacking</code> decides what happens when a target already has an entry of the same type.
+<code>EffectLifetime.UntilEvent&lt;TEvent&gt;(count)</code> expires the effect after a number of game events, such as turns. See
+<a href="ongoing-effects.html">Ongoing effects</a>.</p>
+<h2 id="apply-an-effect-from-a-move">Apply an effect from a move</h2>
+<p>Push the same action from a move's <code>Execute</code> method. The child applies on its own step. Its events share
+the enclosing move's ID and carry the child's action ID. Always push <code>ApplyEffect</code> instead of calling
+<code>EffectResolver.Apply</code> from your own action. The action also emits <code>EffectApplied</code>, which a direct call does not.</p>
+<pre><code class="lang-csharp">context.Push(new ApplyEffect(request));
+return StepResult.Done;
+</code></pre>
+<p>For runnable immediate, counted, encounter-lifetime, and move examples, see the
+<a href="https://github.com/cmaguranis/crawl/blob/main/src/tests/scene.Tests/EffectApplicationTests.cs">effect application fixture</a>.</p>
+<pre><code class="lang-bash">dotnet test src/tests/scene.Tests/scene.Tests.csproj --filter 'FullyQualifiedName~EffectApplicationTests'
+</code></pre>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

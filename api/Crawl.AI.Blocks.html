@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Namespace Crawl.AI.Blocks | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Namespace Crawl.AI.Blocks | Crawl3 ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.AI.Blocks' data-commentid='N:Crawl.AI.Blocks' id='Crawl_AI_Blocks'>Namespace Crawl.AI.Blocks   </h1>
+ <h3 class='section'>Classes</h3><dl class='parameters'><dt> <a href='Crawl.AI.Blocks.Always.html'>Always</a>  </dt>
+<dd>
+
+
+<p>Always true. Use it to move on at the next check. TDE: <code>AIDecisionNextFrame</code>.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.AttackTarget.html'>AttackTarget</a>  </dt>
+<dd>
+
+
+<p>Damages the target when it is within reach. Stands in for TDE's <code>AIActionShoot3D</code> until Crawl has weapons.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.ChangeGait.html'>ChangeGait</a>  </dt>
+<dd>
+
+
+<p>Proposes a gait change. TDE: <code>AIActionRunStart</code> and <code>AIActionRunStop</code>.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.ChangeStance.html'>ChangeStance</a>  </dt>
+<dd>
+
+
+<p>Proposes crouching or standing. TDE: <code>AIActionCrouchStart</code> and <code>AIActionCrouchStop</code>.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.Comparisons.html'>Comparisons</a>  </dt>
+<dd>
+
+
+<p>Applies a <span class="xref">Crawl.AI.Blocks.Comparison</span>.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.DashFromTarget.html'>DashFromTarget</a>  </dt>
+<dd>
+
+
+<p>Proposes a dash towards or away from the target. TDE: <code>AIActionDash</code>.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.DetectTargetCone.html'>DetectTargetCone</a>  </dt>
+<dd>
+
+
+<p>True when the NPC can see a matching entity with its <span class="xref">Crawl.Capabilities.Vision</span> cone. Sets the nearest as the target. TDE: <code>AIDecisionDetectTargetConeOfVision3D</code>.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.DetectTargetRadius.html'>DetectTargetRadius</a>  </dt>
+<dd>
+
+
+<p>True when a matching entity is within a radius. Sets it as the target. TDE: <code>AIDecisionDetectTargetRadius3D</code>.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.Detection.html'>Detection</a>  </dt>
+<dd>
+
+
+<p>Finds entities around an NPC.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.DistanceToTarget.html'>DistanceToTarget</a>  </dt>
+<dd>
+
+
+<p>Compares the distance to the target with a value. False without a target. TDE: <code>AIDecisionDistanceToTarget</code>.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.DistanceToTargetInput.html'>DistanceToTargetInput</a>  </dt>
+<dd>
+
+
+<p>Reads the distance to the target in metres. NaN without a target.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.DoNothing.html'>DoNothing</a>  </dt>
+<dd>
+
+
+<p>Proposes nothing. Use it for idle states. TDE: <code>AIActionDoNothing</code>.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.FaceMovementDirection.html'>FaceMovementDirection</a>  </dt>
+<dd>
+
+
+<p>Turns the NPC to face the way it last moved, so its vision cone follows its path. TDE: <code>AIActionRotateConeOfVision2D</code> and <code>AIActionAimObject</code> along movement.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.FaceTowardsTarget.html'>FaceTowardsTarget</a>  </dt>
+<dd>
+
+
+<p>Proposes turning to face the target. TDE: <code>AIActionRotateTowardsTarget3D</code>.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.HealthInput.html'>HealthInput</a>  </dt>
+<dd>
+
+
+<p>Reads the NPC's health as a fraction of its maximum. NaN without health.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.HealthIs.html'>HealthIs</a>  </dt>
+<dd>
+
+
+<p>Compares the NPC's health with a value. False without health. TDE: <code>AIDecisionHealth</code>.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.Hit.html'>Hit</a>  </dt>
+<dd>
+
+
+<p>True once the NPC has taken a number of hits since entering the state. TDE: <code>AIDecisionHit</code>.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.InEncounter.html'>InEncounter</a>  </dt>
+<dd>
+
+
+<p>True while the NPC is a member of any encounter.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.InvestigateStimulus.html'>InvestigateStimulus</a>  </dt>
+<dd>
+
+
+<p>Moves towards the point recorded by the last successful <span class="xref">Crawl.AI.Blocks.NoticeStimulus</span> decision.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.IsStunned.html'>IsStunned</a>  </dt>
+<dd>
+
+
+<p>True while the NPC is stunned. TDE: <code>CharacterStun</code> checked with <code>AIDecisionConditionState</code>.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.LineOfSightToTarget.html'>LineOfSightToTarget</a>  </dt>
+<dd>
+
+
+<p>True when nothing blocks the line to the target. TDE: <code>AIDecisionLineOfSightToTarget3D</code>.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.MoveAwayFromTarget.html'>MoveAwayFromTarget</a>  </dt>
+<dd>
+
+
+<p>Travels away from the target until a maximum distance. TDE: <code>AIActionMoveAwayFromTarget3D</code>.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.MoveRandomly.html'>MoveRandomly</a>  </dt>
+<dd>
+
+
+<p>Travels to a random reachable point near the NPC. A point is reachable when <span class="xref">Crawl.Navigation.PathCheck.IsValid(Crawl.Entities.Position,Crawl.Entities.Position,System.Collections.Generic.IReadOnlyList{Crawl.Navigation.PathPoint})</span> accepts
+the path to it, the check <span class="xref">Crawl.Navigation.GoTo</span> makes. TDE: <code>AIActionMoveRandomly3D</code>.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.MoveToApproachSlot.html'>MoveToApproachSlot</a>  </dt>
+<dd>
+
+
+<p>Reserves and goes to one reachable place near the current target, or waits where it is.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.MoveToLastKnownPosition.html'>MoveToLastKnownPosition</a>  </dt>
+<dd>
+
+
+<p>Travels to where the target was last seen. TDE: <code>AIActionSetLastKnownPositionAsTarget</code> plus a move.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.MoveTowardsTarget.html'>MoveTowardsTarget</a>  </dt>
+<dd>
+
+
+<p>Travels towards the target until within a minimum distance. TDE: <code>AIActionMoveTowardsTarget3D</code>.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.NoticeStimulus.html'>NoticeStimulus</a>  </dt>
+<dd>
+
+
+<p>Remembers the newest perceived stimulus that passes the filter and allows a transition.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.Patrol.html'>Patrol</a>  </dt>
+<dd>
+
+
+<p>Visits waypoints in order. TDE: <code>AIActionMovePatrol3D</code>.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.RandomChance.html'>RandomChance</a>  </dt>
+<dd>
+
+
+<p>True with a fixed chance on each check. TDE: <code>AIDecisionRandom</code>.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.ResetTarget.html'>ResetTarget</a>  </dt>
+<dd>
+
+
+<p>Forgets the target. TDE: <code>AIActionResetTarget</code>.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.SolverHolds.html'>SolverHolds</a>  </dt>
+<dd>
+
+
+<p>True when the solver derives <code>atom(e(self))</code> from the world facts and a rule program.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.StandardBlocks.html'>StandardBlocks</a>  </dt>
+<dd>
+
+
+<p>Registers the blocks that ship with the library under their YAML names.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.Steering.html'>Steering</a>  </dt>
+<dd>
+
+
+<p>Turns &quot;go towards this point&quot; into a <span class="xref">Crawl.Navigation.GoTo</span> proposal.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.TargetHealthInput.html'>TargetHealthInput</a>  </dt>
+<dd>
+
+
+<p>Reads the target's health as a fraction of its maximum. NaN without a target with health.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.TargetIsAlive.html'>TargetIsAlive</a>  </dt>
+<dd>
+
+
+<p>True when the target has health above 0. TDE: <code>AIDecisionTargetIsAlive</code>.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.TargetIsNull.html'>TargetIsNull</a>  </dt>
+<dd>
+
+
+<p>True when the brain has no target. TDE: <code>AIDecisionTargetIsNull</code>.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.TargetNearest.html'>TargetNearest</a>  </dt>
+<dd>
+
+
+<p>Sets the target to the nearest entity that passes a filter. TDE: <code>AIActionSetPlayerAsTarget</code>.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.ThinksInState.html'>ThinksInState</a>  </dt>
+<dd>
+
+
+<p>True after a number of thinks in the state. The turn-based counterpart of <span class="xref">Crawl.AI.Blocks.TimeInState</span>.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.ThinksInStateInput.html'>ThinksInStateInput</a>  </dt>
+<dd>
+
+
+<p>Reads the thinks completed in the current state.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.TimeInState.html'>TimeInState</a>  </dt>
+<dd>
+
+
+<p>True after a random real time in the state, re-rolled on each entry. TDE: <code>AIDecisionTimeInState</code>.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.TimeInStateInput.html'>TimeInStateInput</a>  </dt>
+<dd>
+
+
+<p>Reads the real time spent in the current state, in seconds.</p>
+
+</dd></dl><h3 class='section'>Enums</h3><dl class='parameters'><dt> <a href='Crawl.AI.Blocks.Comparison.html'>Comparison</a>  </dt>
+<dd>
+
+
+<p>How a decision compares a measured value with an authored one.</p>
+
+</dd><dt> <a href='Crawl.AI.Blocks.PatrolLoop.html'>PatrolLoop</a>  </dt>
+<dd>
+
+
+<p>How a patrol continues after its last point.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

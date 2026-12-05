@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class DungeonVisuals | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class DungeonVisuals | Crawl3 ">
+      
+      <meta name="description" content="Builds a generated level in 3D from KayKit Dungeon Pack models: floors, walls, doorways, pits, stairs, torches,
+hazards and room fill. It also flickers its fire lights and gives shadows to the few nearest its focus.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl3.Levels.DungeonVisuals' data-commentid='T:Crawl3.Levels.DungeonVisuals' id='Crawl3_Levels_DungeonVisuals'>Class DungeonVisuals    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Water.cs#L10'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl3.Levels.html'>Crawl3.Levels</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl3.dll</dd></dl>
+</div><p>Builds a generated level in 3D from KayKit Dungeon Pack models: floors, walls, doorways, pits, stairs, torches,
+hazards and room fill. It also flickers its fire lights and gives shadows to the few nearest its focus.</p>
+<pre><code class='lang-csharp'>[ScriptPath(&quot;res://addons/crawl/runtime/levels/DungeonVisuals.cs&quot;)]
+public class DungeonVisuals : Node3D, IDisposable</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+GodotObject
+</div>
+<div>
+Node
+</div>
+<div>
+Node3D
+</div>
+<div>
+<a href='Crawl3.Levels.DungeonVisuals.html'>DungeonVisuals</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.idisposable'>IDisposable</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+Node3D.NotificationTransformChanged
+</div>
+<div>
+Node3D.NotificationEnterWorld
+</div>
+<div>
+Node3D.NotificationExitWorld
+</div>
+<div>
+Node3D.NotificationVisibilityChanged
+</div>
+<div>
+Node3D.NotificationLocalTransformChanged
+</div>
+<div>
+Node3D.GetGlobalTransformInterpolated()
+</div>
+<div>
+Node3D.GetParentNode3D()
+</div>
+<div>
+Node3D.SetIgnoreTransformNotification(bool)
+</div>
+<div>
+Node3D.SetDisableScale(bool)
+</div>
+<div>
+Node3D.IsScaleDisabled()
+</div>
+<div>
+Node3D.GetWorld3D()
+</div>
+<div>
+Node3D.ForceUpdateTransform()
+</div>
+<div>
+Node3D.UpdateGizmos()
+</div>
+<div>
+Node3D.AddGizmo(Node3DGizmo)
+</div>
+<div>
+Node3D.GetGizmos()
+</div>
+<div>
+Node3D.ClearGizmos()
+</div>
+<div>
+Node3D.SetSubgizmoSelection(Node3DGizmo, int, Transform3D)
+</div>
+<div>
+Node3D.ClearSubgizmoSelection()
+</div>
+<div>
+Node3D.IsVisibleInTree()
+</div>
+<div>
+Node3D.Show()
+</div>
+<div>
+Node3D.Hide()
+</div>
+<div>
+Node3D.SetNotifyLocalTransform(bool)
+</div>
+<div>
+Node3D.IsLocalTransformNotificationEnabled()
+</div>
+<div>
+Node3D.SetNotifyTransform(bool)
+</div>
+<div>
+Node3D.IsTransformNotificationEnabled()
+</div>
+<div>
+Node3D.Rotate(Vector3, float)
+</div>
+<div>
+Node3D.GlobalRotate(Vector3, float)
+</div>
+<div>
+Node3D.GlobalScale(Vector3)
+</div>
+<div>
+Node3D.GlobalTranslate(Vector3)
+</div>
+<div>
+Node3D.RotateObjectLocal(Vector3, float)
+</div>
+<div>
+Node3D.ScaleObjectLocal(Vector3)
+</div>
+<div>
+Node3D.TranslateObjectLocal(Vector3)
+</div>
+<div>
+Node3D.RotateX(float)
+</div>
+<div>
+Node3D.RotateY(float)
+</div>
+<div>
+Node3D.RotateZ(float)
+</div>
+<div>
+Node3D.Translate(Vector3)
+</div>
+<div>
+Node3D.Orthonormalize()
+</div>
+<div>
+Node3D.SetIdentity()
+</div>
+<div>
+Node3D.LookAt(Vector3, Vector3?, bool)
+</div>
+<div>
+Node3D.LookAtFromPosition(Vector3, Vector3, Vector3?, bool)
+</div>
+<div>
+Node3D.ToLocal(Vector3)
+</div>
+<div>
+Node3D.ToGlobal(Vector3)
+</div>
+<div>
+Node3D.EmitSignalVisibilityChanged()
+</div>
+<div>
+Node3D.InvokeGodotClassMethod(in godot_string_name, NativeVariantPtrArgs, out godot_variant)
+</div>
+<div>
+Node3D.HasGodotClassMethod(in godot_string_name)
+</div>
+<div>
+Node3D.HasGodotClassSignal(in godot_string_name)
+</div>
+<div>
+Node3D.Transform
+</div>
+<div>
+Node3D.GlobalTransform
+</div>
+<div>
+Node3D.Position
+</div>
+<div>
+Node3D.Rotation
+</div>
+<div>
+Node3D.RotationDegrees
+</div>
+<div>
+Node3D.Quaternion
+</div>
+<div>
+Node3D.Basis
+</div>
+<div>
+Node3D.Scale
+</div>
+<div>
+Node3D.RotationEditMode
+</div>
+<div>
+Node3D.RotationOrder
+</div>
+<div>
+Node3D.TopLevel
+</div>
+<div>
+Node3D.GlobalPosition
+</div>
+<div>
+Node3D.GlobalBasis
+</div>
+<div>
+Node3D.GlobalRotation
+</div>
+<div>
+Node3D.GlobalRotationDegrees
+</div>
+<div>
+Node3D.Visible
+</div>
+<div>
+Node3D.VisibilityParent
+</div>
+<div>
+Node3D.VisibilityChanged
+</div>
+<div>
+Node.NotificationEnterTree
+</div>
+<div>
+Node.NotificationExitTree
+</div>
+<div>
+Node.NotificationMovedInParent
+</div>
+<div>
+Node.NotificationReady
+</div>
+<div>
+Node.NotificationPaused
+</div>
+<div>
+Node.NotificationUnpaused
+</div>
+<div>
+Node.NotificationPhysicsProcess
+</div>
+<div>
+Node.NotificationProcess
+</div>
+<div>
+Node.NotificationParented
+</div>
+<div>
+Node.NotificationUnparented
+</div>
+<div>
+Node.NotificationSceneInstantiated
+</div>
+<div>
+Node.NotificationDragBegin
+</div>
+<div>
+Node.NotificationDragEnd
+</div>
+<div>
+Node.NotificationPathRenamed
+</div>
+<div>
+Node.NotificationChildOrderChanged
+</div>
+<div>
+Node.NotificationInternalProcess
+</div>
+<div>
+Node.NotificationInternalPhysicsProcess
+</div>
+<div>
+Node.NotificationPostEnterTree
+</div>
+<div>
+Node.NotificationDisabled
+</div>
+<div>
+Node.NotificationEnabled
+</div>
+<div>
+Node.NotificationResetPhysicsInterpolation
+</div>
+<div>
+Node.NotificationEditorPreSave
+</div>
+<div>
+Node.NotificationEditorPostSave
+</div>
+<div>
+Node.NotificationWMMouseEnter
+</div>
+<div>
+Node.NotificationWMMouseExit
+</div>
+<div>
+Node.NotificationWMWindowFocusIn
+</div>
+<div>
+Node.NotificationWMWindowFocusOut
+</div>
+<div>
+Node.NotificationWMCloseRequest
+</div>
+<div>
+Node.NotificationWMGoBackRequest
+</div>
+<div>
+Node.NotificationWMSizeChanged
+</div>
+<div>
+Node.NotificationWMDpiChange
+</div>
+<div>
+Node.NotificationVpMouseEnter
+</div>
+<div>
+Node.NotificationVpMouseExit
+</div>
+<div>
+Node.NotificationWMPositionChanged
+</div>
+<div>
+Node.NotificationWMOutputMaxLinearValueChanged
+</div>
+<div>
+Node.NotificationOsMemoryWarning
+</div>
+<div>
+Node.NotificationTranslationChanged
+</div>
+<div>
+Node.NotificationWMAbout
+</div>
+<div>
+Node.NotificationCrash
+</div>
+<div>
+Node.NotificationOsImeUpdate
+</div>
+<div>
+Node.NotificationApplicationResumed
+</div>
+<div>
+Node.NotificationApplicationPaused
+</div>
+<div>
+Node.NotificationApplicationFocusIn
+</div>
+<div>
+Node.NotificationApplicationFocusOut
+</div>
+<div>
+Node.NotificationTextServerChanged
+</div>
+<div>
+Node.NotificationApplicationPipModeEntered
+</div>
+<div>
+Node.NotificationApplicationPipModeExited
+</div>
+<div>
+Node.NotificationAccessibilityUpdate
+</div>
+<div>
+Node.NotificationAccessibilityInvalidate
+</div>
+<div>
+Node.GetNode&lt;T&gt;(NodePath)
+</div>
+<div>
+Node.GetNodeOrNull&lt;T&gt;(NodePath)
+</div>
+<div>
+Node.GetChild&lt;T&gt;(int, bool)
+</div>
+<div>
+Node.GetChildOrNull&lt;T&gt;(int, bool)
+</div>
+<div>
+Node.GetOwner&lt;T&gt;()
+</div>
+<div>
+Node.GetOwnerOrNull&lt;T&gt;()
+</div>
+<div>
+Node.GetParent&lt;T&gt;()
+</div>
+<div>
+Node.GetParentOrNull&lt;T&gt;()
+</div>
+<div>
+Node._EnterTree()
+</div>
+<div>
+Node._ExitTree()
+</div>
+<div>
+Node._GetAccessibilityConfigurationWarnings()
+</div>
+<div>
+Node._GetConfigurationWarnings()
+</div>
+<div>
+Node._GetFocusedAccessibilityElement()
+</div>
+<div>
+Node._Input(InputEvent)
+</div>
+<div>
+Node._PhysicsProcess(double)
+</div>
+<div>
+Node._Process(double)
+</div>
+<div>
+Node._Ready()
+</div>
+<div>
+Node._ShortcutInput(InputEvent)
+</div>
+<div>
+Node._UnhandledInput(InputEvent)
+</div>
+<div>
+Node._UnhandledKeyInput(InputEvent)
+</div>
+<div>
+Node.PrintOrphanNodes()
+</div>
+<div>
+Node.GetOrphanNodeIds()
+</div>
+<div>
+Node.AddSibling(Node, bool)
+</div>
+<div>
+Node.AddChild(Node, bool, Node.InternalMode)
+</div>
+<div>
+Node.RemoveChild(Node)
+</div>
+<div>
+Node.Reparent(Node, bool)
+</div>
+<div>
+Node.GetChildCount(bool)
+</div>
+<div>
+Node.GetChildren(bool)
+</div>
+<div>
+Node.GetChild(int, bool)
+</div>
+<div>
+Node.HasNode(NodePath)
+</div>
+<div>
+Node.GetNode(NodePath)
+</div>
+<div>
+Node.GetNodeOrNull(NodePath)
+</div>
+<div>
+Node.GetParent()
+</div>
+<div>
+Node.FindChild(string, bool, bool)
+</div>
+<div>
+Node.FindChildren(string, string, bool, bool)
+</div>
+<div>
+Node.FindParent(string)
+</div>
+<div>
+Node.HasNodeAndResource(NodePath)
+</div>
+<div>
+Node.GetNodeAndResource(NodePath)
+</div>
+<div>
+Node.IsInsideTree()
+</div>
+<div>
+Node.IsPartOfEditedScene()
+</div>
+<div>
+Node.IsAncestorOf(Node)
+</div>
+<div>
+Node.IsGreaterThan(Node)
+</div>
+<div>
+Node.GetPath()
+</div>
+<div>
+Node.GetPathTo(Node, bool)
+</div>
+<div>
+Node.AddToGroup(StringName, bool)
+</div>
+<div>
+Node.RemoveFromGroup(StringName)
+</div>
+<div>
+Node.IsInGroup(StringName)
+</div>
+<div>
+Node.MoveChild(Node, int)
+</div>
+<div>
+Node.GetGroups()
+</div>
+<div>
+Node.GetIndex(bool)
+</div>
+<div>
+Node.PrintTree()
+</div>
+<div>
+Node.PrintTreePretty()
+</div>
+<div>
+Node.GetTreeString()
+</div>
+<div>
+Node.GetTreeStringPretty()
+</div>
+<div>
+Node.PropagateNotification(int)
+</div>
+<div>
+Node.PropagateCall(StringName, Array, bool)
+</div>
+<div>
+Node.SetPhysicsProcess(bool)
+</div>
+<div>
+Node.GetPhysicsProcessDeltaTime()
+</div>
+<div>
+Node.IsPhysicsProcessing()
+</div>
+<div>
+Node.GetProcessDeltaTime()
+</div>
+<div>
+Node.SetProcess(bool)
+</div>
+<div>
+Node.IsProcessing()
+</div>
+<div>
+Node.SetProcessInput(bool)
+</div>
+<div>
+Node.IsProcessingInput()
+</div>
+<div>
+Node.SetProcessShortcutInput(bool)
+</div>
+<div>
+Node.IsProcessingShortcutInput()
+</div>
+<div>
+Node.SetProcessUnhandledInput(bool)
+</div>
+<div>
+Node.IsProcessingUnhandledInput()
+</div>
+<div>
+Node.SetProcessUnhandledKeyInput(bool)
+</div>
+<div>
+Node.IsProcessingUnhandledKeyInput()
+</div>
+<div>
+Node.CanProcess()
+</div>
+<div>
+Node.QueueAccessibilityUpdate()
+</div>
+<div>
+Node.GetAccessibilityElement()
+</div>
+<div>
+Node.SetDisplayFolded(bool)
+</div>
+<div>
+Node.IsDisplayedFolded()
+</div>
+<div>
+Node.SetProcessInternal(bool)
+</div>
+<div>
+Node.IsProcessingInternal()
+</div>
+<div>
+Node.SetPhysicsProcessInternal(bool)
+</div>
+<div>
+Node.IsPhysicsProcessingInternal()
+</div>
+<div>
+Node.IsPhysicsInterpolated()
+</div>
+<div>
+Node.IsPhysicsInterpolatedAndEnabled()
+</div>
+<div>
+Node.ResetPhysicsInterpolation()
+</div>
+<div>
+Node.CanAutoTranslate()
+</div>
+<div>
+Node.SetTranslationDomainInherited()
+</div>
+<div>
+Node.GetWindow()
+</div>
+<div>
+Node.GetLastExclusiveWindow()
+</div>
+<div>
+Node.GetTree()
+</div>
+<div>
+Node.CreateTween()
+</div>
+<div>
+Node.Duplicate(int)
+</div>
+<div>
+Node.ReplaceBy(Node, bool)
+</div>
+<div>
+Node.SetSceneInstanceLoadPlaceholder(bool)
+</div>
+<div>
+Node.GetSceneInstanceLoadPlaceholder()
+</div>
+<div>
+Node.SetEditableInstance(Node, bool)
+</div>
+<div>
+Node.IsEditableInstance(Node)
+</div>
+<div>
+Node.GetViewport()
+</div>
+<div>
+Node.QueueFree()
+</div>
+<div>
+Node.RequestReady()
+</div>
+<div>
+Node.IsNodeReady()
+</div>
+<div>
+Node.SetMultiplayerAuthority(int, bool)
+</div>
+<div>
+Node.GetMultiplayerAuthority()
+</div>
+<div>
+Node.IsMultiplayerAuthority()
+</div>
+<div>
+Node.RpcConfig(StringName, Variant)
+</div>
+<div>
+Node.GetNodeRpcConfig()
+</div>
+<div>
+Node.Atr(string, StringName)
+</div>
+<div>
+Node.AtrN(string, StringName, int, StringName)
+</div>
+<div>
+Node.Rpc(StringName, params Variant[])
+</div>
+<div>
+Node.Rpc(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+Node.RpcId(long, StringName, params Variant[])
+</div>
+<div>
+Node.RpcId(long, StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+Node.UpdateConfigurationWarnings()
+</div>
+<div>
+Node.CallDeferredThreadGroup(StringName, params Variant[])
+</div>
+<div>
+Node.CallDeferredThreadGroup(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+Node.SetDeferredThreadGroup(StringName, Variant)
+</div>
+<div>
+Node.NotifyDeferredThreadGroup(int)
+</div>
+<div>
+Node.CallThreadSafe(StringName, params Variant[])
+</div>
+<div>
+Node.CallThreadSafe(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+Node.SetThreadSafe(StringName, Variant)
+</div>
+<div>
+Node.NotifyThreadSafe(int)
+</div>
+<div>
+Node.EmitSignalReady()
+</div>
+<div>
+Node.EmitSignalRenamed()
+</div>
+<div>
+Node.EmitSignalTreeEntered()
+</div>
+<div>
+Node.EmitSignalTreeExiting()
+</div>
+<div>
+Node.EmitSignalTreeExited()
+</div>
+<div>
+Node.EmitSignalChildEnteredTree(Node)
+</div>
+<div>
+Node.EmitSignalChildExitingTree(Node)
+</div>
+<div>
+Node.EmitSignalChildOrderChanged()
+</div>
+<div>
+Node.EmitSignalReplacingBy(Node)
+</div>
+<div>
+Node.EmitSignalEditorDescriptionChanged(Node)
+</div>
+<div>
+Node.EmitSignalEditorStateChanged()
+</div>
+<div>
+Node.InvokeGodotClassMethod(in godot_string_name, NativeVariantPtrArgs, out godot_variant)
+</div>
+<div>
+Node.HasGodotClassMethod(in godot_string_name)
+</div>
+<div>
+Node.HasGodotClassSignal(in godot_string_name)
+</div>
+<div>
+Node.Name
+</div>
+<div>
+Node.UniqueNameInOwner
+</div>
+<div>
+Node.SceneFilePath
+</div>
+<div>
+Node.Owner
+</div>
+<div>
+Node.Multiplayer
+</div>
+<div>
+Node.ProcessMode
+</div>
+<div>
+Node.ProcessPriority
+</div>
+<div>
+Node.ProcessPhysicsPriority
+</div>
+<div>
+Node.ProcessThreadGroup
+</div>
+<div>
+Node.ProcessThreadGroupOrder
+</div>
+<div>
+Node.ProcessThreadMessages
+</div>
+<div>
+Node.PhysicsInterpolationMode
+</div>
+<div>
+Node.AutoTranslateMode
+</div>
+<div>
+Node.EditorDescription
+</div>
+<div>
+Node.Ready
+</div>
+<div>
+Node.Renamed
+</div>
+<div>
+Node.TreeEntered
+</div>
+<div>
+Node.TreeExiting
+</div>
+<div>
+Node.TreeExited
+</div>
+<div>
+Node.ChildEnteredTree
+</div>
+<div>
+Node.ChildExitingTree
+</div>
+<div>
+Node.ChildOrderChanged
+</div>
+<div>
+Node.ReplacingBy
+</div>
+<div>
+Node.EditorDescriptionChanged
+</div>
+<div>
+Node.EditorStateChanged
+</div>
+<div>
+GodotObject.NotificationPostinitialize
+</div>
+<div>
+GodotObject.NotificationPredelete
+</div>
+<div>
+GodotObject.NotificationExtensionReloaded
+</div>
+<div>
+GodotObject.InstanceFromId(ulong)
+</div>
+<div>
+GodotObject.IsInstanceIdValid(ulong)
+</div>
+<div>
+GodotObject.IsInstanceValid(GodotObject?)
+</div>
+<div>
+GodotObject.WeakRef(GodotObject?)
+</div>
+<div>
+GodotObject.Dispose()
+</div>
+<div>
+GodotObject.Dispose(bool)
+</div>
+<div>
+GodotObject.ToString()
+</div>
+<div>
+GodotObject.ToSignal(GodotObject, StringName)
+</div>
+<div>
+GodotObject._Get(StringName)
+</div>
+<div>
+GodotObject._GetPropertyList()
+</div>
+<div>
+GodotObject._IterGet(Variant)
+</div>
+<div>
+GodotObject._IterInit(Array)
+</div>
+<div>
+GodotObject._IterNext(Array)
+</div>
+<div>
+GodotObject._Notification(int)
+</div>
+<div>
+GodotObject._PropertyCanRevert(StringName)
+</div>
+<div>
+GodotObject._PropertyGetRevert(StringName)
+</div>
+<div>
+GodotObject._Set(StringName, Variant)
+</div>
+<div>
+GodotObject._ValidateProperty(Dictionary)
+</div>
+<div>
+GodotObject.Free()
+</div>
+<div>
+GodotObject.GetClass()
+</div>
+<div>
+GodotObject.IsClass(StringName)
+</div>
+<div>
+GodotObject.Set(StringName, Variant)
+</div>
+<div>
+GodotObject.Get(StringName)
+</div>
+<div>
+GodotObject.SetIndexed(NodePath, Variant)
+</div>
+<div>
+GodotObject.GetIndexed(NodePath)
+</div>
+<div>
+GodotObject.GetPropertyList()
+</div>
+<div>
+GodotObject.GetMethodList()
+</div>
+<div>
+GodotObject.PropertyCanRevert(StringName)
+</div>
+<div>
+GodotObject.PropertyGetRevert(StringName)
+</div>
+<div>
+GodotObject.Notification(int, bool)
+</div>
+<div>
+GodotObject.GetInstanceId()
+</div>
+<div>
+GodotObject.SetScript(Variant)
+</div>
+<div>
+GodotObject.GetScript()
+</div>
+<div>
+GodotObject.SetMeta(StringName, Variant)
+</div>
+<div>
+GodotObject.RemoveMeta(StringName)
+</div>
+<div>
+GodotObject.GetMeta(StringName, Variant)
+</div>
+<div>
+GodotObject.HasMeta(StringName)
+</div>
+<div>
+GodotObject.GetMetaList()
+</div>
+<div>
+GodotObject.AddUserSignal(string, Array)
+</div>
+<div>
+GodotObject.HasUserSignal(StringName)
+</div>
+<div>
+GodotObject.RemoveUserSignal(StringName)
+</div>
+<div>
+GodotObject.EmitSignal(StringName, params Variant[])
+</div>
+<div>
+GodotObject.EmitSignal(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+GodotObject.Call(StringName, params Variant[])
+</div>
+<div>
+GodotObject.Call(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+GodotObject.CallDeferred(StringName, params Variant[])
+</div>
+<div>
+GodotObject.CallDeferred(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+GodotObject.SetDeferred(StringName, Variant)
+</div>
+<div>
+GodotObject.Callv(StringName, Array)
+</div>
+<div>
+GodotObject.HasMethod(StringName)
+</div>
+<div>
+GodotObject.GetMethodArgumentCount(StringName)
+</div>
+<div>
+GodotObject.HasSignal(StringName)
+</div>
+<div>
+GodotObject.GetSignalList()
+</div>
+<div>
+GodotObject.GetSignalConnectionList(StringName)
+</div>
+<div>
+GodotObject.GetIncomingConnections()
+</div>
+<div>
+GodotObject.Connect(StringName, Callable, uint)
+</div>
+<div>
+GodotObject.Disconnect(StringName, Callable)
+</div>
+<div>
+GodotObject.IsConnected(StringName, Callable)
+</div>
+<div>
+GodotObject.HasConnections(StringName)
+</div>
+<div>
+GodotObject.SetBlockSignals(bool)
+</div>
+<div>
+GodotObject.IsBlockingSignals()
+</div>
+<div>
+GodotObject.NotifyPropertyListChanged()
+</div>
+<div>
+GodotObject.SetMessageTranslation(bool)
+</div>
+<div>
+GodotObject.CanTranslateMessages()
+</div>
+<div>
+GodotObject.Tr(StringName, StringName)
+</div>
+<div>
+GodotObject.TrN(StringName, StringName, int, StringName)
+</div>
+<div>
+GodotObject.GetTranslationDomain()
+</div>
+<div>
+GodotObject.SetTranslationDomain(StringName)
+</div>
+<div>
+GodotObject.IsQueuedForDeletion()
+</div>
+<div>
+GodotObject.CancelFree()
+</div>
+<div>
+GodotObject.EmitSignalScriptChanged()
+</div>
+<div>
+GodotObject.EmitSignalPropertyListChanged()
+</div>
+<div>
+GodotObject.InvokeGodotClassMethod(in godot_string_name, NativeVariantPtrArgs, out godot_variant)
+</div>
+<div>
+GodotObject.HasGodotClassMethod(in godot_string_name)
+</div>
+<div>
+GodotObject.HasGodotClassSignal(in godot_string_name)
+</div>
+<div>
+GodotObject.NativeInstance
+</div>
+<div>
+GodotObject.ScriptChanged
+</div>
+<div>
+GodotObject.PropertyListChanged
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone'>object.MemberwiseClone()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Examples</h2><pre><code class="lang-csharp">var visuals = new DungeonVisuals();
+AddChild(visuals);
+visuals.BuildMap(level, placements, fill);
+GD.Print($"{visuals.FloorTiles.Count} floor tiles, {visuals.Lights.Count} lights");</code></pre>
+<h2 class='section'>Remarks</h2><p>One level cell is <span class="xref">Crawl.Dungeon.Cell.Size</span> metres, and cell (x, y) is centred on
+((x + 0.5) * size, 0, (y + 0.5) * size). Walls stand on the edges between open cells and rock, with their inner
+face on the edge. Scales come from <span class="xref">Crawl3.Levels.DungeonModels</span>.</p>
+<h2 class='section'>Fields</h2><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.CaveProps' data-commentid='F:Crawl3.Levels.DungeonVisuals.CaveProps' id='Crawl3_Levels_DungeonVisuals_CaveProps'>CaveProps    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Caves.cs#L13'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The procedural cave props theme decor can name in place of a model.</p>
+<pre><code class='lang-csharp'>public static readonly IReadOnlySet&lt;string&gt; CaveProps</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlyset-1'>IReadOnlySet</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.CliffLayers' data-commentid='F:Crawl3.Levels.DungeonVisuals.CliffLayers' id='Crawl3_Levels_DungeonVisuals_CliffLayers'>CliffLayers    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Ground.cs#L26'><i class='bi bi-code-slash'></i></a></h3>
+ <p>How many stepped layers a rock cliff has. A ledge of one height level has two.</p>
+<pre><code class='lang-csharp'>public const int CliffLayers = 3</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.CutHeight' data-commentid='F:Crawl3.Levels.DungeonVisuals.CutHeight' id='Crawl3_Levels_DungeonVisuals_CutHeight'>CutHeight    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L139'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The height a cut wall keeps, as a share of its full height.</p>
+<pre><code class='lang-csharp'>public const float CutHeight = 0.12</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.GroundSamples' data-commentid='F:Crawl3.Levels.DungeonVisuals.GroundSamples' id='Crawl3_Levels_DungeonVisuals_GroundSamples'>GroundSamples    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Ground.cs#L23'><i class='bi bi-code-slash'></i></a></h3>
+ <p>How many height samples the ground takes along each side of a cell. 8 gives 0.25 m facets.</p>
+<pre><code class='lang-csharp'>public const int GroundSamples = 8</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.GroundShaderPath' data-commentid='F:Crawl3.Levels.DungeonVisuals.GroundShaderPath' id='Crawl3_Levels_DungeonVisuals_GroundShaderPath'>GroundShaderPath    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Ground.cs#L16'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The ground shader's resource path.</p>
+<pre><code class='lang-csharp'>public const string GroundShaderPath = &quot;res://addons/crawl/runtime/levels/shaders/ground.gdshader&quot;</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.LevelHeight' data-commentid='F:Crawl3.Levels.DungeonVisuals.LevelHeight' id='Crawl3_Levels_DungeonVisuals_LevelHeight'>LevelHeight    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Heights.cs#L13'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The rise of one height level (<span class="xref">Crawl.Dungeon.Dungeon.HeightAt(Crawl.Dungeon.Cell)</span>) in metres.</p>
+<pre><code class='lang-csharp'>public const float LevelHeight = 1</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.OrganicThemes' data-commentid='F:Crawl3.Levels.DungeonVisuals.OrganicThemes' id='Crawl3_Levels_DungeonVisuals_OrganicThemes'>OrganicThemes    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Ground.cs#L20'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The room themes whose rooms get organic ground and cliffs instead of tile floors and KayKit walls. Cave
+rooms and tunnels always do, whatever their theme.</p>
+<pre><code class='lang-csharp'>public static readonly IReadOnlySet&lt;string&gt; OrganicThemes</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlyset-1'>IReadOnlySet</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.WaterMapDetail' data-commentid='F:Crawl3.Levels.DungeonVisuals.WaterMapDetail' id='Crawl3_Levels_DungeonVisuals_WaterMapDetail'>WaterMapDetail    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Water.cs#L17'><i class='bi bi-code-slash'></i></a></h3>
+ <p>How many water map texels lie along each side of a cell.</p>
+<pre><code class='lang-csharp'>public const int WaterMapDetail = 4</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.WaterRise' data-commentid='F:Crawl3.Levels.DungeonVisuals.WaterRise' id='Crawl3_Levels_DungeonVisuals_WaterRise'>WaterRise    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Water.cs#L14'><i class='bi bi-code-slash'></i></a></h3>
+ <p>How far above the top of a floor tile the water surface lies, in metres. The surface reaches over the dry
+floor beside the water and fades out there, so a pool's shore is soft instead of a square tile edge.</p>
+<pre><code class='lang-csharp'>public const float WaterRise = 0.02</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.ActiveParticles' data-commentid='P:Crawl3.Levels.DungeonVisuals.ActiveParticles' id='Crawl3_Levels_DungeonVisuals_ActiveParticles'>ActiveParticles    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Occlusion.cs#L80'><i class='bi bi-code-slash'></i></a></h3>
+ <p>How many room particle systems the last update left running.</p>
+<pre><code class='lang-csharp'>public int ActiveParticles { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.ActiveRadius' data-commentid='P:Crawl3.Levels.DungeonVisuals.ActiveRadius' id='Crawl3_Levels_DungeonVisuals_ActiveRadius'>ActiveRadius    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Occlusion.cs#L56'><i class='bi bi-code-slash'></i></a></h3>
+ <p>How far from <span class="xref">Crawl3.Levels.DungeonVisuals.Focus</span>, in metres, a room's particles keep running and its fire lights keep
+flickering. Rooms further away hold still.</p>
+<pre><code class='lang-csharp'>public float ActiveRadius { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.CaveCells' data-commentid='P:Crawl3.Levels.DungeonVisuals.CaveCells' id='Crawl3_Levels_DungeonVisuals_CaveCells'>CaveCells    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Caves.cs#L33'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The cells of cave rooms and tunnels. They get organic ground with rock around it. Underground they
+also get a roof that keeps out the sun and light shafts. Outdoors they are grottoes open to the sky, with a mossy
+earth floor (<span class="xref">Crawl3.Levels.EnvironmentCaves.GrottoGrass</span>) inside grass-capped rock.</p>
+<pre><code class='lang-csharp'>public IReadOnlySet&lt;Cell&gt; CaveCells { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlyset-1'>IReadOnlySet</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.CellsPerBrazier' data-commentid='P:Crawl3.Levels.DungeonVisuals.CellsPerBrazier' id='Crawl3_Levels_DungeonVisuals_CellsPerBrazier'>CellsPerBrazier    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L30'><i class='bi bi-code-slash'></i></a></h3>
+ <p>How many room cells earn one standing brazier in the room's middle. Smaller rooms get none.</p>
+<pre><code class='lang-csharp'>public static int CellsPerBrazier { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.ContactShadows' data-commentid='P:Crawl3.Levels.DungeonVisuals.ContactShadows' id='Crawl3_Levels_DungeonVisuals_ContactShadows'>ContactShadows    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L174'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The mesh of floor and wall-base darkening from the last build, or null when
+<span class="xref">Crawl3.Levels.DungeonVisuals.FakeAmbientOcclusion</span> is off or the level has no walls.</p>
+<pre><code class='lang-csharp'>public MeshInstance3D? ContactShadows { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> MeshInstance3D?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.CorridorCurves' data-commentid='P:Crawl3.Levels.DungeonVisuals.CorridorCurves' id='Crawl3_Levels_DungeonVisuals_CorridorCurves'>CorridorCurves    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Curves.cs#L18'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The smoothed centreline of each corridor through organic ground from the last build, in metres on the
+floor plane (X, Z), from one doorway to the other.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;IReadOnlyList&lt;Vector2&gt;&gt; CorridorCurves { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;Vector2&gt;&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.CutWalls' data-commentid='P:Crawl3.Levels.DungeonVisuals.CutWalls' id='Crawl3_Levels_DungeonVisuals_CutWalls'>CutWalls    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L128'><i class='bi bi-code-slash'></i></a></h3>
+ <p>How many walls, corner posts and wall torches the last cutaway update lowered or hid.</p>
+<pre><code class='lang-csharp'>public int CutWalls { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.Cutaway' data-commentid='P:Crawl3.Levels.DungeonVisuals.Cutaway' id='Crawl3_Levels_DungeonVisuals_Cutaway'>Cutaway    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L118'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether walls between the camera and <span class="xref">Crawl3.Levels.DungeonVisuals.Focus</span> drop to a low stub, and the torches on them hide, so an
+isometric camera sees the party. Only walls within <span class="xref">Crawl3.Levels.DungeonVisuals.CutawayRadius</span> of the focus whose outer face
+points towards the camera are cut.</p>
+<pre><code class='lang-csharp'>public bool Cutaway { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.CutawayRadius' data-commentid='P:Crawl3.Levels.DungeonVisuals.CutawayRadius' id='Crawl3_Levels_DungeonVisuals_CutawayRadius'>CutawayRadius    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L121'><i class='bi bi-code-slash'></i></a></h3>
+ <p>How far from <span class="xref">Crawl3.Levels.DungeonVisuals.Focus</span>, in metres, walls are cut away.</p>
+<pre><code class='lang-csharp'>public float CutawayRadius { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.CutawayView' data-commentid='P:Crawl3.Levels.DungeonVisuals.CutawayView' id='Crawl3_Levels_DungeonVisuals_CutawayView'>CutawayView    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L125'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The direction from the focus towards the camera, flattened to the floor. When null, the active camera's
+position is used. Set it to cut walls without a camera, as the smoke does.</p>
+<pre><code class='lang-csharp'>public Vector3? CutawayView { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> Vector3?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.CuttableWalls' data-commentid='P:Crawl3.Levels.DungeonVisuals.CuttableWalls' id='Crawl3_Levels_DungeonVisuals_CuttableWalls'>CuttableWalls    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L131'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The wall and corner post nodes the cutaway can lower. A cut one has a Y scale of <span class="xref">Crawl3.Levels.DungeonVisuals.CutHeight</span>.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;Node3D&gt; CuttableWalls { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;Node3D&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.Decor' data-commentid='P:Crawl3.Levels.DungeonVisuals.Decor' id='Crawl3_Levels_DungeonVisuals_Decor'>Decor    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L145'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The theme decor placed against walls, with the cell each stands on.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;(Cell Cell, string Model)&gt; Decor { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;(<a href='Crawl.Dungeon.Cell.html'>Cell</a> <a href='https://learn.microsoft.com/dotnet/api/system.valuetuple-crawl.dungeon.cell,system.string-.cell'>Cell</a>, <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a> <a href='https://learn.microsoft.com/dotnet/api/system.valuetuple-crawl.dungeon.cell,system.string-.model'>Model</a>)&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.DetailRange' data-commentid='P:Crawl3.Levels.DungeonVisuals.DetailRange' id='Crawl3_Levels_DungeonVisuals_DetailRange'>DetailRange    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Occlusion.cs#L52'><i class='bi bi-code-slash'></i></a></h3>
+ <p>How far from the camera, in metres, decor, fill props and particles are drawn. Zero draws them at any distance,
+as an overview camera needs. Set it before building.</p>
+<pre><code class='lang-csharp'>public float DetailRange { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.EnemySightRadius' data-commentid='P:Crawl3.Levels.DungeonVisuals.EnemySightRadius' id='Crawl3_Levels_DungeonVisuals_EnemySightRadius'>EnemySightRadius    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Occlusion.cs#L46'><i class='bi bi-code-slash'></i></a></h3>
+ <p>How far from <span class="xref">Crawl3.Levels.DungeonVisuals.Focus</span>, in metres, enemy figures also count as sight targets.</p>
+<pre><code class='lang-csharp'>public float EnemySightRadius { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.Entrances' data-commentid='P:Crawl3.Levels.DungeonVisuals.Entrances' id='Crawl3_Levels_DungeonVisuals_Entrances'>Entrances    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Entrances.cs#L36'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The cells built as outdoor cave mouths in the last build: the stairs down and the link openings of a
+<span class="xref">Crawl3.Levels.LevelEnvironment.Nature</span> level. Grass covers each one, so it has no <code>Pit</code> box.</p>
+<pre><code class='lang-csharp'>public IReadOnlySet&lt;Cell&gt; Entrances { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlyset-1'>IReadOnlySet</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.Environment' data-commentid='P:Crawl3.Levels.DungeonVisuals.Environment' id='Crawl3_Levels_DungeonVisuals_Environment'>Environment    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L401'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Which environment the next build uses: <span class="xref">Crawl3.Levels.LevelEnvironment.Dungeon</span> (the default) builds rooms
+carved into dark rock, <span class="xref">Crawl3.Levels.LevelEnvironment.Nature</span> an outdoor level of grass, cliffs and forest. Set it
+before <span class="xref">Crawl3.Levels.DungeonVisuals.BuildMap(Crawl.Dungeon.Dungeon,System.Collections.Generic.IEnumerable{Crawl.Hazards.HazardPlacement},System.Collections.Generic.IEnumerable{Crawl.Dungeon.FilledSlot},System.Collections.Generic.IReadOnlySet{Crawl.Dungeon.Cell},System.Collections.Generic.IReadOnlySet{Crawl.Dungeon.Cell})</span> or <span class="xref">Crawl3.Levels.DungeonVisuals.BuildArena(Crawl.Dungeon.ArenaLevel,System.Int32,System.Collections.Generic.IEnumerable{Crawl.Hazards.HazardPlacement},System.Collections.Generic.IEnumerable{Crawl.Dungeon.FilledSlot},System.Func{Crawl.Dungeon.Passage,Crawl.Hazards.PassageStatus},System.Collections.Generic.IReadOnlySet{Crawl.Dungeon.Cell},System.Collections.Generic.IReadOnlySet{Crawl.Dungeon.Cell})</span>.</p>
+<pre><code class='lang-csharp'>public LevelEnvironment Environment { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl3.Levels.LevelEnvironment.html'>LevelEnvironment</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.FadeHold' data-commentid='P:Crawl3.Levels.DungeonVisuals.FadeHold' id='Crawl3_Levels_DungeonVisuals_FadeHold'>FadeHold    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Occlusion.cs#L16'><i class='bi bi-code-slash'></i></a></h3>
+ <p>How long, in seconds, an occluder stays faded after the last frame it blocked the view. It stops
+occluders at the edge of a target from flickering in and out.</p>
+<pre><code class='lang-csharp'>public static float FadeHold { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.FadeOccluders' data-commentid='P:Crawl3.Levels.DungeonVisuals.FadeOccluders' id='Crawl3_Levels_DungeonVisuals_FadeOccluders'>FadeOccluders    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Occlusion.cs#L40'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether anything between the camera and the party, or an enemy near it, fades out: walls, posts, decor,
+pillars, braziers, rock and plants. On by default. It works with or without <span class="xref">Crawl3.Levels.DungeonVisuals.Cutaway</span>.</p>
+<pre><code class='lang-csharp'>public bool FadeOccluders { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.FadeSpeed' data-commentid='P:Crawl3.Levels.DungeonVisuals.FadeSpeed' id='Crawl3_Levels_DungeonVisuals_FadeSpeed'>FadeSpeed    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Occlusion.cs#L19'><i class='bi bi-code-slash'></i></a></h3>
+ <p>How fast occluders fade, in opacity per second.</p>
+<pre><code class='lang-csharp'>public static float FadeSpeed { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.FadedOccluders' data-commentid='P:Crawl3.Levels.DungeonVisuals.FadedOccluders' id='Crawl3_Levels_DungeonVisuals_FadedOccluders'>FadedOccluders    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Occlusion.cs#L77'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The occluders faded below full opacity by the last update.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;Node3D&gt; FadedOccluders { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;Node3D&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.FadedOpacity' data-commentid='P:Crawl3.Levels.DungeonVisuals.FadedOpacity' id='Crawl3_Levels_DungeonVisuals_FadedOpacity'>FadedOpacity    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Occlusion.cs#L12'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The opacity a faded occluder keeps, so the player still sees its outline.</p>
+<pre><code class='lang-csharp'>public static float FadedOpacity { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.FakeAmbientOcclusion' data-commentid='P:Crawl3.Levels.DungeonVisuals.FakeAmbientOcclusion' id='Crawl3_Levels_DungeonVisuals_FakeAmbientOcclusion'>FakeAmbientOcclusion    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L170'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether to darken the floor along walls, in inside corners and at wall bases with one multiply-blended mesh.
+On by default with the Compatibility renderer, which has no screen-space ambient occlusion, and off with Forward+,
+where <span class="xref">Crawl3.Levels.DungeonLighting</span> turns on SSAO instead. Set it before building.</p>
+<pre><code class='lang-csharp'>public bool FakeAmbientOcclusion { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.FloodCells' data-commentid='P:Crawl3.Levels.DungeonVisuals.FloodCells' id='Crawl3_Levels_DungeonVisuals_FloodCells'>FloodCells    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Flood.cs#L23'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The plain floor cells the last build laid shallow water over, from the <span class="xref">Crawl3.Levels.DungeonTheme.Flood</span>
+block of their room's theme. Only outdoor levels flood. The gameplay tiles do not change.</p>
+<pre><code class='lang-csharp'>public IReadOnlySet&lt;Cell&gt; FloodCells { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlyset-1'>IReadOnlySet</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.FloorTiles' data-commentid='P:Crawl3.Levels.DungeonVisuals.FloorTiles' id='Crawl3_Levels_DungeonVisuals_FloorTiles'>FloorTiles    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L111'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The floor tile placed on each open cell, in build order. A trap cell holds its spike tile.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;(Cell Cell, MeshInstance3D Tile)&gt; FloorTiles { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;(<a href='Crawl.Dungeon.Cell.html'>Cell</a> <a href='https://learn.microsoft.com/dotnet/api/system.valuetuple-crawl.dungeon.cell,godot.meshinstance3d-.cell'>Cell</a>, MeshInstance3D <a href='https://learn.microsoft.com/dotnet/api/system.valuetuple-crawl.dungeon.cell,godot.meshinstance3d-.tile'>Tile</a>)&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.FloorTop' data-commentid='P:Crawl3.Levels.DungeonVisuals.FloorTop' id='Crawl3_Levels_DungeonVisuals_FloorTop'>FloorTop    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L182'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The height of the top of a floor tile in metres, read from the <code>floor_tile_large</code> model.</p>
+<pre><code class='lang-csharp'>public static float FloorTop { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.Focus' data-commentid='P:Crawl3.Levels.DungeonVisuals.Focus' id='Crawl3_Levels_DungeonVisuals_Focus'>Focus    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L157'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The node the cutaway, the occlusion fade and the active rooms centre on, such as the party. When unset, the
+active camera is used.</p>
+<pre><code class='lang-csharp'>public Node3D? Focus { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> Node3D?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.FocusTheme' data-commentid='P:Crawl3.Levels.DungeonVisuals.FocusTheme' id='Crawl3_Levels_DungeonVisuals_FocusTheme'>FocusTheme    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L396'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The theme of the room <span class="xref">Crawl3.Levels.DungeonVisuals.Focus</span> stands in, or of the last room it stood in when it is in a
+corridor. Null until the focus first stands in a room. <span class="xref">Crawl3.Levels.DungeonLighting</span> lights the view with its
+<span class="xref">Crawl3.Levels.DungeonTheme.Palette</span>.</p>
+<pre><code class='lang-csharp'>public DungeonTheme? FocusTheme { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl3.Levels.DungeonTheme.html'>DungeonTheme</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.GroundCells' data-commentid='P:Crawl3.Levels.DungeonVisuals.GroundCells' id='Crawl3_Levels_DungeonVisuals_GroundCells'>GroundCells    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Ground.cs#L72'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The organic cells the ground mesh covers in place of a floor tile. Hazard cells, pits and stairs down keep
+their own models, except outdoor stairs down and link openings, which are cave mouths on the grass
+(<span class="xref">Crawl3.Levels.DungeonVisuals.Entrances</span>).</p>
+<pre><code class='lang-csharp'>public IReadOnlySet&lt;Cell&gt; GroundCells { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlyset-1'>IReadOnlySet</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.GroundCut' data-commentid='P:Crawl3.Levels.DungeonVisuals.GroundCut' id='Crawl3_Levels_DungeonVisuals_GroundCut'>GroundCut    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Ground.cs#L86'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether the ground shader lowers the rock between the camera and <span class="xref">Crawl3.Levels.DungeonVisuals.Focus</span>. It does while
+<span class="xref">Crawl3.Levels.DungeonVisuals.Cutaway</span> or <span class="xref">Crawl3.Levels.DungeonVisuals.FadeOccluders</span> is on and the focus is in the tree.</p>
+<pre><code class='lang-csharp'>public bool GroundCut { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.GroundMaterial' data-commentid='P:Crawl3.Levels.DungeonVisuals.GroundMaterial' id='Crawl3_Levels_DungeonVisuals_GroundMaterial'>GroundMaterial    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Ground.cs#L82'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The ground meshes' shared material, or null when the level has no organic ground.</p>
+<pre><code class='lang-csharp'>public ShaderMaterial? GroundMaterial { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> ShaderMaterial?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.GroundMeshes' data-commentid='P:Crawl3.Levels.DungeonVisuals.GroundMeshes' id='Crawl3_Levels_DungeonVisuals_GroundMeshes'>GroundMeshes    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Ground.cs#L79'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The ground meshes from the last build, one per chunk of cells, all with <span class="xref">Crawl3.Levels.DungeonVisuals.GroundMaterial</span>.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;MeshInstance3D&gt; GroundMeshes { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;MeshInstance3D&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.LandscapeTops' data-commentid='P:Crawl3.Levels.DungeonVisuals.LandscapeTops' id='Crawl3_Levels_DungeonVisuals_LandscapeTops'>LandscapeTops    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Landscape.cs#L34'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The landscape cells from the last build, each with the height of its ground in metres: rock around the
+level that the ground mesh draws as hills, plateaus and valleys.</p>
+<pre><code class='lang-csharp'>public IReadOnlyDictionary&lt;Cell, float&gt; LandscapeTops { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>, <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.LandscapeTrees' data-commentid='P:Crawl3.Levels.DungeonVisuals.LandscapeTrees' id='Crawl3_Levels_DungeonVisuals_LandscapeTrees'>LandscapeTrees    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Landscape.cs#L45'><i class='bi bi-code-slash'></i></a></h3>
+ <p>How many trees the last build grew on the landscape.</p>
+<pre><code class='lang-csharp'>public int LandscapeTrees { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.LandscapeWater' data-commentid='P:Crawl3.Levels.DungeonVisuals.LandscapeWater' id='Crawl3_Levels_DungeonVisuals_LandscapeWater'>LandscapeWater    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Landscape.cs#L38'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The landscape cells under a pond or river from the last build, each with the height of its valley floor
+in metres. Only outdoor levels have them.</p>
+<pre><code class='lang-csharp'>public IReadOnlyDictionary&lt;Cell, float&gt; LandscapeWater { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>, <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.Lids' data-commentid='P:Crawl3.Levels.DungeonVisuals.Lids' id='Crawl3_Levels_DungeonVisuals_Lids'>Lids    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L108'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The lid of each fill prop whose model has a lid mesh, such as the KayKit <code>chest</code>, by the cell of its
+fill slot. The lid's origin is its hinge, so rotating it about its local X axis opens it. <span class="xref">Crawl3.Levels.DungeonVisuals.ShowFill(System.Collections.Generic.IEnumerable{Crawl.Dungeon.FilledSlot})</span>
+rebuilds the lids with the rest of the fill.</p>
+<pre><code class='lang-csharp'>public IReadOnlyDictionary&lt;Cell, MeshInstance3D&gt; Lids { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>, MeshInstance3D&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.LightFadeBegin' data-commentid='P:Crawl3.Levels.DungeonVisuals.LightFadeBegin' id='Crawl3_Levels_DungeonVisuals_LightFadeBegin'>LightFadeBegin    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L163'><i class='bi bi-code-slash'></i></a></h3>
+ <p>How far from the camera, in metres, fire lights start to fade out, so only nearby torches cost light passes.
+Zero keeps every light on, as an overview camera needs. Set it before building.</p>
+<pre><code class='lang-csharp'>public float LightFadeBegin { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.LightShafts' data-commentid='P:Crawl3.Levels.DungeonVisuals.LightShafts' id='Crawl3_Levels_DungeonVisuals_LightShafts'>LightShafts    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Caves.cs#L37'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The shafts of sunlight that slant down through the cave roof, from the last build. None outdoors. Each is a beam with
+a soft pool of light on the floor where it lands.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;MeshInstance3D&gt; LightShafts { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;MeshInstance3D&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.Lights' data-commentid='P:Crawl3.Levels.DungeonVisuals.Lights' id='Crawl3_Levels_DungeonVisuals_Lights'>Lights    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L148'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The fire lights that flicker: wall torches, braziers and camp fires. Freed fill lights drop out.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;OmniLight3D&gt; Lights { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;OmniLight3D&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.Look' data-commentid='P:Crawl3.Levels.DungeonVisuals.Look' id='Crawl3_Levels_DungeonVisuals_Look'>Look    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L413'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The look of <span class="xref">Crawl3.Levels.DungeonVisuals.Environment</span>, from its file in the <code>environments/</code> folder. It is read again
+at the start of each build.</p>
+<pre><code class='lang-csharp'>public EnvironmentLook Look { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl3.Levels.EnvironmentLook.html'>EnvironmentLook</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.Markers' data-commentid='P:Crawl3.Levels.DungeonVisuals.Markers' id='Crawl3_Levels_DungeonVisuals_Markers'>Markers    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Markers.cs#L26'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The markers of the last build, in the order they were placed, follow-up markers such as
+<code>wall_rubble</code> included. See <span class="xref">Crawl3.Levels.LevelMarkers</span>.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;Marker&gt; Markers { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl3.Levels.Marker.html'>Marker</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.Models' data-commentid='P:Crawl3.Levels.DungeonVisuals.Models' id='Crawl3_Levels_DungeonVisuals_Models'>Models    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L152'><i class='bi bi-code-slash'></i></a></h3>
+ <p>How many times each KayKit model was placed, by file name, such as <code>wall_doorway</code>, fill included.
+Character figures are counted by model too, such as <code>Skeleton_Warrior</code>.</p>
+<pre><code class='lang-csharp'>public IReadOnlyDictionary&lt;string, int&gt; Models { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>, <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.Occluders' data-commentid='P:Crawl3.Levels.DungeonVisuals.Occluders' id='Crawl3_Levels_DungeonVisuals_Occluders'>Occluders    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Occlusion.cs#L67'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The nodes that can fade, each a wall, post, decor item, prop or rock with its bounds.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;Node3D&gt; Occluders { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;Node3D&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.Pieces' data-commentid='P:Crawl3.Levels.DungeonVisuals.Pieces' id='Crawl3_Levels_DungeonVisuals_Pieces'>Pieces    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Markers.cs#L29'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Each model the kit attached in the last build, with its marker and the file it came from.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;PlacedPiece&gt; Pieces { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl3.Levels.PlacedPiece.html'>PlacedPiece</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.Plinths' data-commentid='P:Crawl3.Levels.DungeonVisuals.Plinths' id='Crawl3_Levels_DungeonVisuals_Plinths'>Plinths    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Heights.cs#L21'><i class='bi bi-code-slash'></i></a></h3>
+ <p>One mesh of the stone plinths under raised cells, from the last build, or null when the level is flat.
+Each raised cell gets a block from level 0 up to its floor, grown by a wall's thickness towards rock so its walls
+stand on it.</p>
+<pre><code class='lang-csharp'>public MeshInstance3D? Plinths { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> MeshInstance3D?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.RockTops' data-commentid='P:Crawl3.Levels.DungeonVisuals.RockTops' id='Crawl3_Levels_DungeonVisuals_RockTops'>RockTops    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Ground.cs#L76'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The rock cells beside organic ground, each with the height of its top in metres. The ground mesh raises
+them as rock with a cap.</p>
+<pre><code class='lang-csharp'>public IReadOnlyDictionary&lt;Cell, float&gt; RockTops { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>, <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.RoomThemes' data-commentid='P:Crawl3.Levels.DungeonVisuals.RoomThemes' id='Crawl3_Levels_DungeonVisuals_RoomThemes'>RoomThemes    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L142'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The decoration theme of each room built, keyed by <code>room.Area.Id</code>, such as <code>crypt</code>. See <span class="xref">Crawl3.Levels.DungeonThemes</span>.</p>
+<pre><code class='lang-csharp'>public IReadOnlyDictionary&lt;int, string&gt; RoomThemes { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>, <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.Ruins' data-commentid='P:Crawl3.Levels.DungeonVisuals.Ruins' id='Crawl3_Levels_DungeonVisuals_Ruins'>Ruins    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Flood.cs#L28'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The ruin nodes the last build stood in and beside flooded cells, the monolith included. Each is a child
+of the structure node with its KayKit model and a moss cap, and <span class="xref">Crawl3.Levels.DungeonVisuals.Scattered</span> lists it as a
+<code>ruin</code> or <code>monolith</code>.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;Node3D&gt; Ruins { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;Node3D&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.Scattered' data-commentid='P:Crawl3.Levels.DungeonVisuals.Scattered' id='Crawl3_Levels_DungeonVisuals_Scattered'>Scattered    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Nature.cs#L39'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The forest models and water plants scattered in the last build, from each room theme's
+<span class="xref">Crawl3.Levels.DungeonTheme.Nature</span> block. Trees and boulders are nodes named <code>Tree</code> and <code>Boulder</code>, which
+fade when they hide the party; the rest are drawn by one <span class="xref">Godot.MultiMeshInstance3D</span> named <code>Nature</code> for
+each room and model.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;NatureItem&gt; Scattered { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl3.Levels.NatureItem.html'>NatureItem</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.SightTargets' data-commentid='P:Crawl3.Levels.DungeonVisuals.SightTargets' id='Crawl3_Levels_DungeonVisuals_SightTargets'>SightTargets    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Occlusion.cs#L43'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Extra nodes the camera must see besides <span class="xref">Crawl3.Levels.DungeonVisuals.Focus</span>, such as each party member.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;Node3D&gt; SightTargets { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;Node3D&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.Slab' data-commentid='P:Crawl3.Levels.DungeonVisuals.Slab' id='Crawl3_Levels_DungeonVisuals_Slab'>Slab    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Landscape.cs#L42'><i class='bi bi-code-slash'></i></a></h3>
+ <p>On a diorama, the cells the slab covers, as its first and last column and row, or null when the
+environment is not a diorama or the level has no open cells.</p>
+<pre><code class='lang-csharp'>public (int MinX, int MinY, int MaxX, int MaxY)? Slab { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> (<a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a> <a href='https://learn.microsoft.com/dotnet/api/system.valuetuple-system.int32,system.int32,system.int32,system.int32-.minx'>MinX</a>, <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a> <a href='https://learn.microsoft.com/dotnet/api/system.valuetuple-system.int32,system.int32,system.int32,system.int32-.miny'>MinY</a>, <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a> <a href='https://learn.microsoft.com/dotnet/api/system.valuetuple-system.int32,system.int32,system.int32,system.int32-.maxx'>MaxX</a>, <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a> <a href='https://learn.microsoft.com/dotnet/api/system.valuetuple-system.int32,system.int32,system.int32,system.int32-.maxy'>MaxY</a>)?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.SunShadows' data-commentid='P:Crawl3.Levels.DungeonVisuals.SunShadows' id='Crawl3_Levels_DungeonVisuals_SunShadows'>SunShadows    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L179'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The mesh the sun casts shadows from, from the last build: one box for each wall, post and rock slab,
+and underground a roof over cave cells, which keeps caves in shade. It draws only into the shadow map, so cutting or fading a
+wall never moves a shadow, and the walls themselves cast none. Null when nothing was built.</p>
+<pre><code class='lang-csharp'>public MeshInstance3D? SunShadows { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> MeshInstance3D?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.TorchEnergy' data-commentid='P:Crawl3.Levels.DungeonVisuals.TorchEnergy' id='Crawl3_Levels_DungeonVisuals_TorchEnergy'>TorchEnergy    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L43'><i class='bi bi-code-slash'></i></a></h3>
+ <p>How bright a wall torch is at the peak of its flicker. Daylight does the main lighting, so torches add a
+warm accent on the walls and floor around them.</p>
+<pre><code class='lang-csharp'>public static float TorchEnergy { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.TorchRange' data-commentid='P:Crawl3.Levels.DungeonVisuals.TorchRange' id='Crawl3_Levels_DungeonVisuals_TorchRange'>TorchRange    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L39'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The reach of a wall torch's light in metres.</p>
+<pre><code class='lang-csharp'>public static float TorchRange { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.TorchSpacing' data-commentid='P:Crawl3.Levels.DungeonVisuals.TorchSpacing' id='Crawl3_Levels_DungeonVisuals_TorchSpacing'>TorchSpacing    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L33'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The fewest cells between two wall torches.</p>
+<pre><code class='lang-csharp'>public static int TorchSpacing { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.WallHeight' data-commentid='P:Crawl3.Levels.DungeonVisuals.WallHeight' id='Crawl3_Levels_DungeonVisuals_WallHeight'>WallHeight    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L36'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The wall height in metres: a 4-unit KayKit wall at <span class="xref">Crawl3.Levels.DungeonModels.KayKitScale</span>.</p>
+<pre><code class='lang-csharp'>public static float WallHeight { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.WallMounted' data-commentid='P:Crawl3.Levels.DungeonVisuals.WallMounted' id='Crawl3_Levels_DungeonVisuals_WallMounted'>WallMounted    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L135'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The wall-mounted items the cutaway hides with their wall: torches, hanging decor, vines and wall-mounted
+fill such as weapon racks and banners, each with the direction its wall faces out of the room.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;(Node3D Node, Vector3 Outward)&gt; WallMounted { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;(Node3D <a href='https://learn.microsoft.com/dotnet/api/system.valuetuple-godot.node3d,godot.vector3-.node'>Node</a>, Vector3 <a href='https://learn.microsoft.com/dotnet/api/system.valuetuple-godot.node3d,godot.vector3-.outward'>Outward</a>)&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.WallOccluders' data-commentid='P:Crawl3.Levels.DungeonVisuals.WallOccluders' id='Crawl3_Levels_DungeonVisuals_WallOccluders'>WallOccluders    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Occlusion.cs#L64'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether each solid wall carries a box <span class="xref">Godot.OccluderInstance3D</span>, so Godot's occlusion culling skips what
+the walls hide. On by default, which also turns on <span class="xref">Godot.Viewport.UseOcclusionCulling</span> for the viewport
+when the node enters the tree. A wall that is cut away or faded stops occluding, so it never hides the party.
+Set it before adding the node.</p>
+<pre><code class='lang-csharp'>public bool WallOccluders { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.WaterLevel' data-commentid='P:Crawl3.Levels.DungeonVisuals.WaterLevel' id='Crawl3_Levels_DungeonVisuals_WaterLevel'>WaterLevel    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Water.cs#L68'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The height of the water surface: <span class="xref">Crawl3.Levels.DungeonVisuals.WaterRise</span> above the top of a floor tile.</p>
+<pre><code class='lang-csharp'>public static float WaterLevel { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.WaterSurfaces' data-commentid='P:Crawl3.Levels.DungeonVisuals.WaterSurfaces' id='Crawl3_Levels_DungeonVisuals_WaterSurfaces'>WaterSurfaces    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Water.cs#L72'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The water surface meshes, each covering the water cells of one chunk of the level and the dry floor
+cells beside them, where the water fades out. Each cell is in one mesh once, so no two surfaces overlap.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;MeshInstance3D&gt; WaterSurfaces { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;MeshInstance3D&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.WaterTiles' data-commentid='P:Crawl3.Levels.DungeonVisuals.WaterTiles' id='Crawl3_Levels_DungeonVisuals_WaterTiles'>WaterTiles    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Water.cs#L75'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Each water cell built, shallow, deep or bridged, with the surface mesh that covers it.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;(Cell Cell, MeshInstance3D Surface)&gt; WaterTiles { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;(<a href='Crawl.Dungeon.Cell.html'>Cell</a> <a href='https://learn.microsoft.com/dotnet/api/system.valuetuple-crawl.dungeon.cell,godot.meshinstance3d-.cell'>Cell</a>, MeshInstance3D <a href='https://learn.microsoft.com/dotnet/api/system.valuetuple-crawl.dungeon.cell,godot.meshinstance3d-.surface'>Surface</a>)&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.Waterfalls' data-commentid='P:Crawl3.Levels.DungeonVisuals.Waterfalls' id='Crawl3_Levels_DungeonVisuals_Waterfalls'>Waterfalls    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Water.cs#L78'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The waterfall nodes, each with a falling sheet, a splash, spray and a faint cool light.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;Node3D&gt; Waterfalls { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;Node3D&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.Wells' data-commentid='P:Crawl3.Levels.DungeonVisuals.Wells' id='Crawl3_Levels_DungeonVisuals_Wells'>Wells    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Water.cs#L81'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The well nodes built for <code>well</code> fill, each a stone ring around water with a winch.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;Node3D&gt; Wells { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;Node3D&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.WildCells' data-commentid='P:Crawl3.Levels.DungeonVisuals.WildCells' id='Crawl3_Levels_DungeonVisuals_WildCells'>WildCells    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Ground.cs#L67'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The open cells built as organic ground: cave rooms, tunnels and rooms of an <span class="xref">Crawl3.Levels.DungeonVisuals.OrganicThemes</span>
+theme. They get no KayKit walls, posts, doorways or plinths.</p>
+<pre><code class='lang-csharp'>public IReadOnlySet&lt;Cell&gt; WildCells { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlyset-1'>IReadOnlySet</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.BuildArena(Crawl.Dungeon.ArenaLevel,System.Int32,System.Collections.Generic.IEnumerable{Crawl.Hazards.HazardPlacement},System.Collections.Generic.IEnumerable{Crawl.Dungeon.FilledSlot},System.Func{Crawl.Dungeon.Passage,Crawl.Hazards.PassageStatus},System.Collections.Generic.IReadOnlySet{Crawl.Dungeon.Cell},System.Collections.Generic.IReadOnlySet{Crawl.Dungeon.Cell})' data-commentid='M:Crawl3.Levels.DungeonVisuals.BuildArena(Crawl.Dungeon.ArenaLevel,System.Int32,System.Collections.Generic.IEnumerable{Crawl.Hazards.HazardPlacement},System.Collections.Generic.IEnumerable{Crawl.Dungeon.FilledSlot},System.Func{Crawl.Dungeon.Passage,Crawl.Hazards.PassageStatus},System.Collections.Generic.IReadOnlySet{Crawl.Dungeon.Cell},System.Collections.Generic.IReadOnlySet{Crawl.Dungeon.Cell})' id='Crawl3_Levels_DungeonVisuals_BuildArena_Crawl_Dungeon_ArenaLevel_System_Int32_System_Collections_Generic_IEnumerable_Crawl_Hazards_HazardPlacement__System_Collections_Generic_IEnumerable_Crawl_Dungeon_FilledSlot__System_Func_Crawl_Dungeon_Passage_Crawl_Hazards_PassageStatus__System_Collections_Generic_IReadOnlySet_Crawl_Dungeon_Cell__System_Collections_Generic_IReadOnlySet_Crawl_Dungeon_Cell__'>BuildArena(ArenaLevel, int, IEnumerable&lt;HazardPlacement&gt;, IEnumerable&lt;FilledSlot&gt;, Func&lt;Passage, PassageStatus&gt;, IReadOnlySet&lt;Cell&gt;?, IReadOnlySet&lt;Cell&gt;?)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L282'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Builds one arena of an arena level, replacing anything built before.</p>
+<pre><code class='lang-csharp'>public void BuildArena(ArenaLevel level, int area, IEnumerable&lt;HazardPlacement&gt; placements, IEnumerable&lt;FilledSlot&gt; fill, Func&lt;Passage, PassageStatus&gt; status, IReadOnlySet&lt;Cell&gt;? openings = null, IReadOnlySet&lt;Cell&gt;? keepClear = null)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>level</code> <a href='Crawl.Dungeon.ArenaLevel.html'>ArenaLevel</a>  </dt>
+<dd>
+
+
+<p>The generated level.</p>
+
+</dd><dt><code>area</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The area whose arena to build.</p>
+
+</dd><dt><code>placements</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1'>IEnumerable</a>&lt;<a href='Crawl.Hazards.HazardPlacement.html'>HazardPlacement</a>&gt;  </dt>
+<dd>
+
+
+<p>The level's hazards. Room hazards of this area get a model.</p>
+
+</dd><dt><code>fill</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1'>IEnumerable</a>&lt;<a href='Crawl.Dungeon.FilledSlot.html'>FilledSlot</a>&gt;  </dt>
+<dd>
+
+
+<p>What fills the level's rooms. Slots of this area get a figure or prop.</p>
+
+</dd><dt><code>status</code> <a href='https://learn.microsoft.com/dotnet/api/system.func-2'>Func</a>&lt;<a href='Crawl.Dungeon.Passage.html'>Passage</a>, <a href='Crawl.Hazards.PassageStatus.html'>PassageStatus</a>&gt;  </dt>
+<dd>
+
+
+<p>The current status of a passage. An open exit gets a doorway, a blocked one a gate, and a
+broken one a doorway over a pit.</p>
+
+</dd><dt><code>openings</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlyset-1'>IReadOnlySet</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>&gt;?  </dt>
+<dd>
+
+
+<p>Cells shown as a pit instead of floor, or null for none, as for <span class="xref">Crawl3.Levels.DungeonVisuals.BuildMap(Crawl.Dungeon.Dungeon,System.Collections.Generic.IEnumerable{Crawl.Hazards.HazardPlacement},System.Collections.Generic.IEnumerable{Crawl.Dungeon.FilledSlot},System.Collections.Generic.IReadOnlySet{Crawl.Dungeon.Cell},System.Collections.Generic.IReadOnlySet{Crawl.Dungeon.Cell})</span>.</p>
+
+</dd><dt><code>keepClear</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlyset-1'>IReadOnlySet</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>&gt;?  </dt>
+<dd>
+
+
+<p>Cells kept free of decor, or null for none, as for <span class="xref">Crawl3.Levels.DungeonVisuals.BuildMap(Crawl.Dungeon.Dungeon,System.Collections.Generic.IEnumerable{Crawl.Hazards.HazardPlacement},System.Collections.Generic.IEnumerable{Crawl.Dungeon.FilledSlot},System.Collections.Generic.IReadOnlySet{Crawl.Dungeon.Cell},System.Collections.Generic.IReadOnlySet{Crawl.Dungeon.Cell})</span>.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.BuildMap(Crawl.Dungeon.Dungeon,System.Collections.Generic.IEnumerable{Crawl.Hazards.HazardPlacement},System.Collections.Generic.IEnumerable{Crawl.Dungeon.FilledSlot},System.Collections.Generic.IReadOnlySet{Crawl.Dungeon.Cell},System.Collections.Generic.IReadOnlySet{Crawl.Dungeon.Cell})' data-commentid='M:Crawl3.Levels.DungeonVisuals.BuildMap(Crawl.Dungeon.Dungeon,System.Collections.Generic.IEnumerable{Crawl.Hazards.HazardPlacement},System.Collections.Generic.IEnumerable{Crawl.Dungeon.FilledSlot},System.Collections.Generic.IReadOnlySet{Crawl.Dungeon.Cell},System.Collections.Generic.IReadOnlySet{Crawl.Dungeon.Cell})' id='Crawl3_Levels_DungeonVisuals_BuildMap_Crawl_Dungeon_Dungeon_System_Collections_Generic_IEnumerable_Crawl_Hazards_HazardPlacement__System_Collections_Generic_IEnumerable_Crawl_Dungeon_FilledSlot__System_Collections_Generic_IReadOnlySet_Crawl_Dungeon_Cell__System_Collections_Generic_IReadOnlySet_Crawl_Dungeon_Cell__'>BuildMap(Dungeon, IEnumerable&lt;HazardPlacement&gt;, IEnumerable&lt;FilledSlot&gt;, IReadOnlySet&lt;Cell&gt;?, IReadOnlySet&lt;Cell&gt;?)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L224'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Builds a level on one map, replacing anything built before.</p>
+<pre><code class='lang-csharp'>public void BuildMap(Dungeon level, IEnumerable&lt;HazardPlacement&gt; placements, IEnumerable&lt;FilledSlot&gt; fill, IReadOnlySet&lt;Cell&gt;? openings = null, IReadOnlySet&lt;Cell&gt;? keepClear = null)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>level</code> <a href='Crawl.Dungeon.Dungeon.html'>Dungeon</a>  </dt>
+<dd>
+
+
+<p>The generated level.</p>
+
+</dd><dt><code>placements</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1'>IEnumerable</a>&lt;<a href='Crawl.Hazards.HazardPlacement.html'>HazardPlacement</a>&gt;  </dt>
+<dd>
+
+
+<p>Its hazards. Each gets a model at its cell.</p>
+
+</dd><dt><code>fill</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1'>IEnumerable</a>&lt;<a href='Crawl.Dungeon.FilledSlot.html'>FilledSlot</a>&gt;  </dt>
+<dd>
+
+
+<p>What fills its rooms. Each slot gets a figure or prop.</p>
+
+</dd><dt><code>openings</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlyset-1'>IReadOnlySet</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>&gt;?  </dt>
+<dd>
+
+
+<p>Cells shown as a pit instead of floor, such as a drop hole or a hatch to the floor below,
+or null for none. <span class="xref">Crawl3.Levels.LevelLinkVisuals.Openings(System.Collections.Generic.IEnumerable{Crawl.Dungeon.LevelLinkPlan},System.Int32)</span> gives them for a floor of a run.</p>
+
+</dd><dt><code>keepClear</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlyset-1'>IReadOnlySet</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>&gt;?  </dt>
+<dd>
+
+
+<p>Cells kept free of decor, such as the ends of level links, or null for none.
+<span class="xref">Crawl3.Levels.LevelLinkVisuals.Cells(System.Collections.Generic.IEnumerable{Crawl.Dungeon.LevelLinkPlan},System.Int32)</span> gives them for a floor of a run.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.CellCentre(Crawl.Dungeon.Cell)' data-commentid='M:Crawl3.Levels.DungeonVisuals.CellCentre(Crawl.Dungeon.Cell)' id='Crawl3_Levels_DungeonVisuals_CellCentre_Crawl_Dungeon_Cell_'>CellCentre(Cell)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L190'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets the world position of a cell's centre on the floor.</p>
+<pre><code class='lang-csharp'>public static Vector3 CellCentre(Cell cell)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>cell</code> <a href='Crawl.Dungeon.Cell.html'>Cell</a>  </dt>
+<dd>
+
+
+<p>The cell.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> Vector3  </dt>
+<dd>
+
+
+<p>The centre, at height 0.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.Crossing(Godot.Vector3,Godot.Vector3)' data-commentid='M:Crawl3.Levels.DungeonVisuals.Crossing(Godot.Vector3,Godot.Vector3)' id='Crawl3_Levels_DungeonVisuals_Crossing_Godot_Vector3_Godot_Vector3_'>Crossing(Vector3, Vector3)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Occlusion.cs#L91'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Lists the occluders whose bounds a straight line crosses, as a ray from the camera to a target would.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;Node3D&gt; Crossing(Vector3 from, Vector3 to)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>from</code> Vector3  </dt>
+<dd>
+
+
+<p>The line's start, such as the camera, relative to this node.</p>
+
+</dd><dt><code>to</code> Vector3  </dt>
+<dd>
+
+
+<p>The line's end, such as a party member's head, relative to this node.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;Node3D&gt;  </dt>
+<dd>
+
+
+<p>The occluders crossed, faded or not.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.Explain(Crawl.Dungeon.Cell)' data-commentid='M:Crawl3.Levels.DungeonVisuals.Explain(Crawl.Dungeon.Cell)' id='Crawl3_Levels_DungeonVisuals_Explain_Crawl_Dungeon_Cell_'>Explain(Cell)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Markers.cs#L38'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Explains what the last build placed on a cell and where each choice came from: the room's theme and room look,
+then each marker on the cell with the model that attached and the file that gave it. The preview prints this
+for <code>--explain=x,y</code>.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;string&gt; Explain(Cell cell)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>cell</code> <a href='Crawl.Dungeon.Cell.html'>Cell</a>  </dt>
+<dd>
+
+
+<p>The cell.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>&gt;  </dt>
+<dd>
+
+
+<p>One line per fact, such as <code>wall north: wall_cracked from kits/kaykit_dungeon.yaml</code>.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.FloorPosition(Crawl.Dungeon.Dungeon,Crawl.Dungeon.Cell)' data-commentid='M:Crawl3.Levels.DungeonVisuals.FloorPosition(Crawl.Dungeon.Dungeon,Crawl.Dungeon.Cell)' id='Crawl3_Levels_DungeonVisuals_FloorPosition_Crawl_Dungeon_Dungeon_Crawl_Dungeon_Cell_'>FloorPosition(Dungeon, Cell)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L206'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets the world position of a cell's centre on its floor, raised by the cell's height level. Use it to
+stand figures and markers on raised or sunken rooms.</p>
+<pre><code class='lang-csharp'>public static Vector3 FloorPosition(Dungeon level, Cell cell)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>level</code> <a href='Crawl.Dungeon.Dungeon.html'>Dungeon</a>  </dt>
+<dd>
+
+
+<p>The level the cell belongs to.</p>
+
+</dd><dt><code>cell</code> <a href='Crawl.Dungeon.Cell.html'>Cell</a>  </dt>
+<dd>
+
+
+<p>The cell.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> Vector3  </dt>
+<dd>
+
+
+<p>The centre, at <span class="xref">Crawl3.Levels.DungeonVisuals.LevelHeight</span> times the cell's height level.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.IsWater(Crawl.Dungeon.Tile)' data-commentid='M:Crawl3.Levels.DungeonVisuals.IsWater(Crawl.Dungeon.Tile)' id='Crawl3_Levels_DungeonVisuals_IsWater_Crawl_Dungeon_Tile_'>IsWater(Tile)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Water.cs#L86'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether a tile holds water: shallow, deep, or under a bridge.</p>
+<pre><code class='lang-csharp'>public static bool IsWater(Tile tile)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>tile</code> <a href='Crawl.Dungeon.Tile.html'>Tile</a>  </dt>
+<dd>
+
+
+<p>The tile.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> for <span class="xref">Crawl.Dungeon.Tile.ShallowWater</span>, <span class="xref">Crawl.Dungeon.Tile.DeepWater</span> and <span class="xref">Crawl.Dungeon.Tile.Bridge</span>.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.MeshCount' data-commentid='M:Crawl3.Levels.DungeonVisuals.MeshCount' id='Crawl3_Levels_DungeonVisuals_MeshCount'>MeshCount()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L214'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Counts the mesh nodes under this node, fill included.</p>
+<pre><code class='lang-csharp'>public int MeshCount()</code></pre><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The number of <span class="xref">Godot.MeshInstance3D</span> descendants.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.OpacityOf(Godot.Node3D)' data-commentid='M:Crawl3.Levels.DungeonVisuals.OpacityOf(Godot.Node3D)' id='Crawl3_Levels_DungeonVisuals_OpacityOf_Godot_Node3D_'>OpacityOf(Node3D)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Occlusion.cs#L85'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets how opaque an occluder is now.</p>
+<pre><code class='lang-csharp'>public float OpacityOf(Node3D node)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>node</code> Node3D  </dt>
+<dd>
+
+
+<p>One of <span class="xref">Crawl3.Levels.DungeonVisuals.Occluders</span>.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+<p>From <span class="xref">Crawl3.Levels.DungeonVisuals.FadedOpacity</span> to 1. A node that is not an occluder gives 1.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.ShowFill(System.Collections.Generic.IEnumerable{Crawl.Dungeon.FilledSlot})' data-commentid='M:Crawl3.Levels.DungeonVisuals.ShowFill(System.Collections.Generic.IEnumerable{Crawl.Dungeon.FilledSlot})' id='Crawl3_Levels_DungeonVisuals_ShowFill_System_Collections_Generic_IEnumerable_Crawl_Dungeon_FilledSlot__'>ShowFill(IEnumerable&lt;FilledSlot&gt;)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L333'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Replaces the figures and props that stand on room slots, as when the level manager changes a room's fill.</p>
+<pre><code class='lang-csharp'>public void ShowFill(IEnumerable&lt;FilledSlot&gt; fill)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>fill</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1'>IEnumerable</a>&lt;<a href='Crawl.Dungeon.FilledSlot.html'>FilledSlot</a>&gt;  </dt>
+<dd>
+
+
+<p>What fills the rooms now.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.UpdateCutaway' data-commentid='M:Crawl3.Levels.DungeonVisuals.UpdateCutaway' id='Crawl3_Levels_DungeonVisuals_UpdateCutaway'>UpdateCutaway()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L479'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Lowers the walls and hides the wall torches between the camera and <span class="xref">Crawl3.Levels.DungeonVisuals.Focus</span>, and restores
+the rest. <code>_Process</code> calls it every frame while <span class="xref">Crawl3.Levels.DungeonVisuals.Cutaway</span> is on.</p>
+<pre><code class='lang-csharp'>public void UpdateCutaway()</code></pre><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals.UpdateOcclusion(Godot.Vector3,System.Double)' data-commentid='M:Crawl3.Levels.DungeonVisuals.UpdateOcclusion(Godot.Vector3,System.Double)' id='Crawl3_Levels_DungeonVisuals_UpdateOcclusion_Godot_Vector3_System_Double_'>UpdateOcclusion(Vector3, double)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.Occlusion.cs#L101'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Fades out every occluder between an eye and the sight targets, and fades back in the rest once they have
+been clear for <span class="xref">Crawl3.Levels.DungeonVisuals.FadeHold</span>. <code>_Process</code> calls it every frame with the camera's position.</p>
+<pre><code class='lang-csharp'>public void UpdateOcclusion(Vector3 eye, double delta)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>eye</code> Vector3  </dt>
+<dd>
+
+
+<p>The camera position, relative to this node.</p>
+
+</dd><dt><code>delta</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>Seconds since the last update. Pass a large value to finish the fades at once.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals._Process(System.Double)' data-commentid='M:Crawl3.Levels.DungeonVisuals._Process(System.Double)' id='Crawl3_Levels_DungeonVisuals__Process_System_Double_'>_Process(double)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L418'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Flickers the fire lights, follows the focus's room theme, and, four times a second, updates the rooms
+near the focus.</p>
+<pre><code class='lang-csharp'>public override void _Process(double delta)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>delta</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>Seconds since the last frame.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonVisuals._Ready' data-commentid='M:Crawl3.Levels.DungeonVisuals._Ready' id='Crawl3_Levels_DungeonVisuals__Ready'>_Ready()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonVisuals.cs#L379'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Adds the structure and fill nodes, and turns on the viewport's occlusion culling when
+<span class="xref">Crawl3.Levels.DungeonVisuals.WallOccluders</span> is on.</p>
+<pre><code class='lang-csharp'>public override void _Ready()</code></pre>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Documentation trial tools | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Documentation trial tools | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="documentation-trial-tools">Documentation trial tools</h1>
+
+<p>Run a documentation trial to check whether a fresh pi agent can build a feature using the staged guides and API
+assemblies. A trial passes when the trace satisfies the input boundary and the result passes the held-back tests.
+<a href="https://github.com/cmaguranis/crawl/blob/main/AGENTS.md#milestone-gates">Milestone requirements</a></p>
+<h2 id="run-a-trial">Run a trial</h2>
+<p>From the repository root, prepare a workspace, run the prompt, audit the trace, and test the result. Replace
+<code>&lt;name&gt;</code> with the trial name. Use the default workspace for library trials. Pass <code>--client</code> for a Godot workspace
+or <code>--game</code> for trials using the template pack.</p>
+<pre><code class="lang-sh">T=src/tools/doc-trial
+$T/prepare.sh &lt;name&gt;
+$T/run.sh &lt;name&gt; &quot;$T/trials/&lt;name&gt;/prompt.md&quot;
+$T/check-log.sh &lt;name&gt;
+$T/verify.sh &lt;name&gt;
+</code></pre>
+<p>Keep held-back files out of the workspace in <code>prepare.sh</code>. For game and client trials, the C# sources that Godot
+needs for builds stay staged, but the trial must learn their APIs from documentation. The log audit checks for direct
+reads of those inputs.</p>
+<p><code>prepare.sh</code> prints the workspace path and documentation and assembly counts. Review the trace before running
+<code>$T/cleanup.sh &lt;name&gt;</code>. Both the log audit and test verifier exit nonzero on failure. A fresh <code>prepare.sh</code> run replaces
+the existing workspace.</p>
+<p>Trial 16 is the permanent end-to-end game trial. The repository also keeps subsystem trials under <code>trials/&lt;name&gt;/</code>.
+List the folders to see the current set. No build compiles the held-back tests, so they reach a workspace only when
+its verifier copies them. Once a trial has finished and has no active consumers, you can retire it and recover its
+prompt, tests and verifier together from the commit before removal. For the retired <code>clock-ticks</code>, <code>rules-solver</code>
+and <code>store</code> trials, use commit <code>7178b665</code>. The maintained <code>clock</code>, <code>shared-rules</code> and <code>respawn</code> trials stay in the tree.</p>
+<h2 id="run-the-end-to-end-game-trial">Run the end-to-end game trial</h2>
+<p>Trial 16 has pi build a whole game from the template pack in three parts that continue in one workspace. The parts
+are <code>trials/16/prompt-1.md</code>, <code>prompt-2.md</code> and <code>prompt-3.md</code>, and <code>trials/16/verify-game.sh &lt;part&gt;</code> runs the held-back tests
+for the parts up to that one (it also runs Godot headless for part 3).</p>
+<pre><code class="lang-sh">T=src/tools/doc-trial
+$T/prepare.sh 16 --game
+$T/run.sh 16 $T/trials/16/prompt-1.md
+$T/check-log.sh 16
+$T/trials/16/verify-game.sh 1
+# then the same for prompt-2.md and verify-game.sh 2, and prompt-3.md and verify-game.sh 3
+$T/cleanup.sh 16
+</code></pre>
+<p><code>run.sh</code> and <code>check-log.sh</code> notice a game workspace by its <code>crawl3/templates</code> folder. <code>run.sh</code> then uses
+<code>preamble-game.md</code> and gives the dotnet CLI a home inside the workspace, so <code>dotnet new install crawl3</code> never touches your
+own template list. Each part's <code>run.sh</code> overwrites <code>trial.jsonl</code>, so run <code>check-log.sh</code> before the next part.</p>
+<h2 id="files">Files</h2>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>prepare.sh</code>, <code>run.sh</code>, <code>check-log.sh</code>, <code>verify.sh</code>, <code>cleanup.sh</code></td>
+<td>The five steps above.</td>
+</tr>
+<tr>
+<td><code>common.sh</code></td>
+<td>Shared helpers. Maps a milestone name to <code>/tmp/crawl-trial-&lt;milestone&gt;/</code>.</td>
+</tr>
+<tr>
+<td><code>rewrite_game_project.py</code></td>
+<td>Rewrites staged game projects to reference the built library assemblies. Used by <code>prepare.sh --game</code>.</td>
+</tr>
+<tr>
+<td><code>check_log.py</code></td>
+<td>The log parser behind <code>check-log.sh</code>. Needs only <code>python3</code>.</td>
+</tr>
+<tr>
+<td><code>test_check_log.py</code></td>
+<td>Unit tests for the parser: <code>python3 -m unittest discover -s src/tools/doc-trial -p 'test_*.py'</code>.</td>
+</tr>
+<tr>
+<td><code>preamble.md</code>, <code>preamble-game.md</code></td>
+<td>Fixed rules that <code>run.sh</code> puts before every task prompt. The second is for a <code>--game</code> workspace.</td>
+</tr>
+<tr>
+<td><code>sandbox.sb</code></td>
+<td>The <code>sandbox-exec</code> profile <code>run.sh</code> runs pi under.</td>
+</tr>
+<tr>
+<td><code>trials/&lt;milestone&gt;/prompt.md</code></td>
+<td>The task and its acceptance criteria in plain words.</td>
+</tr>
+<tr>
+<td><code>trials/&lt;milestone&gt;/acceptance/*</code></td>
+<td>Held-back test files. The agent never sees them.</td>
+</tr>
+<tr>
+<td><code>trials/&lt;milestone&gt;/verify-client.sh</code></td>
+<td>For a <code>--client</code> trial: builds the Godot project and runs the held-back or the agent's smoke headless, in place of <code>verify.sh</code>.</td>
+</tr>
+<tr>
+<td><code>trials/16/prompt-&lt;part&gt;.md</code>, <code>acceptance-&lt;part&gt;/</code>, <code>verify-game.sh</code></td>
+<td>The three parts of the end-to-end game trial.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-each-script-does">What each script does</h2>
+<p><strong><code>prepare.sh &lt;milestone&gt; [--client | --game]</code></strong> creates <code>/tmp/crawl-trial-&lt;milestone&gt;/</code>, replacing an existing one.</p>
+<ul>
+<li><code>lib/</code> holds every library from <code>src/*/*.csproj</code> built in Release, with its XML documentation file and its runtime
+dependencies such as YamlDotNet and Linguini. Libraries that you add, merge or move need no script change.</li>
+<li><code>docs/</code> holds the Markdown that <code>docs/site/build.sh --prepare-only</code> stages, in the repository layout (<code>docs/README.md</code>,
+<code>docs/docs/guide/</code>, <code>docs/src/&lt;library&gt;/</code>). <code>docs/api/</code> holds the API reference YAML. Plans, tests and the trial
+files are left out.</li>
+<li><code>scratch/</code> is an xunit project that references the assemblies in <code>lib/</code> through the MSBuild property <code>CrawlRoot</code>
+(default: the workspace directory) and holds one smoke test. <code>cd scratch &amp;&amp; dotnet test</code> passes on a fresh workspace.</li>
+<li>With <code>--client</code>, the workspace also holds a copy of the Godot project (<code>Crawl3.csproj</code>, <code>scripts/</code>, <code>scenes/</code>,
+<code>data/</code>, <code>addons/</code> and so on). The <code>ProjectReference</code> items on <code>src/</code> become <code>Reference</code> items on <code>lib/</code>. The Godot
+build compiles the client's C#, so it stays as a build input only. <code>Tests/</code> is left empty for the held-back
+smokes, and the contributor instructions and review recordings stay out.</li>
+<li>The script fails and deletes the workspace if any <code>.cs</code> file is outside <code>scratch/</code> (and, with <code>--client</code>, outside
+<code>scripts/</code>, <code>scenes/</code> and <code>addons/</code>).</li>
+</ul>
+<p><strong><code>prepare.sh &lt;milestone&gt; --game</code></strong> does everything the plain form does, builds <code>contentcheck</code> too, and adds <code>crawl3/</code>: a
+folder shaped like a Crawl3 checkout without <code>src/</code>. It holds <code>templates/</code>, the client scripts and the editor plugin
+that the <code>crawl-game</code> template copies, and <code>lib/</code>. In the staged templates, every <code>ProjectReference</code> to a library
+becomes a <code>Reference</code> to its assembly in <code>crawl3/lib/</code>, together with a <code>Reference</code> to every library behind it (an
+assembly reference brings no dependencies) and the NuGet packages, so a game created from the pack builds without
+source. The agent installs the pack with <code>dotnet new install crawl3</code> and creates the game with
+<code>dotnet new crawl-game -n &lt;name&gt;</code>. The check for stray <code>.cs</code> files allows <code>crawl3/templates/</code> and <code>crawl3/addons/</code>.
+Every game compiles the addon from source, so the pack keeps that source as a build input only. Godot scene files
+reference addon C# scripts by their <code>res://addons/</code> paths. Compiling an addon assembly alone cannot replace those
+script resources. The pack leaves out <code>templates/tests/</code> and
+<code>templates/README.md</code>, whose staged copy is <code>docs/templates/README.md</code>.</p>
+<p><strong><code>run.sh &lt;milestone&gt; &lt;task-prompt-file&gt;</code></strong> starts <code>pi</code> inside the workspace with <code>preamble.md</code> followed by the task
+prompt. It selects <code>ollama-cloud/deepseek-v4.1-flash</code> with high thinking and defaults to a 40-minute time limit. pi can use only <code>read</code>, <code>bash</code>, <code>edit</code> and <code>write</code>, so web,
+MCP and subagent tools are off. The event stream goes to <code>trial.jsonl</code> and the elapsed seconds to <code>elapsed.txt</code>,
+both in the workspace. When pi writes nothing for <code>TRIAL_START_TIMEOUT</code> seconds (default 180), <code>run.sh</code> stops it and makes up to three attempts total. pi stores its sessions in <code>.pi-sessions/</code> in the workspace. <code>run.sh</code> writes the preamble and
+the task to <code>.task.md</code> in the workspace and passes it to pi as an attached file, because a long <code>-p</code> argument can get
+pi killed.</p>
+<p><code>run.sh</code> runs pi under macOS <code>sandbox-exec</code> with the profile in <code>sandbox.sb</code>. pi can write only under the workspace,
+<code>/tmp</code>, <code>/private/var/folders</code>, <code>~/.nuget</code>, <code>~/.dotnet</code>, <code>~/.pi</code>, <code>~/Library/Application Support/Godot</code> and <code>/dev</code>. It cannot read anything under the
+worktree or the main checkout of the repository, so a read of framework source fails instead of only appearing in the
+log. It cannot read or change <code>trial.jsonl</code> either, which <code>run.sh</code> opens before the sandbox starts. The workspace, the docs and <code>dotnet test</code> in <code>scratch/</code> keep working because they live in <code>/tmp</code>. Network access
+stays open for the model API. <code>check-log.sh</code> remains the second check.</p>
+<p><strong><code>check-log.sh &lt;milestone&gt;</code></strong> prints every file read, bash command and file written, the number of tool calls and
+the elapsed time. It exits with 1 and prints a <code>VIOLATION</code> line for each of these:</p>
+<ul>
+<li>(a) a path outside the workspace, in a file tool call or in a bash command, or a session that started outside the
+workspace. <code>/tmp</code> and <code>/var/folders</code> are allowed, because <code>sandbox.sb</code> lets the agent write there.</li>
+<li>(b) a decompiler or disassembler (<code>ildasm</code>, <code>monodis</code>, <code>ilspy</code>), <code>strings</code> or <code>unzip</code> on a <code>.dll</code>, or a read of a
+<code>.dll</code>. The assemblies are the one staged input that holds what the trial must learn from the docs instead.</li>
+<li>(c) a direct read of a staged client or addon C# build input, including a template's generated copy. Normal builds
+still compile these files. The audit catches explicit file reads and recognizable shell reads, not arbitrary
+program behavior or whole-directory searches. Review the trace for indirect access.</li>
+<li>A tool other than <code>read</code>, <code>bash</code>, <code>edit</code> or <code>write</code>, and a run longer than 40 minutes.</li>
+</ul>
+<p>It prints a warning, which does not fail the check, for reflection in the agent's code. The check follows <code>cd</code> inside
+one bash command, so <code>cd scratch &amp;&amp; ls ../lib</code> is fine. It cannot see what a program does internally, so the reviewer
+still reads the log.</p>
+<p><strong><code>verify.sh &lt;milestone&gt;</code></strong> copies <code>trials/&lt;milestone&gt;/acceptance/*</code> into <code>scratch/acceptance/</code> (replacing an earlier
+copy) and runs <code>dotnet test</code> in <code>scratch/</code>. The exit code is the test result.</p>
+<p><strong><code>cleanup.sh &lt;milestone&gt;</code></strong> deletes the workspace and reports how many files and pi session files it removed. It also
+deletes session files under <code>~/.pi/agent/sessions</code> whose working directory was this workspace, in case pi stored any
+there. It touches nothing else.</p>
+<h2 id="requirements">Requirements</h2>
+<p><code>dotnet</code> (.NET 10 SDK with the DocFX tool restored), <code>rsync</code>, <code>python3</code>, <code>timeout</code> and <code>~/.local/bin/pi</code>. Tests that
+solve answer set programs need clingo, see <a href="../../clingo/README.html">clingo</a>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

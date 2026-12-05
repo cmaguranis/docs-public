@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Get started developing Crawl on Linux | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Get started developing Crawl on Linux | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="get-started-developing-crawl-on-linux">Get started developing Crawl on Linux</h1>
+
+<p>Build Crawl from a fresh checkout, run it without a display, and set up the editors you need for code, scenes, and art.
+Start with a <strong>native x86-64 Linux host or a container on one</strong>. Godot ships a Linux ARM64 editor, but the pinned
+ImGui.NET package provides <code>libcimgui.so</code> for Linux x64 only. Crawl loads ImGui even in headless mode. Keep the Godot
+binary, .NET SDK, and native libraries on the same architecture. An amd64 container can start on an ARM host, but
+<a href="https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md#notes">.NET does not support QEMU emulation</a>.
+If the compiler or MSBuild crashes under emulation, run the container on a native x86-64 machine instead.</p>
+<h2 id="1-set-up-linux-and-clone-crawl">1. Set up Linux and clone Crawl</h2>
+<p>Use a glibc-based Linux environment such as Ubuntu 24.04, not Alpine. For a container, this starts the
+<a href="https://mcr.microsoft.com/en-us/artifact/mar/dotnet/sdk/about">official .NET SDK image</a>:</p>
+<pre><code class="lang-sh">docker run --name crawl-dev --platform linux/amd64 -it mcr.microsoft.com/dotnet/sdk:10.0-noble bash
+</code></pre>
+<p>This example keeps your checkout and tools in the named container. After you exit, reopen it with
+<code>docker start -ai crawl-dev</code>. Do not remove the container until you have saved your changes elsewhere. For a disposable
+check instead, replace <code>--name crawl-dev</code> with <code>--rm</code>. On a Linux desktop, follow the same steps without Docker and
+<a href="https://learn.microsoft.com/en-us/dotnet/core/install/linux-ubuntu">install the .NET 10 SDK</a> first.</p>
+<p>Run these commands in the Linux shell. Use <code>sudo</code> for the package commands if you are not root:</p>
+<pre><code class="lang-sh">apt-get update
+apt-get install -y --no-install-recommends git ca-certificates curl unzip cmake build-essential libfontconfig1
+uname -m
+dotnet --list-sdks
+</code></pre>
+<p>Expect <code>x86_64</code> and a <code>10.0.*</code> SDK. CMake and the C++ toolchain build clingo below. If you already have the matching
+shared library from a package manager, you do not need those build tools.</p>
+<p>Clone the Crawl repository using your usual authentication. Use the clone URL from GitHub. This example uses HTTPS:</p>
+<pre><code class="lang-sh">git clone https://github.com/cmaguranis/crawl.git
+cd crawl
+</code></pre>
+<p>The repository needs no Git LFS, submodule initialization, asset store account, or docs deployment secret to build.
+The first setup needs access to GitHub, your Linux package mirror, and <a href="https://www.nuget.org/">NuGet.org</a> for package
+restore. The checked-in <a href="https://github.com/cmaguranis/crawl/blob/main/NuGet.Config">NuGet configuration</a> and projects select the packages and versions.</p>
+<h2 id="2-install-the-godot-editor-and-native-solver">2. Install the Godot editor and native solver</h2>
+<p>Get <strong>Godot 4.8 beta 3 .NET</strong> from the <a href="https://godotengine.org/download/archive/4.8-beta3/">Godot archive</a>. It is
+the editor build marked <code>.NET</code> or <code>mono</code>, not Standard. Keep the <code>GodotSharp/</code> directory beside the executable.
+The game pins <code>Godot.NET.Sdk/4.8.0-beta.3</code> in <a href="https://github.com/cmaguranis/crawl/blob/main/Crawl3.csproj">Crawl3.csproj</a>.
+From the Linux shell:</p>
+<pre><code class="lang-sh">godot_release=Godot_v4.8-beta3_mono_linux_x86_64
+mkdir -p &quot;$HOME/.local/opt&quot;
+curl -fL &quot;https://github.com/godotengine/godot-builds/releases/download/4.8-beta3/$godot_release.zip&quot; \
+  -o &quot;/tmp/$godot_release.zip&quot;
+unzip -q &quot;/tmp/$godot_release.zip&quot; -d &quot;$HOME/.local/opt&quot;
+export GODOT=&quot;$HOME/.local/opt/$godot_release/Godot_v4.8-beta3_mono_linux.x86_64&quot;
+&quot;$GODOT&quot; --version
+</code></pre>
+<p>Install <strong>clingo 5.8.3</strong> as a shared library. Crawl calls <code>libclingo.so</code> from .NET. A clingo executable on <code>PATH</code> or
+the separate Python package for ASP authoring does not satisfy that requirement. If your package manager does not
+provide the matching shared library, build it from the <a href="https://github.com/potassco/clingo/releases/tag/v5.8.3">upstream clingo release</a>:</p>
+<pre><code class="lang-sh">clingo_prefix=&quot;$HOME/.local/opt/clingo-5.8.3&quot;
+clingo_work=&quot;$(mktemp -d)&quot;
+git clone --depth 1 --branch v5.8.3 --recurse-submodules --shallow-submodules \
+  https://github.com/potassco/clingo.git &quot;$clingo_work/src&quot;
+cmake -S &quot;$clingo_work/src&quot; -B &quot;$clingo_work/build&quot; -DCMAKE_BUILD_TYPE=Release \
+  -DCLINGO_BUILD_SHARED=ON -DCLINGO_BUILD_WITH_PYTHON=OFF -DCLINGO_BUILD_WITH_LUA=OFF \
+  -DCMAKE_INSTALL_PREFIX=&quot;$clingo_prefix&quot; -DCMAKE_INSTALL_LIBDIR=lib
+cmake --build &quot;$clingo_work/build&quot; --parallel 4
+cmake --install &quot;$clingo_work/build&quot;
+export LD_LIBRARY_PATH=&quot;$clingo_prefix/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}&quot;
+&quot;$clingo_prefix/bin/clingo&quot; --version
+ldd &quot;$clingo_prefix/lib/libclingo.so&quot;
+</code></pre>
+<p>Expect <code>5.8.3</code> and no <code>not found</code> from <code>ldd</code>. Keep <code>GODOT</code> and <code>LD_LIBRARY_PATH</code> set when you open a new shell
+or start the Godot editor. For a distro-provided library, use its normal loader configuration instead of the
+<code>LD_LIBRARY_PATH</code> above. The solver-backed smoke below checks that .NET can find and use it.</p>
+<h2 id="3-build-import-and-run-crawl">3. Build, import, and run Crawl</h2>
+<p>From the checkout root:</p>
+<pre><code class="lang-sh">dotnet build Crawl3.slnx
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --editor --import --quit
+dotnet test Crawl3.slnx --no-build
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/FrameworkArenaSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/WorldFactsSmoke.tscn
+</code></pre>
+<p>The build restores NuGet packages and compiles the game. The import creates Godot's local asset cache.
+The two smokes must exit 0 and print <code>CRAWL3_FRAMEWORK_ARENA_OK</code> and <code>CRAWL3_WORLD_FACTS_OK</code> respectively. If Godot
+logs a C# load error even with a zero exit code, fix it before continuing. See <a href="../../README.html#verify">Verify</a> for
+more scenes and tests. These steps run the source build. Exporting a standalone package is separate and needs matching
+.NET export templates and an export preset. This checkout does not include a Crawl Linux preset.</p>
+<p>On a desktop, launch the same editor without the headless flags:</p>
+<pre><code class="lang-sh">&quot;$GODOT&quot; --path . --editor
+</code></pre>
+<p>Open <code>scenes/world/World.tscn</code> and press <strong>F6</strong>. Press <strong>F3</strong> in the arena to verify the Dear ImGui workbench opens. This
+project uses Godot's Compatibility renderer. The editor needs a working Linux display and OpenGL 3.3-class graphics
+support. See <a href="https://docs.godotengine.org/en/stable/about/system_requirements.html">Godot's system requirements</a>.
+A CLI container does not supply a display or graphics access. For routine GUI work, use a desktop checkout and
+keep the container checkout in sync through Git. A Linux desktop or VM with graphics configured can do both in one
+checkout. Do not share <code>.godot/</code> or managed build output across host and container builds.</p>
+<h2 id="4-set-up-the-tools-for-your-work">4. Set up the tools for your work</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>When you need it</th>
+<th>Extensions or setup</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Godot .NET</strong></td>
+<td>Build and run Crawl, edit scenes, materials and resources.</td>
+<td>No external Godot plugin installation. <a href="https://github.com/cmaguranis/crawl/blob/main/project.godot">Project settings</a> enable the vendored Crawl editor, Maaack's game template, music controller, scene loader and UI sound controller, and Plugin Updater. Keep the checked-in addons and autoloads.</td>
+</tr>
+<tr>
+<td><strong>Dear ImGui</strong></td>
+<td>Run the game and edit its debug or gameplay UI.</td>
+<td>No standalone install. The checked-in <a href="https://github.com/cmaguranis/crawl/blob/main/addons/imgui-godot/README.md">C# imgui-godot 6.3.2 backend</a> and the NuGet package <code>ImGui.NET</code> 1.91.6.1 provide the integration and native x64 library. Do not install a second copy from the Godot Asset Library.</td>
+</tr>
+<tr>
+<td><a href="https://code.visualstudio.com/download"><strong>VS Code</strong></a></td>
+<td>Recommended for C#, YAML and solver rule editing. Use any editor for command-line builds.</td>
+<td>Install the <a href="https://github.com/cmaguranis/crawl/blob/main/.vscode/extensions.json">workspace recommendations</a>: C# (<code>ms-dotnettools.csharp</code>) for editing and debugging C#, C# Dev Kit (<code>ms-dotnettools.csdevkit</code>) for solution and test UI, Red Hat YAML (<code>redhat.vscode-yaml</code>) for Crawl's schema completion, and ASP Language Server (<code>paolaguarasci.aspls</code>) for <code>.lp</code> rules. None are build dependencies.</td>
+</tr>
+<tr>
+<td><a href="https://www.blender.org/download/"><strong>Blender</strong></a></td>
+<td>Create or change 3D meshes, rigs and animation. Not needed to import the committed <code>.glb</code> assets.</td>
+<td>No third-party extension is required. Use Blender's bundled <a href="https://github.com/KhronosGroup/glTF-Blender-IO">glTF 2.0 importer/exporter</a>; export <strong>glTF Binary (.glb)</strong> for Godot. No Blender version is pinned, and this checkout has no <code>.blend</code> input to build.</td>
+</tr>
+<tr>
+<td><strong>Material Maker</strong></td>
+<td>Edit the <code>.ptex</code> surface graphs. Not needed to build because the baked PNGs are committed.</td>
+<td>Install the <a href="https://www.materialmaker.org/">standalone tool</a>, with no extra packs required for the committed graphs. No version is pinned. See <a href="../../addons/crawl/runtime/levels/docs/level-visuals.html#editing-the-surface-textures">editing surface textures</a> for the graph sources and export command.</td>
+</tr>
+</tbody>
+</table>
+<p>Open the checkout in VS Code, not just one C# file. The workspace selects <code>Crawl3.slnx</code>. To open C# files from Godot,
+choose <strong>Visual Studio Code</strong> in <strong>Editor Settings → Dotnet → Editor → External Editor</strong>.
+<a href="https://marketplace.visualstudio.com/items?itemName=geequlim.godot-tools">Godot Tools</a> is optional for Godot and
+GDScript integration. If you install it, set <code>godotTools.editorPath.godot4</code> in your checkout's <code>.vscode/settings.json</code>
+to the Linux executable you installed above. The checked-in value points to macOS. Leave that machine-specific edit
+uncommitted.</p>
+<p>To edit from a desktop while building inside your running container, install the
+<a href="https://code.visualstudio.com/docs/devcontainers/attach-container">VS Code Dev Containers extension</a> on the host and use
+<strong>Dev Containers: Attach to Running Container</strong>. Open the checkout inside the container and install the applicable
+workspace extensions there. That gives the editor access to the in-container SDK, but does not give Godot a display.</p>
+<h3 id="other-tools-you-may-need">Other tools you may need</h3>
+<ul>
+<li><strong>Solver rule editing:</strong> install Python 3 with venv support (<code>python3</code> and <code>python3-venv</code> on Ubuntu) and run <code>python3 src/tools/asp/setup.py --cli-only</code>
+in the checkout. This makes <code>.venv-asp</code> with the pinned Python clingo. Omit <code>--cli-only</code> to also install the ASP
+extension when the VS Code CLI is available. Keep the native clingo installation for the game and .NET tests.</li>
+<li><strong>Content editing:</strong> see the <a href="../../src/tools/yaml-lint/README.html">YAML authoring guide</a> for the optional
+<a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>-based schema check. Run the
+<a href="../../src/tools/contentcheck/README.html">content checker</a> for validation by the game loaders.</li>
+<li><strong>Documentation or subsystem analysis:</strong> <code>dotnet tool restore</code> installs DocFX and Roslyn CodeLens at the versions
+in <a href="https://github.com/cmaguranis/crawl/blob/main/dotnet-tools.json">the tool manifest</a>. The <a href="../site/README.html">docs site build</a> also uses Bash, Python 3,
+and rsync. <a href="subsystem-analysis.html">Subsystem analysis</a> adds ripgrep and ast-grep. None are required to run the game.</li>
+</ul>
+<h2 id="make-your-first-change">Make your first change</h2>
+<p>Use the <a href="../../README.html#repository-layout">repository layout</a> to find a feature, and the <a href="recipes.html">recipes</a> to
+change it. For a small first edit, change <code>bounce_reach</code> in <a href="https://github.com/cmaguranis/crawl/blob/main/data/initiative/abilities/Skipshot.yaml">Skipshot.yaml</a>
+from <code>5</code> to <code>6</code>, run the YAML check above, then replay <strong>Initiative Trial</strong>. The change gives Skipshot a larger radius
+for finding the next bounce. For a C# edit, run the owning library tests and rebuild before replaying the scene.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

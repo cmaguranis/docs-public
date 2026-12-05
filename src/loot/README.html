@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Loot | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Loot | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="loot">Loot</h1>
+
+<p>Make enemies and chests give items: roll a loot table when an entity dies or takes damage and spawn a pickup where it
+stood, or roll a chest's table into the chest when it first opens, so the opener takes the items with the chest's
+other contents.</p>
+<h2 id="drop-loot-when-an-enemy-dies">Drop loot when an enemy dies</h2>
+<p>Give the enemy a <code>LootDrop</code> that names a table. Register the <code>LootDrops</code> reaction and two services: <code>LootTables</code>, the
+scene's generator tables bound to loot entries, and <code>SessionRandom</code>, the scene's one random stream.</p>
+<pre><code class="lang-csharp">using Crawl.Capabilities;
+using Crawl.Content;
+using Crawl.Entities;
+using Crawl.Generation;
+using Crawl.Identity;
+using Crawl.Loot;
+using Crawl.World;
+
+var allocator = new UidAllocator();
+var world = new WorldState(allocator);
+var entries = LootEntries.Compile([new ContentSource(&quot;loot.yaml&quot;, &quot;&quot;&quot;
+  loot-entries:
+    few-coins: { item: coin, min: 1, max: 3 }
+    tonic: { item: tonic }
+  &quot;&quot;&quot;)]);
+var generators = GeneratorCatalog.Compile([new ContentSource(&quot;slime-drops.yaml&quot;, &quot;&quot;&quot;
+  generator:
+    id: slime-drops
+    options:
+      - { id: coins, result: few-coins, weight: 7 }
+      - { id: tonic, result: tonic, weight: 3 }
+  &quot;&quot;&quot;)]);
+var tables = LootTables.Bind(generators, entries);
+var services = ActionServices.Empty
+  .With(tables)
+  .With(SessionRandom.Seeded(2))
+  .With&lt;EffectResolver&gt;(HealthEffects.Resolver());
+var machine = new ActionStackMachine(world, allocator, services, [new LootDrops()]);
+
+var hero = world.Entities.Create().Id;
+var slime = world.Entities.Create().Id;
+world.Entities.Set(slime, new Health(4, 4, 0));
+world.Entities.Set(slime, new Position(3, 0, 1));
+world.Entities.Set(slime, new LootDrop(&quot;slime-drops&quot;));
+
+machine.Run(new ApplyEffect(new EffectRequest(hero, new EffectTarget.Actor(slime), new Damage(10))));
+while (machine.Status == MachineStatus.Running)
+{
+  foreach (var entry in machine.Step())
+  {
+    if (entry.Event is PickupSpawned spawned)
+    {
+      Console.WriteLine($&quot;{spawned.Items.Quantity} {spawned.Items.Item} at {spawned.At.X},{spawned.At.Z}&quot;);
+    }
+  }
+}
+</code></pre>
+<p>The slime dies, the reaction rolls <code>slime-drops</code>, and the new pickup entity holds what it drew: 1 to 3 coins 7 times in
+10, or a tonic. Seed 2 always rolls the same drop.</p>
+<pre><code class="lang-text">3 coin at 3,1
+</code></pre>
+<p>The pickup is an entity with a <code>LootPickup</code>, a copy of the slime's <code>Position</code>, a <code>DisplayName</code> keyed <code>loot-pickup</code> and an
+unbounded <code>Inventory</code> holding the items. The slime stood at that position, so a walking actor can reach it.</p>
+<h2 id="author-loot-entries-and-tables">Author loot entries and tables</h2>
+<p>A <strong>loot entry</strong> says what one table result drops. Put entries in a <code>loot-entries</code> sheet, keyed by result key.
+<code>item</code> is an authored item ID. <code>min</code> and <code>max</code> default to 1. An empty entry drops nothing.</p>
+<pre><code class="lang-yaml">loot-entries:
+  few-coins: { item: coin, min: 1, max: 3 }
+  tonic: { item: tonic }
+  nothing: {}
+</code></pre>
+<p>A <strong>loot table</strong> is a generator table from the <a href="../generation/README.html">YAML generator library</a>. Put one table in
+each file. Its options carry relative weights (1 by default), can nest other tables, and can require facts. Each
+<code>result</code> is a loot entry key. This table drops coins 7 times in 10 and a tonic 3 times in 10.</p>
+<pre><code class="lang-yaml">generator:
+  id: slime-drops
+  options:
+    - { id: coins, result: few-coins, weight: 7 }
+    - { id: tonic, result: tonic, weight: 3 }
+</code></pre>
+<p>In a plain .NET project, such as a test project, copy the YAML to the build output and read each file into a
+<code>ContentSource</code>. <code>LootModule</code> does this for you in Godot.</p>
+<pre><code class="lang-xml">&lt;None Include=&quot;data/loot/**/*.yaml&quot; CopyToOutputDirectory=&quot;PreserveNewest&quot; /&gt;
+</code></pre>
+<pre><code class="lang-csharp">static List&lt;ContentSource&gt; Read(string folder) =&gt;
+  [.. Directory.GetFiles(Path.Combine(AppContext.BaseDirectory, folder), &quot;*.yaml&quot;).Order()
+    .Select(path =&gt; new ContentSource(path, File.ReadAllText(path)))];
+
+var tables = LootTables.Bind(GeneratorCatalog.Compile(Read(&quot;data/loot/tables&quot;)), LootEntries.Compile(Read(&quot;data/loot/entries&quot;)));
+</code></pre>
+<p><code>LootTables.Bind(generators, entries)</code> binds every table in the catalog to the entries. Pass table IDs as a third
+argument when the catalog also holds tables that are not loot. A result key with no entry fails at bind time with a
+<code>FormatException</code> that names the table and the key.</p>
+<p><code>LootTables.Roll(table, random, facts)</code> draws the entry, then rolls its quantity with the same stream. The table draw
+uses one number for each table it reaches, and the quantity uses one more only when <code>max</code> is above <code>min</code>. The facts
+satisfy options' <code>requires</code> lists.</p>
+<h2 id="drop-by-tag">Drop by tag</h2>
+<p><code>DropLoot</code> and the chest roll pass the source entity's <code>Tags</code> as the draw's facts. The source is the dead or damaged
+entity, or the opened chest. Only an option whose <code>requires</code> tags the source all has can be drawn, and a reached table
+with no eligible option throws <code>InvalidOperationException</code>, so give each table an option every source can draw.</p>
+<pre><code class="lang-yaml">generator:
+  id: goblin-drops
+  options:
+    - { id: coins, result: few-coins, weight: 9 }
+    - { id: crown, result: gold-crown, requires: [chieftain] }
+</code></pre>
+<p>Every <code>result</code> needs its own entry, so add <code>gold-crown: { item: crown }</code> to the <code>loot-entries</code> sheet. A goblin tagged
+<code>Tags.Of(&quot;chieftain&quot;)</code> can drop the crown. Any other goblin always drops coins.</p>
+<h2 id="pick-up-a-pickup">Pick up a pickup</h2>
+<p><code>PickUp(actor, pickup)</code> moves the pickup's items into the actor's inventory, as many as fit, in item ID order. It
+pushes content's <code>TakeItems</code>, the same step that empties a chest, so once the items have moved it emits one
+<code>ItemsTaken</code> with what it took and how many copies it left. A pickup that ends up empty is destroyed, which emits
+<code>EntityDestroyed</code>. The action does not check distance, so the scene decides when an actor is close enough.</p>
+<pre><code class="lang-csharp">machine.Run(new PickUp(hero, pickup));
+// two InventoryChanged, ItemsTaken(hero, pickup, [coin x2], Left: 0), then EntityDestroyed(pickup)
+</code></pre>
+<h2 id="choose-when-an-entity-drops">Choose when an entity drops</h2>
+<table>
+<thead>
+<tr>
+<th><code>LootDrop</code> field</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Table</code></td>
+<td>required</td>
+<td>The table ID to roll.</td>
+</tr>
+<tr>
+<td><code>On</code></td>
+<td><code>LootTrigger.Death</code></td>
+<td><code>Death</code> rolls on <code>Died</code>. <code>Damage</code> rolls on every <code>Damaged</code>, including the killing blow.</td>
+</tr>
+<tr>
+<td><code>Limit</code></td>
+<td><code>null</code></td>
+<td>The most drops this entity makes. A roll that drops nothing still counts.</td>
+</tr>
+<tr>
+<td><code>Dropped</code></td>
+<td><code>0</code></td>
+<td>The drops made so far. <code>ResetLootDrop(entity)</code> sets it back to 0, for example on respawn.</td>
+</tr>
+</tbody>
+</table>
+<p>Push <code>DropLoot(source, table)</code> to roll a table directly, with no limit. Push <code>UseLootDrop(source)</code> to drop from an
+entity's <code>LootDrop</code> on another occasion while honouring its limit.</p>
+<h2 id="roll-loot-when-a-chest-opens">Roll loot when a chest opens</h2>
+<p>Give a chest an interactables <code>Container</code> with a <code>Table</code> and an <code>Inventory</code>. When <code>TakeContents</code> opens it for the
+first time, it emits <code>ContainerOpened</code>, and the <code>LootDrops</code> reaction pushes <code>RollContainerLoot</code>. That action rolls the
+table with the chest's tags as facts and adds the items to the chest's <code>Inventory</code>. <code>TakeContents</code> then takes what fits
+into the opener's pack, like any authored contents, and emits one <code>ItemsTaken</code>. No pickup entity is spawned.</p>
+<pre><code class="lang-csharp">var chest = world.Entities.Create().Id;
+world.Entities.Set(chest, new Container(Table: &quot;slime-drops&quot;));
+world.Entities.Set(chest, new Inventory(null));
+world.Entities.Set(hero, new Inventory(2));
+
+machine.Run(new TakeContents(hero, chest));
+// ContainerOpened(chest, hero), InventoryChanged(chest, coin) from the roll,
+// InventoryChanged(chest, coin) and InventoryChanged(hero, coin) from the transfer,
+// ItemsTaken(hero, chest, [coin x2], Left: 1)
+</code></pre>
+<p>With seed 2 the chest rolls 3 coins, so 2 go into the two-space pack and 1 stays in the chest. The table rolls only on
+the first opening. Opening the chest again takes the leftover coin, and opening an empty chest emits an <code>ItemsTaken</code>
+with nothing taken. In an interactables scene, the built-in <code>open_container</code> row lets an actor activate any unlocked
+chest, including a closed one whose <code>Inventory</code> is still empty.</p>
+<p>Room fill uses the same model. A fill entry with role <code>loot</code> names its table in <code>src/dungeon/Data/fill.yaml</code>, and
+<code>PopulationSpawner</code> gives the entity a closed <code>Container</code> with that table and an empty unbounded <code>Inventory</code>:</p>
+<pre><code class="lang-yaml">- {id: locked-chest, purpose: discovery, role: loot, slots: [wall, corner], members: 1, table: chest-common}
+</code></pre>
+<p>The shipped entries name <code>chest-common</code>, <code>hidden-cache</code>, <code>weapon-shrine</code> and <code>lore-tablet</code>. Their tables, entries and
+items are in <code>data/loot/</code>, and the <a href="../../scenes/dungeon/README.html#play-the-level">dungeon scene</a> loads them.</p>
+<h2 id="name-items-in-messages">Name items in messages</h2>
+<p><code>Crawl.Content.LootMessages.For(taken, items)</code> turns an <code>ItemsTaken</code> event, from a pickup or a chest, into Fluent texts. It names each
+item through the <code>ItemCatalog</code> and passes the quantity as <code>count</code>, so the item's name message can pick a plural form.
+An item the catalog does not know shows its ID, and a null catalog shows every item by its ID.</p>
+<pre><code class="lang-fluent">loot-item-coin = { $count -&gt;
+    [one] gold coin
+   *[other] gold coins
+  }
+</code></pre>
+<pre><code class="lang-csharp">LootMessages.For(new ItemsTaken(hero, chest, [new ItemStack(&quot;coin&quot;, 2)], 0), items);
+// [loot-taken(item=[loot-item-coin(count=2)], quantity=2)]: &quot;You take 2 gold coins.&quot;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Arguments</th>
+<th>Shown for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>loot-taken</code></td>
+<td><code>quantity</code>, <code>item</code></td>
+<td>Each stack taken</td>
+</tr>
+<tr>
+<td><code>loot-left-behind</code></td>
+<td><code>count</code></td>
+<td>Copies left in the pickup or chest because the pack is full</td>
+</tr>
+<tr>
+<td><code>loot-found-nothing</code></td>
+<td>none</td>
+<td>A take from an empty chest</td>
+</tr>
+</tbody>
+</table>
+<p>A take where nothing fits gives only <code>loot-left-behind</code>. To show the messages without the Godot <code>LootModule</code>, read
+the <code>ItemsTaken</code> from the events the machine commits:</p>
+<pre><code class="lang-csharp">machine.Run(new TakeContents(hero, chest));
+var events = new List&lt;IGameEvent&gt;();
+while (machine.Status == MachineStatus.Running)
+{
+  events.AddRange(machine.Step().Select(entry =&gt; entry.Event));
+}
+
+var messages = LootMessages.For(events.OfType&lt;ItemsTaken&gt;().Single(), items);
+</code></pre>
+<p>A name message that selects on <code>$count</code> needs it wherever it is formatted, so pass <code>count</code> when you show the item
+name elsewhere.</p>
+<h2 id="show-pickups-in-godot">Show pickups in Godot</h2>
+<p>Add a <code>RandomModule</code> and a <code>LootModule</code> as children of the <code>BaseGameScene</code>. <code>RandomModule.Seed</code> seeds the scene's
+<code>SessionRandom</code>. <code>LootModule</code> compiles the generator tables in <code>TableDirectory</code>, binds them all to the <code>loot-entries</code>
+sheets in <code>EntryDirectory</code>, and registers <code>LootDrops</code>. Set <code>ItemDirectory</code> to have it compile item definitions and
+provide the scene's <code>ItemCatalog</code>. Leave it empty when another module provides the catalog. With a catalog, it checks
+every entry's item ID. It shows a <code>PickupFigure</code> (a gold box by default) for each <code>PickupSpawned</code> and for each pickup
+already in the world, removes it on the pickup's <code>EntityDestroyed</code>, and raises <code>MessageShown</code> with each
+<code>LootMessages.For</code> message, formatted from <code>data/text/en/loot.ftl</code>.</p>
+<pre><code class="lang-text">[node name=&quot;Loot&quot; type=&quot;Node&quot; parent=&quot;.&quot;]
+script = ExtResource(&quot;loot_module&quot;)
+ItemDirectory = &quot;res://data/loot/items&quot;
+EntryDirectory = &quot;res://data/loot/entries&quot;
+TableDirectory = &quot;res://data/loot/tables&quot;
+</code></pre>
+<p>Run the smoke to see a slime die, its pickup appear, and the hero walk over and pick it up:</p>
+<pre><code class="lang-sh">&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/LootSmoke.tscn
+# CRAWL3_LOOT_OK
+</code></pre>
+<p><a href="https://github.com/cmaguranis/crawl/blob/main/Tests/LootStage.tscn">Stage scene</a> · <a href="https://github.com/cmaguranis/crawl/blob/main/Tests/LootSmoke.cs">Smoke</a> · <a href="https://github.com/cmaguranis/crawl/tree/main/src/tests/loot.Tests">Tests</a></p>
+<h2 id="key-types">Key types</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LootEntries</code></td>
+<td><code>Compile(sources, itemIds)</code> reads <code>loot-entries</code> sheets. <code>Get(key)</code> returns one <code>LootEntry(Item, Min, Max)</code>.</td>
+</tr>
+<tr>
+<td><code>LootTables</code></td>
+<td><code>Bind(generators, entries, tableIds)</code> binds generator tables. <code>Roll(table, random, facts)</code> returns an <code>ItemStack(Item, Quantity)</code> or null.</td>
+</tr>
+<tr>
+<td><code>LootDrop(Table, On, Limit, Dropped)</code></td>
+<td>Component that makes an entity drop on <code>LootTrigger.Death</code> or <code>LootTrigger.Damage</code>.</td>
+</tr>
+<tr>
+<td><code>LootPickup(Table)</code></td>
+<td>Component that marks a pickup entity. Its items are in the same entity's <code>Inventory</code>.</td>
+</tr>
+<tr>
+<td><code>LootDrops</code></td>
+<td>Reaction to <code>Died</code>, <code>Damaged</code> and <code>ContainerOpened</code>.</td>
+</tr>
+<tr>
+<td><code>DropLoot(Source, Table)</code></td>
+<td>Rolls a table with the source's tags and spawns a pickup at the source. Emits <code>PickupSpawned(Pickup, Source, Items, At)</code>.</td>
+</tr>
+<tr>
+<td><code>RollContainerLoot(ContainerId)</code></td>
+<td>Rolls a <code>Container.Table</code> into the container's existing <code>Inventory</code>. Emits <code>InventoryChanged</code> on addition.</td>
+</tr>
+<tr>
+<td><code>LootMessages</code> (in <code>Crawl.Content</code>)</td>
+<td><code>For(taken, items)</code> builds the messages for an <code>ItemsTaken</code>. <code>ItemName(stack, items)</code> names some copies of an item.</td>
+</tr>
+<tr>
+<td><code>UseLootDrop(Source)</code>, <code>ResetLootDrop(Source)</code></td>
+<td>Drop from an entity's <code>LootDrop</code> within its limit, and restart its count.</td>
+</tr>
+<tr>
+<td><code>PickUp(Actor, PickupId)</code></td>
+<td>Moves what fits into the actor's pack through <code>TakeItems</code>, which emits <code>ItemsTaken(Actor, Source, Taken, Left)</code>, and destroys an emptied pickup.</td>
+</tr>
+<tr>
+<td><code>SessionRandom</code> (in <code>Crawl.World</code>)</td>
+<td>The scene's one seeded random stream, whose position a world snapshot saves.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="design-notes">Design notes</h2>
+<ul>
+<li><strong>Randomness.</strong> <code>SessionRandom</code> holds the scene's one stream, because generator draws take the caller's
+<code>System.Random</code>. <code>world.Capture(random)</code> saves its position and <code>random.Restore(...)</code> rewinds the draws. See
+<a href="../world/README.html#draw-random-numbers">Draw random numbers</a>.</li>
+<li><strong>Figure pooling.</strong> <code>LootModule</code> creates and removes pickup figures in one place each, from a <code>NodePool&lt;Node3D&gt;</code> per
+<code>PackedScene</code>. World entities and their <code>UidAllocator</code> IDs are never pooled.</li>
+<li><strong>One pickup per drop.</strong> A roll gives one item stack, so a drop is one pickup at the source's position. No placement
+search is needed. A scene that wants scattered figures can offset them in presentation.</li>
+</ul>
+<p>TopDown Engine's loot design was the reference. These are the Unity parts Crawl replaces:</p>
+<table>
+<thead>
+<tr>
+<th>TopDown Engine</th>
+<th>Crawl</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ScriptableObject loot tables</td>
+<td>YAML generator tables bound to <code>loot-entries</code></td>
+</tr>
+<tr>
+<td><code>Instantiate</code> of loot prefabs, with optional object pooling</td>
+<td>A world entity per pickup, and a pooled Godot figure</td>
+</tr>
+<tr>
+<td>Physics casts to place loot around the source, avoiding obstacles</td>
+<td>One pickup at the source's own position</td>
+</tr>
+<tr>
+<td>Spawn delay timers</td>
+<td>None. The step world drops at once and presentation can animate the figure</td>
+</tr>
+<tr>
+<td>Loot component on the GameObject listening to its Health</td>
+<td><code>LootDrop</code> component and the <code>LootDrops</code> reaction to <code>Died</code> and <code>Damaged</code></td>
+</tr>
+<tr>
+<td>Pickup trigger colliders</td>
+<td>The <code>PickUp</code> action, offered when the scene decides the actor is close</td>
+</tr>
+<tr>
+<td>Feedbacks on spawn and pickup</td>
+<td><code>PickupSpawned</code> and <code>ItemsTaken</code> events delivered to presentation</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Change character playback | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Change character playback | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="change-character-playback">Change character playback</h1>
+
+<p>Change <code>marker_seconds</code> in a character preset to control when a cue waiting on that animation marker releases the
+next event. Follow the delivery path below to see which object owns each step.</p>
+<p><a href="../../addons/crawl/runtime/levels/docs/painted-scenes.html">Apply the painted palette, figure outlines and stepped poses to a scene</a>.</p>
+<h2 id="trace-a-targeted-cue">Trace a targeted cue</h2>
+<ol>
+<li><code>BaseGameScene</code> allocates the actor ID in the session. <code>FiguresModule</code> mounts the actor's visual at the spawn marker
+and provides the figures by entity as the <code>SceneFigures</code> service. <code>CuePlaybackModule</code> requires that service and binds
+each ID to its visual for the cue router. The session owns the entity and commits its events before playback begins.</li>
+<li><code>CueRouter</code> routes to the target when supplied, then to the source when supplied, then to the world when the cue
+names neither. <code>CuePlayback</code> looks up the chosen recipient's cue mapping. A missing visual, recipient or mapping
+completes immediately.</li>
+<li><code>KayKitComposer</code> prepares a dedicated animation library for the visual. <code>ClipSetup</code> copies each imported
+clip before setting its loop mode or adding a marker. One preset can set a different marker time for the same
+source clip without affecting another preset.</li>
+<li><code>CharacterAnimator</code> owns the active one-shot and separate tasks for reaching its marker and finishing the clip.
+The animation method track reports the marker through <code>CharacterRoot</code>. The recipient calls
+<code>PresentationContext.WaitFor</code> synchronously if the mapping asks for a wait.</li>
+<li><code>SceneClient</code> owns the presentation queue. It resumes delivery on an update after playback reaches the
+requested point. Pausing the scene holds playback and delivery. On exit the scene stops the client, calls each
+module's <code>Release()</code> in reverse order to stop playback and free the figures, and then disposes the session. Interrupting a clip cancels its pending tasks. If an
+authored marker is missed at clip end, its task faults. A failed registered wait stops delivery while
+the committed game state stays available.</li>
+</ol>
+<p><a href="https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/framework/BaseGameScene.cs">Scene composition</a> · <a href="https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/characters/FiguresModule.cs">Figures module</a> · <a href="https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/presentation/CuePlaybackModule.cs">Cue playback module</a> · <a href="https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/presentation/CuePlayback.cs">Cue playback</a> · <a href="https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/characters/ClipSetup.cs">Clip preparation</a> · <a href="../../src/scene/docs/change-presentation-delivery.html">Delivery contract</a></p>
+<h2 id="change-a-marker-time">Change a marker time</h2>
+<p>In <a href="https://github.com/cmaguranis/crawl/blob/main/data/presentation/characters.yaml">characters.yaml</a>, change the Knight's <code>recoil.marker_seconds</code>
+from <code>0.20</code> to <code>0.25</code>. Run the <a href="present-a-cue.html#play-an-animated-cue">headless character cue fixture</a>.
+<code>CheckOrderedDelivery</code> reports a marker timing failure because it still expects <code>0.20</code> seconds.
+Update <code>ExpectedMarkerSeconds</code> to <code>0.25</code> in <a href="https://github.com/cmaguranis/crawl/blob/main/Tests/KaykitSmoke.cs">KaykitSmoke.cs</a>, rebuild, and rerun.
+The same-step sentinel now arrives within one animation tick of 0.25 seconds, while the clip is still active,
+and the smoke reports <code>CRAWL3_KAYKIT_OK</code>.</p>
+<p>The same smoke checks that an end wait releases at clip completion, invalid mappings fail before
+installing playback, unmapped cues continue immediately, and distinct presets keep their own markers
+in either build order. It also pauses a live cue before the marker and exercises scene exit with a pending wait.</p>
+<p>In the documentation site's client navigation, open <strong>API: Crawl3.Characters</strong> for <code>CharacterAnimator</code>
+and <strong>API: Crawl3.Framework</strong> for <code>BaseGameScene</code> and <strong>API: Crawl.Scene</strong> for <code>SceneClient</code>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

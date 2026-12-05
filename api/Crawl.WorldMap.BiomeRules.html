@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class BiomeRules | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class BiomeRules | Crawl3 ">
+      
+      <meta name="description" content="Checks biome neighbours with the Rules/biomes.lp answer set program.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.WorldMap.BiomeRules' data-commentid='T:Crawl.WorldMap.BiomeRules' id='Crawl_WorldMap_BiomeRules'>Class BiomeRules    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/world-map/BiomeRules.cs#L19'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.WorldMap.html'>Crawl.WorldMap</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl.WorldMap.dll</dd></dl>
+</div><p>Checks biome neighbours with the <code>Rules/biomes.lp</code> answer set program.</p>
+<pre><code class='lang-csharp'>public static class BiomeRules</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.WorldMap.BiomeRules.html'>BiomeRules</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone'>object.MemberwiseClone()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Remarks</h2><p>Two biomes may touch when their ranges are at most one step apart on every axis, unless the pair is
+forbidden. A pair from the usual chains may always touch. The rules only report. <span class="xref">Crawl.WorldMap.WorldGenerator</span> repairs a
+map by giving a region a transition biome that fits all its neighbours.</p>
+<h2 class='section'>Fields</h2><h3 class='section api' data-uid='Crawl.WorldMap.BiomeRules.Biome' data-commentid='F:Crawl.WorldMap.BiomeRules.Biome' id='Crawl_WorldMap_BiomeRules_Biome'>Biome    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/world-map/BiomeRules.cs#L24'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>biome(B)</code>: <code>B</code> is a surface biome key.</p>
+<pre><code class='lang-csharp'>public static readonly Relation Biome</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.WorldMap.BiomeRules.BiomeOf' data-commentid='F:Crawl.WorldMap.BiomeRules.BiomeOf' id='Crawl_WorldMap_BiomeRules_BiomeOf'>BiomeOf    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/world-map/BiomeRules.cs#L45'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>biome_of(R, B)</code>: region <code>R</code> has biome <code>B</code>.</p>
+<pre><code class='lang-csharp'>public static readonly Relation BiomeOf</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.WorldMap.BiomeRules.Border' data-commentid='F:Crawl.WorldMap.BiomeRules.Border' id='Crawl_WorldMap_BiomeRules_Border'>Border    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/world-map/BiomeRules.cs#L48'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>border(R, S)</code>: regions <code>R</code> and <code>S</code> touch. Each pair is listed once.</p>
+<pre><code class='lang-csharp'>public static readonly Relation Border</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.WorldMap.BiomeRules.Chain' data-commentid='F:Crawl.WorldMap.BiomeRules.Chain' id='Crawl_WorldMap_BiomeRules_Chain'>Chain    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/world-map/BiomeRules.cs#L39'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>chain(B1, B2)</code>: the two biomes may always touch.</p>
+<pre><code class='lang-csharp'>public static readonly Relation Chain</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.WorldMap.BiomeRules.Elevation' data-commentid='F:Crawl.WorldMap.BiomeRules.Elevation' id='Crawl_WorldMap_BiomeRules_Elevation'>Elevation    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/world-map/BiomeRules.cs#L33'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>elevation(B, Lo, Hi)</code>: biome <code>B</code> covers elevation steps <code>Lo</code> to <code>Hi</code>.</p>
+<pre><code class='lang-csharp'>public static readonly Relation Elevation</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.WorldMap.BiomeRules.Forbidden' data-commentid='F:Crawl.WorldMap.BiomeRules.Forbidden' id='Crawl_WorldMap_BiomeRules_Forbidden'>Forbidden    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/world-map/BiomeRules.cs#L36'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>forbidden(B1, B2)</code>: the two biomes never touch.</p>
+<pre><code class='lang-csharp'>public static readonly Relation Forbidden</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.WorldMap.BiomeRules.Illegal' data-commentid='F:Crawl.WorldMap.BiomeRules.Illegal' id='Crawl_WorldMap_BiomeRules_Illegal'>Illegal    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/world-map/BiomeRules.cs#L51'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The answer <code>illegal(R, S)</code>: bordering regions <code>R</code> and <code>S</code> have biomes that may not touch.</p>
+<pre><code class='lang-csharp'>public static readonly Relation Illegal</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.WorldMap.BiomeRules.Misfits' data-commentid='F:Crawl.WorldMap.BiomeRules.Misfits' id='Crawl_WorldMap_BiomeRules_Misfits'>Misfits    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/world-map/BiomeRules.cs#L55'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The answer <code>misfits(R, B, N)</code>: with biome <code>B</code>, region <code>R</code> would break the rules with
+<code>N</code> of its neighbours.</p>
+<pre><code class='lang-csharp'>public static readonly Relation Misfits</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.WorldMap.BiomeRules.Moisture' data-commentid='F:Crawl.WorldMap.BiomeRules.Moisture' id='Crawl_WorldMap_BiomeRules_Moisture'>Moisture    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/world-map/BiomeRules.cs#L30'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>moisture(B, Lo, Hi)</code>: biome <code>B</code> covers moisture steps <code>Lo</code> to <code>Hi</code>.</p>
+<pre><code class='lang-csharp'>public static readonly Relation Moisture</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.WorldMap.BiomeRules.Region' data-commentid='F:Crawl.WorldMap.BiomeRules.Region' id='Crawl_WorldMap_BiomeRules_Region'>Region    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/world-map/BiomeRules.cs#L42'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>region(R)</code>: <code>R</code> is a region id.</p>
+<pre><code class='lang-csharp'>public static readonly Relation Region</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.WorldMap.BiomeRules.Temperature' data-commentid='F:Crawl.WorldMap.BiomeRules.Temperature' id='Crawl_WorldMap_BiomeRules_Temperature'>Temperature    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/world-map/BiomeRules.cs#L27'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>temperature(B, Lo, Hi)</code>: biome <code>B</code> covers temperature steps <code>Lo</code> to <code>Hi</code>.</p>
+<pre><code class='lang-csharp'>public static readonly Relation Temperature</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl.WorldMap.BiomeRules.Reads' data-commentid='P:Crawl.WorldMap.BiomeRules.Reads' id='Crawl_WorldMap_BiomeRules_Reads'>Reads    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/world-map/BiomeRules.cs#L58'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Every relation the biome program reads.</p>
+<pre><code class='lang-csharp'>public static IReadOnlyList&lt;Relation&gt; Reads { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Grounding.Relation.html'>Relation</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.WorldMap.BiomeRules.Rules' data-commentid='P:Crawl.WorldMap.BiomeRules.Rules' id='Crawl_WorldMap_BiomeRules_Rules'>Rules    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/world-map/BiomeRules.cs#L66'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The biome program loaded as a rule set that reads <span class="xref">Crawl.WorldMap.BiomeRules.Reads</span> and shows <span class="xref">Crawl.WorldMap.BiomeRules.Illegal</span>
+and <span class="xref">Crawl.WorldMap.BiomeRules.Misfits</span>.</p>
+<pre><code class='lang-csharp'>public static RuleSet Rules { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.RuleSet.html'>RuleSet</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.dllnotfoundexception'>DllNotFoundException</a>  </dt>
+<dd>
+
+
+<p>The native clingo library is missing.</p>
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl.WorldMap.BiomeRules.Check(Crawl.WorldMap.BiomeCatalog,System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IEnumerable{Crawl.WorldMap.RegionPair})' data-commentid='M:Crawl.WorldMap.BiomeRules.Check(Crawl.WorldMap.BiomeCatalog,System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IEnumerable{Crawl.WorldMap.RegionPair})' id='Crawl_WorldMap_BiomeRules_Check_Crawl_WorldMap_BiomeCatalog_System_Collections_Generic_IReadOnlyList_System_String__System_Collections_Generic_IEnumerable_Crawl_WorldMap_RegionPair__'>Check(BiomeCatalog, IReadOnlyList&lt;string&gt;, IEnumerable&lt;RegionPair&gt;)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/world-map/BiomeRules.cs#L75'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Checks which bordering regions break the neighbour rules.</p>
+<pre><code class='lang-csharp'>public static BiomeCheck Check(BiomeCatalog catalog, IReadOnlyList&lt;string&gt; biomes, IEnumerable&lt;RegionPair&gt; borders)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>catalog</code> <a href='Crawl.WorldMap.BiomeCatalog.html'>BiomeCatalog</a>  </dt>
+<dd>
+
+
+<p>The biomes.</p>
+
+</dd><dt><code>biomes</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>&gt;  </dt>
+<dd>
+
+
+<p>Each region's surface biome key, indexed by region id.</p>
+
+</dd><dt><code>borders</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1'>IEnumerable</a>&lt;<a href='Crawl.WorldMap.RegionPair.html'>RegionPair</a>&gt;  </dt>
+<dd>
+
+
+<p>The pairs of regions that touch.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.WorldMap.BiomeCheck.html'>BiomeCheck</a>  </dt>
+<dd>
+
+
+<p>The illegal pairs ordered by region ids, and every region's misfit counts.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentexception'>ArgumentException</a>  </dt>
+<dd>
+
+
+<p>There are more than <span class="xref">Crawl.WorldMap.WorldSpec.MaxRegions</span> regions.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.dllnotfoundexception'>DllNotFoundException</a>  </dt>
+<dd>
+
+
+<p>The native clingo library is missing.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

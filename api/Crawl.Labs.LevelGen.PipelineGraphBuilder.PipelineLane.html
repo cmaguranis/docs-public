@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class PipelineGraphBuilder.PipelineLane | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class PipelineGraphBuilder.PipelineLane | Crawl3 ">
+      
+      <meta name="description" content="Represents one ordered sequence lane inside a .">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.Labs.LevelGen.PipelineGraphBuilder.PipelineLane' data-commentid='T:Crawl.Labs.LevelGen.PipelineGraphBuilder.PipelineLane' id='Crawl_Labs_LevelGen_PipelineGraphBuilder_PipelineLane'>Class PipelineGraphBuilder.PipelineLane    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/PipelineGraphBuilder.cs#L356'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.Labs.LevelGen.html'>Crawl.Labs.LevelGen</a></dd></dl><dl><dt>Assembly</dt><dd>labs.dll</dd></dl>
+</div><p>Represents one ordered sequence lane inside a <span class="xref">Crawl.Labs.LevelGen.PipelineGraphBuilder.PipelineBand</span>.</p>
+<pre><code class='lang-csharp'>public sealed record PipelineGraphBuilder.PipelineLane : IEquatable&lt;PipelineGraphBuilder.PipelineLane&gt;</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.Labs.LevelGen.PipelineGraphBuilder.PipelineLane.html'>PipelineGraphBuilder.PipelineLane</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.iequatable-1'>IEquatable&lt;PipelineGraphBuilder.PipelineLane&gt;</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Constructors</h2><h3 class='section api' data-uid='Crawl.Labs.LevelGen.PipelineGraphBuilder.PipelineLane.#ctor(Crawl.Labs.LevelGen.PipelineGraphBuilder.PipelineNode[],System.String,System.Boolean,System.Boolean)' data-commentid='M:Crawl.Labs.LevelGen.PipelineGraphBuilder.PipelineLane.#ctor(Crawl.Labs.LevelGen.PipelineGraphBuilder.PipelineNode[],System.String,System.Boolean,System.Boolean)' id='Crawl_Labs_LevelGen_PipelineGraphBuilder_PipelineLane__ctor_Crawl_Labs_LevelGen_PipelineGraphBuilder_PipelineNode___System_String_System_Boolean_System_Boolean_'>PipelineLane(PipelineNode[], string?, bool, bool)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/PipelineGraphBuilder.cs#L356'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Represents one ordered sequence lane inside a <span class="xref">Crawl.Labs.LevelGen.PipelineGraphBuilder.PipelineBand</span>.</p>
+<pre><code class='lang-csharp'>public PipelineLane(PipelineGraphBuilder.PipelineNode[] Nodes, string? Title = null, bool Triggered = false, bool Returns = false)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>Nodes</code> <a href='Crawl.Labs.LevelGen.PipelineGraphBuilder.html'>PipelineGraphBuilder</a>.<a href='Crawl.Labs.LevelGen.PipelineGraphBuilder.PipelineNode.html'>PipelineNode</a>[]  </dt>
+<dd>
+
+
+<p>Ordered nodes along the lane.</p>
+
+</dd><dt><code>Title</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>?  </dt>
+<dd>
+
+
+<p>Optional display title for the lane.</p>
+
+</dd><dt><code>Triggered</code> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>Whether entry into this lane is triggered by an encounter resolution.</p>
+
+</dd><dt><code>Returns</code> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>Whether consecutive nodes in this lane include return edges.</p>
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl.Labs.LevelGen.PipelineGraphBuilder.PipelineLane.Nodes' data-commentid='P:Crawl.Labs.LevelGen.PipelineGraphBuilder.PipelineLane.Nodes' id='Crawl_Labs_LevelGen_PipelineGraphBuilder_PipelineLane_Nodes'>Nodes    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/PipelineGraphBuilder.cs#L356'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Ordered nodes along the lane.</p>
+<pre><code class='lang-csharp'>public PipelineGraphBuilder.PipelineNode[] Nodes { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Labs.LevelGen.PipelineGraphBuilder.html'>PipelineGraphBuilder</a>.<a href='Crawl.Labs.LevelGen.PipelineGraphBuilder.PipelineNode.html'>PipelineNode</a>[]  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.PipelineGraphBuilder.PipelineLane.Returns' data-commentid='P:Crawl.Labs.LevelGen.PipelineGraphBuilder.PipelineLane.Returns' id='Crawl_Labs_LevelGen_PipelineGraphBuilder_PipelineLane_Returns'>Returns    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/PipelineGraphBuilder.cs#L356'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether consecutive nodes in this lane include return edges.</p>
+<pre><code class='lang-csharp'>public bool Returns { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.PipelineGraphBuilder.PipelineLane.Title' data-commentid='P:Crawl.Labs.LevelGen.PipelineGraphBuilder.PipelineLane.Title' id='Crawl_Labs_LevelGen_PipelineGraphBuilder_PipelineLane_Title'>Title    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/PipelineGraphBuilder.cs#L356'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Optional display title for the lane.</p>
+<pre><code class='lang-csharp'>public string? Title { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.PipelineGraphBuilder.PipelineLane.Triggered' data-commentid='P:Crawl.Labs.LevelGen.PipelineGraphBuilder.PipelineLane.Triggered' id='Crawl_Labs_LevelGen_PipelineGraphBuilder_PipelineLane_Triggered'>Triggered    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/PipelineGraphBuilder.cs#L356'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether entry into this lane is triggered by an encounter resolution.</p>
+<pre><code class='lang-csharp'>public bool Triggered { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Namespace Crawl.Grounding | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Namespace Crawl.Grounding | Crawl3 ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.Grounding' data-commentid='N:Crawl.Grounding' id='Crawl_Grounding'>Namespace Crawl.Grounding   </h1>
+ <h3 class='section'>Classes</h3><dl class='parameters'><dt> <a href='Crawl.Grounding.Answer.html'>Answer</a>  </dt>
+<dd>
+
+
+<p>The decoded result of solving one rule set: whether a model exists and the shown facts of each model.</p>
+
+</dd><dt> <a href='Crawl.Grounding.Arg.html'>Arg</a>  </dt>
+<dd>
+
+
+<p>Declares the kind and, for numbers, the bounds of one argument. It checks clingo symbols.</p>
+
+</dd><dt> <a href='Crawl.Grounding.AspIdentifier.html'>AspIdentifier</a>  </dt>
+<dd>
+
+
+<p>The rule for a name that clingo reads as a constant or predicate: lowercase first letter, then letters, digits and underscores.</p>
+
+</dd><dt> <a href='Crawl.Grounding.Candidate.html'>Candidate</a>  </dt>
+<dd>
+
+
+<p>One interaction an actor can take, decoded from a shown <code>candidate(Id, Bindings)</code> atom.</p>
+
+</dd><dt> <a href='Crawl.Grounding.EffectKinds.html'>EffectKinds</a>  </dt>
+<dd>
+
+
+<p>Gives effect specification types the short names that content and rules use: <code>lower-guard</code> in YAML and
+<code>lower_guard</code> in the <code>effect(Target, Kind)</code> facts that rules read.</p>
+
+</dd><dt> <a href='Crawl.Grounding.Fact.html'>Fact</a>  </dt>
+<dd>
+
+
+<p>A validated relation with immutable clingo symbol arguments.</p>
+
+</dd><dt> <a href='Crawl.Grounding.FactOrigin.html'>FactOrigin</a>  </dt>
+<dd>
+
+
+<p>Identifies the captured record from which an emitter produced one fact.</p>
+
+</dd><dt> <a href='Crawl.Grounding.FactProjector-1.html'>FactProjector&lt;T&gt;</a>  </dt>
+<dd>
+
+
+<p>Adapts a typed projector to the component projection interface.</p>
+
+</dd><dt> <a href='Crawl.Grounding.FactProjectors.html'>FactProjectors</a>  </dt>
+<dd>
+
+
+<p>Holds the projector registrations for one scene.</p>
+
+</dd><dt> <a href='Crawl.Grounding.FactSnapshot.html'>FactSnapshot</a>  </dt>
+<dd>
+
+
+<p>The distinct facts projected from one detached world capture.</p>
+
+</dd><dt> <a href='Crawl.Grounding.FactSolver.html'>FactSolver</a>  </dt>
+<dd>
+
+
+<p>Solves a rule set against facts you supply, with no world.</p>
+
+</dd><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+<p>Declares a predicate name and its ordered arguments.</p>
+
+</dd><dt> <a href='Crawl.Grounding.Relations.html'>Relations</a>  </dt>
+<dd>
+
+
+<p>The predicates projected from the generic world state, and the reserved <span class="xref">Crawl.Grounding.Relations.Candidate</span> answer predicate.</p>
+
+</dd><dt> <a href='Crawl.Grounding.ResourceProjector-1.html'>ResourceProjector&lt;T&gt;</a>  </dt>
+<dd>
+
+
+<p>Adapts a typed projector to the resource projection interface.</p>
+
+</dd><dt> <a href='Crawl.Grounding.RuleSet.html'>RuleSet</a>  </dt>
+<dd>
+
+
+<p>One ASP rule program with the relations it reads and shows, checked once by <span class="xref">Crawl.Grounding.RuleSet.Load(System.String,System.String,System.Collections.Generic.IEnumerable{Crawl.Grounding.Relation},System.Collections.Generic.IEnumerable{Crawl.Grounding.Relation})</span>.
+The program does not declare its own <code>#defined</code> lines: each relation in <span class="xref">Crawl.Grounding.RuleSet.Reads</span> gets one, and so does
+<span class="xref">Crawl.Grounding.Relations.Candidate</span> when <span class="xref">Crawl.Grounding.RuleSet.Shows</span> lists it, because its rules sit in the actor part.
+Rules after a <code>#program actor(a).</code> line form the actor part, which a solver grounds once per actor it is asked
+about, with <code>a</code> bound to that actor's entity symbol.</p>
+
+</dd><dt> <a href='Crawl.Grounding.SolveAttempt.html'>SolveAttempt</a>  </dt>
+<dd>
+
+
+<p>Detached input and result diagnostics for one solve attempt.</p>
+
+</dd><dt> <a href='Crawl.Grounding.SolveInputAtom.html'>SolveInputAtom</a>  </dt>
+<dd>
+
+
+<p>A distinct backend atom together with all its recorded emissions.</p>
+
+</dd><dt> <a href='Crawl.Grounding.SolveInspection.html'>SolveInspection</a>  </dt>
+<dd>
+
+
+<p>Holds the most recent completed solve attempts for one scene, oldest first.</p>
+
+</dd><dt> <a href='Crawl.Grounding.SymbolTerms.html'>SymbolTerms</a>  </dt>
+<dd>
+
+
+<p>Builds and reads the clingo symbols that name entities, entity tuples and encounters, and reads numbers and constants.</p>
+
+</dd><dt> <a href='Crawl.Grounding.WorldSolver.html'>WorldSolver</a>  </dt>
+<dd>
+
+
+<p>Solves each request against a fresh projection of one scene's world.</p>
+
+</dd></dl><h3 class='section'>Interfaces</h3><dl class='parameters'><dt> <a href='Crawl.Grounding.IFactProjector.html'>IFactProjector</a>  </dt>
+<dd>
+
+
+<p>Projects facts from one component type.</p>
+
+</dd><dt> <a href='Crawl.Grounding.IResourceProjector.html'>IResourceProjector</a>  </dt>
+<dd>
+
+
+<p>Projects facts from one world resource type.</p>
+
+</dd><dt> <a href='Crawl.Grounding.ISolver.html'>ISolver</a>  </dt>
+<dd>
+
+
+<p>Answers a rule set's query about the current world.</p>
+
+</dd></dl><h3 class='section'>Enums</h3><dl class='parameters'><dt> <a href='Crawl.Grounding.ArgKind.html'>ArgKind</a>  </dt>
+<dd>
+
+
+<p>The kind of value an <span class="xref">Crawl.Grounding.Arg</span> accepts.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

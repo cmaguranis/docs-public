@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class UidAllocator | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class UidAllocator | Crawl3 ">
+      
+      <meta name="description" content="Issues GUIDs for one runtime scope and resolves the textual prefixes of the ones it retains.
+ retains each ID so a prefix can be resolved later. Use it for IDs a person types or reads
+back, such as entities, encounters, and effects, and  it when the object is removed.
+ issues an ID without retaining it.
+Use it for IDs that are created in large numbers and never looked up by prefix, such as actions and choices.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.Identity.UidAllocator' data-commentid='T:Crawl.Identity.UidAllocator' id='Crawl_Identity_UidAllocator'>Class UidAllocator    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/identity/UidAllocator.cs#L10'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.Identity.html'>Crawl.Identity</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl.Identity.dll</dd></dl>
+</div><p>Issues GUIDs for one runtime scope and resolves the textual prefixes of the ones it retains.
+<span class="xref">Crawl.Identity.UidAllocator.Allocate</span> retains each ID so a prefix can be resolved later. Use it for IDs a person types or reads
+back, such as entities, encounters, and effects, and <span class="xref">Crawl.Identity.UidAllocator.Release(System.Guid)</span> it when the object is removed.
+<span class="xref">Crawl.Identity.UidAllocator.AllocateTransient</span> issues an ID without retaining it.
+Use it for IDs that are created in large numbers and never looked up by prefix, such as actions and choices.</p>
+<pre><code class='lang-csharp'>public sealed class UidAllocator</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.Identity.UidAllocator.html'>UidAllocator</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl.Identity.UidAllocator.RetainedCount' data-commentid='P:Crawl.Identity.UidAllocator.RetainedCount' id='Crawl_Identity_UidAllocator_RetainedCount'>RetainedCount    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/identity/UidAllocator.cs#L15'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The number of retained IDs. <span class="xref">Crawl.Identity.UidAllocator.AllocateTransient</span> does not change it.</p>
+<pre><code class='lang-csharp'>public int RetainedCount { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl.Identity.UidAllocator.Allocate' data-commentid='M:Crawl.Identity.UidAllocator.Allocate' id='Crawl_Identity_UidAllocator_Allocate'>Allocate()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/identity/UidAllocator.cs#L29'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Issues a new version 4 GUID and retains it for prefix lookup.</p>
+<pre><code class='lang-csharp'>public Guid Allocate()</code></pre><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.guid'>Guid</a>  </dt>
+<dd>
+
+
+<p>The issued ID.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Identity.UidAllocator.AllocateTransient' data-commentid='M:Crawl.Identity.UidAllocator.AllocateTransient' id='Crawl_Identity_UidAllocator_AllocateTransient'>AllocateTransient()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/identity/UidAllocator.cs#L52'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Issues a new version 4 GUID without retaining it. The ID cannot be resolved by prefix.</p>
+<pre><code class='lang-csharp'>public Guid AllocateTransient()</code></pre><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.guid'>Guid</a>  </dt>
+<dd>
+
+
+<p>The issued ID.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Identity.UidAllocator.Fork' data-commentid='M:Crawl.Identity.UidAllocator.Fork' id='Crawl_Identity_UidAllocator_Fork'>Fork()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/identity/UidAllocator.cs#L20'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Creates an independent allocator with the same retained IDs.</p>
+<pre><code class='lang-csharp'>public UidAllocator Fork()</code></pre><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.Identity.UidAllocator.html'>UidAllocator</a>  </dt>
+<dd>
+
+
+<p>An allocator whose later allocations and releases do not affect this one.</p>
+
+</dd></dl><h4 class='section'>Remarks</h4><p>Use the copy for an independent simulation branch, not another allocator in this same scope.</p>
+<h3 class='section api' data-uid='Crawl.Identity.UidAllocator.Release(System.Guid)' data-commentid='M:Crawl.Identity.UidAllocator.Release(System.Guid)' id='Crawl_Identity_UidAllocator_Release_System_Guid_'>Release(Guid)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/identity/UidAllocator.cs#L48'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Stops retaining an ID, so its prefix no longer resolves and it no longer makes other prefixes ambiguous. Call it
+when the object the ID names is removed for good, such as a destroyed entity, an ended encounter, or an expired
+effect. Without it, <span class="xref">Crawl.Identity.UidAllocator.RetainedCount</span> grows with every object a session ever created.</p>
+<pre><code class='lang-csharp'>public bool Release(Guid id)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>id</code> <a href='https://learn.microsoft.com/dotnet/api/system.guid'>Guid</a>  </dt>
+<dd>
+
+
+<p>The ID to forget.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>True when the ID was retained and is now released. False for transient, unknown, or already released IDs.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Identity.UidAllocator.TryResolvePrefix(System.String,System.Guid@)' data-commentid='M:Crawl.Identity.UidAllocator.TryResolvePrefix(System.String,System.Guid@)' id='Crawl_Identity_UidAllocator_TryResolvePrefix_System_String_System_Guid__'>TryResolvePrefix(string?, out Guid)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/identity/UidAllocator.cs#L58'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Resolves a prefix of a GUID's 32-digit, hyphen-free format within this scope.</p>
+<pre><code class='lang-csharp'>public bool TryResolvePrefix(string? prefix, out Guid id)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>prefix</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>?  </dt>
+<dd>
+
+
+<p>One to 32 hexadecimal characters, matched without regard to case.</p>
+
+</dd><dt><code>id</code> <a href='https://learn.microsoft.com/dotnet/api/system.guid'>Guid</a>  </dt>
+<dd>
+
+
+<p>The uniquely matching ID, or <span class="xref">System.Guid.Empty</span> on failure.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>True when exactly one retained ID matches. Malformed, missing, and ambiguous prefixes return false.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

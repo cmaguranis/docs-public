@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class LevelManager | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class LevelManager | Crawl3 ">
+      
+      <meta name="description" content="Watches how the party is doing against the level&#39;s planned pacing, and swaps the fill of combat rooms ahead to ease
+or intensify the rest of the level, as the Left 4 Dead AI Director does.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.LevelManager.LevelManager' data-commentid='T:Crawl.LevelManager.LevelManager' id='Crawl_LevelManager_LevelManager'>Class LevelManager    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/level-manager/LevelManager.cs#L81'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.LevelManager.html'>Crawl.LevelManager</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl.LevelManager.dll</dd></dl>
+</div><p>Watches how the party is doing against the level's planned pacing, and swaps the fill of combat rooms ahead to ease
+or intensify the rest of the level, as the Left 4 Dead AI Director does.</p>
+<pre><code class='lang-csharp'>public sealed class LevelManager</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.LevelManager.LevelManager.html'>LevelManager</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Remarks</h2><p>The plan is the meter curve <span class="xref">Crawl.Dungeon.PartySimulation</span> predicts along the main path. Each
+<span class="xref">Crawl.LevelManager.LevelManager.Decide(Crawl.LevelManager.PartyObservation,System.Random)</span> turns an observation into a stress number, and the <code>Rules/level-manager.lp</code> program decides
+whether to ease or intensify and picks the new fill. A changed room's threat budget moves one point per decision and
+stays within <span class="xref">Crawl.LevelManager.LevelManagerTuning.MaxOffset</span> points of the authored budget, so the authored pacing shape holds.</p>
+<p>The level manager only changes combat rooms at least <span class="xref">Crawl.LevelManager.LevelManagerTuning.MinDistance</span> steps from the party
+that are not locked. It never changes a purpose, geometry, the goal or a hazard. The same observations on the same
+random stream always give the same decisions.</p>
+<h2 class='section'>Constructors</h2><h3 class='section api' data-uid='Crawl.LevelManager.LevelManager.#ctor(Crawl.Dungeon.LevelGraph,System.Collections.Generic.IReadOnlyList{Crawl.Dungeon.PlacedRoom},System.Collections.Generic.IReadOnlyList{Crawl.Dungeon.FilledSlot},Crawl.Dungeon.FillCatalog,System.Int32,System.Linq.ILookup{System.Int32,Crawl.Dungeon.Cell},Crawl.Dungeon.PacingTuning,Crawl.LevelManager.LevelManagerTuning)' data-commentid='M:Crawl.LevelManager.LevelManager.#ctor(Crawl.Dungeon.LevelGraph,System.Collections.Generic.IReadOnlyList{Crawl.Dungeon.PlacedRoom},System.Collections.Generic.IReadOnlyList{Crawl.Dungeon.FilledSlot},Crawl.Dungeon.FillCatalog,System.Int32,System.Linq.ILookup{System.Int32,Crawl.Dungeon.Cell},Crawl.Dungeon.PacingTuning,Crawl.LevelManager.LevelManagerTuning)' id='Crawl_LevelManager_LevelManager__ctor_Crawl_Dungeon_LevelGraph_System_Collections_Generic_IReadOnlyList_Crawl_Dungeon_PlacedRoom__System_Collections_Generic_IReadOnlyList_Crawl_Dungeon_FilledSlot__Crawl_Dungeon_FillCatalog_System_Int32_System_Linq_ILookup_System_Int32_Crawl_Dungeon_Cell__Crawl_Dungeon_PacingTuning_Crawl_LevelManager_LevelManagerTuning_'>LevelManager(LevelGraph, IReadOnlyList&lt;PlacedRoom&gt;, IReadOnlyList&lt;FilledSlot&gt;, FillCatalog, int, ILookup&lt;int, Cell&gt;?, PacingTuning?, LevelManagerTuning?)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/level-manager/LevelManager.cs#L160'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Creates a level manager for one generated and filled level.</p>
+<pre><code class='lang-csharp'>public LevelManager(LevelGraph graph, IReadOnlyList&lt;PlacedRoom&gt; rooms, IReadOnlyList&lt;FilledSlot&gt; fill, FillCatalog catalog, int levelIndex, ILookup&lt;int, Cell&gt;? occupied = null, PacingTuning? pacing = null, LevelManagerTuning? tuning = null)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>graph</code> <a href='Crawl.Dungeon.LevelGraph.html'>LevelGraph</a>  </dt>
+<dd>
+
+
+<p>The level graph.</p>
+
+</dd><dt><code>rooms</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Dungeon.PlacedRoom.html'>PlacedRoom</a>&gt;  </dt>
+<dd>
+
+
+<p>The level's rooms, one per area.</p>
+
+</dd><dt><code>fill</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Dungeon.FilledSlot.html'>FilledSlot</a>&gt;  </dt>
+<dd>
+
+
+<p>The level's fill from <span class="xref">Crawl.Dungeon.RoomFiller.Fill(System.Collections.Generic.IReadOnlyList{Crawl.Dungeon.PlacedRoom},Crawl.Dungeon.FillCatalog,System.Int32,System.Int32,System.Linq.ILookup{System.Int32,Crawl.Dungeon.Cell})</span>.</p>
+
+</dd><dt><code>catalog</code> <a href='Crawl.Dungeon.FillCatalog.html'>FillCatalog</a>  </dt>
+<dd>
+
+
+<p>The fill entries the fill came from.</p>
+
+</dd><dt><code>levelIndex</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The level's depth, as passed to <span class="xref">Crawl.Dungeon.RoomFiller.Fill(System.Collections.Generic.IReadOnlyList{Crawl.Dungeon.PlacedRoom},Crawl.Dungeon.FillCatalog,System.Int32,System.Int32,System.Linq.ILookup{System.Int32,Crawl.Dungeon.Cell})</span>.</p>
+
+</dd><dt><code>occupied</code> <a href='https://learn.microsoft.com/dotnet/api/system.linq.ilookup-2'>ILookup</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>, <a href='Crawl.Dungeon.Cell.html'>Cell</a>&gt;?  </dt>
+<dd>
+
+
+<p>Slot cells taken by hazards, keyed by area, as passed to <span class="xref">Crawl.Dungeon.RoomFiller.Fill(System.Collections.Generic.IReadOnlyList{Crawl.Dungeon.PlacedRoom},Crawl.Dungeon.FillCatalog,System.Int32,System.Int32,System.Linq.ILookup{System.Int32,Crawl.Dungeon.Cell})</span>.</p>
+
+</dd><dt><code>pacing</code> <a href='Crawl.Dungeon.PacingTuning.html'>PacingTuning</a>?  </dt>
+<dd>
+
+
+<p>The pacing numbers for the planned curve, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> for the defaults.</p>
+
+</dd><dt><code>tuning</code> <a href='Crawl.LevelManager.LevelManagerTuning.html'>LevelManagerTuning</a>?  </dt>
+<dd>
+
+
+<p>The level manager numbers, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> for the defaults.</p>
+
+</dd></dl><h2 class='section'>Fields</h2><h3 class='section api' data-uid='Crawl.LevelManager.LevelManager.Candidate' data-commentid='F:Crawl.LevelManager.LevelManager.Candidate' id='Crawl_LevelManager_LevelManager_Candidate'>Candidate    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/level-manager/LevelManager.cs#L98'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>candidate(A)</code>: combat area <code>A</code> may be refilled.</p>
+<pre><code class='lang-csharp'>public static readonly Relation Candidate</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelManager.LevelManager.Current' data-commentid='F:Crawl.LevelManager.LevelManager.Current' id='Crawl_LevelManager_LevelManager_Current'>Current    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/level-manager/LevelManager.cs#L113'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>current(A, I)</code>: entry <code>I</code> fills area <code>A</code> now.</p>
+<pre><code class='lang-csharp'>public static readonly Relation Current</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelManager.LevelManager.Distance' data-commentid='F:Crawl.LevelManager.LevelManager.Distance' id='Crawl_LevelManager_LevelManager_Distance'>Distance    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/level-manager/LevelManager.cs#L101'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>distance(A, D)</code>: area <code>A</code> is <code>D</code> connection steps from the party.</p>
+<pre><code class='lang-csharp'>public static readonly Relation Distance</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelManager.LevelManager.EaseAt' data-commentid='F:Crawl.LevelManager.LevelManager.EaseAt' id='Crawl_LevelManager_LevelManager_EaseAt'>EaseAt    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/level-manager/LevelManager.cs#L89'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>ease_at(T)</code>: see <span class="xref">Crawl.LevelManager.LevelManagerTuning.EaseAt</span>.</p>
+<pre><code class='lang-csharp'>public static readonly Relation EaseAt</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelManager.LevelManager.IntensifyAt' data-commentid='F:Crawl.LevelManager.LevelManager.IntensifyAt' id='Crawl_LevelManager_LevelManager_IntensifyAt'>IntensifyAt    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/level-manager/LevelManager.cs#L92'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>intensify_at(T)</code>: see <span class="xref">Crawl.LevelManager.LevelManagerTuning.IntensifyAt</span>.</p>
+<pre><code class='lang-csharp'>public static readonly Relation IntensifyAt</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelManager.LevelManager.MaxBudgetOffset' data-commentid='F:Crawl.LevelManager.LevelManager.MaxBudgetOffset' id='Crawl_LevelManager_LevelManager_MaxBudgetOffset'>MaxBudgetOffset    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/level-manager/LevelManager.cs#L110'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The highest <span class="xref">Crawl.LevelManager.LevelManagerTuning.MaxOffset</span> the relations allow.</p>
+<pre><code class='lang-csharp'>public const int MaxBudgetOffset = 9</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelManager.LevelManager.MaxOffset' data-commentid='F:Crawl.LevelManager.LevelManager.MaxOffset' id='Crawl_LevelManager_LevelManager_MaxOffset'>MaxOffset    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/level-manager/LevelManager.cs#L107'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>max_offset(M)</code>: see <span class="xref">Crawl.LevelManager.LevelManagerTuning.MaxOffset</span>.</p>
+<pre><code class='lang-csharp'>public static readonly Relation MaxOffset</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelManager.LevelManager.MaxRooms' data-commentid='F:Crawl.LevelManager.LevelManager.MaxRooms' id='Crawl_LevelManager_LevelManager_MaxRooms'>MaxRooms    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/level-manager/LevelManager.cs#L95'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>max_rooms(N)</code>: see <span class="xref">Crawl.LevelManager.LevelManagerTuning.MaxRooms</span>.</p>
+<pre><code class='lang-csharp'>public static readonly Relation MaxRooms</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelManager.LevelManager.Mode' data-commentid='F:Crawl.LevelManager.LevelManager.Mode' id='Crawl_LevelManager_LevelManager_Mode'>Mode    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/level-manager/LevelManager.cs#L116'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The answer <code>mode(M)</code>: <code>ease</code> or <code>intensify</code>. Absent when the level manager holds.</p>
+<pre><code class='lang-csharp'>public static readonly Relation Mode</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelManager.LevelManager.Offset' data-commentid='F:Crawl.LevelManager.LevelManager.Offset' id='Crawl_LevelManager_LevelManager_Offset'>Offset    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/level-manager/LevelManager.cs#L104'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>offset(A, O)</code>: area <code>A</code>'s threat budget is <code>O</code> points from the authored one.</p>
+<pre><code class='lang-csharp'>public static readonly Relation Offset</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelManager.LevelManager.Pick' data-commentid='F:Crawl.LevelManager.LevelManager.Pick' id='Crawl_LevelManager_LevelManager_Pick'>Pick    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/level-manager/LevelManager.cs#L119'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The answer <code>pick(A)</code>: area <code>A</code> is refilled.</p>
+<pre><code class='lang-csharp'>public static readonly Relation Pick</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelManager.LevelManager.Stress' data-commentid='F:Crawl.LevelManager.LevelManager.Stress' id='Crawl_LevelManager_LevelManager_Stress'>Stress    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/level-manager/LevelManager.cs#L86'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>stress(X)</code>: how much harder the party is pressed than planned, in percent.</p>
+<pre><code class='lang-csharp'>public static readonly Relation Stress</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl.LevelManager.LevelManager.Fill' data-commentid='P:Crawl.LevelManager.LevelManager.Fill' id='Crawl_LevelManager_LevelManager_Fill'>Fill    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/level-manager/LevelManager.cs#L186'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The level's fill now, with every swap applied.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;FilledSlot&gt; Fill { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Dungeon.FilledSlot.html'>FilledSlot</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelManager.LevelManager.History' data-commentid='P:Crawl.LevelManager.LevelManager.History' id='Crawl_LevelManager_LevelManager_History'>History    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/level-manager/LevelManager.cs#L189'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Every decision so far, in order.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;LevelManagerDecision&gt; History { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.LevelManager.LevelManagerDecision.html'>LevelManagerDecision</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelManager.LevelManager.PlannedMeter' data-commentid='P:Crawl.LevelManager.LevelManager.PlannedMeter' id='Crawl_LevelManager_LevelManager_PlannedMeter'>PlannedMeter    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/level-manager/LevelManager.cs#L183'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The planned meter fraction after each main-path step, by main index.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;double&gt; PlannedMeter { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelManager.LevelManager.Program' data-commentid='P:Crawl.LevelManager.LevelManager.Program' id='Crawl_LevelManager_LevelManager_Program'>Program    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/level-manager/LevelManager.cs#L131'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The level manager program's text.</p>
+<pre><code class='lang-csharp'>public static string Program { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelManager.LevelManager.Reads' data-commentid='P:Crawl.LevelManager.LevelManager.Reads' id='Crawl_LevelManager_LevelManager_Reads'>Reads    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/level-manager/LevelManager.cs#L122'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Every relation the level manager program reads.</p>
+<pre><code class='lang-csharp'>public static IReadOnlyList&lt;Relation&gt; Reads { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Grounding.Relation.html'>Relation</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelManager.LevelManager.Rules' data-commentid='P:Crawl.LevelManager.LevelManager.Rules' id='Crawl_LevelManager_LevelManager_Rules'>Rules    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/level-manager/LevelManager.cs#L139'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The level manager program loaded as a rule set that reads <span class="xref">Crawl.LevelManager.LevelManager.Reads</span> and shows <span class="xref">Crawl.LevelManager.LevelManager.Mode</span>,
+<span class="xref">Crawl.LevelManager.LevelManager.Pick</span> and <span class="xref">Crawl.Dungeon.RoomFiller.At</span>.</p>
+<pre><code class='lang-csharp'>public static RuleSet Rules { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.RuleSet.html'>RuleSet</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.dllnotfoundexception'>DllNotFoundException</a>  </dt>
+<dd>
+
+
+<p>The native clingo library is missing.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelManager.LevelManager.Tuning' data-commentid='P:Crawl.LevelManager.LevelManager.Tuning' id='Crawl_LevelManager_LevelManager_Tuning'>Tuning    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/level-manager/LevelManager.cs#L180'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The level manager numbers.</p>
+<pre><code class='lang-csharp'>public LevelManagerTuning Tuning { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.LevelManager.LevelManagerTuning.html'>LevelManagerTuning</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl.LevelManager.LevelManager.Decide(Crawl.LevelManager.PartyObservation,System.Random)' data-commentid='M:Crawl.LevelManager.LevelManager.Decide(Crawl.LevelManager.PartyObservation,System.Random)' id='Crawl_LevelManager_LevelManager_Decide_Crawl_LevelManager_PartyObservation_System_Random_'>Decide(PartyObservation, Random)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/level-manager/LevelManager.cs#L220'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Decides whether to ease or intensify, refills the chosen rooms in <span class="xref">Crawl.LevelManager.LevelManager.Fill</span>, and records the decision.</p>
+<pre><code class='lang-csharp'>public LevelManagerDecision Decide(PartyObservation observation, Random random)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>observation</code> <a href='Crawl.LevelManager.PartyObservation.html'>PartyObservation</a>  </dt>
+<dd>
+
+
+<p>How the party is doing now.</p>
+
+</dd><dt><code>random</code> <a href='https://learn.microsoft.com/dotnet/api/system.random'>Random</a>  </dt>
+<dd>
+
+
+<p>The random stream for the tick's preference ranks, normally the scene's
+<span class="xref">Crawl.World.SessionRandom</span>.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.LevelManager.LevelManagerDecision.html'>LevelManagerDecision</a>  </dt>
+<dd>
+
+
+<p>The decision with each room swap. The caller applies the swaps to the world.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentnullexception'>ArgumentNullException</a>  </dt>
+<dd>
+
+
+<p><code class="paramref">observation</code> or <code class="paramref">random</code> is
+<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.invalidoperationexception'>InvalidOperationException</a>  </dt>
+<dd>
+
+
+<p>The rules are unsatisfiable, which a valid level never causes.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.dllnotfoundexception'>DllNotFoundException</a>  </dt>
+<dd>
+
+
+<p>The native clingo library is missing.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelManager.LevelManager.PlannedAt(System.Int32)' data-commentid='M:Crawl.LevelManager.LevelManager.PlannedAt(System.Int32)' id='Crawl_LevelManager_LevelManager_PlannedAt_System_Int32_'>PlannedAt(int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/level-manager/LevelManager.cs#L194'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The planned meter fraction in an area: its main-path step's, or for a branch area the step it hangs from.</p>
+<pre><code class='lang-csharp'>public double PlannedAt(int area)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>area</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The area.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>The planned fraction, from 0 to 1.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelManager.LevelManager.StepsFrom(System.Int32)' data-commentid='M:Crawl.LevelManager.LevelManager.StepsFrom(System.Int32)' id='Crawl_LevelManager_LevelManager_StepsFrom_System_Int32_'>StepsFrom(int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/level-manager/LevelManager.cs#L262'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Connection steps from an area to every area, through every connection of the graph.</p>
+<pre><code class='lang-csharp'>public IReadOnlyDictionary&lt;int, int&gt; StepsFrom(int from)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>from</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The start area.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>, <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>&gt;  </dt>
+<dd>
+
+
+<p>The step count by area id. Unreachable areas are absent.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelManager.LevelManager.StressOf(Crawl.LevelManager.PartyObservation)' data-commentid='M:Crawl.LevelManager.LevelManager.StressOf(Crawl.LevelManager.PartyObservation)' id='Crawl_LevelManager_LevelManager_StressOf_Crawl_LevelManager_PartyObservation_'>StressOf(PartyObservation)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/level-manager/LevelManager.cs#L202'><i class='bi bi-code-slash'></i></a></h3>
+ <p>How much harder the party is pressed than planned, in percent, clamped to -100..100.</p>
+<pre><code class='lang-csharp'>public int StressOf(PartyObservation observation)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>observation</code> <a href='Crawl.LevelManager.PartyObservation.html'>PartyObservation</a>  </dt>
+<dd>
+
+
+<p>The observation.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Positive when over-stressed, negative when cruising.</p>
+
+</dd></dl><h4 class='section'>Remarks</h4><p>The party's intensity is its missing meter plus <span class="xref">Crawl.LevelManager.LevelManagerTuning.DamageWeight</span> times its recent
+damage. Stress is that intensity less the planned intensity at its area, less
+<span class="xref">Crawl.LevelManager.LevelManagerTuning.CruisePenalty</span> for each observation of cruising past <span class="xref">Crawl.LevelManager.LevelManagerTuning.CruiseSteps</span>.</p>
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

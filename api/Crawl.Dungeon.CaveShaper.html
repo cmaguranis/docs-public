@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class CaveShaper | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class CaveShaper | Crawl3 ">
+      
+      <meta name="description" content="Shapes natural cave rooms from a seed: an irregular outline from cellular automata, a doorway on every
+    side, optional pools and streams, and slots placed on the floor that is left.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.Dungeon.CaveShaper' data-commentid='T:Crawl.Dungeon.CaveShaper' id='Crawl_Dungeon_CaveShaper'>Class CaveShaper    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/CaveShaper.cs#L28'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.Dungeon.html'>Crawl.Dungeon</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl.Dungeon.dll</dd></dl>
+</div><p>Shapes natural cave rooms from a seed: an irregular outline from cellular automata, a doorway on every
+side, optional pools and streams, and slots placed on the floor that is left.</p>
+<pre><code class='lang-csharp'>public static class CaveShaper</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.Dungeon.CaveShaper.html'>CaveShaper</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone'>object.MemberwiseClone()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Remarks</h2><p>The steps:</p>
+<ol><li>Fill an ellipse in the bounding box with random rock and floor, denser near the middle, and smooth it with four
+rounds of the 4-5 cave rule: a cell is floor when at least 5 of its 8 neighbours are, or it is floor and 4 are.</li><li>Keep the largest connected floor region.</li><li>Carve a doorway on each side, two on a side of 16 cells or more. A doorway sits on the bounding box and a
+three-cell channel runs from it into the region, so every doorway connects.</li><li>Add the pool and the stream. Any deep water that cuts the floor in two gets a bridge where a stream crosses
+straight, or a shallow ford otherwise, until all walkable cells connect again.</li><li>Classify every floor cell by the rock around it: a corner has rock on two adjacent sides, a wall cell on one,
+and a centre cell has floor on all eight sides. Pick slots from them with space between, two cells clear of every
+doorway, never on water, and never where they would cut the walkable floor in two.</li></ol>
+<p>A template shaped here has <span class="xref">Crawl.Dungeon.RoomTemplate.Style</span> <span class="xref">Crawl.Dungeon.RoomTemplate.Cave</span>. The same random
+stream state always gives the same cave.</p>
+<h2 class='section'>Fields</h2><h3 class='section api' data-uid='Crawl.Dungeon.CaveShaper.MaxSide' data-commentid='F:Crawl.Dungeon.CaveShaper.MaxSide' id='Crawl_Dungeon_CaveShaper_MaxSide'>MaxSide    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/CaveShaper.cs#L34'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The largest bounding box side.</p>
+<pre><code class='lang-csharp'>public const int MaxSide = 40</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Dungeon.CaveShaper.MinSide' data-commentid='F:Crawl.Dungeon.CaveShaper.MinSide' id='Crawl_Dungeon_CaveShaper_MinSide'>MinSide    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/CaveShaper.cs#L31'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The smallest bounding box side.</p>
+<pre><code class='lang-csharp'>public const int MinSide = 8</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl.Dungeon.CaveShaper.Shape(System.String,System.Collections.Generic.IReadOnlyList{System.String},System.Int32,System.Int32,Crawl.Dungeon.CaveWater,System.Random)' data-commentid='M:Crawl.Dungeon.CaveShaper.Shape(System.String,System.Collections.Generic.IReadOnlyList{System.String},System.Int32,System.Int32,Crawl.Dungeon.CaveWater,System.Random)' id='Crawl_Dungeon_CaveShaper_Shape_System_String_System_Collections_Generic_IReadOnlyList_System_String__System_Int32_System_Int32_Crawl_Dungeon_CaveWater_System_Random_'>Shape(string, IReadOnlyList&lt;string&gt;, int, int, CaveWater, Random)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/CaveShaper.cs#L52'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Shapes one cave room.</p>
+<pre><code class='lang-csharp'>public static RoomTemplate Shape(string id, IReadOnlyList&lt;string&gt; purposes, int width, int height, CaveWater water, Random random)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>id</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The template id. Generated caves need ids that differ from every other room of the level.</p>
+
+</dd><dt><code>purposes</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>&gt;  </dt>
+<dd>
+
+
+<p>The purposes the room serves. <code>entry</code> adds a stair-up slot and <code>goal</code> a
+stair-down slot near the middle.</p>
+
+</dd><dt><code>width</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The bounding box width, from <span class="xref">Crawl.Dungeon.CaveShaper.MinSide</span> through <span class="xref">Crawl.Dungeon.CaveShaper.MaxSide</span>.</p>
+
+</dd><dt><code>height</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The bounding box height, from <span class="xref">Crawl.Dungeon.CaveShaper.MinSide</span> through <span class="xref">Crawl.Dungeon.CaveShaper.MaxSide</span>.</p>
+
+</dd><dt><code>water</code> <a href='Crawl.Dungeon.CaveWater.html'>CaveWater</a>  </dt>
+<dd>
+
+
+<p>Which water features to try. A pool needs a cave large enough to keep it three cells from
+every doorway, so small caves may skip it.</p>
+
+</dd><dt><code>random</code> <a href='https://learn.microsoft.com/dotnet/api/system.random'>Random</a>  </dt>
+<dd>
+
+
+<p>The random source.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.Dungeon.RoomTemplate.html'>RoomTemplate</a>  </dt>
+<dd>
+
+
+<p>The cave template.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception'>ArgumentOutOfRangeException</a>  </dt>
+<dd>
+
+
+<p>A side is outside its range.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

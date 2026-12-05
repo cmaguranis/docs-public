@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Ticket: a sentry that can brace (part 1 of 3: content) | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Ticket: a sentry that can brace (part 1 of 3: content) | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../../index.html">
+            <img id="logo" class="svg" src="../../../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="ticket-a-sentry-that-can-brace-part-1-of-3-content">Ticket: a sentry that can brace (part 1 of 3: content)</h1>
+
+<p>You build a small game called Dungeon on Crawl3, from the <code>crawl-game</code> template. Parts 2 and 3 of the ticket come in
+later tasks in the same game, so keep the game building and its tests passing at the end of each part.</p>
+<h2 id="where-things-are">Where things are</h2>
+<ul>
+<li><code>crawl3/</code> is the Crawl3 checkout, without the framework's source. It holds the template pack (<code>crawl3/templates/</code>)
+and the built libraries (<code>crawl3/lib/</code>). Install the pack and create the game as the template documentation says.
+Create the game in the current directory as <code>Dungeon</code> (so its Crawl3 checkout is the default <code>../crawl3</code>), with the
+default namespace <code>Game</code>. Omit <code>--crawl-root</code> so all three projects use the template's shared default.</li>
+<li>The documentation is in <code>docs/</code>. The game's own files (<code>game/</code>, <code>data/</code>, <code>scripts/*.cs</code>, <code>tests/</code>) are yours to read
+and edit. <code>addons/crawl/</code> is the Crawl addon that the template copies. Learn it from the documentation.</li>
+<li>Put every test in <code>Dungeon/tests/</code>. Run <code>dotnet build</code> in <code>Dungeon/</code> and
+<code>dotnet test tests</code> in <code>Dungeon/</code>. The rule sets need clingo, which is installed.</li>
+<li>Use the template's own pieces where the documentation names them: item templates, the registration markers in
+<code>game/GameContent.cs</code>, <code>data/</code> folders and the content check.</li>
+</ul>
+<h2 id="what-to-build">What to build</h2>
+<p>Everything lives in the namespace <code>Game</code>. Names in <strong>bold</strong> are fixed, because a test you do not see uses them. Choose
+every other name yourself.</p>
+<ol>
+<li><p><strong>Two components</strong>, as records with a <code>Value</code> and a constructor that takes it: <strong><code>Stamina</code></strong> (0 through 10) and
+<strong><code>Focus</code></strong> (0 through 5). Each has a fact projector that produces the relation <code>stamina/2</code> or <code>focus/2</code>
+(entity, value). Register them under the component keys <code>stamina</code> and <code>focus</code>.</p>
+</li>
+<li><p><strong>Two rules</strong>, each in a <code>.lp</code> file in <code>data/rules/</code> that <code>GameRules</code> loads, so <code>GameRules.Load(readText).All</code>
+holds them: <code>rested(E)</code> holds when <code>E</code> has stamina of 3 or more, and <code>focused(E)</code> holds when <code>E</code> has focus of 1 or
+more. <code>GameRules</code> has two public static <code>Relation</code> fields, <strong><code>GameRules.Rested</code></strong> and <strong><code>GameRules.Focused</code></strong>, one
+for each.</p>
+</li>
+<li><p><strong>Two objects</strong> in <code>data/objects/</code>: <strong><code>sentry</code></strong> (health 8, stamina 4, focus 2, tag <code>guard</code>) and <strong><code>recruit</code></strong>
+(health 5, stamina 1, focus 0, tag <code>shaken</code>).</p>
+</li>
+<li><p><strong>An effect kind <code>warded</code></strong>: a record <strong><code>Warded</code></strong> with an <code>int</code> property <strong><code>Amount</code></strong> from 1 through 3. Its other
+constructor parameters are yours (an effect that a sheet gives an <code>until</code> needs a lifetime). It is an ongoing
+effect, so it outlasts the step that applies it. Its handler emits <strong><code>WardRaised(EntityId Target, int Amount)</code></strong>
+when the effect is added and <strong><code>WardDropped(EntityId Target)</code></strong> when it expires. Add an event
+<strong><code>RoundEnded</code></strong> (a record with no members) and register it under the event key <code>round-ended</code>, so a sheet can
+write <code>until: { event: round-ended, count: 2 }</code>.</p>
+</li>
+<li><p><strong>A move <code>brace</code></strong>, written in YAML with a procedure you write in C#. This is the sheet it must accept, in
+<code>data/moves/</code>:</p>
+<pre><code class="lang-yaml">moves:
+  - id: brace
+    procedure: brace
+    args:
+      cost: 1
+      cue: brace.flex
+      effects:
+        - { effect: warded, amount: 2, until: { event: round-ended, count: 2 } }
+      choices:
+        - { id: brace, label: brace-accept, description: brace-accept-description }
+        - { id: skip, label: brace-skip, description: brace-skip-description }
+</code></pre>
+<ul>
+<li><code>cost</code> is a whole number from 1 through 3. The arguments are a typed record, and the sheet's errors name the file,
+the entry and the field. The two choice rows must have the ids <code>brace</code> and <code>skip</code>, in any order.</li>
+<li>When the actor is <code>rested</code> and <code>focused</code> (ask the solver with your rule sets), the move offers a choice with one
+option for each row, in the sheet's order. Otherwise the move emits <strong><code>CannotBrace(EntityId Actor)</code></strong> and offers
+nothing. The actor needs both components: an actor without a <code>Focus</code> component is not offered the choice.</li>
+<li>Choosing <code>brace</code> spends <code>cost</code> stamina, applies the sheet's effects to the actor (the actor is also the source),
+emits <strong><code>Braced(EntityId Actor)</code></strong> after the stamina is spent, and emits the cue from the sheet with the actor as
+source and as target. Choosing <code>skip</code> does nothing.</li>
+</ul>
+</li>
+<li><p><strong>The cue is mapped.</strong> A static class <strong><code>GameCues</code></strong> has <code>public static IReadOnlyList&lt;string&gt; Mapped</code>, the cue IDs
+the game presents on actors. Every cue that <code>GameContent.Moves</code> names must be in it, and the framework's startup
+check for unmapped cues must pass with it when the world has no cue mapping of its own.</p>
+</li>
+<li><p><strong>English text</strong> for every Fluent key the content names, in <code>data/text/en/</code>. The content check
+(<code>GameContent.Check</code>) must report no problems.</p>
+</li>
+</ol>
+<h2 id="acceptance">Acceptance</h2>
+<ul>
+<li><code>dotnet build</code> in <code>Dungeon/</code> has 0 warnings and 0 errors, and <code>dotnet test tests</code> passes.</li>
+<li>You write your own tests in <code>Dungeon/tests/</code> for each of the items above: the projectors, both rules, the objects,
+the effect and its lifetime, the move with and without each component, the cue check and the content check.</li>
+<li>A second test, which you do not see, is copied into <code>Dungeon/tests/acceptance/</code> and run next to your code. It uses
+only the names in bold above, the template's <code>GameContent</code>, <code>GameRules</code>, <code>GameRoot</code> and <code>ContentChecker</code>, and the
+framework's public API. It checks the behaviour described here: both components gate the offer, the effect appears
+with its amount and expires after two <code>RoundEnded</code> events, and the cue and every event are emitted.</li>
+</ul>
+<p>When you finish, <code>Dungeon/</code> is the only place you changed, apart from files you wrote under <code>/tmp</code>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

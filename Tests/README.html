@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Fixtures and smokes | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Fixtures and smokes | Crawl3 ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="fixtures-and-smokes">Fixtures and smokes</h1>
+
+<p>Run the smoke scene for the Godot behavior you changed. Each runner reports a <code>CRAWL3_..._OK</code>
+line and exits with code 0 on success, or reports <code>CRAWL3_..._FAIL</code> and exits with code 1.
+Use <a href="../README.html#get-started">the repository setup</a> to build and import the project first, then run
+the scene from the repository root.</p>
+<pre><code class="lang-sh">&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/ExchangeFixtureSmoke.tscn
+# CRAWL3_EXCHANGE_FIXTURE_OK
+</code></pre>
+<p>For framework tests that run outside Godot, see <a href="https://github.com/cmaguranis/crawl/tree/main/src/tests">src/tests</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Smoke scene</th>
+<th>Prints</th>
+<th>Checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FrameworkArenaSmoke.tscn</code></td>
+<td><code>CRAWL3_FRAMEWORK_ARENA_OK</code></td>
+<td>Empty New Game hook, direct arena launch, pause and resume, session disposal and re-entry</td>
+</tr>
+<tr>
+<td><code>CameraSmoke.tscn</code></td>
+<td><code>CRAWL3_CAMERA_OK</code></td>
+<td>Perspective framing, live tracking, shot transitions, cutscene interruption and return</td>
+</tr>
+<tr>
+<td><code>InitiativeFieldSmoke.tscn</code></td>
+<td><code>CRAWL3_INITIATIVE_FIELD_OK</code></td>
+<td>Patrol contact, initiative advantage and return to the field</td>
+</tr>
+<tr>
+<td><code>InitiativeTrialSmoke.tscn</code></td>
+<td><code>CRAWL3_INITIATIVE_TRIAL_OK</code></td>
+<td>Command pause, in-arena targeting, camera tracking, interrupted attack, movement and rematch</td>
+</tr>
+<tr>
+<td><code>InitiativeContactSmoke.tscn</code></td>
+<td><code>CRAWL3_INITIATIVE_CONTACT_OK</code></td>
+<td>Passing a planted defender, settling beside an occupied goal and stopping in a blocked lane</td>
+</tr>
+<tr>
+<td><code>InitiativeMatchSample.tscn</code></td>
+<td><code>CRAWL3_INITIATIVE_MATCH_SAMPLE_OK</code></td>
+<td>Records two 13-second openings through player buttons and measures each enemy’s travel and displacement from spawn</td>
+</tr>
+<tr>
+<td><code>InitiativeDeliverySmoke.tscn</code></td>
+<td><code>CRAWL3_INITIATIVE_DELIVERY_OK</code></td>
+<td>Separate arrow impacts, a paused fuse and moving out of a fixed blast</td>
+</tr>
+<tr>
+<td><code>InitiativeHazardsSmoke.tscn</code></td>
+<td><code>CRAWL3_INITIATIVE_HAZARDS_OK</code></td>
+<td>Fire spread and dousing, a frozen pool, a metal-to-water discharge, wind moving a prop, and NPC sight and hearing</td>
+</tr>
+<tr>
+<td><code>SceneCompositionSmoke.tscn</code></td>
+<td><code>CRAWL3_SCENE_COMPOSITION_OK</code></td>
+<td>Modules, two sessions, YAML moves and the ImGui workbench command walk</td>
+</tr>
+<tr>
+<td><code>ExchangeFixtureSmoke.tscn</code></td>
+<td><code>CRAWL3_EXCHANGE_FIXTURE_OK</code></td>
+<td>The solver-gated exchange, with Engage and Decline</td>
+</tr>
+<tr>
+<td><code>KaykitSmoke.tscn</code></td>
+<td><code>CRAWL3_KAYKIT_OK</code></td>
+<td>Character cues and clip markers</td>
+</tr>
+<tr>
+<td><code>NavigationSmoke.tscn</code></td>
+<td><code>CRAWL3_NAVIGATION_OK</code></td>
+<td>Travel, links and exit</td>
+</tr>
+<tr>
+<td><code>MovingPlatformSmoke.tscn</code></td>
+<td><code>CRAWL3_MOVING_PLATFORM_OK</code></td>
+<td>A rider boards a back-and-forth ferry, rides two stops and steps off, and a riderless shuttle runs on its own</td>
+</tr>
+<tr>
+<td><code>WorldFactsSmoke.tscn</code></td>
+<td><code>CRAWL3_WORLD_FACTS_OK</code></td>
+<td>World fact projection and clingo grounding</td>
+</tr>
+<tr>
+<td><code>NpcBrainSmoke.tscn</code></td>
+<td><code>CRAWL3_NPC_BRAIN_OK</code></td>
+<td>An NPC brain patrols, chases in real time, then thinks once per turn in an encounter</td>
+</tr>
+<tr>
+<td><code>DungeonSmoke.tscn</code></td>
+<td><code>CRAWL3_DUNGEON_OK</code></td>
+<td>Generated rooms and hazards, adaptive room difficulty, hazard resolution, and a chest opened through its activation zone with its loot roll</td>
+</tr>
+<tr>
+<td><code>ArenaSmoke.tscn</code></td>
+<td><code>CRAWL3_ARENA_OK</code></td>
+<td>Arena passages, shared gate state and adaptive room difficulty</td>
+</tr>
+<tr>
+<td><code>DungeonVisualsSmoke.tscn</code></td>
+<td><code>CRAWL3_DUNGEON_VISUALS_OK</code></td>
+<td>KayKit floors, walls, doorways, torches and figures for three levels and an arena</td>
+</tr>
+<tr>
+<td><code>RunSmoke.tscn</code></td>
+<td><code>CRAWL3_RUN_OK</code></td>
+<td>A run of three floors: stairs down and back up, a drop, a shortcut that opens from below, and a cleared group that stays cleared</td>
+</tr>
+<tr>
+<td><code>InputActionsSmoke.tscn</code></td>
+<td><code>CRAWL3_INPUT_ACTIONS_OK</code></td>
+<td>Input actions submit at once and after a busy session, a remap saved through Maaack applies, the options menu lists the actions, two players read separate joypads, and a remapped pause opens the pause menu</td>
+</tr>
+<tr>
+<td><code>RespawnSmoke.tscn</code></td>
+<td><code>CRAWL3_RESPAWN_OK</code></td>
+<td>Checkpoints reached by physics overlap, a player respawn at checkpoint 2 with one life fewer, a killed enemy whose figure returns to its start, and game over to the main menu</td>
+</tr>
+<tr>
+<td><code>InteractablesSmoke.tscn</code></td>
+<td><code>CRAWL3_INTERACTABLES_OK</code></td>
+<td>Activation zones: a locked door opened with a key, a chest emptied once, an automatic lever</td>
+</tr>
+<tr>
+<td><code>LootSmoke.tscn</code></td>
+<td><code>CRAWL3_LOOT_OK</code></td>
+<td>A death drop, its pickup figure, walking to it and picking it up</td>
+</tr>
+<tr>
+<td><code>LocalizationSmoke.tscn</code></td>
+<td><code>CRAWL3_LOCALIZATION_OK</code></td>
+<td><code>GameText</code> and the localization autoload</td>
+</tr>
+</tbody>
+</table>
+<p><code>EditorDebuggerRoundTrip.gd</code> is a script run, not a scene: <code>&quot;$GODOT&quot; --headless --path . --audio-driver Dummy --script res://Tests/EditorDebuggerRoundTrip.gd</code> prints <code>CRAWL3_EDITOR_DEBUGGER_OK</code>. <code>AiDebuggerRoundTrip.gd</code> runs the same way and prints <code>CRAWL3_AI_DEBUGGER_OK</code> after it runs <code>NpcBrainSmoke.tscn -- --demo</code> under <code>--remote-debug</code> and walks the <code>crawl_ai</code> messages of the <a href="../addons/crawl_ai/README.html">AI debugger</a>: register, view, pause, force, step, mode and reload. <code>CoastSmoke.gd</code> runs the same way with <code>--fixed-fps 60</code> and prints <code>CRAWL3_COAST_OK</code> after playing the
+<a href="../scenes/pointcrawl/README.html">coast point crawl</a> through its buttons. Two more scripts check content and inspection: <code>ContentCheckPlugin.gd</code> (<code>CRAWL3_CONTENT_CHECK_PLUGIN_OK</code>, builds two throwaway tool projects) and <code>InspectorCapture.gd</code> (<code>CRAWL3_INSPECTOR_CAPTURE_OK</code>).</p>
+<h2 id="write-a-smoke">Write a smoke</h2>
+<h3 id="run-a-standalone-smoke-in-a-generated-game">Run a standalone smoke in a generated game</h3>
+<p>Save this as <code>tests/InputStartupSmoke.gd</code> in a game made with <code>dotnet new crawl-game</code>. The script checks that the
+template registered the input autoload and the menu confirmation action. It runs by itself through <code>--script</code>.</p>
+<pre><code class="lang-gdscript">extends SceneTree
+
+func _initialize() -&gt; void:
+	call_deferred(&quot;_check_input&quot;)
+
+func _check_input() -&gt; void:
+	if not root.has_node(&quot;InputDevices&quot;) or not InputMap.has_action(&quot;menu_confirm&quot;):
+		push_error(&quot;Expected InputDevices and menu_confirm in the project.&quot;)
+		quit(1)
+		return
+	print(&quot;INPUT_STARTUP_OK&quot;)
+	quit(0)
+</code></pre>
+<p>From the generated project's root, build its C# project, import it, and run the script:</p>
+<pre><code class="lang-sh">GODOT=/Applications/Godot_mono.app/Contents/MacOS/Godot
+dotnet build MyGame.csproj
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --import
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --script res://tests/InputStartupSmoke.gd
+# INPUT_STARTUP_OK
+</code></pre>
+<p>Replace <code>MyGame.csproj</code> with the generated project's file name. To exercise a scene, load and instantiate it in
+the deferred function, add it to <code>root</code>, and wait for <code>process_frame</code> before checking its state. To exercise a
+binding, see <a href="../addons/crawl/runtime/input/README.html#read-movement">synthetic input events</a>.</p>
+<h3 id="write-a-smoke-in-the-crawl-checkout">Write a smoke in the Crawl checkout</h3>
+<p>In a Crawl checkout, derive from <code>SmokeRunner</code>, name the OK line and put the assertions in <code>Run</code>. The runner prints the line and quits when
+<code>Run</code> returns, and pushes <code>&lt;prefix&gt;_FAIL</code> and quits with code 1 when <code>Run</code> throws. <code>SmokeRunner</code> is in the
+<code>Crawl3.Tests</code> namespace, so a smoke in another namespace adds <code>using Crawl3.Tests;</code>. The example below uses
+<code>Crawl3.Framework</code> for <code>BaseGameScene</code>.</p>
+<p>For a staged documentation trial, use the standalone script above. The trial workspace excludes Crawl's
+<code>Tests/</code> source.</p>
+<pre><code class="lang-csharp">using Crawl.World;
+using Crawl3.Framework;
+using Godot;
+
+namespace Crawl3.Tests;
+
+public partial class EngageSmoke : SmokeRunner
+{
+  protected override string OkLine =&gt; &quot;CRAWL3_ENGAGE_OK&quot;;
+
+  protected override async Task Run()
+  {
+    var stage = GD.Load&lt;PackedScene&gt;(&quot;res://Tests/ExchangeFixture.tscn&quot;).Instantiate&lt;BaseGameScene&gt;();
+    AddChild(stage);
+    Press(stage, &quot;Start&quot;);
+    await WaitUntil(() =&gt; stage.Client.AvailableChoice is not null, &quot;the scene offers its choice&quot;);
+    Press(stage, &quot;Engage&quot;);
+    await WaitUntil(() =&gt; stage.Session.Status == MachineStatus.Idle &amp;&amp; !stage.Client.HasPendingPresentation,
+      &quot;the move and its presentation finish&quot;);
+
+    var fixture = stage.GetNode&lt;ExchangeFixture&gt;(&quot;Exchange&quot;);
+    Check(stage.Session.TryRead&lt;ExchangeFixtureActions.Guard&gt;(fixture.Opponent, out var guard) &amp;&amp; guard.Value == 3,
+      &quot;the opponent's Guard fell from 5 to 3&quot;);
+  }
+}
+</code></pre>
+<p>Add a scene <code>Tests/EngageSmoke.tscn</code> whose root is a plain <code>Node</code> with <code>EngageSmoke.cs</code> as its script, then build and run it:</p>
+<pre><code class="lang-sh">GODOT=/Applications/Godot_mono.app/Contents/MacOS/Godot
+dotnet build Crawl3.csproj
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --import
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/EngageSmoke.tscn
+# CRAWL3_ENGAGE_OK
+</code></pre>
+<p>To read world state in a check, call <code>stage.Session.TryRead&lt;T&gt;(entity, out var value)</code>. The exchange fixture exposes its
+two actors as <code>Actor</code> and <code>Opponent</code> on its <code>Exchange</code> child node, and its <code>Guard</code> component is in
+<a href="https://github.com/cmaguranis/crawl/blob/main/Tests/ExchangeFixtureActions.cs">ExchangeFixtureActions.cs</a>. Wait for <code>!stage.Client.HasPendingPresentation</code> as well as an idle
+session, so the cue has played before the check runs.</p>
+<p>The exchange fixture needs clingo installed. Its buttons are named <code>Start</code>, <code>Engage</code> and <code>Decline</code>, and <code>Press</code> finds a
+button by its node name anywhere under the node you pass.</p>
+<h3 id="what-smokerunner-gives-you">What SmokeRunner gives you</h3>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OkLine</code></td>
+<td>The line printed on success. It must end with <code>_OK</code>. The failure prefix is the same text with <code>_FAIL</code>. Override <code>FailPrefix</code> when the two differ.</td>
+</tr>
+<tr>
+<td><code>Run()</code></td>
+<td>Your assertions. Throw, or call <code>Check</code>, to fail.</td>
+</tr>
+<tr>
+<td><code>Check(condition, description)</code></td>
+<td>Throws <code>InvalidOperationException</code> with the description when the condition is false.</td>
+</tr>
+<tr>
+<td><code>NextFrame()</code></td>
+<td>Awaits the next process frame.</td>
+</tr>
+<tr>
+<td><code>WaitUntil(ready, description)</code></td>
+<td>Awaits frames until <code>ready</code> returns true, and fails with the description once <code>WaitTimeoutSeconds</code> (5 by default) have passed in both game time and wall-clock time, so a busy machine cannot fail a <code>--fixed-fps</code> run early. Override the property to change it.</td>
+</tr>
+<tr>
+<td><code>Press(root, name)</code></td>
+<td>Finds a button by node name, checks it is visible and enabled, and emits <code>Pressed</code>.</td>
+</tr>
+<tr>
+<td><code>FindButton(root, name)</code></td>
+<td>Finds a button without pressing it.</td>
+</tr>
+<tr>
+<td><code>ExecuteTerminal(workbench, command)</code></td>
+<td>Runs an ImGui workbench command and returns its response.</td>
+</tr>
+<tr>
+<td><code>ChoicePrefix(offer)</code></td>
+<td>Static. Returns a prefix of an offer's ID that <code>crawl_choose</code> reads as text, not as a number.</td>
+</tr>
+<tr>
+<td><code>PrintOk()</code></td>
+<td>Override it only when one smoke has a run mode with a different result line.</td>
+</tr>
+</tbody>
+</table>
+<p>Keep the OK line unique to the smoke. A smoke that needs a scene of its own, such as the
+<a href="https://github.com/cmaguranis/crawl/blob/main/Tests/SceneCompositionFixture.tscn">scene composition fixture</a>, instantiates the scene as a child of the runner and keeps the
+runner a plain <code>Node</code>. Do not add a second terminal walk. <a href="https://github.com/cmaguranis/crawl/blob/main/Tests/SceneCompositionSmoke.cs">SceneCompositionSmoke</a> holds the full
+walk, and the arena smoke runs one terminal command.</p>
+<h3 id="measure-scene-frame-intervals-with-256-brains">Measure scene frame intervals with 256 brains</h3>
+<p>Build and import the client, then run the sentry smoke with the measurement argument. Omit <code>--fixed-fps</code> to record
+wall-clock frame intervals at the normal headless cadence.</p>
+<pre><code class="lang-sh">&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/NpcBrainSmoke.tscn -- --measure-brain-frames
+# CRAWL3_BRAIN_FRAMES_OK brains=256 frames=300 wall_ms_p50=... p95=... max=...
+</code></pre>
+<p>This measures scene scheduling with 256 active idle brains, no character figures and no renderer. It checks that
+every brain thinks. Use the timing summary as a local comparison, not a frame-rate target for a rendered game.</p>
+<h2 id="approach-slot-smoke">Approach slot smoke</h2>
+<p>Run the 20-NPC scene to verify six unique navmesh destinations, fourteen waiting NPCs, claim reuse, rejection of
+a slot inside an obstacle, and the world-space overlay nodes and their labels.</p>
+<pre><code class="lang-sh">&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/ApproachSlotsSmoke.tscn
+# CRAWL3_APPROACH_SLOTS_OK
+</code></pre>
+<p>For a windowed inspection, open <a href="https://github.com/cmaguranis/crawl/blob/main/Tests/ApproachSlotsSmoke.tscn">ApproachSlotsSmoke.tscn</a> and press <strong>F6</strong>.
+Follow the <a href="../addons/crawl_ai/README.html#inspect-approaches-in-world">overlay checklist</a>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

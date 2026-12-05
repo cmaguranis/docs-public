@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Change world snapshots | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Change world snapshots | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="change-world-snapshots">Change world snapshots</h1>
+
+<p>Before changing snapshots, trace a world read through the session to its entities, encounters, ongoing effects, and resources.</p>
+<ol>
+<li><code>SceneSession.ReadWorld()</code> checks disposal and calls <code>WorldState.Capture()</code>. After the client
+queues work with <code>Submit()</code>, the capture still reflects the initialized or last stepped state.
+A capture during client event delivery reflects the whole completed step. <a href="https://github.com/cmaguranis/crawl/blob/main/src/scene/SceneSession.cs">SceneSession.cs</a></li>
+<li><code>WorldState.Capture()</code> asks <code>EntityStore.Capture()</code> for entities and fills the rest of the snapshot from
+its encounter table, ongoing-effect registry, and <code>WorldResources</code>. The encounter table owns member data. The registry
+owns remaining effect lifetimes. <code>WorldResources</code> holds one resource per exact type and lists them in the order
+they were first set. <a href="https://github.com/cmaguranis/crawl/blob/main/src/world/WorldState.cs">WorldState.cs</a> · <a href="https://github.com/cmaguranis/crawl/blob/main/src/world/WorldResources.cs">WorldResources.cs</a></li>
+<li>Captures copy collections and keep deeply immutable payload values. Use entity and encounter IDs to find entries. Effects appear
+in registration order. Read a resource with <code>snapshot.TryGetResource&lt;T&gt;(out var resource)</code>, which matches the exact
+type. A resource is part of the snapshot, so replacing it later does not change an earlier capture. Entities taken
+out with <code>Store</code> are not in <code>Entities</code>. Their components are in the <code>StoredEntities</code> resource until <code>Restore</code>. Keep earlier captures readable
+after later steps and after session disposal. <a href="https://github.com/cmaguranis/crawl/blob/main/src/world/WorldSnapshot.cs">WorldSnapshot.cs</a></li>
+<li>The world owns the simulation stream. <code>WorldState.Capture()</code> includes its seeded position in <code>WorldSnapshot.Random</code>
+without drawing a number. The machine publishes the same instance to actions through <code>ActionServices</code>.
+<a href="https://github.com/cmaguranis/crawl/blob/main/src/world/SessionRandom.cs">SessionRandom.cs</a></li>
+</ol>
+<h2 id="keep-inspection-and-checkpoints-separate">Keep inspection and checkpoints separate</h2>
+<p><code>Capture()</code> is the read view used by the Godot inspector and fact solver. It does not copy the UID allocator or the
+internal effect registration state. <code>CaptureWorldCheckpoint()</code> runs only at an idle machine boundary and captures both,
+plus the encounter-kind bindings that remain after the last encounter of a kind ends. <code>Restore()</code> builds fresh mutable
+stores, allocator, and random stream with those values. It does not run world initialization or effect hooks, which could
+change the saved state or emit new events. It is not a serialized save format.</p>
+<h2 id="preserve-random-stream-behavior">Preserve random stream behavior</h2>
+<p><code>SessionRandom.Seeded</code> wraps <code>Xoshiro256Random</code>, a <code>System.Random</code> subclass that overrides every draw method, so the
+base class's own generator never runs. Its whole state is the four words of <code>RandomState</code>. Changing the generator, its
+seeding or how a draw maps the 64-bit output to a range changes every seeded sequence. Regenerate the fixtures and README
+outputs that name a seed, such as the loot README's seed 2 drop. Keep the published xoshiro256** reference outputs in
+<code>SessionRandomTests</code> passing. <a href="https://github.com/cmaguranis/crawl/blob/main/src/world/Xoshiro256Random.cs">Xoshiro256Random.cs</a></p>
+<h2 id="preserve-effect-snapshot-behavior">Preserve effect snapshot behavior</h2>
+<p>Registering an effect validates the source, target, and lifetime before it issues an effect ID. Consuming a use
+or counting down an event lifetime replaces the registry's effect record and preserves the starting lifetime on the
+specification. The final use or event removes the record. The <code>EndEncounter</code> action expires effects that target the
+encounter or name it as their lifetime, with each effect returned once in registration order. <a href="https://github.com/cmaguranis/crawl/blob/main/src/world/Effects/EffectRegistry.cs">EffectRegistry.cs</a></p>
+<h2 id="verify-snapshot-changes">Verify snapshot changes</h2>
+<p>Run the focused tests from the repository root.</p>
+<pre><code class="lang-bash">dotnet test Crawl3.slnx --filter 'FullyQualifiedName~SnapshotTests|FullyQualifiedName~WorldEncounterEffectTests|FullyQualifiedName~SessionRandomTests|FullyQualifiedName~WorldCheckpointTests'
+</code></pre>
+<ul>
+<li><p>Find component replacement, member changes, effect consumption, and disposal assertions in
+<a href="https://github.com/cmaguranis/crawl/blob/main/src/tests/scene.Tests/SnapshotTests.cs">SnapshotTests.cs</a>.</p>
+</li>
+<li><p>Find the restore, position, reference output and range assertions for the random stream in
+<a href="https://github.com/cmaguranis/crawl/blob/main/src/tests/world.Tests/SessionRandomTests.cs">SessionRandomTests.cs</a>.</p>
+</li>
+<li><p>Find kind and member validation, use counts, and encounter expiry assertions in
+<a href="https://github.com/cmaguranis/crawl/blob/main/src/tests/world.Tests/WorldEncounterEffectTests.cs">WorldEncounterEffectTests.cs</a>.</p>
+</li>
+<li><p>Find the stable-ID, retained effect lifetime and independently restored branch checks in
+<a href="https://github.com/cmaguranis/crawl/blob/main/src/tests/world.Tests/WorldCheckpointTests.cs">WorldCheckpointTests.cs</a>.</p>
+</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

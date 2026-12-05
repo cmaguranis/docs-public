@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ApplyEffects | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ApplyEffects | Crawl3 ">
+      
+      <meta name="description" content="Applies a list of effect specifications to one target, in list order.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.Content.ApplyEffects' data-commentid='T:Crawl.Content.ApplyEffects' id='Crawl_Content_ApplyEffects'>Class ApplyEffects    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/content/Blocks/ApplyEffects.cs#L10'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.Content.html'>Crawl.Content</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl.Content.dll</dd></dl>
+</div><p>Applies a list of effect specifications to one target, in list order.</p>
+<pre><code class='lang-csharp'>public sealed record ApplyEffects : GameAction, IEquatable&lt;GameAction&gt;, IEquatable&lt;ApplyEffects&gt;</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.World.GameAction.html'>GameAction</a>
+</div>
+<div>
+<a href='Crawl.Content.ApplyEffects.html'>ApplyEffects</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.iequatable-1'>IEquatable&lt;GameAction&gt;</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.iequatable-1'>IEquatable&lt;ApplyEffects&gt;</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='Crawl.World.GameAction.html#Crawl_World_GameAction_Execute_Crawl_World_ActionContext_'>GameAction.Execute(ActionContext)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Constructors</h2><h3 class='section api' data-uid='Crawl.Content.ApplyEffects.#ctor(System.Nullable{Crawl.Entities.EntityId},Crawl.World.EffectTarget,System.Collections.Generic.IReadOnlyList{Crawl.World.EffectSpec})' data-commentid='M:Crawl.Content.ApplyEffects.#ctor(System.Nullable{Crawl.Entities.EntityId},Crawl.World.EffectTarget,System.Collections.Generic.IReadOnlyList{Crawl.World.EffectSpec})' id='Crawl_Content_ApplyEffects__ctor_System_Nullable_Crawl_Entities_EntityId__Crawl_World_EffectTarget_System_Collections_Generic_IReadOnlyList_Crawl_World_EffectSpec__'>ApplyEffects(EntityId?, EffectTarget, IReadOnlyList&lt;EffectSpec&gt;)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/content/Blocks/ApplyEffects.cs#L10'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Applies a list of effect specifications to one target, in list order.</p>
+<pre><code class='lang-csharp'>public ApplyEffects(EntityId? Source, EffectTarget Target, IReadOnlyList&lt;EffectSpec&gt; Effects)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>Source</code> <a href='Crawl.Entities.EntityId.html'>EntityId</a>?  </dt>
+<dd>
+
+
+<p>The optional source entity for every applied effect.</p>
+
+</dd><dt><code>Target</code> <a href='Crawl.World.EffectTarget.html'>EffectTarget</a>  </dt>
+<dd>
+
+
+<p>The actor or encounter that receives every effect.</p>
+
+</dd><dt><code>Effects</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.World.EffectSpec.html'>EffectSpec</a>&gt;  </dt>
+<dd>
+
+
+<p>The effect specifications to apply, in application order.</p>
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl.Content.ApplyEffects.Effects' data-commentid='P:Crawl.Content.ApplyEffects.Effects' id='Crawl_Content_ApplyEffects_Effects'>Effects    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/content/Blocks/ApplyEffects.cs#L10'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The effect specifications to apply, in application order.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;EffectSpec&gt; Effects { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.World.EffectSpec.html'>EffectSpec</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Content.ApplyEffects.Source' data-commentid='P:Crawl.Content.ApplyEffects.Source' id='Crawl_Content_ApplyEffects_Source'>Source    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/content/Blocks/ApplyEffects.cs#L10'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The optional source entity for every applied effect.</p>
+<pre><code class='lang-csharp'>public EntityId? Source { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Entities.EntityId.html'>EntityId</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Content.ApplyEffects.Target' data-commentid='P:Crawl.Content.ApplyEffects.Target' id='Crawl_Content_ApplyEffects_Target'>Target    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/content/Blocks/ApplyEffects.cs#L10'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The actor or encounter that receives every effect.</p>
+<pre><code class='lang-csharp'>public EffectTarget Target { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.World.EffectTarget.html'>EffectTarget</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl.Content.ApplyEffects.Execute(Crawl.World.ActionContext)' data-commentid='M:Crawl.Content.ApplyEffects.Execute(Crawl.World.ActionContext)' id='Crawl_Content_ApplyEffects_Execute_Crawl_World_ActionContext_'>Execute(ActionContext)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/content/Blocks/ApplyEffects.cs#L16'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Queues one <span class="xref">Crawl.World.ApplyEffect</span> per specification, in list order.</p>
+<pre><code class='lang-csharp'>public override StepResult Execute(ActionContext context)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>context</code> <a href='Crawl.World.ActionContext.html'>ActionContext</a>  </dt>
+<dd>
+
+
+<p>The current step.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.World.StepResult.html'>StepResult</a>  </dt>
+<dd>
+
+
+<p>A completed step.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentnullexception'>ArgumentNullException</a>  </dt>
+<dd>
+
+
+<p><span class="xref">Crawl.Content.ApplyEffects.Effects</span> is null.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

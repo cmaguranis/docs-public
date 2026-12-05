@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Check drop pacing | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Check drop pacing | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../index.html">
+            <img id="logo" class="svg" src="../../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="check-drop-pacing">Check drop pacing</h1>
+
+<p>Run the drop-pacing check to see whether a change moved how long a fall costs the player. It replays pinned seeds of every fall variant and compares five metrics with the bands in <code>realization_metrics.py</code>.</p>
+<pre><code class="lang-sh">dotnet run --project src/tools/level-gen
+python3 src/tools/level-gen/realization_metrics.py --drop-pacing check
+</code></pre>
+<p>Pass <code>--base-url http://localhost:&lt;port&gt;</code> when <code>LEVEL_GEN_PORT</code> moves the host. The check exits <code>1</code> when a pinned seed no longer builds, when a calibration seed falls outside its own band, or when more than 10% of a variant's held-out maps have any metric outside its band. A metric that is <code>null</code> is skipped and counted separately, and a metric with no band for the variant must be <code>null</code>.</p>
+<h2 id="what-is-banded">What is banded</h2>
+<p>Each fall variant is pinned on the encounter that hosts it and drops the player once. The metrics come from <a href="machines.html#the-ambush-machine-and-its-fall-ambush"><code>RealizationMetrics</code></a>:</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>recoveryMedianTiles</code>, <code>recoveryMaxTiles</code></td>
+<td>Tiles from the landing back to the near side of the room the drop left. They are equal because each map has one drop.</td>
+</tr>
+<tr>
+<td><code>recoveryUnreachableCount</code></td>
+<td>Landings that cannot walk back to the near side. A <code>fall-stair-out</code> landing may leave by its stair past the cut, so the count can be <code>1</code> there and the recovery metrics are <code>null</code>.</td>
+</tr>
+<tr>
+<td><code>fallExtraTravel</code></td>
+<td>Extra tiles the fall costs compared with walking from the same near-side cell to the same far-side cell.</td>
+</tr>
+<tr>
+<td><code>recoveryToCrossingRatio</code></td>
+<td>The recovery distance divided by the walk across the crossing. <code>null</code> for <code>ceiling-breach</code>, which has no crossing.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Variant (encounter)</th>
+<th>Recovery tiles</th>
+<th>Unreachable</th>
+<th>Fall extra travel</th>
+<th>Recovery to crossing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ambush/fall-climb-back</code> (<code>dangerous-passage</code>)</td>
+<td>3 to 82</td>
+<td>0</td>
+<td>8 to 78</td>
+<td>0.2 to 11.9</td>
+</tr>
+<tr>
+<td><code>ambush/fall-stair-out</code> (<code>dangerous-passage</code>)</td>
+<td>6 to 93</td>
+<td>0 to 2</td>
+<td>4 to 82</td>
+<td>1.2 to 13.3</td>
+</tr>
+<tr>
+<td><code>ambush/trapdoor</code> (<code>dangerous-passage</code>)</td>
+<td>8 to 92</td>
+<td>0</td>
+<td>3 to 82</td>
+<td>1.2 to 13.1</td>
+</tr>
+<tr>
+<td><code>remote-gate/ceiling-breach</code> (<code>obstruction</code>)</td>
+<td>1 to 14</td>
+<td>0</td>
+<td>3 to 28</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p>The bands are <code>DROP_PACING_BANDS</code> in <a href="https://github.com/cmaguranis/crawl/blob/main/src/tools/level-gen/realization_metrics.py">realization_metrics.py</a>.</p>
+<h2 id="how-the-bands-were-set">How the bands were set</h2>
+<p><a href="https://github.com/cmaguranis/crawl/blob/main/src/tools/level-gen/pinned-fall-seeds.json">pinned-fall-seeds.json</a> holds 30 calibration seeds and 30 held-out seeds per variant. The calibration seeds are the first 30 that build, from the seed order <code>realization_metrics.py</code> uses everywhere (seeds 1 to 4, then hashed). The held-out seeds are the next 30 that build, so no seed is in both sets. No draw failed to build. A band is 0.8 times the smallest calibration value to 1.25 times the largest, rounded outward.</p>
+<p>After the stairwell change at <code>61d4ddc9</code>, recalibration reproduced the same 240 seeds. The table shows minimum, median and maximum on each set.</p>
+<table>
+<thead>
+<tr>
+<th>Variant</th>
+<th>Metric</th>
+<th>Calibration</th>
+<th>Held-out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fall-climb-back</code></td>
+<td>recovery tiles</td>
+<td>4 / 41.5 / 65</td>
+<td>2 / 37.5 / 71</td>
+</tr>
+<tr>
+<td></td>
+<td>fall extra travel</td>
+<td>10 / 36 / 62</td>
+<td>4 / 35 / 68</td>
+</tr>
+<tr>
+<td></td>
+<td>recovery to crossing</td>
+<td>0.29 / 4.8 / 9.5</td>
+<td>0.14 / 5.145 / 12.5</td>
+</tr>
+<tr>
+<td><code>fall-stair-out</code></td>
+<td>recovery tiles</td>
+<td>8 / 40.5 / 74</td>
+<td>13 / 39 / 253</td>
+</tr>
+<tr>
+<td></td>
+<td>fall extra travel</td>
+<td>6 / 34 / 65</td>
+<td>6 / 33 / 87</td>
+</tr>
+<tr>
+<td></td>
+<td>recovery to crossing</td>
+<td>1.6 / 4.5 / 10.57</td>
+<td>2.14 / 5.29 / 42.17</td>
+</tr>
+<tr>
+<td><code>trapdoor</code></td>
+<td>recovery tiles</td>
+<td>10 / 41.5 / 73</td>
+<td>14 / 32.5 / 85</td>
+</tr>
+<tr>
+<td></td>
+<td>fall extra travel</td>
+<td>4 / 36 / 65</td>
+<td>10 / 29.5 / 87</td>
+</tr>
+<tr>
+<td></td>
+<td>recovery to crossing</td>
+<td>1.57 / 4.92 / 10.43</td>
+<td>2 / 4.715 / 12.75</td>
+</tr>
+<tr>
+<td><code>ceiling-breach</code></td>
+<td>recovery tiles</td>
+<td>2 / 5.5 / 11</td>
+<td>2 / 6 / 10</td>
+</tr>
+<tr>
+<td></td>
+<td>fall extra travel</td>
+<td>4 / 11.5 / 22</td>
+<td>4 / 11 / 20</td>
+</tr>
+</tbody>
+</table>
+<p>All 120 calibration maps fall inside their bands. Of 30 held-out maps per variant, 3 fall outside for climb-back, 3 for stair-out, 2 for trapdoor and 0 for ceiling-breach. Climb-back and stair-out both reach the 10% limit.</p>
+<p>On <code>fall-stair-out</code> seed <code>1338008605</code>, the shortest walk back to the near side takes 253 tiles. It reaches the upper floor after 19 tiles, follows the exit lane and loops back through the other resolution. Continuing to the far side after falling adds only 6 tiles to the normal crossing. Use recovery distance to judge the cost of turning back and fall extra travel to judge the cost of continuing.</p>
+<h2 id="calibrate-again">Calibrate again</h2>
+<p>Recalibrate only after a change that moves fall pacing on purpose. The seeds in the pin file are seeds, not maps, so a change to realization changes the maps behind them.</p>
+<pre><code class="lang-sh">python3 src/tools/level-gen/realization_metrics.py --drop-pacing calibrate
+</code></pre>
+<p>This redraws and rewrites <code>pinned-fall-seeds.json</code> and prints new <code>DROP_PACING_BANDS</code>. Paste them into <code>realization_metrics.py</code>, run <code>--drop-pacing check</code>, and update the tables above.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

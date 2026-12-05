@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Author a brain | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Author a brain | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="author-a-brain">Author a brain</h1>
+
+<p>Give each NPC brain a <code>brains</code> entry with an initial state, actions for that state, and transitions to named states.</p>
+<h2 id="format">Format</h2>
+<pre><code class="lang-yaml">brains:
+  - id: sentry                 # Unique across every loaded sheet.
+    actions_interval: 0.5      # Optional. Seconds between action passes in real time. Default 0, every tick.
+    decisions_interval: 0.1    # Optional. Seconds between transition checks in real time. Default 0.
+    states:                    # The first state is the initial state.
+      - name: patrol
+        actions:               # Performed in order when actions run.
+          - { block: patrol, args: { points: [[0, 0, 0], [4, 0, 0]] } }
+        transitions:           # Checked in order. The first that names a state wins.
+          - decision: { block: in_encounter }
+            when_true: fight        # Omit when_true or when_false to stay and check the next transition.
+          - utility:           # Moves to the best-scoring option's state. Stays when every option scores 0.
+              options:
+                - state: rest
+                  considerations:
+                    - input: { block: time_in_state, args: { min: 0, max: 30 } }
+      - name: fight
+        actions: [{ block: do_nothing }]
+        transitions:
+          - decision: { block: in_encounter }
+            when_false: patrol
+      - name: rest
+        actions: [{ block: do_nothing }]
+        transitions:
+          - decision: { block: in_encounter }
+            when_true: fight
+</code></pre>
+<p>This sheet starts in <code>patrol</code>. At the first real-time transition check with positive time in the state, the sentry
+switches to <code>rest</code> unless it has joined an encounter, which sends it to <code>fight</code>. Replace <code>do_nothing</code> with your game's
+actions for those states.</p>
+<p>A transition can name only <code>when_false</code>. This one leaves <code>flee</code> once no player is within 8 m:</p>
+<pre><code class="lang-yaml">transitions:
+  - decision: { block: detect_target_radius, args: { filter: player, radius: 8 } }
+    when_false: patrol
+</code></pre>
+<p>An action entry is either <code>{ block, args }</code> or a <code>utility</code> block that runs the best option's action. See
+<a href="utility.html">Score choices with utility</a>. The catalog rejects unknown fields and arguments, unknown blocks, and
+transitions to missing states. Each error starts with the source and line, such as
+<code>sentry.yaml, line 9: Unknown action block 'fly'.</code></p>
+<h2 id="assign-a-target-from-c">Assign a target from C#</h2>
+<p>If your host already chose a target, set <code>Brain.Target</code> after creating the NPC's brain. Use a state whose
+actions consume that target, such as an <a href="approach-slots.html">approach slot</a>, and omit <code>target_nearest</code> or
+other blocks that would choose a new one.</p>
+<pre><code class="lang-csharp">var brain = catalog.Get(&quot;guard&quot;).Create(npc);
+brain.Target = target; // An EntityId in the current world.
+roster.Set(brain);
+</code></pre>
+<h2 id="how-a-think-runs">How a think runs</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>Think</code> (on demand, encounter turns)</th>
+<th><code>Tick</code> (real time, exploring)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Order</td>
+<td>Check transitions, then perform actions</td>
+<td>Perform actions, then check transitions</td>
+</tr>
+<tr>
+<td>Intervals</td>
+<td>Ignored</td>
+<td><code>actions_interval</code> and <code>decisions_interval</code></td>
+</tr>
+<tr>
+<td>Advances</td>
+<td><code>ThinksInState</code></td>
+<td><code>ThinksInState</code> and <code>TimeInState</code></td>
+</tr>
+</tbody>
+</table>
+<p>Moving to a new state runs the old state's exit hooks and the new state's enter hooks, and resets both counters.
+Moving to the current state does nothing. A decision can record what it found on the brain, such as <code>Target</code>, even
+when its transition stays. The stack's <code>Think</code> action stops the brain when it reads a <code>Health</code> value of 0.</p>
+<h2 id="write-a-block">Write a block</h2>
+<p>Derive from <code>BrainAction</code>, <code>BrainDecision</code> or <code>UtilityInput</code>, then register a compiler that reads and validates the
+arguments. The compiler runs once at load. The factory it returns runs once per NPC, so fields hold per-NPC state.</p>
+<pre><code class="lang-csharp">// Crouches while the target is farther than a threshold, stands otherwise.
+public sealed class CrouchWhenFar(double distance) : BrainAction
+{
+  public override void Perform(BrainContext context)
+  {
+    if (Steering.TrySelf(context, out var self) &amp;&amp; Steering.TryTarget(context, out var target))
+    {
+      context.Propose(new SetStance(context.Self, Distance.Between(self, target) &gt; distance));
+    }
+  }
+}
+
+blocks.Action(&quot;crouch_when_far&quot;, args =&gt;
+{
+  double distance = args.Number(&quot;distance&quot;, 6);
+  return () =&gt; new CrouchWhenFar(distance);
+});
+</code></pre>
+<p>A decision that takes a target filter reads it with <code>blocks.ReadFilter(args)</code>, which consumes the <code>filter</code> argument:</p>
+<pre><code class="lang-csharp">// True when at least `count` entities that pass `filter` are within `radius` metres.
+public sealed class Crowded(TargetFilter filter, double radius, int count) : BrainDecision
+{
+  public override bool Decide(BrainContext context)
+  {
+    if (!Steering.TrySelf(context, out var self))
+    {
+      return false;
+    }
+
+    int found = context.World.Entities.Query&lt;Position&gt;()
+      .Count(entry =&gt; entry.Id != context.Self &amp;&amp; Distance.Between(self, entry.Component) &lt;= radius &amp;&amp; filter(context, entry.Id));
+    return found &gt;= count;
+  }
+}
+
+blocks.Decision(&quot;crowded&quot;, args =&gt;
+{
+  var filter = blocks.ReadFilter(args);
+  double radius = args.Number(&quot;radius&quot;);
+  int count = args.Integer(&quot;count&quot;);
+  return () =&gt; new Crowded(filter, radius, count);
+});
+</code></pre>
+<p><code>BlockArgs</code> reads <code>Number</code>, <code>Integer</code>, <code>Text</code>, <code>Flag</code>, <code>Choice&lt;TEnum&gt;</code> (snake_case names) and <code>Points</code>. Any argument
+the compiler does not read is an error. Name target filters with <code>blocks.Filter(&quot;player&quot;, ...)</code> and read one with
+<code>blocks.ReadFilter(args)</code>. Crawl registers its blocks in <code>addons/crawl_ai/runtime/CrawlBrainBlocks.cs</code>, which the game and the
+editor tooling share. Add a game block there so hot reload and the editor graph can compile it.</p>
+<h2 id="coming-from-topdown-engine">Coming from Topdown Engine</h2>
+<table>
+<thead>
+<tr>
+<th>TDE</th>
+<th>Crawl</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AIBrain</code></td>
+<td><code>Brain</code></td>
+<td>Random blocks draw from the scene's <code>SessionRandom</code>. <code>Stop()</code> replaces <code>TransitionToState(&quot;&quot;)</code>.</td>
+</tr>
+<tr>
+<td><code>AIState</code></td>
+<td><code>BrainState</code></td>
+<td>First state is initial.</td>
+</tr>
+<tr>
+<td><code>AIAction.PerformAction()</code></td>
+<td><code>BrainAction.Perform(context)</code></td>
+<td>Proposes root actions through <code>context.Propose</code> instead of setting inputs.</td>
+</tr>
+<tr>
+<td><code>AIDecision.Decide()</code></td>
+<td><code>BrainDecision.Decide(context)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>AITransition</code> <code>TrueState</code> / <code>FalseState</code></td>
+<td><code>DecisionTransition</code>, YAML <code>when_true</code> / <code>when_false</code></td>
+<td>Empty means stay. <code>UtilityTransition</code> is new.</td>
+</tr>
+<tr>
+<td><code>Initialization</code>, <code>OnEnterState</code>, <code>OnExitState</code>, <code>InitializationModes</code></td>
+<td>Same hooks, <code>InitializationMode</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>TimeInThisState</code></td>
+<td><code>TimeInState</code>, plus <code>ThinksInState</code> for turns</td>
+<td></td>
+</tr>
+<tr>
+<td><code>Target</code>, <code>_lastKnownTargetPosition</code></td>
+<td><code>Target</code> (<code>EntityId?</code>), <code>LastKnownTargetPosition</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ActionsFrequency</code>, <code>DecisionFrequency</code></td>
+<td><code>actions_interval</code>, <code>decisions_interval</code></td>
+<td>Real time only.</td>
+</tr>
+<tr>
+<td><code>Character</code> abilities</td>
+<td><code>Crawl.Capabilities</code> components and actions</td>
+<td>See the <a href="../../capabilities/README.html">capabilities guide</a>.</td>
+</tr>
+<tr>
+<td><code>AIAction*</code> and <code>AIDecision*</code> classes</td>
+<td><a href="blocks.html">Standard blocks</a></td>
+<td>Each block names its TDE counterpart.</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class RunSpec | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class RunSpec | Crawl3 ">
+      
+      <meta name="description" content="The sizes of a run of floors.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.Dungeon.RunSpec' data-commentid='T:Crawl.Dungeon.RunSpec' id='Crawl_Dungeon_RunSpec'>Class RunSpec    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/DungeonRun.cs#L77'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.Dungeon.html'>Crawl.Dungeon</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl.Dungeon.dll</dd></dl>
+</div><p>The sizes of a run of floors.</p>
+<pre><code class='lang-csharp'>public sealed record RunSpec : IEquatable&lt;RunSpec&gt;</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.Dungeon.RunSpec.html'>RunSpec</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.iequatable-1'>IEquatable&lt;RunSpec&gt;</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Constructors</h2><h3 class='section api' data-uid='Crawl.Dungeon.RunSpec.#ctor(System.Int32,Crawl.Dungeon.DungeonSpec,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)' data-commentid='M:Crawl.Dungeon.RunSpec.#ctor(System.Int32,Crawl.Dungeon.DungeonSpec,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)' id='Crawl_Dungeon_RunSpec__ctor_System_Int32_Crawl_Dungeon_DungeonSpec_System_Int32_System_Int32_System_Int32_System_Int32_System_Int32_System_Int32_'>RunSpec(int, DungeonSpec?, int, int, int, int, int, int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/DungeonRun.cs#L77'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The sizes of a run of floors.</p>
+<pre><code class='lang-csharp'>public RunSpec(int Floors = 3, DungeonSpec? Floor = null, int DropChance = 75, int ShortcutChance = 75, int SecretChance = 35, int CaveFloorStep = 25, int CaveFloorChance = 85, int CaveDepthStep = 10)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>Floors</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>How many floors, from 1 through <span class="xref">Crawl.Dungeon.DungeonRun.MaxFloors</span>.</p>
+
+</dd><dt><code>Floor</code> <a href='Crawl.Dungeon.DungeonSpec.html'>DungeonSpec</a>?  </dt>
+<dd>
+
+
+<p>The spec of every floor, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> for the defaults. Floor <code>d</code> uses it with
+<span class="xref">Crawl.Dungeon.DungeonSpec.LevelIndex</span> raised by <code>d</code>.</p>
+
+</dd><dt><code>DropChance</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The percent chance, for each pair of neighbouring floors, of trying to add a drop.</p>
+
+</dd><dt><code>ShortcutChance</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The percent chance, for each pair, of trying to add a shortcut.</p>
+
+</dd><dt><code>SecretChance</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The percent chance, for each pair, of trying to add a secret stair.</p>
+
+</dd><dt><code>CaveFloorStep</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>How much more likely each floor below the first is to be a cave floor, in percent per
+floor: floor <code>d</code> is a cave floor with chance <code>d * CaveFloorStep</code>, capped at 100. Floor 0 never is.</p>
+
+</dd><dt><code>CaveFloorChance</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The <span class="xref">Crawl.Dungeon.DungeonSpec.CaveChance</span> of a cave floor, so most of its rooms are caves.</p>
+
+</dd><dt><code>CaveDepthStep</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>How much <span class="xref">Crawl.Dungeon.DungeonSpec.CaveChance</span> rises on each deeper built floor, so built
+floors hold more caves the deeper they are.</p>
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl.Dungeon.RunSpec.CaveDepthStep' data-commentid='P:Crawl.Dungeon.RunSpec.CaveDepthStep' id='Crawl_Dungeon_RunSpec_CaveDepthStep'>CaveDepthStep    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/DungeonRun.cs#L85'><i class='bi bi-code-slash'></i></a></h3>
+ <p>How much <span class="xref">Crawl.Dungeon.DungeonSpec.CaveChance</span> rises on each deeper built floor, so built
+floors hold more caves the deeper they are.</p>
+<pre><code class='lang-csharp'>public int CaveDepthStep { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Dungeon.RunSpec.CaveFloorChance' data-commentid='P:Crawl.Dungeon.RunSpec.CaveFloorChance' id='Crawl_Dungeon_RunSpec_CaveFloorChance'>CaveFloorChance    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/DungeonRun.cs#L84'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The <span class="xref">Crawl.Dungeon.DungeonSpec.CaveChance</span> of a cave floor, so most of its rooms are caves.</p>
+<pre><code class='lang-csharp'>public int CaveFloorChance { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Dungeon.RunSpec.CaveFloorStep' data-commentid='P:Crawl.Dungeon.RunSpec.CaveFloorStep' id='Crawl_Dungeon_RunSpec_CaveFloorStep'>CaveFloorStep    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/DungeonRun.cs#L83'><i class='bi bi-code-slash'></i></a></h3>
+ <p>How much more likely each floor below the first is to be a cave floor, in percent per
+floor: floor <code>d</code> is a cave floor with chance <code>d * CaveFloorStep</code>, capped at 100. Floor 0 never is.</p>
+<pre><code class='lang-csharp'>public int CaveFloorStep { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Dungeon.RunSpec.DropChance' data-commentid='P:Crawl.Dungeon.RunSpec.DropChance' id='Crawl_Dungeon_RunSpec_DropChance'>DropChance    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/DungeonRun.cs#L80'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The percent chance, for each pair of neighbouring floors, of trying to add a drop.</p>
+<pre><code class='lang-csharp'>public int DropChance { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Dungeon.RunSpec.Floor' data-commentid='P:Crawl.Dungeon.RunSpec.Floor' id='Crawl_Dungeon_RunSpec_Floor'>Floor    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/DungeonRun.cs#L79'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The spec of every floor, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> for the defaults. Floor <code>d</code> uses it with
+<span class="xref">Crawl.Dungeon.DungeonSpec.LevelIndex</span> raised by <code>d</code>.</p>
+<pre><code class='lang-csharp'>public DungeonSpec? Floor { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Dungeon.DungeonSpec.html'>DungeonSpec</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Dungeon.RunSpec.Floors' data-commentid='P:Crawl.Dungeon.RunSpec.Floors' id='Crawl_Dungeon_RunSpec_Floors'>Floors    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/DungeonRun.cs#L78'><i class='bi bi-code-slash'></i></a></h3>
+ <p>How many floors, from 1 through <span class="xref">Crawl.Dungeon.DungeonRun.MaxFloors</span>.</p>
+<pre><code class='lang-csharp'>public int Floors { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Dungeon.RunSpec.SecretChance' data-commentid='P:Crawl.Dungeon.RunSpec.SecretChance' id='Crawl_Dungeon_RunSpec_SecretChance'>SecretChance    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/DungeonRun.cs#L82'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The percent chance, for each pair, of trying to add a secret stair.</p>
+<pre><code class='lang-csharp'>public int SecretChance { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Dungeon.RunSpec.ShortcutChance' data-commentid='P:Crawl.Dungeon.RunSpec.ShortcutChance' id='Crawl_Dungeon_RunSpec_ShortcutChance'>ShortcutChance    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/DungeonRun.cs#L81'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The percent chance, for each pair, of trying to add a shortcut.</p>
+<pre><code class='lang-csharp'>public int ShortcutChance { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl.Dungeon.RunSpec.Validate' data-commentid='M:Crawl.Dungeon.RunSpec.Validate' id='Crawl_Dungeon_RunSpec_Validate'>Validate()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/DungeonRun.cs#L89'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Throws when a value is outside its range.</p>
+<pre><code class='lang-csharp'>public void Validate()</code></pre><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception'>ArgumentOutOfRangeException</a>  </dt>
+<dd>
+
+
+<p>A value is outside its documented range.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Measure current world grounding | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Measure current world grounding | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="measure-current-world-grounding">Measure current world grounding</h1>
+
+<p>Run the Release driver to measure projection and complete solve latency across three world sizes.</p>
+<pre><code class="lang-sh">dotnet run --project src/tools/loadtest -c Release
+</code></pre>
+<p>Each world contains one encounter. Half the entities have a marker and start as members. One marked entity leaves and rejoins on alternating samples. The rule set grounds <code>base</code>, shows only marked members and reads one model. Each size gets 10 warm-up iterations and 200 measured iterations. Every iteration checks the exact fact count and shown membership.</p>
+<p>Projection covers world capture and fact construction. Ground atoms are clingo's symbolic atom count after grounding the facts and rules once with <code>ClingoSession.AtomCount</code>. It is the facts plus the shown rows, and it is the first number to check when a rule change slows solving. Complete solve also includes a fresh native control, adding the facts and rule set, grounding, answer decoding and disposal. Membership edits and result checks stay outside the measurements.</p>
+<p>Reference run on Apple M4 Max (14 CPU cores), arm64 macOS 27.2.1, .NET SDK 10.0.403 and libclingo 5.8.3. All 630 iterations passed, including 600 measured iterations. Times below are in milliseconds.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Entities</th>
+<th style="text-align: right;">Facts with member absent / present</th>
+<th style="text-align: right;">Ground atoms (member present)</th>
+<th style="text-align: right;">Shown rows absent / present</th>
+<th style="text-align: right;">Projection p50 / p95 / p99 / max</th>
+<th style="text-align: right;">Complete solve p50 / p95 / p99 / max</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4 / 5</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">0.011 / 0.015 / 0.021 / 0.023</td>
+<td style="text-align: right;">0.085 / 0.101 / 0.146 / 0.156</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">64 / 65</td>
+<td style="text-align: right;">81</td>
+<td style="text-align: right;">15 / 16</td>
+<td style="text-align: right;">0.102 / 0.118 / 0.327 / 1.276</td>
+<td style="text-align: right;">0.287 / 0.307 / 0.484 / 0.498</td>
+</tr>
+<tr>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">512 / 513</td>
+<td style="text-align: right;">641</td>
+<td style="text-align: right;">127 / 128</td>
+<td style="text-align: right;">0.314 / 1.710 / 1.775 / 1.972</td>
+<td style="text-align: right;">1.954 / 3.098 / 3.304 / 3.364</td>
+</tr>
+</tbody>
+</table>
+<p>These numbers come from the solver that returns typed answers. Before it, the 256-entity run gave projection p50 0.503 ms and complete solve p50 1.402 ms. Facts now build their clingo symbol when projected, and each solve decodes every shown atom into a validated <code>Fact</code>, which is the likely cause of the slower complete solve. The projection p95 and max at 256 entities came from other work on the machine and vary between runs. All 630 iterations passed. After resource projection was added, a rerun gave 256-entity projection p50 0.501 ms and complete solve p50 1.948 ms, the same within noise, because the driver's world has no resources. After solve history was added (the driver attaches no <code>SolveInspection</code>, so the solver records nothing), a rerun gave 256-entity projection p50 0.544 ms and complete solve p50 1.822 ms, again the same within noise. After the built-in <code>effect(Target, Kind)</code> projection was added (the driver has no active effects), a rerun gave 256-entity projection p50 0.560 ms and complete solve p50 2.143 ms, within noise of the earlier runs. After the built-in <code>tag(Entity, Name)</code> projection was added (the driver's entities carry no <code>Tags</code> component), a rerun gave 256-entity projection p50 0.476 ms and complete solve p50 2.000 ms, within noise again.</p>
+<p>After the allocation pass (one string per quoted clingo string instead of one per character, immutable arrays instead of immutable list trees for facts and snapshots, stack buffers for symbol arguments and pooled entity queries), a rerun gave 256-entity projection p50 0.595 ms and complete solve p50 1.488 ms, against 0.549 ms and 2.061 ms in a run just before it. At 32 entities projection p50 fell from 0.105 ms to 0.048 ms and complete solve p50 from 0.298 ms to 0.206 ms. In the interaction table, 256-entity complete solve p50 fell from 131.5 ms to 103.1 ms.</p>
+<p>The historical comparison is available via <code>git show 032390bf:docs/smart-objects/loadtest-baseline.md</code>. It measures combat offers and grounding with per-actor rules, answer mapping and control reuse. Its timing budget describes that workload. Use the table above as a reference for this driver and compare runs with the same workload and environment.</p>
+<h2 id="interaction-grounding">Interaction grounding</h2>
+<p>The driver also measures interaction grounding at the same sizes. Every entity joins one encounter and is an actor in the solve. Half the entities carry a marker and the <code>armoured</code> tag. Three compiled interactions offer candidates: <code>strike</code> needs an armoured member as opponent, <code>rally</code> needs a marked member as ally, and <code>brace</code> needs only the marked actor. One marked entity leaves and rejoins on alternating samples. The whole shown candidate set is checked against the candidates counted in plain C# from the world, and the first actor's candidates are decoded through <code>Answer.Candidates</code> to check their count. The candidate column reports the count with that entity out of the encounter and back in it. Projection and complete solve cover the same work as in the first table.</p>
+<p>This table comes from a run of the same driver on the same machine and environment as the reference run above. The interaction section passed all 630 iterations, including 600 measured iterations. Times below are in milliseconds.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Entities</th>
+<th style="text-align: right;">Candidates absent / present</th>
+<th style="text-align: right;">Projection p50 / p95 / p99 / max</th>
+<th style="text-align: right;">Complete solve p50 / p95 / p99 / max</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1 / 1</td>
+<td style="text-align: right;">0.005 / 0.005 / 0.005 / 0.006</td>
+<td style="text-align: right;">0.162 / 0.169 / 0.179 / 0.789</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">436 / 496</td>
+<td style="text-align: right;">0.055 / 0.073 / 0.661 / 0.678</td>
+<td style="text-align: right;">1.944 / 3.342 / 3.752 / 4.043</td>
+</tr>
+<tr>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">32132 / 32640</td>
+<td style="text-align: right;">0.473 / 1.132 / 2.962 / 3.447</td>
+<td style="text-align: right;">123.146 / 134.452 / 137.554 / 140.145</td>
+</tr>
+</tbody>
+</table>
+<p>Complete solve grows with the number of actors, because the solver grounds the actor part once per entity and decodes every offered candidate. The 256-entity world grounds 256 actor parts and decodes about 32000 candidates per solve.</p>
+<p>This workload is the worst case: every entity is an actor and half of them are valid targets for two interactions, so 256 entities offer about 32000 candidates. An offer for one actor, which is what <code>OfferInteractions</code> asks for, grounds one part and decodes only that actor's candidates. The base-only table above is unchanged by interactions (256 entities, projection p50 0.528 ms, complete solve p50 1.867 ms in the run recorded here).</p>
+<p>After interaction patterns gained explicit <code>?name</code> variables, a rerun on the same machine, with other agents running, gave these 256-entity numbers. The base table had projection p50 0.658 ms and complete solve p50 1.736 ms. The interaction table offered 32132 / 32640 candidates, with projection p50 0.310 ms and complete solve p50 118.588 ms (p95 255 ms). The tails are noisy because of the parallel load. The p50 values are within noise of the recorded 1.954 ms and 123.146 ms.</p>
+<p>After <code>InventoryFacts</code> moved out of <code>InteractableContent.Projectors()</code> and the scene took ownership of <code>SolveInspection</code>, a rerun gave these 256-entity numbers with a load average near 98. The driver uses neither, so no change is expected. The base table had projection p50 0.413 ms and complete solve p50 1.366 ms. The interaction table offered 32132 / 32640 candidates, with projection p50 0.317 ms and complete solve p50 183.6 ms (a second run gave 176.1 ms). The slower interaction solve follows the machine load, because the driver's code path did not change.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

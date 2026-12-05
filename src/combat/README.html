@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Initiative combat | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Initiative combat | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="initiative-combat">Initiative combat</h1>
+
+<p>Use <code>InitiativeClock</code> to decide who chooses a command next and <code>CombatSession</code> to run the chosen YAML move.
+Reference <code>src/combat/combat.csproj</code> for both APIs in a .NET game loop. Combat runs the commands your host supplies and does not load content itself.</p>
+<pre><code class="lang-mermaid">flowchart TD
+  wait[&quot;WAIT: advance initiative&quot;] --&gt; com[&quot;COM: choose a command&quot;]
+  com --&gt; prepare[&quot;Prepare the committed command&quot;]
+  prepare --&gt; act[&quot;ACT: execute its move&quot;]
+  enabled[&quot;Authored move ID and input&quot;] --&gt; act
+  act --&gt; machine[&quot;CombatSession runs the action stack&quot;]
+  machine --&gt; events[&quot;Committed events or a pending choice&quot;]
+</code></pre>
+<p>Choose a fighter ID type and a command point strictly between 0 and 1. When a fighter reaches COM, pass the
+command's total preparation duration to each <code>Prepare</code> call.</p>
+<pre><code class="lang-csharp">using Crawl.Combat;
+
+var clock = new InitiativeClock&lt;string&gt;(0.6f);
+float gauge = clock.Wait(&quot;scout&quot;, 0.4f, 0.25f, 1f);
+clock.TryTakeReady(out var actor); // scout, gauge == 0.6f
+gauge = clock.Prepare(gauge, 2f, 1f); // 0.8f, halfway to ACT
+</code></pre>
+<p>Call <code>Wait</code> once for each waiting fighter in a tick. Drain all arrivals before advancing time again. If a player must choose, freeze time and keep the same clock until input returns. Fighters who reach COM during the same tick sort by time of arrival. Ties follow submission order. The host owns each fighter's gauge, phase and target so it can cancel an order, put a fighter to sleep or restore a saved encounter.</p>
+<p><a href="../population/README.html#run-a-generated-room-encounter">Run a generated room encounter</a> to bind this session to a populated level and clear groups through damage.</p>
+<h2 id="execute-a-move-at-act">Execute a move at ACT</h2>
+<p>Save the command below as <code>signals.yaml</code>. The <code>flare</code> procedure binds <code>intensity</code> to a C# action that emits a
+<code>Flared</code> event. You can change the intensity in the sheet.</p>
+<pre><code class="lang-yaml">moves:
+  - id: Signal
+    procedure: flare
+    args: { intensity: 3 }
+</code></pre>
+<pre><code class="lang-csharp">using Crawl.Combat;
+using Crawl.Content;
+using Crawl.Identity;
+using Crawl.World;
+
+public sealed record FlareArgs(int Intensity);
+public sealed record Flared(string Actor, int Intensity) : IGameEvent;
+public sealed record Flare(string Move, string Actor, int Intensity) : GameAction, IMoveAction
+{
+  public override StepResult Execute(ActionContext context)
+  {
+    context.Emit(new Flared(Actor, Intensity));
+    return StepResult.Done;
+  }
+}
+</code></pre>
+<p>Reference <a href="../content/README.html">Crawl.Content</a> in the host if you use YAML. Compile the sheet once at startup and
+pass <code>catalog.Build</code> to the combat session. When the fighter's gauge reaches ACT, pass the move ID and actor to
+the session. A code-only host can supply its own <code>(id, input) =&gt; action</code> function instead.</p>
+<pre><code class="lang-csharp">var procedures = new ProcedureRegistry&lt;string&gt;()
+  .Add&lt;FlareArgs&gt;(&quot;flare&quot;, (id, args) =&gt; actor =&gt; new Flare(id, actor, args.Intensity));
+var catalog = MoveCatalog&lt;string&gt;.Compile(
+  [new ContentSource(&quot;signals.yaml&quot;, File.ReadAllText(&quot;signals.yaml&quot;))], procedures);
+var ids = new UidAllocator();
+var battle = new CombatSession&lt;string&gt;(catalog.Build, new ActionStackMachine(new WorldState(ids), ids));
+var events = battle.Execute(&quot;Signal&quot;, &quot;scout&quot;);
+// events.Single().Event is Flared(&quot;scout&quot;, 3).
+</code></pre>
+<p>Supply a record with actor, target or destination as <code>TInput</code> when a move needs several bindings. For a new game, implement damage, AI and victory through the game's classes or install existing Crawl effect handlers. The playable <a href="../../scenes/initiative/README.html">Initiative Trial</a> uses the same public clock and session.</p>
+<p>See <a href="docs/procedures.html">procedure recipes and execution</a> for child actions, choices, failure behavior and game integration.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

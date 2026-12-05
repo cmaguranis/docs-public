@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Namespace Crawl.LevelManager | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Namespace Crawl.LevelManager | Crawl3 ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.LevelManager' data-commentid='N:Crawl.LevelManager' id='Crawl_LevelManager'>Namespace Crawl.LevelManager   </h1>
+ <h3 class='section'>Classes</h3><dl class='parameters'><dt> <a href='Crawl.LevelManager.FloorLevelManagers.html'>FloorLevelManagers</a>  </dt>
+<dd>
+
+
+<p>One <span class="xref">Crawl.LevelManager.LevelManager</span> and <span class="xref">Crawl.LevelManager.PartyMonitor</span> per floor of a run, each created on its floor's
+first use. A run scene adds it as a service, and <span class="xref">Crawl.LevelManager.LevelManagerCheck</span> with a floor picks from it.</p>
+
+</dd><dt> <a href='Crawl.LevelManager.LevelManager.html'>LevelManager</a>  </dt>
+<dd>
+
+
+<p>Watches how the party is doing against the level's planned pacing, and swaps the fill of combat rooms ahead to ease
+or intensify the rest of the level, as the Left 4 Dead AI Director does.</p>
+
+</dd><dt> <a href='Crawl.LevelManager.LevelManagerCheck.html'>LevelManagerCheck</a>  </dt>
+<dd>
+
+
+<p>Observes the party, asks the scene's <span class="xref">Crawl.LevelManager.LevelManager</span> for a decision, and applies its room swaps.</p>
+
+</dd><dt> <a href='Crawl.LevelManager.LevelManagerDecision.html'>LevelManagerDecision</a>  </dt>
+<dd>
+
+
+<p>One level manager decision.</p>
+
+</dd><dt> <a href='Crawl.LevelManager.LevelManagerTuning.html'>LevelManagerTuning</a>  </dt>
+<dd>
+
+
+<p>The numbers that decide when and how much the level manager changes a level.</p>
+
+</dd><dt> <a href='Crawl.LevelManager.PartyMonitor.html'>PartyMonitor</a>  </dt>
+<dd>
+
+
+<p>Builds <span class="xref">Crawl.LevelManager.PartyObservation</span>s from party health, entered areas, and the host's room locks.</p>
+
+</dd><dt> <a href='Crawl.LevelManager.PartyObservation.html'>PartyObservation</a>  </dt>
+<dd>
+
+
+<p>What the level manager knows about the party at one moment.</p>
+
+</dd><dt> <a href='Crawl.LevelManager.RoomRefilled.html'>RoomRefilled</a>  </dt>
+<dd>
+
+
+<p>The level manager replaced what fills a room ahead of the party.</p>
+
+</dd><dt> <a href='Crawl.LevelManager.RoomSwap.html'>RoomSwap</a>  </dt>
+<dd>
+
+
+<p>One room whose fill the level manager replaced.</p>
+
+</dd></dl><h3 class='section'>Enums</h3><dl class='parameters'><dt> <a href='Crawl.LevelManager.PacingMode.html'>PacingMode</a>  </dt>
+<dd>
+
+
+<p>What a level manager decision does to the rooms ahead.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

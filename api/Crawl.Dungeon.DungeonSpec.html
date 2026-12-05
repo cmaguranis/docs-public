@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class DungeonSpec | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class DungeonSpec | Crawl3 ">
+      
+      <meta name="description" content="The sizes and limits of one generated level.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.Dungeon.DungeonSpec' data-commentid='T:Crawl.Dungeon.DungeonSpec' id='Crawl_Dungeon_DungeonSpec'>Class DungeonSpec    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/DungeonSpec.cs#L19'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.Dungeon.html'>Crawl.Dungeon</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl.Dungeon.dll</dd></dl>
+</div><p>The sizes and limits of one generated level.</p>
+<pre><code class='lang-csharp'>public sealed record DungeonSpec : IEquatable&lt;DungeonSpec&gt;</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.Dungeon.DungeonSpec.html'>DungeonSpec</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.iequatable-1'>IEquatable&lt;DungeonSpec&gt;</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Constructors</h2><h3 class='section api' data-uid='Crawl.Dungeon.DungeonSpec.#ctor(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,Crawl.Dungeon.PacingTuning,System.Int32,System.Int32,System.Int32,System.Int32)' data-commentid='M:Crawl.Dungeon.DungeonSpec.#ctor(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,Crawl.Dungeon.PacingTuning,System.Int32,System.Int32,System.Int32,System.Int32)' id='Crawl_Dungeon_DungeonSpec__ctor_System_Int32_System_Int32_System_Int32_System_Int32_System_Int32_System_Int32_Crawl_Dungeon_PacingTuning_System_Int32_System_Int32_System_Int32_System_Int32_'>DungeonSpec(int, int, int, int, int, int, PacingTuning?, int, int, int, int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/DungeonSpec.cs#L19'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The sizes and limits of one generated level.</p>
+<pre><code class='lang-csharp'>public DungeonSpec(int MainPathLength = 7, int Branches = 3, int MaxBranchLength = 2, int Loops = 3, int LevelIndex = 0, int MaxAttempts = 40, PacingTuning? Tuning = null, int CaveChance = 10, int PoolChance = 35, int StreamChance = 35, int HeightChance = 40)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>MainPathLength</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Areas from the entry to the goal inclusive, from 7 through 16. Shorter paths cannot fit a drained stretch, a camp and a rest before the goal.</p>
+
+</dd><dt><code>Branches</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Branches hung off the main path, from 0 through 8.</p>
+
+</dd><dt><code>MaxBranchLength</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The longest branch in areas, from 1 through 3.</p>
+
+</dd><dt><code>Loops</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The most loop connections to add. Only loops that save a long walk are added.</p>
+
+</dd><dt><code>LevelIndex</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>How deep the level is, which raises every area's difficulty.</p>
+
+</dd><dt><code>MaxAttempts</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Layouts to try before giving up.</p>
+
+</dd><dt><code>Tuning</code> <a href='Crawl.Dungeon.PacingTuning.html'>PacingTuning</a>?  </dt>
+<dd>
+
+
+<p>The pacing numbers, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> for the defaults.</p>
+
+</dd><dt><code>CaveChance</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The percent chance, from 0 through 100, that an area's room is a generated cave instead of an
+authored room. A cave needs a doorway per connection, so a hub with more connections than the cave has doorways
+gets an authored room. Blocking set-pieces are always authored.</p>
+
+</dd><dt><code>PoolChance</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The percent chance, from 0 through 100, that a cave room tries to hold a pool.</p>
+
+</dd><dt><code>StreamChance</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The percent chance, from 0 through 100, that a cave room tries to hold a stream with a waterfall.</p>
+
+</dd><dt><code>HeightChance</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The percent chance, from 0 through 100, that a room's floor sits one height level away from
+the room it hangs from: up for the goal, down for a branch, and either way on the main path. 0 keeps every room at
+the entry's level.</p>
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl.Dungeon.DungeonSpec.Branches' data-commentid='P:Crawl.Dungeon.DungeonSpec.Branches' id='Crawl_Dungeon_DungeonSpec_Branches'>Branches    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/DungeonSpec.cs#L21'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Branches hung off the main path, from 0 through 8.</p>
+<pre><code class='lang-csharp'>public int Branches { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Dungeon.DungeonSpec.CaveChance' data-commentid='P:Crawl.Dungeon.DungeonSpec.CaveChance' id='Crawl_Dungeon_DungeonSpec_CaveChance'>CaveChance    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/DungeonSpec.cs#L27'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The percent chance, from 0 through 100, that an area's room is a generated cave instead of an
+authored room. A cave needs a doorway per connection, so a hub with more connections than the cave has doorways
+gets an authored room. Blocking set-pieces are always authored.</p>
+<pre><code class='lang-csharp'>public int CaveChance { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Dungeon.DungeonSpec.HeightChance' data-commentid='P:Crawl.Dungeon.DungeonSpec.HeightChance' id='Crawl_Dungeon_DungeonSpec_HeightChance'>HeightChance    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/DungeonSpec.cs#L30'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The percent chance, from 0 through 100, that a room's floor sits one height level away from
+the room it hangs from: up for the goal, down for a branch, and either way on the main path. 0 keeps every room at
+the entry's level.</p>
+<pre><code class='lang-csharp'>public int HeightChance { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Dungeon.DungeonSpec.LevelIndex' data-commentid='P:Crawl.Dungeon.DungeonSpec.LevelIndex' id='Crawl_Dungeon_DungeonSpec_LevelIndex'>LevelIndex    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/DungeonSpec.cs#L24'><i class='bi bi-code-slash'></i></a></h3>
+ <p>How deep the level is, which raises every area's difficulty.</p>
+<pre><code class='lang-csharp'>public int LevelIndex { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Dungeon.DungeonSpec.Loops' data-commentid='P:Crawl.Dungeon.DungeonSpec.Loops' id='Crawl_Dungeon_DungeonSpec_Loops'>Loops    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/DungeonSpec.cs#L23'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The most loop connections to add. Only loops that save a long walk are added.</p>
+<pre><code class='lang-csharp'>public int Loops { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Dungeon.DungeonSpec.MainPathLength' data-commentid='P:Crawl.Dungeon.DungeonSpec.MainPathLength' id='Crawl_Dungeon_DungeonSpec_MainPathLength'>MainPathLength    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/DungeonSpec.cs#L20'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Areas from the entry to the goal inclusive, from 7 through 16. Shorter paths cannot fit a drained stretch, a camp and a rest before the goal.</p>
+<pre><code class='lang-csharp'>public int MainPathLength { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Dungeon.DungeonSpec.MaxAttempts' data-commentid='P:Crawl.Dungeon.DungeonSpec.MaxAttempts' id='Crawl_Dungeon_DungeonSpec_MaxAttempts'>MaxAttempts    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/DungeonSpec.cs#L25'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Layouts to try before giving up.</p>
+<pre><code class='lang-csharp'>public int MaxAttempts { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Dungeon.DungeonSpec.MaxBranchLength' data-commentid='P:Crawl.Dungeon.DungeonSpec.MaxBranchLength' id='Crawl_Dungeon_DungeonSpec_MaxBranchLength'>MaxBranchLength    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/DungeonSpec.cs#L22'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The longest branch in areas, from 1 through 3.</p>
+<pre><code class='lang-csharp'>public int MaxBranchLength { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Dungeon.DungeonSpec.PoolChance' data-commentid='P:Crawl.Dungeon.DungeonSpec.PoolChance' id='Crawl_Dungeon_DungeonSpec_PoolChance'>PoolChance    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/DungeonSpec.cs#L28'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The percent chance, from 0 through 100, that a cave room tries to hold a pool.</p>
+<pre><code class='lang-csharp'>public int PoolChance { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Dungeon.DungeonSpec.StreamChance' data-commentid='P:Crawl.Dungeon.DungeonSpec.StreamChance' id='Crawl_Dungeon_DungeonSpec_StreamChance'>StreamChance    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/DungeonSpec.cs#L29'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The percent chance, from 0 through 100, that a cave room tries to hold a stream with a waterfall.</p>
+<pre><code class='lang-csharp'>public int StreamChance { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Dungeon.DungeonSpec.Tuning' data-commentid='P:Crawl.Dungeon.DungeonSpec.Tuning' id='Crawl_Dungeon_DungeonSpec_Tuning'>Tuning    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/DungeonSpec.cs#L26'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The pacing numbers, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> for the defaults.</p>
+<pre><code class='lang-csharp'>public PacingTuning? Tuning { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Dungeon.PacingTuning.html'>PacingTuning</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl.Dungeon.DungeonSpec.Validate' data-commentid='M:Crawl.Dungeon.DungeonSpec.Validate' id='Crawl_Dungeon_DungeonSpec_Validate'>Validate()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/dungeon/DungeonSpec.cs#L34'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Throws when a value is outside its range.</p>
+<pre><code class='lang-csharp'>public void Validate()</code></pre><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception'>ArgumentOutOfRangeException</a>  </dt>
+<dd>
+
+
+<p>A value is outside its documented range.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

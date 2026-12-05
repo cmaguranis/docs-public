@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>World structure: regions, fields, biomes and the underground | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="World structure: regions, fields, biomes and the underground | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="world-structure-regions-fields-biomes-and-the-underground">World structure: regions, fields, biomes and the underground</h1>
+
+<p>The world is a map of biome regions. Each region holds fields (towns, wild land, groves and dungeon entrances), and
+fields hold rooms. Dungeon entrances lead down into the dungeon runs the existing generator already builds. This page
+says how the scopes nest, which biomes exist, which can sit next to which, how one turns into another, and how the
+surface leads down into caverns and dungeons.</p>
+<p><strong>Status:</strong> the world map and region scopes exist in <a href="../../src/world-map/README.html"><code>Crawl.WorldMap</code></a>. Wild fields,
+groves, entrance fields, town fields and building interiors exist in <a href="../../src/fields/README.html"><code>Crawl.Fields</code></a>. The <a href="../../scenes/town/README.html">town preview</a> draws generated town fields. Blend bands at region edges are not built.</p>
+<p>Use the scope table to locate the generator responsible for a level, then the biome sections to review the intended transitions and underground connections.</p>
+<h2 id="scopes">Scopes</h2>
+<p>The world nests four scopes, after the region, field and room split in the Grandia manual. Each scope is generated
+on its own, so a change at one scope never regenerates another.</p>
+<table>
+<thead>
+<tr>
+<th>Scope</th>
+<th>What it is</th>
+<th>How you move</th>
+<th>Built by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>World map</td>
+<td>Regions as named points on a painted map, joined by routes.</td>
+<td>Pick a reachable point. Routes open as the story moves on.</td>
+<td>A new world generator</td>
+</tr>
+<tr>
+<td>Region</td>
+<td>One biome area holding a handful of fields: a settlement, wild fields, groves and dungeon entrances.</td>
+<td>Walk between its fields through named exits.</td>
+<td>The world generator</td>
+</tr>
+<tr>
+<td>Field</td>
+<td>One walkable level: a town field, a wild field, a grove or one dungeon floor.</td>
+<td>Walk. Gates, doors and signposts name where an exit leads.</td>
+<td><code>DungeonGenerator</code> or a town generator</td>
+</tr>
+<tr>
+<td>Room</td>
+<td>An interior: a house, shop, inn or temple. A fixed camera, sometimes two storeys. You leave by the door you came in.</td>
+<td>Walk, then the same door out.</td>
+<td>A room generator</td>
+</tr>
+</tbody>
+</table>
+<p>A region is the unit of difficulty and look: all its fields share its biome, palette and enemy pool. Fields inside a
+region link directly by their exits, so a region plays as one connected place without a seamless overworld.</p>
+<ul>
+<li><strong>Wild fields</strong> reuse the dungeon generator. Rooms become clearings, corridors become paths, and rock becomes the
+biome's landscape (forest, dunes, cliffs or snowfields). Heights, stairs and fill work unchanged.</li>
+<li><strong>Dungeon fields</strong> are the floors of a <code>DungeonRun</code> under an entrance, as today. A run's floors are its levels, like
+the two levels of a ruin, and the boss waits on the last floor.</li>
+<li><strong>Town fields</strong> need a new layout: districts around a square, split by a river or road, with house doors that lead
+to rooms. A port or a market can be a second town field next to the first.</li>
+<li><strong>Groves</strong> are small wild fields with one clearing and no fights.</li>
+</ul>
+<p>Each field gets a compass that points to its exit or goal and an overhead map, which the existing level data already
+supports. Dungeon fields keep save points and the action points that open shortcuts.</p>
+<h2 id="biomes">Biomes</h2>
+<p>Each biome sits on three axes: temperature (cold, mild, hot), moisture (dry, moderate, wet) and elevation (low, mid,
+high). Neighbours follow from the axes, so the map reads like real geography.</p>
+<h3 id="surface-biomes">Surface biomes</h3>
+<table>
+<thead>
+<tr>
+<th>Biome</th>
+<th>Temp</th>
+<th>Moisture</th>
+<th>Elevation</th>
+<th>Look</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meadow</td>
+<td>mild</td>
+<td>moderate</td>
+<td>low</td>
+<td>Bright grass, flowers, lone trees, winding sand paths. The starting biome.</td>
+<td>New</td>
+</tr>
+<tr>
+<td>Forest</td>
+<td>mild</td>
+<td>moderate</td>
+<td>low to mid</td>
+<td>Dense green canopies, clearings, ponds.</td>
+<td>Exists as <code>nature</code></td>
+</tr>
+<tr>
+<td>Autumn woods</td>
+<td>mild to cold</td>
+<td>moderate</td>
+<td>mid</td>
+<td>Orange and gold canopies, birch trunks, leaf litter.</td>
+<td>New, recolour of forest</td>
+</tr>
+<tr>
+<td>River valley</td>
+<td>mild</td>
+<td>wet</td>
+<td>low</td>
+<td>A river through the level, banks, reeds, bridges, waterfalls at ledges.</td>
+<td>New</td>
+</tr>
+<tr>
+<td>Swamp</td>
+<td>mild to hot</td>
+<td>wet</td>
+<td>low</td>
+<td>Dark water, bare and twisted trees, mud, lily pads, mist.</td>
+<td>New</td>
+</tr>
+<tr>
+<td>Coast</td>
+<td>mild to hot</td>
+<td>wet</td>
+<td>low</td>
+<td>Sand, pale shore bands, rocks, the sea at one edge.</td>
+<td>New</td>
+</tr>
+<tr>
+<td>Highlands</td>
+<td>cold to mild</td>
+<td>moderate</td>
+<td>high</td>
+<td>Stepped grey cliffs with grass caps, pines, waterfalls.</td>
+<td>New</td>
+</tr>
+<tr>
+<td>Snowfields</td>
+<td>cold</td>
+<td>moderate</td>
+<td>high</td>
+<td>Snow ground, bare trees, frozen ponds, blue shade.</td>
+<td>New</td>
+</tr>
+<tr>
+<td>Steppe</td>
+<td>mild to hot</td>
+<td>dry</td>
+<td>low to mid</td>
+<td>Yellow grass, scattered bushes, rock outcrops.</td>
+<td>New, transition biome</td>
+</tr>
+<tr>
+<td>Desert</td>
+<td>hot</td>
+<td>dry</td>
+<td>low</td>
+<td>Warm sand, dunes, mesas, few plants.</td>
+<td>New</td>
+</tr>
+<tr>
+<td>Badlands</td>
+<td>hot</td>
+<td>dry</td>
+<td>mid to high</td>
+<td>Red layered rock, canyons.</td>
+<td>New</td>
+</tr>
+<tr>
+<td>Volcanic</td>
+<td>hot</td>
+<td>dry</td>
+<td>high</td>
+<td>Black rock, ash ground, lava channels, glowing cracks.</td>
+<td>New</td>
+</tr>
+</tbody>
+</table>
+<h3 id="underground-biomes">Underground biomes</h3>
+<table>
+<thead>
+<tr>
+<th>Biome</th>
+<th>Under</th>
+<th>Look</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crypt and ruins</td>
+<td>Meadow, forest, any settlement</td>
+<td>Built rooms, warm stone, torches.</td>
+<td>Exists (built themes)</td>
+</tr>
+<tr>
+<td>Earth caverns</td>
+<td>Any</td>
+<td>Warm earth, moss, pools, light shafts.</td>
+<td>Exists as <code>cave</code></td>
+</tr>
+<tr>
+<td>Root caverns</td>
+<td>Forest, autumn woods</td>
+<td>Caverns with roots through the ceiling, glowing fungi.</td>
+<td>New</td>
+</tr>
+<tr>
+<td>Flooded caverns</td>
+<td>River valley, swamp, coast</td>
+<td>Deep pools, streams, waterfalls, sea caves near the coast.</td>
+<td>New</td>
+</tr>
+<tr>
+<td>Mine</td>
+<td>Highlands, badlands</td>
+<td>Timber supports, rails, ore veins, lanterns.</td>
+<td>New</td>
+</tr>
+<tr>
+<td>Ice caverns</td>
+<td>Snowfields</td>
+<td>Blue ice walls, frozen pools, crystals.</td>
+<td>New</td>
+</tr>
+<tr>
+<td>Tomb</td>
+<td>Desert</td>
+<td>Sandstone halls, sand drifts, gold.</td>
+<td>New</td>
+</tr>
+<tr>
+<td>Crystal depths</td>
+<td>Deep floors of any run</td>
+<td>Glowing crystal clusters, violet shade.</td>
+<td>New</td>
+</tr>
+<tr>
+<td>Magma depths</td>
+<td>Volcanic, deepest floors</td>
+<td>Lava channels, black rock, red light.</td>
+<td>New</td>
+</tr>
+</tbody>
+</table>
+<h3 id="groves">Groves</h3>
+<p>A grove is a site, not a biome: a small sacred clearing inside a region with an ancient tree, a spring or standing
+stones. Groves are safe: they hold a rest spot and a discovery, never a fight. Each biome has its own kind.</p>
+<table>
+<thead>
+<tr>
+<th>Biome</th>
+<th>Grove</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meadow, forest</td>
+<td>An ancient tree over a spring, fireflies</td>
+</tr>
+<tr>
+<td>Autumn woods</td>
+<td>A ring of gold trees around standing stones</td>
+</tr>
+<tr>
+<td>River valley, swamp</td>
+<td>A willow island in still water</td>
+</tr>
+<tr>
+<td>Highlands</td>
+<td>A pine hollow with a waterfall pool</td>
+</tr>
+<tr>
+<td>Snowfields</td>
+<td>A hot spring with green moss in the snow</td>
+</tr>
+<tr>
+<td>Desert, steppe</td>
+<td>An oasis with palms and a pool</td>
+</tr>
+<tr>
+<td>Coast</td>
+<td>A sea cave garden</td>
+</tr>
+<tr>
+<td>Volcanic</td>
+<td>A fern hollow over warm vents</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-biomes-lead-to-each-other">How biomes lead to each other</h2>
+<p>Two regions may touch when they differ by at most one step on each axis. A larger jump needs a transition biome
+between them. These pairs are never neighbours:</p>
+<ul>
+<li>Desert, badlands or volcanic next to snowfields</li>
+<li>Swamp next to desert, badlands or volcanic</li>
+<li>Coast next to highlands, snowfields or volcanic</li>
+</ul>
+<p>The usual chains run like this:</p>
+<pre><code class="lang-text">meadow -&gt; forest -&gt; autumn woods -&gt; highlands -&gt; snowfields
+meadow -&gt; river valley -&gt; swamp
+meadow -&gt; steppe -&gt; desert -&gt; badlands -&gt; volcanic
+river valley -&gt; coast -&gt; desert
+forest -&gt; river valley
+highlands -&gt; badlands
+</code></pre>
+<p>The border between two regions is a blend band two to four cells deep at the edge of each level, so a region never
+ends in a hard line:</p>
+<table>
+<thead>
+<tr>
+<th>From</th>
+<th>To</th>
+<th>Band</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meadow</td>
+<td>Forest</td>
+<td>Lone trees thicken into a tree line with bushes along it</td>
+</tr>
+<tr>
+<td>Forest</td>
+<td>Autumn woods</td>
+<td>Canopy colours shift from green through mixed to gold</td>
+</tr>
+<tr>
+<td>Forest</td>
+<td>Swamp</td>
+<td>Ponds spread, trees go bare and dark, ground turns to mud</td>
+</tr>
+<tr>
+<td>Meadow</td>
+<td>Steppe</td>
+<td>Grass yellows and thins, bushes give way to rocks</td>
+</tr>
+<tr>
+<td>Steppe</td>
+<td>Desert</td>
+<td>Grass breaks into tufts on sand, then dunes</td>
+</tr>
+<tr>
+<td>Desert</td>
+<td>Badlands</td>
+<td>Sand runs up against red layered mesas</td>
+</tr>
+<tr>
+<td>Badlands</td>
+<td>Volcanic</td>
+<td>Red rock darkens to black, the first glowing cracks</td>
+</tr>
+<tr>
+<td>Highlands</td>
+<td>Snowfields</td>
+<td>The tree line: pines thin out and snow covers the grass caps</td>
+</tr>
+<tr>
+<td>River valley</td>
+<td>Coast</td>
+<td>The river widens into an estuary and sand banks</td>
+</tr>
+<tr>
+<td>Any</td>
+<td>Highlands</td>
+<td>Cliffs rise one terrace at a time, with a stair or ramp path up</td>
+</tr>
+</tbody>
+</table>
+<p>A wild field on a region's edge shows the neighbouring biome in its landscape fill (the ground outside the playable
+cells) on the side its exit leaves by, so the next region is visible before the party reaches it.</p>
+<h2 id="progression">Progression</h2>
+<ul>
+<li>The start region is a meadow with the first village.</li>
+<li>Difficulty rises with route distance from the start on the world map. Mild biomes sit near the start, and snowfields, badlands and
+volcanic regions sit far out.</li>
+<li>Each underground run starts one level harder than its region, and its floors follow the existing depth rules. Floor 0
+is the region's matching underground biome, usually a crypt or ruin. The design has deeper floors turn to caverns,
+then to crystal or magma depths. Deeper floors do not change biome yet.</li>
+</ul>
+<h2 id="settlements">Settlements</h2>
+<p>A region holds at most one settlement, as a town field near water or at a route junction. A town may add a port or market as a second town field. They are hubs: merchants, rest, quests, and a dungeon
+entrance close by. They never hold a fight unless an event says so.</p>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>Where</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Camp</td>
+<td>Any region without a town</td>
+<td>A fire, a tent, one merchant</td>
+</tr>
+<tr>
+<td>Village</td>
+<td>Mild biomes, near water</td>
+<td>Houses, a well, a tavern, a merchant and a shrine</td>
+</tr>
+<tr>
+<td>Town</td>
+<td>Regions where three or more routes meet</td>
+<td>A market square, walls, a smithy, an inn and a temple</td>
+</tr>
+<tr>
+<td>Fort</td>
+<td>Borders of hard biomes</td>
+<td>Palisade, towers, a garrison and a quartermaster</td>
+</tr>
+</tbody>
+</table>
+<p>Building style follows the biome: timber and thatch in meadow and forest, stone in highlands, plaster and flat roofs
+in desert and steppe, stilt houses in swamp, docks on the coast, and log cabins in snowfields.</p>
+<h2 id="dungeon-entrances">Dungeon entrances</h2>
+<p>Each region holds one to three entrances: a cave mouth in a cliff, a ruin stair, a well, a mine shaft or a tomb door,
+matched to its underground biome. Entrances near the start lead to short runs of one or two floors. Far ones lead to
+runs of three to five floors.</p>
+<h2 id="generating-the-world">Generating the world</h2>
+<ol>
+<li><strong>World map.</strong> Lay out 20 to 40 regions on a coarse grid with jittered centres. Sample temperature, moisture and
+elevation fields, pick each region's biome from its axes, and insert a transition biome wherever a pair breaks the
+neighbour rules. A rule file (<code>Rules/biomes.lp</code>) says which pairs may touch, and C# makes the changes. Join
+neighbouring regions with routes: a spanning tree plus a few loops. Mark which routes open at which story step.</li>
+<li><strong>Region.</strong> Give each region 3 to 6 fields: at most one settlement, 1 to 3 wild fields, maybe a grove, and 1 to 3
+dungeon entrances. Link the fields with named exits in a small graph, with the settlement or the arrival field
+first. Exits to the world map sit on the region's outer fields.</li>
+<li><strong>Field.</strong> Generate a field when the party first enters it, from the region seed and the field's index, so the same
+world always gives the same field. Wild fields and groves use the dungeon generator with the biome's environment.
+Dungeon fields use <code>DungeonRun</code>. Town fields use the town generator.</li>
+<li><strong>Room.</strong> Generate each interior from its building kind and the field seed when its door is first used.</li>
+<li><strong>Measure.</strong> Every region reachable once all routes are open, no illegal neighbours, a settlement within two routes
+of every region, and difficulty rising along routes from the start.</li>
+</ol>
+<h2 id="what-is-needed">What is needed</h2>
+<ul>
+<li><strong>Code.</strong> The world and region generators and their rules, a town field generator, a room generator, a per-biome environment and theme set in <code>environments.yaml</code> and
+<code>dungeon-themes.yaml</code>, a blend band at level edges, and a dark HTML world sheet from <code>dungeon-report</code>.</li>
+<li><strong>Assets.</strong> The KayKit Forest and Dungeon packs cover forests, meadows, autumn woods, swamps, snowfields (by
+recolouring), caverns and crypts. Settlements need buildings, which no pack here has. Desert palms, mine props and
+lava have no models either. The free CC0 KayKit Medieval Hexagon Pack has village buildings, and a free palm and
+desert pack would cover oases and tombs. Nothing is downloaded until you say so.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

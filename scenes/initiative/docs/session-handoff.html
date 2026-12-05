@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Grandia combat session handoff | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Grandia combat session handoff | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="grandia-combat-session-handoff">Grandia combat session handoff</h1>
+
+<p>Play one manual encounter, then replay the same court with Warden using Each Own or Withdraw to compare how
+positioning and initiative timing affect companion orders.</p>
+<h2 id="play-the-trial">Play the trial</h2>
+<p>Build with <code>dotnet build Crawl3.slnx</code>, press <strong>F5</strong> in Godot .NET, and choose <strong>Initiative Trial</strong> to start on the field.
+To start in battle with a standard opening, open <a href="https://github.com/cmaguranis/crawl/blob/main/scenes/initiative/InitiativeTrial.tscn">InitiativeTrial.tscn</a> and press <strong>F6</strong>.
+The field defaults to an open 18 × 12 m court. Use Barricade or Offset Walls to exercise cover and navigation.</p>
+<p>Scout and Warden fight Reaver and Sentinel. At COM, inspect Reaver with <strong>L</strong>, then try <strong>Break</strong> against its wind-up. It must reach the target and land before impact to cancel the attack. <strong>Flurry</strong> trades interruption for multiple hits and faster initiative recovery. <strong>Brace</strong> lets the defender hold ground. <strong>Relocate</strong> can take an ally out of a committed sweep. Set Warden to <strong>Each Own</strong> to watch it cover Scout, or <strong>Withdraw</strong> to watch it choose between bracing and moving. After a victory, <strong>Next encounter</strong> carries the party forward. <strong>Rest and continue</strong> recovers the party.</p>
+<h2 id="where-to-work">Where to work</h2>
+<ul>
+<li><a href="grandia-combat.html">Grandia combat reference</a> connects the PS1 manual, original footage and player guides to implemented behavior and measured balance. Treat numeric speeds, recovery values, AI odds and resource costs as Crawl tuning. The scope is the basic combat system. Named Grandia spells and skills are outside it.</li>
+<li><a href="movement.html">Movement guide</a> covers route clearance, passing, pursuit, withdrawal and stalled runs. Preserve the fixed-angle perspective camera with no zoom. Generated dungeon geometry can be rebaked through the <a href="../../docs/scene-composition.html#rebuild-routes-for-a-generated-layout">scene navigation API</a>.</li>
+<li><a href="https://github.com/cmaguranis/crawl/blob/main/scenes/initiative/InitiativeBattle.cs">Battle controller</a> advances WAIT → COM → ACT, resolves orders and chooses enemy and companion actions. <a href="https://github.com/cmaguranis/crawl/blob/main/scenes/initiative/InitiativeField.cs">Field controller</a> owns patrol contact and encounter entry. The <a href="architecture.html">architecture guide</a> gives the tick order.</li>
+<li><a href="https://github.com/cmaguranis/crawl/blob/main/data/initiative/abilities.yaml">Ability catalog</a> defines basic commands. <a href="https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/initiative/InitiativeFighter.cs">Fighter state</a> tracks resources and eligibility. Safety can heal with a dressing, Mend or First Aid and clear poison with Remedy or Cure. Power Up can enhance an ally with a tonic, Bolster or Enchant. The <a href="combat-acceptance.html">combat acceptance checks</a> cover each requested command, tactic and status.</li>
+</ul>
+<h2 id="combat-framework">Combat framework</h2>
+<p>Start with the <a href="../../../src/combat/README.html">framework guide</a> for a headless game and the <a href="../../../src/combat/docs/procedures.html">procedure recipes</a> for the tick loop, registration and child actions. The playable trial loads its <a href="https://github.com/cmaguranis/crawl/blob/main/data/initiative/fighters.yaml">roster</a> and <a href="https://github.com/cmaguranis/crawl/blob/main/data/initiative/procedures.yaml">procedure definitions</a> on entry. It registers its game actions in <a href="https://github.com/cmaguranis/crawl/blob/main/scenes/initiative/InitiativeBattle.Procedures.cs">InitiativeBattle.Procedures.cs</a>.</p>
+<p>The framework integration passed 854 .NET tests, the style check and all eight initiative smokes. A separate Godot run substituted an 85 HP Warden and a one-HP First Aid through YAML. Using the command menu took Warden from 79 to 80 HP.</p>
+<p>Three fresh developers built a two-fighter game using only the staged assemblies, API reference and guides. Each wrote a YAML-defined move with typed validation, one C# child action per hit and one shared event sequence. Four held-back cases per run verified actor order at coarse and fine tick sizes, changed parameters, child and move IDs, and rejection of invalid quantities. The isolated Pi runs used Ollama Cloud DeepSeek V4.1 Flash with high reasoning and took 72, 64 and 47 seconds. All three passed the trace audit and acceptance checks.</p>
+<p>The first two runs prompted a complete tick example covering event collection, the tick after COM and ACT tie ordering. The final developer completed the task and checked the fine-tick calculation experimentally. Two API details came up during that run. The move compiler supplies field names in its own validation messages. For positive elapsed time, preparation advances by <code>(1 - COM) * elapsed / max(elapsed, totalWindup)</code>, capped at one.</p>
+<h2 id="verification-and-next-playtest">Verification and next playtest</h2>
+<p>Before framework extraction, two open-ground samples of 56 fights each completed. Safety won 6/8 with both allies automatic and 4/8 with only Warden automatic. Power Up won 2/8 and 4/8 respectively. These are small samples for one opening. The <a href="grandia-combat.html">reference</a> records earlier obstacle and consecutive-encounter samples separately.</p>
+<p>From the repository root on macOS, run:</p>
+<pre><code class="lang-sh">GODOT=/Applications/Godot_mono.app/Contents/MacOS/Godot
+&quot;$GODOT&quot; --path . --headless --fixed-fps 60 res://Tests/InitiativeTacticsSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --fixed-fps 60 res://Tests/InitiativeBalanceSample.tscn -- --companion-tactics --layout OffsetWalls
+</code></pre>
+<p>The first checks companion decisions and order resolution. The second plays 56 fights with a consistent Scout policy and reports Warden's choices. For visual review, run <code>Tests/InitiativeMatchSample.tscn</code> with <code>-- --layout OffsetWalls</code>. Earlier recordings are local under <code>movement-review/</code> and should stay uncommitted.</p>
+<h2 id="obstacle-playtest-from-a3d34a8f">Obstacle playtest from <code>a3d34a8f</code></h2>
+<p>Both recordings use the standard opening, blade Scout driven through the manual command menu, and Warden on Withdraw. Replay with <code>Tests/InitiativeBalanceSample.tscn -- --companion-tactics --layout OffsetWalls --trace-fight Withdraw 3</code>, or substitute <code>Barricade</code> and seed <code>2</code>. Times below are seconds from the start of the corresponding 60 FPS movie. The local files under <code>movement-review/</code> are uncommitted.</p>
+<table>
+<thead>
+<tr>
+<th>Court</th>
+<th>Movie time</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Offset Walls, seed 3</td>
+<td>18.92–18.95 and 19.40–19.90</td>
+<td>All four living fighters occupy the same outer 6 × 4 m corner for 2 and 30 ticks. Scout waits at the edge. Warden holds position while Sentinel strikes, then Sentinel withdraws across the corner boundary. The headless replay reproduces both intervals.</td>
+</tr>
+<tr>
+<td>Offset Walls, seed 3</td>
+<td>24.63–25.40</td>
+<td>Warden chooses Relocate under pursuit and takes a diagonal lane about 2.92 m to the edge. Sentinel follows and lands a hit after Warden arrives.</td>
+</tr>
+<tr>
+<td>Barricade, seed 2</td>
+<td>18.27–20.27</td>
+<td>Sentinel closes on Warden, plants and attacks. The overlap looks like a shove from this angle. Warden stays at the same world position through both hits.</td>
+</tr>
+<tr>
+<td>Barricade, seed 2</td>
+<td>25.45–26.45</td>
+<td>Scout retreats beside Warden while Sentinel pursues. Sentinel runs out of movement, plants, and stays at zero locomotion speed as Scout’s retreat stalls. The headless replay also shows Sentinel planted by 26 s.</td>
+</tr>
+<tr>
+<td>Barricade, seed 2</td>
+<td>43.02–43.68</td>
+<td>The recording puts all four in the corner for 40 ticks. They form two separate pairs. Warden’s Relocate ends the interval. The headless replay of this seed had zero shared-corner ticks.</td>
+</tr>
+</tbody>
+</table>
+<p>The longest continuous close group (one fighter within 1.6 m of two others) lasts 3.08 s on Offset Walls and 3.75 s on Barricade (25.45–29.20). The headless replay of Barricade seed 2 has a shorter close group of 2.33 s. In the separate eight-seed sample of all seven Warden tactics, all 112 fights finish. Shared-corner occupancy occurs in 1/56 Offset Walls fights and 2/56 Barricade fights. Enemy decisions and camera settings are the same as at the start of the trial.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

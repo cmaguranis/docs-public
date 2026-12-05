@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Measure generation time | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Measure generation time | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../index.html">
+            <img id="logo" class="svg" src="../../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="measure-generation-time">Measure generation time</h1>
+
+<p>Run the timing sweep to see how long the Level Lab takes to generate a floor for each machine and variant, and compare it with the baseline below.</p>
+<pre><code class="lang-sh">dotnet run --project src/tools/level-gen
+python3 src/tools/level-gen/realization_metrics.py --timing --samples 30
+</code></pre>
+<p>Pass <code>--base-url http://localhost:&lt;port&gt;</code> when <code>LEVEL_GEN_PORT</code> moves the host. The script asks the Level Lab for 30 maps of each (machine, variant) pair, spread over the encounters that can host it (<code>node src/tools/level-gen/check_realizations.mjs --pairs</code> lists them), and for 30 seeds of every encounter with no machine pinned. It makes three warm-up requests first. It prints one markdown row per pair.</p>
+<ul>
+<li><strong>Realize</strong> is the time <code>EnvelopeWalkRealizer.Realize</code> takes, which the page prints as <code>Time</code>. It includes the validator and the analyzer on every candidate, so it includes the state search.</li>
+<li><strong>Request</strong> is the whole page as the client sees it: planning with Clingo, realization, rendering and HTTP.</li>
+</ul>
+<p>A pair that cannot build a map counts under Failed and has no time. Each pair uses the seeds in <code>seed_for</code> order (1 to 4, then hashed), so a rerun measures the same maps.</p>
+<h2 id="reference-run">Reference run</h2>
+<p>Apple M4 Max (14 CPU cores), arm64 macOS 27.2.1 and .NET SDK 10.0.403. The host was the Debug build the <code>dotnet run</code> command starts, from commit <code>333c5e3f</code> plus the uncommitted rework. Other work shared the machine: the load average was 8 when the run started and 47 when it ended, so the times are an upper bound. All 23 pairs and the unpinned run built every map (0 failed). Times are in milliseconds.</p>
+<table>
+<thead>
+<tr>
+<th>Machine / variant</th>
+<th style="text-align: right;">Maps</th>
+<th style="text-align: right;">Realize p50</th>
+<th style="text-align: right;">Realize p95</th>
+<th style="text-align: right;">Request p50</th>
+<th style="text-align: right;">Request p95</th>
+<th style="text-align: right;">Request max</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ambush/fall-climb-back</code></td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">87</td>
+<td style="text-align: right;">299</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">317</td>
+<td style="text-align: right;">933</td>
+</tr>
+<tr>
+<td><code>ambush/fall-stair-out</code></td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">106</td>
+<td style="text-align: right;">262</td>
+<td style="text-align: right;">118</td>
+<td style="text-align: right;">276</td>
+<td style="text-align: right;">432</td>
+</tr>
+<tr>
+<td><code>ambush/flat</code></td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">141</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">167</td>
+<td style="text-align: right;">200</td>
+</tr>
+<tr>
+<td><code>ambush/trapdoor</code></td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">116</td>
+<td style="text-align: right;">308</td>
+<td style="text-align: right;">135</td>
+<td style="text-align: right;">331</td>
+<td style="text-align: right;">348</td>
+</tr>
+<tr>
+<td><code>bridge-span/default</code></td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">83</td>
+<td style="text-align: right;">313</td>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">390</td>
+<td style="text-align: right;">1060</td>
+</tr>
+<tr>
+<td><code>contested-strongpoint/flat</code></td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">152</td>
+<td style="text-align: right;">105</td>
+<td style="text-align: right;">196</td>
+<td style="text-align: right;">227</td>
+</tr>
+<tr>
+<td><code>contested-strongpoint/sniper-gallery</code></td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">138</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">222</td>
+</tr>
+<tr>
+<td><code>emitter-and-shutoff/default</code></td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">343</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">422</td>
+<td style="text-align: right;">3602</td>
+</tr>
+<tr>
+<td><code>flooded-room/default</code></td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">124</td>
+<td style="text-align: right;">176</td>
+<td style="text-align: right;">149</td>
+<td style="text-align: right;">228</td>
+<td style="text-align: right;">260</td>
+</tr>
+<tr>
+<td><code>guarded-strongpoint/default</code></td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">91</td>
+<td style="text-align: right;">169</td>
+<td style="text-align: right;">115</td>
+<td style="text-align: right;">214</td>
+<td style="text-align: right;">229</td>
+</tr>
+<tr>
+<td><code>guarded-treasure-vault/caged</code></td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">166</td>
+<td style="text-align: right;">352</td>
+<td style="text-align: right;">207</td>
+<td style="text-align: right;">452</td>
+<td style="text-align: right;">580</td>
+</tr>
+<tr>
+<td><code>guarded-treasure-vault/flat</code></td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">124</td>
+<td style="text-align: right;">265</td>
+<td style="text-align: right;">149</td>
+<td style="text-align: right;">326</td>
+<td style="text-align: right;">351</td>
+</tr>
+<tr>
+<td><code>guarded-treasure-vault/overlook</code></td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">148</td>
+<td style="text-align: right;">625</td>
+<td style="text-align: right;">176</td>
+<td style="text-align: right;">677</td>
+<td style="text-align: right;">5721</td>
+</tr>
+<tr>
+<td><code>guarded-treasure-vault/three-tier</code></td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">153</td>
+<td style="text-align: right;">396</td>
+<td style="text-align: right;">195</td>
+<td style="text-align: right;">469</td>
+<td style="text-align: right;">479</td>
+</tr>
+<tr>
+<td><code>local-barrier/flat</code></td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">144</td>
+<td style="text-align: right;">3920</td>
+<td style="text-align: right;">177</td>
+<td style="text-align: right;">3952</td>
+<td style="text-align: right;">4559</td>
+</tr>
+<tr>
+<td><code>local-barrier/water-level</code></td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">263</td>
+<td style="text-align: right;">472</td>
+<td style="text-align: right;">354</td>
+<td style="text-align: right;">611</td>
+<td style="text-align: right;">704</td>
+</tr>
+<tr>
+<td><code>locked-progression/flat</code></td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">118</td>
+<td style="text-align: right;">169</td>
+<td style="text-align: right;">145</td>
+<td style="text-align: right;">218</td>
+<td style="text-align: right;">219</td>
+</tr>
+<tr>
+<td><code>remote-gate/ceiling-breach</code></td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">167</td>
+<td style="text-align: right;">238</td>
+<td style="text-align: right;">204</td>
+<td style="text-align: right;">302</td>
+<td style="text-align: right;">314</td>
+</tr>
+<tr>
+<td><code>remote-gate/counterweight</code></td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">130</td>
+<td style="text-align: right;">229</td>
+<td style="text-align: right;">161</td>
+<td style="text-align: right;">267</td>
+<td style="text-align: right;">267</td>
+</tr>
+<tr>
+<td><code>remote-gate/flat</code></td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">210</td>
+<td style="text-align: right;">152</td>
+<td style="text-align: right;">242</td>
+<td style="text-align: right;">244</td>
+</tr>
+<tr>
+<td><code>remote-gate/light-well</code></td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">289</td>
+<td style="text-align: right;">647</td>
+<td style="text-align: right;">344</td>
+<td style="text-align: right;">787</td>
+<td style="text-align: right;">793</td>
+</tr>
+<tr>
+<td><code>trap-and-trigger/default</code></td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">74</td>
+<td style="text-align: right;">163</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">222</td>
+<td style="text-align: right;">3639</td>
+</tr>
+<tr>
+<td><code>vault-confinement/default</code></td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">175</td>
+<td style="text-align: right;">69</td>
+<td style="text-align: right;">214</td>
+<td style="text-align: right;">298</td>
+</tr>
+<tr>
+<td>Unpinned, every encounter</td>
+<td style="text-align: right;">360</td>
+<td style="text-align: right;">112</td>
+<td style="text-align: right;">311</td>
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">386</td>
+<td style="text-align: right;">6189</td>
+</tr>
+</tbody>
+</table>
+<p>Most pairs have a p95 under 500 ms and a p50 near 100 ms. Two things stand out:</p>
+<ul>
+<li><code>local-barrier/flat</code> has a p95 of 3.9 s. Two of its 30 maps (<code>obstruction</code> seed 28251329 and <code>environmental-puzzle</code> seed 1309757276) take 4.1 s each, because the realizer runs 78 candidates where the others run 6. Rerunning them on their own gave the same time, so it is not load. The pair's p50 is 144 ms.</li>
+<li><code>Request max</code> is 3.6 to 6.2 s for <code>emitter-and-shutoff/default</code>, <code>guarded-treasure-vault/overlook</code>, <code>trap-and-trigger/default</code> and the unpinned run. <code>Request p95</code> stays low there, so each is one request. The sweep does not say whether it was a slow map or a load spike, and it did not retime them.</li>
+</ul>
+<h2 id="budget">Budget</h2>
+<p>At <code>61d4ddc9</code>, the stairwell realizer placed both former <code>local-barrier/flat</code> outliers on the first evaluation. The 30-map Debug rerun on the same machine measured a realization p50 of 96 ms and p95 of 147 ms, with a request p95 of 176 ms. Use 147 ms as the reference p95 for this pair.</p>
+<p>A change must keep realization p95 within 1.5 times the reference for each row on the same machine at similar load. Investigate any row that exceeds that limit.</p>
+<p>The sweep is not part of <code>dotnet test</code>. Compare with the Release host or with another machine only by rerunning this table there first.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

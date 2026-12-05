@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Platforms | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Platforms | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="platforms">Platforms</h1>
+
+<p><code>Crawl.Platforms</code> moves platform entities between authored stops and carries the entities standing on them.</p>
+<h2 id="how-a-platform-fits-the-step-model">How a platform fits the step model</h2>
+<p>A platform is an entity with a <code>Platform</code> component: its stops, each with a wait, a cycle mode and a speed. Like
+<code>GoTo</code>, a platform move happens in one step. The action writes the platform's <code>Position</code> to the next stop, moves
+every rider's <code>Position</code> by the same offset, and emits <code>PlatformMoved</code>. Presentation then tweens the deck and the
+riders' figures along the path over the move's <code>Duration</code>.</p>
+<ul>
+<li><strong>Riders.</strong> An entity rides a platform while it has a <code>Riding(platform)</code> component. <code>BoardPlatform</code> sets it and
+<code>LeavePlatform</code> removes it. A move carries exactly those entities, so a bystander next to the deck never moves.</li>
+<li><strong>Pathfinding.</strong> The moving deck is never part of the navigation mesh. <code>BoardPlatform</code> hops the rider straight onto
+the deck when it stands within the platform's <code>Reach</code>. <code>LeavePlatform</code> hops it onto a point within reach that the
+scene's <code>IPathfinder</code> confirms is walkable. While riding, <code>GoTo</code> from the deck finds no path and completes
+silently, so a rider cannot walk off mid-route. Everyone else's pathfinding is unchanged.</li>
+<li><strong>Time.</strong> Platform waits count the shared <a href="../world/README.html#advance-the-world-clock">world clock</a>. Register the
+<code>PlatformTimers</code> reaction, and on each <code>ClockAdvanced</code> it counts each running platform's wait down by the elapsed
+time and moves those whose wait reaches zero or less on that advance. A platform with a 1-second wait moves on the
+advance that brings the clock to 1 second. After a move, the wait is the travel time plus the arrival stop's wait.
+A platform moves at most one stop per clock advance, and elapsed time beyond its wait is dropped. Without <code>PlatformTimers</code>,
+platforms move only when you submit <code>AdvancePlatform</code>. A real-time Godot scene advances the clock with
+<code>WorldClockModule</code>, and a turn-based Godot scene by calling <code>BaseGameScene.TickClock</code> once per turn. A plain .NET
+host can register <code>AdvanceClockOn&lt;TEvent&gt;</code>.</li>
+<li><strong>State.</strong> <code>PlatformState</code> holds the current stop, direction, running flag and remaining wait. The actions write it.
+You never need to set it: a platform without one behaves as <code>PlatformState.Initial(platform)</code>, which is at its
+start stop with that stop's wait.</li>
+</ul>
+<h2 id="example">Example</h2>
+<p>This program boards a rider onto a three-stop ferry, advances it twice and prints where the rider ends up.</p>
+<pre><code class="lang-csharp">using Crawl.Entities;
+using Crawl.Identity;
+using Crawl.Platforms;
+using Crawl.World;
+
+var allocator = new UidAllocator();
+var world = new WorldState(allocator);
+var ferry = world.Entities.Create().Id;
+world.Entities.Set(ferry, new Platform([new PlatformStop(0, 0, 0), new PlatformStop(4, 0, 0, wait: 1), new PlatformStop(4, 0, 4)]));
+world.Entities.Set(ferry, new Position(0, 0, 0));
+var rider = world.Entities.Create().Id;
+world.Entities.Set(rider, new Position(1, 0, 0));
+
+var machine = new ActionStackMachine(world, allocator, ActionServices.Empty);
+machine.Run(new BoardPlatform(rider, ferry));
+machine.Step();
+foreach (var _ in Enumerable.Range(0, 2))
+{
+  machine.Run(new AdvancePlatform(ferry));
+  var moved = (PlatformMoved)machine.Step().Single().Event;
+  Console.WriteLine($&quot;stop {moved.FromStop} -&gt; {moved.ToStop} in {moved.Duration.TotalSeconds}s, riders {moved.Riders.Length}&quot;);
+}
+
+Console.WriteLine(world.Entities.Get(rider).Get&lt;Position&gt;());
+// stop 0 -&gt; 1 in 2s, riders 1
+// stop 1 -&gt; 2 in 2s, riders 1
+// Position { X = 4, Y = 0, Z = 4 }
+</code></pre>
+<p><code>LeavePlatform</code> also needs an <code>IPathfinder</code> service. See the <a href="../navigation/README.html">navigation README</a> for a stub.</p>
+<h2 id="cycle-modes">Cycle modes</h2>
+<p>The cycle decides the next stop at the first and last stop. A non-looping platform that faces out of an end turns
+around, so it always moves inwards.</p>
+<table>
+<thead>
+<tr>
+<th><code>PlatformCycle</code></th>
+<th>Stops visited from stop 0 of 3</th>
+<th>At the far end</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BackAndForth</code></td>
+<td>1, 2, 1, 0, 1</td>
+<td>Reverses and keeps going</td>
+</tr>
+<tr>
+<td><code>Loop</code></td>
+<td>1, 2, 0, 1</td>
+<td>Travels back to stop 0</td>
+</tr>
+<tr>
+<td><code>Once</code></td>
+<td>1, 2</td>
+<td>Stops for good. <code>Finished</code> is true until <code>ResetPlatform</code></td>
+</tr>
+<tr>
+<td><code>StopAtBounds</code></td>
+<td>1, 2</td>
+<td>Stops facing back. <code>StartPlatform</code> sends it the other way</td>
+</tr>
+<tr>
+<td><code>Random</code></td>
+<td>A different stop picked at random each move</td>
+<td>Has no far end. Throws <code>InvalidOperationException</code> without a <code>SessionRandom</code> service</td>
+</tr>
+</tbody>
+</table>
+<p>When a platform stops on its own, it emits <code>PlatformRunningChanged(platform, false)</code>.</p>
+<h2 id="actions">Actions</h2>
+<p>Each action completes silently, with no event, when its entity is not a platform or the request does not apply.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AdvancePlatform(Platform)</code></td>
+<td>Moves one stop now, running or not. A finished platform stays put</td>
+</tr>
+<tr>
+<td><code>StartPlatform(Platform)</code>, <code>StopPlatform(Platform)</code></td>
+<td>Sets whether the platform moves on its own as the world clock advances. The wait is kept while stopped</td>
+</tr>
+<tr>
+<td><code>ReversePlatform(Platform)</code></td>
+<td>Flips the direction of the next move and emits <code>PlatformReversed</code></td>
+</tr>
+<tr>
+<td><code>ResetPlatform(Platform)</code></td>
+<td>Sends the platform and its riders straight to <code>StartStop</code>, and restores the start direction, running flag and wait</td>
+</tr>
+<tr>
+<td><code>BoardPlatform(Rider, Platform)</code></td>
+<td>Hops a rider within <code>Reach</code> onto the deck, emits <code>PlatformBoarded</code> and then <code>PathFollowed</code> for the hop</td>
+</tr>
+<tr>
+<td><code>LeavePlatform(Rider, X, Y, Z)</code></td>
+<td>Hops a rider onto walkable ground within reach, emits <code>PathFollowed</code> and <code>PlatformLeft</code>. Throws <code>InvalidOperationException</code> without an <code>IPathfinder</code></td>
+</tr>
+</tbody>
+</table>
+<p>Start and stop are separate actions so a switch or call button can submit them directly. <code>BoardPlatform</code> emits
+<code>PlatformBoarded</code> before the hop's <code>PathFollowed</code>, so presentation can hold the hop until a deck that is still
+travelling arrives.</p>
+<p>The <code>PlatformTimers</code> reaction pushes an internal tick on each <code>ClockAdvanced</code> while any platform runs. Register one
+instance with the machine or the scene session.</p>
+<h2 id="drive-a-lift-with-a-switch">Drive a lift with a switch</h2>
+<p>Reference the <a href="../platform-switches/README.html">platform switches integration library</a>.
+Put <code>PlatformSwitch(platform)</code> from namespace <code>Crawl.Interactables</code> on a switch entity and register the <code>PlatformSwitches</code>
+reaction. Turning the switch on submits <code>StartPlatform</code>, and turning it off submits <code>StopPlatform</code>. A lift authored with
+<code>starts_running: false</code> and the <code>back_and_forth</code> cycle then rides while the lever is on and parks at its next stop
+when the lever goes off. See the <a href="../interactables/README.html">interactables README</a> for switches.</p>
+<p>In Godot, set the <code>MovingPlatform</code> node's <strong>Switch</strong> to the node that holds the switch actor's spawn marker. The module
+adds the link and registers the reaction. <code>Tests/MovingPlatformStage.cs</code> builds a lift with a <code>LiftLever</code>, and
+<code>Tests/MovingPlatformSmoke.cs</code> toggles it with <code>ToggleSwitch</code> and checks the lift starts and parks.</p>
+<h2 id="define-a-platform-in-yaml">Define a platform in YAML</h2>
+<p>Register <code>Platform</code> with the content <code>ComponentRegistry</code> and list its stops in an object sheet. Constructor
+parameters are the fields: <code>stops</code>, <code>cycle</code>, <code>speed</code>, <code>start_stop</code>, <code>start_direction</code>, <code>starts_running</code> and <code>reach</code>.
+Only <code>stops</code> is required. The others default to <code>back_and_forth</code>, 2, 0, <code>forward</code>, true and 1.5. <code>cycle</code> takes
+<code>back_and_forth</code>, <code>loop</code>, <code>once</code>, <code>stop_at_bounds</code> or <code>random</code>.</p>
+<pre><code class="lang-yaml">objects:
+  ferry:
+    platform:
+      stops:
+        - { x: 0, y: 0, z: 0, wait: 1 }
+        - { x: 4, y: 0, z: 0 }
+        - { x: 4, y: 0, z: 4, wait: 0.5 }
+      cycle: loop
+      speed: 1.5
+</code></pre>
+<p>Register the key, compile the sheet, apply the object and set the entity's <code>Position</code> to its start stop. Each
+move writes the position from then on.</p>
+<pre><code class="lang-csharp">var components = new ComponentRegistry().Register&lt;Platform&gt;(&quot;platform&quot;);
+var objects = ObjectCatalog.Compile([new ContentSource(&quot;objects.yaml&quot;, yaml)], components);
+var ferry = world.Entities.Create().Id;
+objects.Apply(&quot;ferry&quot;, world.Entities, ferry);
+var platform = world.Entities.Get(ferry).Get&lt;Platform&gt;();
+world.Entities.Set(ferry, platform.Stops[platform.StartStop].Position);
+</code></pre>
+<h2 id="use-platforms-in-a-godot-scene">Use platforms in a Godot scene</h2>
+<p>Author each platform as a <code>MovingPlatform</code> node, a <code>Path3D</code> whose curve points are the stops. Give it a
+<code>PathFollow3D</code> child that carries an <code>AnimatableBody3D</code> deck with <strong>Sync To Physics</strong> on. The deck's origin is the
+standing point, so place its mesh and collision below the origin. Then add a <code>MovingPlatformsModule</code> to the scene
+root and list the platforms in <strong>Platforms</strong>. Add a <code>WorldClockModule</code> too, so running platforms move on their own. See the <a href="../../addons/crawl/README.html#moving-platforms">Crawl addon README</a>.</p>
+<p><code>Tests/MovingPlatformSmoke.tscn</code> boards a rider onto a back-and-forth ferry, rides two stops and steps off. It also
+runs a looping carousel and a lever-driven lift:</p>
+<pre><code class="lang-sh">&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/MovingPlatformSmoke.tscn
+# CRAWL3_MOVING_PLATFORM_OK
+</code></pre>
+<h2 id="coming-from-topdown-engine">Coming from TopDown Engine</h2>
+<p>TDE's moving platforms are the design reference. These Unity-driven parts are replaced.</p>
+<table>
+<thead>
+<tr>
+<th>TDE design</th>
+<th>Crawl replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The platform moves its transform every <code>Update</code>, and the character controller copies its velocity</td>
+<td>One step commits the platform's and riders' positions. <code>AnimatableBody3D</code> with <code>sync_to_physics</code> follows a <code>PathFollow3D</code>, and Godot physics bodies ride it natively</td>
+</tr>
+<tr>
+<td>Update, FixedUpdate or LateUpdate mode choice</td>
+<td>None. A <code>Tween</code> with the pause mode <strong>Stop</strong> drives the deck, and the client holds the next event while riders travel</td>
+</tr>
+<tr>
+<td>Riders found by collision each frame</td>
+<td>An explicit <code>Riding</code> component, set by boarding and removed by leaving</td>
+</tr>
+<tr>
+<td>Path points and easing curve on a MonoBehaviour</td>
+<td>Curve points of a <code>Path3D</code>, per-point waits, and the tween's <code>Transition</code> and <code>Ease</code></td>
+</tr>
+<tr>
+<td>Coroutine waits at each point</td>
+<td><code>PlatformState.Wait</code>, counted down by <code>PlatformTimers</code> as the world clock advances</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

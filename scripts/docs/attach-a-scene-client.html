@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Attach a scene client | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Attach a scene client | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="attach-a-scene-client">Attach a scene client</h1>
+
+<p>Submit actions and select offered answers through <code>BaseGameScene.Client</code>. Use scene module recipients to handle
+the resulting events.</p>
+<h2 id="attach-the-scene-and-handle-an-event">Attach the scene and handle an event</h2>
+<p>Attach <code>BaseGameScene</code> to the root and add a <a href="write-a-scene-module.html">scene module</a> as a child node
+to supply state, services or presentation. The root creates one <code>Session</code> and one <code>Client</code> and calls
+<code>Client.UpdateWithin(budget)</code> on each Godot process frame by default, stepping until the session is idle or for at
+most <strong>Step Budget Milliseconds</strong> (4 by default). <a href="../../scenes/docs/scene-composition.html">Compose a scene</a></p>
+<p>Return the module's callbacks from <code>Recipients(session, services)</code> in the order they should run. The client delivers
+each event to the callbacks of the first module first. A handler
+receives a sequenced event, which wraps one payload with its position in the session stream and the
+IDs of the action and enclosing move. The counter fixture handles its own <code>CounterSet</code> event.
+To see its delivery, add this callback to the fixture's <code>SceneCompositionFixture</code> class and return
+<code>[router.Handle, scene.ReceiveEvent, PrintCounter]</code> from <code>Composition.Recipients</code>.</p>
+<pre><code class="lang-csharp">private static void PrintCounter(SequencedEvent entry, PresentationContext presentation)
+{
+  if (entry.Event is CounterSet counter)
+  {
+    GD.Print($&quot;Counter {counter.Value}, event {entry.Seq}, action {entry.Action.Value:N}&quot;);
+  }
+}
+</code></pre>
+<p>Run <code>res://Tests/SceneCompositionSmoke.tscn</code> with <code>-- --manual-steps</code>, then submit and step
+<code>action:set-counter</code>. The callback prints <code>Counter 12, event 1</code> with the same action ID as the terminal.
+<a href="https://github.com/cmaguranis/crawl/blob/main/Tests/SceneCompositionFixture.cs">Counter fixture</a></p>
+<p>To hold the next event, call <code>presentation.WaitFor(completion)</code> during the handler. The client
+runs every handler for the current event before waiting. Implement <code>IsPresentationReady()</code> on your module when
+you need to gate new steps and input on additional state. The scene is ready when every module is. Stop module-owned
+playback in <code>Release()</code> on exit.
+<a href="present-a-cue.html">Present a cue and report completion</a></p>
+<h2 id="expose-another-move-in-the-terminal">Expose another move in the terminal</h2>
+<p>Every move that the scene's <code>MoveCatalog</code> compiles appears in <code>crawl_actions</code> as <code>move:&lt;id&gt;</code>, with the description
+<code>Offer the compiled move '&lt;id&gt;'</code>. <code>CounterDemo.TerminalActions</code> builds these entries from <code>MoveCatalog.Ids</code>, so a new
+sheet row needs no code change. To add an example, append this row to the fixture's move sheet.</p>
+<pre><code class="lang-yaml">- id: confirm-counter-40
+  procedure: confirm-counter-value
+  args:
+    value: 40
+</code></pre>
+<p>A plain C# action is not in a catalog, so the scene names it. Each terminal key names a description and a factory that
+builds a fresh root action, the work queued by submission. <code>TerminalActions</code> adds the plain action to the dictionary
+that it passes to <code>SceneTerminal.Attach</code>.</p>
+<pre><code class="lang-csharp">[&quot;action:set-counter&quot;] = new(&quot;Set the counter from the world resource&quot;, () =&gt; new SetCounter(counterEntity)),
+</code></pre>
+<p>To expose another plain action, add a key with a factory that constructs the action directly.</p>
+<p>Attach the terminal from a module's <code>Started(scene, services)</code>, because <code>SceneTerminal.Attach</code> needs the
+<code>scene.Session</code> and <code>scene.Client</code> that exist only then. Do it in a debug build when the workbench autoload is
+present: check <code>OS.IsDebugBuild() &amp;&amp; scene.HasNode(&quot;/root/CrawlWorkbench&quot;)</code>. <code>SceneTerminal</code> and <code>SceneTerminalAction</code> live in the <code>Crawl3.Debugging</code>
+namespace, and the dictionary's value type is <code>SceneTerminalAction(description, build)</code>. While the terminal is
+attached, the scene must stop stepping itself so each <code>crawl_step</code> runs one step. Set
+<code>scene.DrivesClientAutomatically = false</code> in the same <code>Started</code> when <code>Attach</code> returns a terminal. The scene reads the
+property after every module's <code>Started</code>, and then stops calling <code>_Process</code> on its root. A module that refreshes
+controls every frame uses its own node's <code>_Process</code>. Any smoke that drives such a scene through its buttons then
+needs <code>crawl_step</code> or a scene with no terminal attached. <code>Attach</code> returns null outside a debug build, and then the
+scene keeps its normal driver. <code>readView</code> returns the one block of text that <code>crawl_status</code> prints for your scene.
+The terminal prints each event with <code>SceneInspection.DescribeEvent</code>, so it needs no callback for event text.
+Dispose the terminal in the module's <code>Release()</code>. <a href="https://github.com/cmaguranis/crawl/blob/main/scripts/debug/counter-moves.yaml">Fixture move sheet</a> · <a href="https://github.com/cmaguranis/crawl/blob/main/scripts/debug/CounterDemo.cs">Counter demo</a> · <a href="https://github.com/cmaguranis/crawl/blob/main/scenes/world/World.tscn">Arena scene</a></p>
+<p>Rebuild, open <code>scenes/world/World.tscn</code> in Godot, and press <strong>F6</strong>. <code>crawl_actions</code> lists <code>move:confirm-counter-40</code>. Submit it, step to
+the offer, choose index <code>0</code>, and step again. The action emits <code>CounterSet(40)</code> in the terminal. The next step reports
+move completion. Restore the added entry after the walkthrough.</p>
+<h2 id="describe-an-event">Describe an event</h2>
+<p>The terminal, the Output log and the <a href="inspect-a-running-scene.html">world analyzer</a> print one line for each committed
+event. To control that line, implement <code>IDescribedEvent</code> instead of <code>IGameEvent</code> and return text that starts with the
+event's name. <code>CounterDemo</code> does this for its <code>CounterSet</code> event.</p>
+<pre><code class="lang-csharp">internal sealed record CounterSet(int Value) : IDescribedEvent
+{
+  public string Describe() =&gt; $&quot;CounterSet({Value})&quot;;
+}
+</code></pre>
+<p>After <code>crawl_submit action:set-counter</code> and <code>crawl_step</code>, the terminal prints:</p>
+<pre><code class="lang-text">Crawl event #1 action=c5aba1ffc33d466c90ef84fc886ca3b5 move=- CounterSet(12)
+</code></pre>
+<p>An event that implements only <code>IGameEvent</code> prints as its type name followed by its JSON, here
+<code>CounterSet {&quot;Value&quot;:12}</code>. Use <code>DisplayValue.FormatId</code> for IDs in <code>Describe()</code> so they print as 32 hyphen-free digits.
+<a href="../../src/world/docs/step-an-action.html#describe-an-event">Write an action</a></p>
+<h2 id="wire-a-scene-control">Wire a scene control</h2>
+<p>For a button or other live input, call <code>Client.Submit(action)</code> when <code>Client.CanSubmit</code> is true.
+Read committed state through <code>Session.ReadWorld()</code>, <code>Session.ReadPositions()</code>, or
+<code>Session.TryRead&lt;T&gt;()</code>. A view read during delivery includes the effects of the whole completed
+step. In the documentation site, open <strong>API: Crawl.Scene</strong> in the sidebar for the public contracts.
+<a href="https://github.com/cmaguranis/crawl/blob/main/src/scene/SceneClient.cs">Scene client source</a> · <a href="../../src/scene/docs/scene-session-lifecycle.html">Session lifecycle</a></p>
+<p>Once <code>Client.AvailableChoice</code> yields an offer, draw its options in order. Use <code>GameText.Format</code>
+on the option's <code>Label</code> and <code>Description</code> at the Godot boundary. Capture the displayed offer's
+<code>ChoiceId</code> and the option's zero-based index and pass them to <code>Client.Select(choiceId, index)</code>
+on user input. Selection queues an answer. The next update that can advance runs it.
+<a href="../../src/world/docs/change-step-event-delivery.html">Present a choice</a> · <a href="../../src/localization/docs/add-a-localized-string.html">Localized strings</a></p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

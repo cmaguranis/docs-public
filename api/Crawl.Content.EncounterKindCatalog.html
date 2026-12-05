@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class EncounterKindCatalog | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class EncounterKindCatalog | Crawl3 ">
+      
+      <meta name="description" content="Builds encounter kinds from sheets that name them and a C# registry that gives each its member data type.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.Content.EncounterKindCatalog' data-commentid='T:Crawl.Content.EncounterKindCatalog' id='Crawl_Content_EncounterKindCatalog'>Class EncounterKindCatalog    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/content/EncounterKindCatalog.cs#L30'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.Content.html'>Crawl.Content</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl.Content.dll</dd></dl>
+</div><p>Builds encounter kinds from sheets that name them and a C# registry that gives each its member data type.</p>
+<pre><code class='lang-csharp'>public sealed class EncounterKindCatalog</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.Content.EncounterKindCatalog.html'>EncounterKindCatalog</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Examples</h2><pre><code class="lang-csharp">// encounters.yaml:
+//   encounters:
+//     skirmish: { name: encounter-skirmish }
+var types = new EncounterMemberTypes().Register&lt;Combatant&gt;("skirmish");
+var catalog = EncounterKindCatalog.Compile([new ContentSource("encounters.yaml", yaml)], types);
+var kind = catalog.Get&lt;Combatant&gt;("skirmish"); // kind.Key is "skirmish", kind.Name is encounter-skirmish</code></pre>
+<h2 class='section'>Remarks</h2><p>
+An encounter sheet is one YAML document with a single <code>encounters</code> mapping from kind ID to
+<code>{ name: &lt;fluent key&gt; }</code>. Kind IDs are unique across all sources. A kind needs both halves: a YAML
+entry and a member data type registered with <span class="xref">Crawl.Content.EncounterMemberTypes.Register``1(System.String)</span>. Compiling
+fails when either half is missing.
+</p>
+<h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl.Content.EncounterKindCatalog.Ids' data-commentid='P:Crawl.Content.EncounterKindCatalog.Ids' id='Crawl_Content_EncounterKindCatalog_Ids'>Ids    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/content/EncounterKindCatalog.cs#L45'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Every compiled kind ID, in source order and document order.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;string&gt; Ids { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Content.EncounterKindCatalog.TextKeys' data-commentid='P:Crawl.Content.EncounterKindCatalog.TextKeys' id='Crawl_Content_EncounterKindCatalog_TextKeys'>TextKeys    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/content/EncounterKindCatalog.cs#L48'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Every Fluent key that kind names use, with its location.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;TextUsage&gt; TextKeys { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Content.TextUsage.html'>TextUsage</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl.Content.EncounterKindCatalog.Compile(System.Collections.Generic.IReadOnlyList{Crawl.Content.ContentSource},Crawl.Content.EncounterMemberTypes)' data-commentid='M:Crawl.Content.EncounterKindCatalog.Compile(System.Collections.Generic.IReadOnlyList{Crawl.Content.ContentSource},Crawl.Content.EncounterMemberTypes)' id='Crawl_Content_EncounterKindCatalog_Compile_System_Collections_Generic_IReadOnlyList_Crawl_Content_ContentSource__Crawl_Content_EncounterMemberTypes_'>Compile(IReadOnlyList&lt;ContentSource&gt;, EncounterMemberTypes)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/content/EncounterKindCatalog.cs#L62'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Validates every kind in several sources against the registered member types.</p>
+<pre><code class='lang-csharp'>public static EncounterKindCatalog Compile(IReadOnlyList&lt;ContentSource&gt; sources, EncounterMemberTypes memberTypes)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>sources</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Content.ContentSource.html'>ContentSource</a>&gt;  </dt>
+<dd>
+
+
+<p>The encounter sheets, each one YAML document containing only an <code>encounters</code> mapping.</p>
+
+</dd><dt><code>memberTypes</code> <a href='Crawl.Content.EncounterMemberTypes.html'>EncounterMemberTypes</a>  </dt>
+<dd>
+
+
+<p>The member data type of each kind.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.Content.EncounterKindCatalog.html'>EncounterKindCatalog</a>  </dt>
+<dd>
+
+
+<p>The catalog after every kind compiles and every registered member type has a YAML kind.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentexception'>ArgumentException</a>  </dt>
+<dd>
+
+
+<p>A source name is empty or white space.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentnullexception'>ArgumentNullException</a>  </dt>
+<dd>
+
+
+<p><code class="paramref">sources</code>, a source, its YAML or <code class="paramref">memberTypes</code> is null.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.formatexception'>FormatException</a>  </dt>
+<dd>
+
+
+<p>A source contains malformed YAML or an invalid kind, a kind ID is used twice, a YAML kind has no registered
+member data type, or a registered member data type has no YAML kind.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Content.EncounterKindCatalog.Get``1(System.String)' data-commentid='M:Crawl.Content.EncounterKindCatalog.Get``1(System.String)' id='Crawl_Content_EncounterKindCatalog_Get__1_System_String_'>Get&lt;TMember&gt;(string)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/content/EncounterKindCatalog.cs#L121'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Builds the typed kind for an authored kind ID.</p>
+<pre><code class='lang-csharp'>public EncounterKind&lt;TMember&gt; Get&lt;TMember&gt;(string id) where TMember : IEncounterMemberData</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>id</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The authored kind ID, matched ordinally.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.World.EncounterKind-1.html'>EncounterKind</a>&lt;TMember&gt;  </dt>
+<dd>
+
+
+<p>A kind whose key is the ID and whose name is the YAML name key.</p>
+
+</dd></dl><h4 class='section'>Type Parameters</h4><dl class='parameters'><dt><code>TMember</code>   </dt>
+<dd>
+
+
+<p>The member data type registered for the kind.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentnullexception'>ArgumentNullException</a>  </dt>
+<dd>
+
+
+<p><code class="paramref">id</code> is null.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.keynotfoundexception'>KeyNotFoundException</a>  </dt>
+<dd>
+
+
+<p>No compiled kind has that ID.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.invalidoperationexception'>InvalidOperationException</a>  </dt>
+<dd>
+
+
+<p>The kind is registered for a different member data type.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class MachineStateLayout | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class MachineStateLayout | Crawl3 ">
+      
+      <meta name="description" content="Packs the two search masks of the exact tile-state search () into 64-bit values:
+the persistent facts and the machine state. The verifier, the replay output and the Level Lab state bar all read the masks
+through this type.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.Labs.LevelGen.MachineStateLayout' data-commentid='T:Crawl.Labs.LevelGen.MachineStateLayout' id='Crawl_Labs_LevelGen_MachineStateLayout'>Class MachineStateLayout    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/MachineStateLayout.cs#L26'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.Labs.LevelGen.html'>Crawl.Labs.LevelGen</a></dd></dl><dl><dt>Assembly</dt><dd>labs.dll</dd></dl>
+</div><p>Packs the two search masks of the exact tile-state search (<span class="xref">Crawl.Labs.LevelGen.BrogueMachineAnalyzer.SearchStates(Crawl.Labs.LevelGen.SemanticGraph,Crawl.Labs.LevelGen.RealizedMap,Crawl.Labs.LevelGen.StateSearchBudget)</span>) into 64-bit values:
+the persistent facts and the machine state. The verifier, the replay output and the Level Lab state bar all read the masks
+through this type.</p>
+<pre><code class='lang-csharp'>public sealed class MachineStateLayout</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.Labs.LevelGen.MachineStateLayout.html'>MachineStateLayout</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Remarks</h2><p>Facts are set once and never cleared. Fact bits come in this order: one per latched switch of <span class="xref">Crawl.Labs.LevelGen.SemanticGraph.Controls</span>
+(its first use moves it for good), then one per key of <span class="xref">Crawl.Labs.LevelGen.SemanticGraph.Keys</span>, then one per link edge that opens
+the first time it is taken from its start (<span class="xref">Crawl.Labs.LevelGen.SemanticEdge.OpensFromStart</span>, a shortcut).</p>
+<p>
+The machine state holds one field per control the player can move back: a held switch takes one bit, a selector takes
+<code>ceil(log2(positions))</code> bits. A field stores the index into the control's <span class="xref">Crawl.Labs.LevelGen.MachineControl.Positions</span>. Fields
+follow <span class="xref">Crawl.Labs.LevelGen.SemanticGraph.Controls</span> order, so two machines that both hold a valve get different offsets.
+</p>
+<pre><code class="lang-csharp">var layout = MachineStateLayout.Create(graph);
+var hub = layout.IndexOf("m1:hub");
+layout.GetValue(layout.InitialMask, hub);   // "valve-floor"
+layout.Describe(layout.InitialMask);        // "m1:hub=valve-floor"</code></pre>
+<h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl.Labs.LevelGen.MachineStateLayout.FactIds' data-commentid='P:Crawl.Labs.LevelGen.MachineStateLayout.FactIds' id='Crawl_Labs_LevelGen_MachineStateLayout_FactIds'>FactIds    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/MachineStateLayout.cs#L88'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets the fact names in bit order: a latched control's ID, a key's <span class="xref">Crawl.Labs.LevelGen.MachineStateLayout.KeyFactId(System.String,System.String)</span> or a shortcut's
+<span class="xref">Crawl.Labs.LevelGen.MachineStateLayout.OpenedLinkFactId(System.String,System.String)</span>.
+The fact at index <code>i</code> owns bit <code>i</code> of the persistent facts mask.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;string&gt; FactIds { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.MachineStateLayout.Fields' data-commentid='P:Crawl.Labs.LevelGen.MachineStateLayout.Fields' id='Crawl_Labs_LevelGen_MachineStateLayout_Fields'>Fields    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/MachineStateLayout.cs#L77'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets the controls that own a field of the machine state, in packing order.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;GraphControl&gt; Fields { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Labs.LevelGen.GraphControl.html'>GraphControl</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.MachineStateLayout.InitialMask' data-commentid='P:Crawl.Labs.LevelGen.MachineStateLayout.InitialMask' id='Crawl_Labs_LevelGen_MachineStateLayout_InitialMask'>InitialMask    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/MachineStateLayout.cs#L83'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets the machine state mask in which every control is at its starting position.</p>
+<pre><code class='lang-csharp'>public ulong InitialMask { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.uint64'>ulong</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.MachineStateLayout.StateBits' data-commentid='P:Crawl.Labs.LevelGen.MachineStateLayout.StateBits' id='Crawl_Labs_LevelGen_MachineStateLayout_StateBits'>StateBits    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/MachineStateLayout.cs#L80'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets the number of bits the machine state mask uses.</p>
+<pre><code class='lang-csharp'>public int StateBits { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl.Labs.LevelGen.MachineStateLayout.Create(Crawl.Labs.LevelGen.SemanticGraph)' data-commentid='M:Crawl.Labs.LevelGen.MachineStateLayout.Create(Crawl.Labs.LevelGen.SemanticGraph)' id='Crawl_Labs_LevelGen_MachineStateLayout_Create_Crawl_Labs_LevelGen_SemanticGraph_'>Create(SemanticGraph)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/MachineStateLayout.cs#L106'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Builds the layout of <code class="paramref">graph</code>.</p>
+<pre><code class='lang-csharp'>public static MachineStateLayout Create(SemanticGraph graph)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>graph</code> <a href='Crawl.Labs.LevelGen.SemanticGraph.html'>SemanticGraph</a>  </dt>
+<dd>
+
+
+<p>The graph whose controls and keys are packed.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.Labs.LevelGen.MachineStateLayout.html'>MachineStateLayout</a>  </dt>
+<dd>
+
+
+<p>The layout.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.invalidoperationexception'>InvalidOperationException</a>  </dt>
+<dd>
+
+
+<p>The graph needs more than 64 bits for machine state or for persistent facts (<code>state_encoding_overflow</code>).</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.MachineStateLayout.Describe(System.UInt64)' data-commentid='M:Crawl.Labs.LevelGen.MachineStateLayout.Describe(System.UInt64)' id='Crawl_Labs_LevelGen_MachineStateLayout_Describe_System_UInt64_'>Describe(ulong)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/MachineStateLayout.cs#L195'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Describes every field of <code class="paramref">mask</code> as <code>control=position</code>, in packing order and joined by <code>, </code>.</p>
+<pre><code class='lang-csharp'>public string Describe(ulong mask)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>mask</code> <a href='https://learn.microsoft.com/dotnet/api/system.uint64'>ulong</a>  </dt>
+<dd>
+
+
+<p>A machine state mask.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>For example <code>m1:hub=up-1</code>, or an empty string when the graph has no fields.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.MachineStateLayout.DescribeFacts(System.UInt64)' data-commentid='M:Crawl.Labs.LevelGen.MachineStateLayout.DescribeFacts(System.UInt64)' id='Crawl_Labs_LevelGen_MachineStateLayout_DescribeFacts_System_UInt64_'>DescribeFacts(ulong)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/MachineStateLayout.cs#L201'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Lists the facts whose bit is set in <code class="paramref">facts</code>, in bit order and joined by <code>, </code>.</p>
+<pre><code class='lang-csharp'>public string DescribeFacts(ulong facts)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>facts</code> <a href='https://learn.microsoft.com/dotnet/api/system.uint64'>ulong</a>  </dt>
+<dd>
+
+
+<p>A persistent facts mask.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>For example <code>m1:deck, m1:vault-key</code>, or an empty string when no bit is set.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.MachineStateLayout.FactIndexOf(System.String)' data-commentid='M:Crawl.Labs.LevelGen.MachineStateLayout.FactIndexOf(System.String)' id='Crawl_Labs_LevelGen_MachineStateLayout_FactIndexOf_System_String_'>FactIndexOf(string)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/MachineStateLayout.cs#L138'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns the bit index of a fact, or -1 when there is no such fact.</p>
+<pre><code class='lang-csharp'>public int FactIndexOf(string factId)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>factId</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>A latched control's ID, a key's <span class="xref">Crawl.Labs.LevelGen.MachineStateLayout.KeyFactId(System.String,System.String)</span> or a shortcut's <span class="xref">Crawl.Labs.LevelGen.MachineStateLayout.OpenedLinkFactId(System.String,System.String)</span>.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The bit index in the persistent facts mask, or -1.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.MachineStateLayout.Get(System.UInt64,System.Int32)' data-commentid='M:Crawl.Labs.LevelGen.MachineStateLayout.Get(System.UInt64,System.Int32)' id='Crawl_Labs_LevelGen_MachineStateLayout_Get_System_UInt64_System_Int32_'>Get(ulong, int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/MachineStateLayout.cs#L163'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns the position index that field <code class="paramref">field</code> holds in <code class="paramref">mask</code>.</p>
+<pre><code class='lang-csharp'>public int Get(ulong mask, int field)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>mask</code> <a href='https://learn.microsoft.com/dotnet/api/system.uint64'>ulong</a>  </dt>
+<dd>
+
+
+<p>A machine state mask.</p>
+
+</dd><dt><code>field</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The field index from <span class="xref">Crawl.Labs.LevelGen.MachineStateLayout.IndexOf(System.String)</span>.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The stored position index.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.MachineStateLayout.GetValue(System.UInt64,System.Int32)' data-commentid='M:Crawl.Labs.LevelGen.MachineStateLayout.GetValue(System.UInt64,System.Int32)' id='Crawl_Labs_LevelGen_MachineStateLayout_GetValue_System_UInt64_System_Int32_'>GetValue(ulong, int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/MachineStateLayout.cs#L190'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns the position name that field <code class="paramref">field</code> holds in <code class="paramref">mask</code>.</p>
+<pre><code class='lang-csharp'>public string GetValue(ulong mask, int field)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>mask</code> <a href='https://learn.microsoft.com/dotnet/api/system.uint64'>ulong</a>  </dt>
+<dd>
+
+
+<p>A machine state mask.</p>
+
+</dd><dt><code>field</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The field index from <span class="xref">Crawl.Labs.LevelGen.MachineStateLayout.IndexOf(System.String)</span>.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The position, such as <code>on</code> or <code>down-1</code>.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.MachineStateLayout.IndexOf(System.String)' data-commentid='M:Crawl.Labs.LevelGen.MachineStateLayout.IndexOf(System.String)' id='Crawl_Labs_LevelGen_MachineStateLayout_IndexOf_System_String_'>IndexOf(string)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/MachineStateLayout.cs#L130'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns the field index of control <code class="paramref">controlId</code>.</p>
+<pre><code class='lang-csharp'>public int IndexOf(string controlId)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>controlId</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The control's machine-instance role ID.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The field index used by <span class="xref">Crawl.Labs.LevelGen.MachineStateLayout.Get(System.UInt64,System.Int32)</span> and <span class="xref">Crawl.Labs.LevelGen.MachineStateLayout.Set(System.UInt64,System.Int32,System.Int32)</span>.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.keynotfoundexception'>KeyNotFoundException</a>  </dt>
+<dd>
+
+
+<p>No field belongs to that control: it is unknown or a latched switch.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.MachineStateLayout.IndexOfPosition(System.Int32,System.String)' data-commentid='M:Crawl.Labs.LevelGen.MachineStateLayout.IndexOfPosition(System.Int32,System.String)' id='Crawl_Labs_LevelGen_MachineStateLayout_IndexOfPosition_System_Int32_System_String_'>IndexOfPosition(int, string)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/MachineStateLayout.cs#L145'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns the index of <code class="paramref">position</code> in the positions of field <code class="paramref">field</code>.</p>
+<pre><code class='lang-csharp'>public int IndexOfPosition(int field, string position)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>field</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The field index from <span class="xref">Crawl.Labs.LevelGen.MachineStateLayout.IndexOf(System.String)</span>.</p>
+
+</dd><dt><code>position</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>A position name of the field's control.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The value index stored by <span class="xref">Crawl.Labs.LevelGen.MachineStateLayout.Set(System.UInt64,System.Int32,System.Int32)</span>.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.keynotfoundexception'>KeyNotFoundException</a>  </dt>
+<dd>
+
+
+<p>The control has no such position.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.MachineStateLayout.IsFact(Crawl.Labs.LevelGen.GraphControl)' data-commentid='M:Crawl.Labs.LevelGen.MachineStateLayout.IsFact(Crawl.Labs.LevelGen.GraphControl)' id='Crawl_Labs_LevelGen_MachineStateLayout_IsFact_Crawl_Labs_LevelGen_GraphControl_'>IsFact(GraphControl)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/MachineStateLayout.cs#L120'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns whether a control is a latched switch, which a persistent fact holds instead of a machine-state field.</p>
+<pre><code class='lang-csharp'>public static bool IsFact(GraphControl control)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>control</code> <a href='Crawl.Labs.LevelGen.GraphControl.html'>GraphControl</a>  </dt>
+<dd>
+
+
+<p>The control.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> for a switch whose <span class="xref">Crawl.Labs.LevelGen.MachineControl.Latched</span> is set.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.MachineStateLayout.KeyFactId(System.String,System.String)' data-commentid='M:Crawl.Labs.LevelGen.MachineStateLayout.KeyFactId(System.String,System.String)' id='Crawl_Labs_LevelGen_MachineStateLayout_KeyFactId_System_String_System_String_'>KeyFactId(string, string)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/MachineStateLayout.cs#L94'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns the fact name of a key.</p>
+<pre><code class='lang-csharp'>public static string KeyFactId(string machineInstanceId, string key)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>machineInstanceId</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The machine instance whose lock the key opens.</p>
+
+</dd><dt><code>key</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The authored item ID of the key.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p><code>&quot;{machineInstanceId}:{key}&quot;</code>.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.MachineStateLayout.OffsetOf(System.Int32)' data-commentid='M:Crawl.Labs.LevelGen.MachineStateLayout.OffsetOf(System.Int32)' id='Crawl_Labs_LevelGen_MachineStateLayout_OffsetOf_System_Int32_'>OffsetOf(int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/MachineStateLayout.cs#L179'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns the bit offset of field <code class="paramref">field</code> in the machine state mask.</p>
+<pre><code class='lang-csharp'>public int OffsetOf(int field)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>field</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The field index from <span class="xref">Crawl.Labs.LevelGen.MachineStateLayout.IndexOf(System.String)</span>.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The offset of the field's lowest bit.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.MachineStateLayout.OpenedLinkFactId(System.String,System.String)' data-commentid='M:Crawl.Labs.LevelGen.MachineStateLayout.OpenedLinkFactId(System.String,System.String)' id='Crawl_Labs_LevelGen_MachineStateLayout_OpenedLinkFactId_System_String_System_String_'>OpenedLinkFactId(string, string)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/MachineStateLayout.cs#L100'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns the fact name of a shortcut that has been opened.</p>
+<pre><code class='lang-csharp'>public static string OpenedLinkFactId(string fromNodeId, string toNodeId)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>fromNodeId</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The node the shortcut starts from, where it opens.</p>
+
+</dd><dt><code>toNodeId</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The node it leads to.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p><code>&quot;{fromNodeId}-&gt;{toNodeId}&quot;</code>.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.MachineStateLayout.Set(System.UInt64,System.Int32,System.Int32)' data-commentid='M:Crawl.Labs.LevelGen.MachineStateLayout.Set(System.UInt64,System.Int32,System.Int32)' id='Crawl_Labs_LevelGen_MachineStateLayout_Set_System_UInt64_System_Int32_System_Int32_'>Set(ulong, int, int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/MachineStateLayout.cs#L170'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns <code class="paramref">mask</code> with field <code class="paramref">field</code> set to the position at <code class="paramref">valueIndex</code>. Other fields keep their bits.</p>
+<pre><code class='lang-csharp'>public ulong Set(ulong mask, int field, int valueIndex)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>mask</code> <a href='https://learn.microsoft.com/dotnet/api/system.uint64'>ulong</a>  </dt>
+<dd>
+
+
+<p>A machine state mask.</p>
+
+</dd><dt><code>field</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The field index from <span class="xref">Crawl.Labs.LevelGen.MachineStateLayout.IndexOf(System.String)</span>.</p>
+
+</dd><dt><code>valueIndex</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The index into the control's positions.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.uint64'>ulong</a>  </dt>
+<dd>
+
+
+<p>The updated mask.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.MachineStateLayout.WidthOf(System.Int32)' data-commentid='M:Crawl.Labs.LevelGen.MachineStateLayout.WidthOf(System.Int32)' id='Crawl_Labs_LevelGen_MachineStateLayout_WidthOf_System_Int32_'>WidthOf(int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/MachineStateLayout.cs#L184'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns the number of bits field <code class="paramref">field</code> takes in the machine state mask.</p>
+<pre><code class='lang-csharp'>public int WidthOf(int field)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>field</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The field index from <span class="xref">Crawl.Labs.LevelGen.MachineStateLayout.IndexOf(System.String)</span>.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The bit width of the field.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

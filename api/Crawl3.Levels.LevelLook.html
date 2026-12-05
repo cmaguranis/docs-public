@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class LevelLook | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class LevelLook | Crawl3 ">
+      
+      <meta name="description" content="The level look&#39;s global settings from the look/ folder: one file each for the model pack folders, model
+tints, torches, the sun, the screen swatches and occlusion, one file per role in figures/ for the figures
+that stand in rooms for enemies, guardians and people, and one file per role in props/ for the props that
+stand for loot and other fill. Every file and key is optional and defaults to the values in this file. The
+environments, room themes and towns have folders of their own (see ).">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl3.Levels.LevelLook' data-commentid='T:Crawl3.Levels.LevelLook' id='Crawl3_Levels_LevelLook'>Class LevelLook    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelLook.cs#L189'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl3.Levels.html'>Crawl3.Levels</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl3.dll</dd></dl>
+</div><p>The level look's global settings from the <code>look/</code> folder: one file each for the model pack folders, model
+tints, torches, the sun, the screen swatches and occlusion, one file per role in <code>figures/</code> for the figures
+that stand in rooms for enemies, guardians and people, and one file per role in <code>props/</code> for the props that
+stand for loot and other fill. Every file and key is optional and defaults to the values in this file. The
+environments, room themes and towns have folders of their own (see <span class="xref">Crawl3.Levels.LookSheets</span>).</p>
+<pre><code class='lang-csharp'>public sealed record LevelLook : IEquatable&lt;LevelLook&gt;</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl3.Levels.LevelLook.html'>LevelLook</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.iequatable-1'>IEquatable&lt;LevelLook&gt;</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Examples</h2><pre><code class="lang-csharp">var look = LevelLook.Current;
+GD.Print($"{look.Models.Dungeon}, torches reach {look.Torches.Range} m");
+// res://art/kaykit/dungeon, torches reach 9.5 m</code></pre>
+<h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl3.Levels.LevelLook.Current' data-commentid='P:Crawl3.Levels.LevelLook.Current' id='Crawl3_Levels_LevelLook_Current'>Current    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelLook.cs#L227'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The settings from the <code>look/</code> folder in <span class="xref">Crawl3.Levels.LookSheets.Folder</span>, loaded once. A missing file
+gives its defaults.</p>
+<pre><code class='lang-csharp'>public static LevelLook Current { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl3.Levels.LevelLook.html'>LevelLook</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.invalidoperationexception'>InvalidOperationException</a>  </dt>
+<dd>
+
+
+<p>The sheet is invalid or fails <span class="xref">Crawl3.Levels.LevelLook.Validate</span>.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelLook.Figures' data-commentid='P:Crawl3.Levels.LevelLook.Figures' id='Crawl3_Levels_LevelLook_Figures'>Figures    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelLook.cs#L216'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Figures by fill role and then by encounter or NPC id, one file per role in <code>look/figures/</code>, such as
+<code>enemies.yaml</code>. The roles are <code>enemies</code>, <code>guardian</code> and <code>npc</code>. The id <code>default</code> covers
+every id a role does not list.</p>
+<pre><code class='lang-csharp'>public Dictionary&lt;string, Dictionary&lt;string, LookFigure&gt;&gt; Figures { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2'>Dictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>, <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2'>Dictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>, <a href='Crawl3.Levels.LookFigure.html'>LookFigure</a>&gt;&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelLook.Models' data-commentid='P:Crawl3.Levels.LevelLook.Models' id='Crawl3_Levels_LevelLook_Models'>Models    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelLook.cs#L194'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The model pack folders.</p>
+<pre><code class='lang-csharp'>public LookModels Models { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl3.Levels.LookModels.html'>LookModels</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelLook.Occlusion' data-commentid='P:Crawl3.Levels.LevelLook.Occlusion' id='Crawl3_Levels_LevelLook_Occlusion'>Occlusion    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelLook.cs#L206'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The occlusion fade.</p>
+<pre><code class='lang-csharp'>public LookOcclusion Occlusion { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl3.Levels.LookOcclusion.html'>LookOcclusion</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelLook.Palette' data-commentid='P:Crawl3.Levels.LevelLook.Palette' id='Crawl3_Levels_LevelLook_Palette'>Palette    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelLook.cs#L209'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The swatches shared by generated scenery and figures.</p>
+<pre><code class='lang-csharp'>public LookPalette Palette { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl3.Levels.LookPalette.html'>LookPalette</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelLook.Props' data-commentid='P:Crawl3.Levels.LevelLook.Props' id='Crawl3_Levels_LevelLook_Props'>Props    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelLook.cs#L222'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Props by fill role and then by fill id, one file per role in <code>look/props/</code>, such as <code>loot.yaml</code>. A role
+with no file uses <code>prop.yaml</code>. The id <code>default</code> covers every id a role does not list.</p>
+<pre><code class='lang-csharp'>public Dictionary&lt;string, Dictionary&lt;string, LookProp&gt;&gt; Props { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2'>Dictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>, <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2'>Dictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>, <a href='Crawl3.Levels.LookProp.html'>LookProp</a>&gt;&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelLook.Sun' data-commentid='P:Crawl3.Levels.LevelLook.Sun' id='Crawl3_Levels_LevelLook_Sun'>Sun    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelLook.cs#L203'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The sun and painted shading.</p>
+<pre><code class='lang-csharp'>public LookSun Sun { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl3.Levels.LookSun.html'>LookSun</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelLook.Tints' data-commentid='P:Crawl3.Levels.LevelLook.Tints' id='Crawl3_Levels_LevelLook_Tints'>Tints    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelLook.cs#L197'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Albedo factors for building models.</p>
+<pre><code class='lang-csharp'>public LookTints Tints { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl3.Levels.LookTints.html'>LookTints</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelLook.Torches' data-commentid='P:Crawl3.Levels.LevelLook.Torches' id='Crawl3_Levels_LevelLook_Torches'>Torches    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelLook.cs#L200'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Wall torches and braziers.</p>
+<pre><code class='lang-csharp'>public LookTorches Torches { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl3.Levels.LookTorches.html'>LookTorches</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl3.Levels.LevelLook.FigureFor(System.String,System.String)' data-commentid='M:Crawl3.Levels.LevelLook.FigureFor(System.String,System.String)' id='Crawl3_Levels_LevelLook_FigureFor_System_String_System_String_'>FigureFor(string, string)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelLook.cs#L233'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The figure for a filled slot.</p>
+<pre><code class='lang-csharp'>public LookFigure? FigureFor(string role, string id)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>role</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The fill role, such as <code>enemies</code>.</p>
+
+</dd><dt><code>id</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The encounter or NPC id, such as <code>skeleton-guard</code>.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl3.Levels.LookFigure.html'>LookFigure</a>?  </dt>
+<dd>
+
+
+<p>The id's figure, the role's <code>default</code> figure, or null when the role has neither.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelLook.PropFor(System.String,System.String)' data-commentid='M:Crawl3.Levels.LevelLook.PropFor(System.String,System.String)' id='Crawl3_Levels_LevelLook_PropFor_System_String_System_String_'>PropFor(string, string)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelLook.cs#L241'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The prop for a filled slot.</p>
+<pre><code class='lang-csharp'>public LookProp? PropFor(string role, string id)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>role</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The fill role, such as <code>loot</code>.</p>
+
+</dd><dt><code>id</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The fill id, such as <code>hidden-cache</code>.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl3.Levels.LookProp.html'>LookProp</a>?  </dt>
+<dd>
+
+
+<p>The id's prop, the role's <code>default</code> prop, or null when neither is set. A role with no file reads
+the <code>prop</code> role's.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelLook.ToColour(System.Single[])' data-commentid='M:Crawl3.Levels.LevelLook.ToColour(System.Single[])' id='Crawl3_Levels_LevelLook_ToColour_System_Single___'>ToColour(float[])    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelLook.cs#L308'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Converts an RGB triple from a sheet to a colour.</p>
+<pre><code class='lang-csharp'>public static Color ToColour(float[] rgb)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>rgb</code> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>[]  </dt>
+<dd>
+
+
+<p>Three numbers.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> Color  </dt>
+<dd>
+
+
+<p>The colour.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelLook.Validate' data-commentid='M:Crawl3.Levels.LevelLook.Validate' id='Crawl3_Levels_LevelLook_Validate'>Validate()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelLook.cs#L249'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Checks colours, ranges and folders.</p>
+<pre><code class='lang-csharp'>public void Validate()</code></pre><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.invalidoperationexception'>InvalidOperationException</a>  </dt>
+<dd>
+
+
+<p>A colour or direction is not three numbers, a colour is outside 0 to
+2, a share or strength is outside 0 to 1, a count or range is not positive, a swatch is invalid, or a folder is not a res:// path.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

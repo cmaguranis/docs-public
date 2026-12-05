@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Grandia combat reference | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Grandia combat reference | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="grandia-combat-reference">Grandia combat reference</h1>
+
+<p>The Initiative Trial uses Grandia's individual and party tactics and its handoff between automatic and manual orders.
+In Crawl, choose <strong>Tactics</strong> at a command prompt to assign a tactic to one ally or the whole party. The highlighted
+choice shows the selected ally's tactic or the party's shared tactic. A party assignment overwrites both individual
+settings. During combat, a shared automatic tactic appears once in the status line. When living allies use different
+tactics, the line shows each assignment.</p>
+<p>New parties start in Manual. Between prompts, <strong>T</strong> or the north controller button assigns Play Fair. The HUD party
+button offers <strong>Resume manual orders</strong> while a living ally uses an automatic tactic and <strong>Party: Play Fair</strong>
+when every living ally uses Manual. Press <strong>B</strong> or the east controller button between prompts to resume manual
+orders. Committed attacks and retreats finish before control returns. Continuing through the field preserves each
+ally's tactic for the next encounter.</p>
+<h2 id="party-control">Party control</h2>
+<p>The <a href="https://www.rpgamers.fr/contenus/manuels/Playstation/Grandia.pdf#page=30">PlayStation manual scan, PDF page 30</a> describes individual and party tactics.</p>
+<table>
+<thead>
+<tr>
+<th>Tactic</th>
+<th>Behavior described in the manual</th>
+<th>Dependency in Crawl</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manual</td>
+<td>Ask for an order every turn. Cancelling automation restores input on the character’s next turn.</td>
+<td>Existing ally command pause</td>
+</tr>
+<tr>
+<td>Play Fair</td>
+<td>Use normal attacks. Weapon magic is an allowed exception. Triangle activates this outside command input.</td>
+<td>Flurry and Break are the Combo and Critical equivalents. Automatic allies choose the nearest opponent by walkable route before applying their tactic’s targeting priorities. Play Fair chooses Break against a winding-up target on a clear approach within 4 m with a blade or within the bow’s 6 m reach.</td>
+</tr>
+<tr>
+<td>Withdraw</td>
+<td>Choose only Evasion or Endure.</td>
+<td>Relocate when any opponent within 3 m has a clear line and is preparing or executing an attack against the companion. At command time, a hostile charge on the ground can also trigger Relocate. Choose an endpoint outside every armed hostile blast that has a clear line to it. Against targeted direct magic such as Spark, prefer Brace because the cast follows its recipient. For a melee sweep, check whether the expected swing radius covers the companion, including when another ally is the target and the attacker starts more than 3 m away. A companion choosing where to dodge avoids that area from the first public warning through the attacker’s approach to impact. During pursuit, Brace if the attacker lacks the remaining movement and reach to strike the defender or reach the committed sweep area. Once a single-target melee attacker plants for its final swing, a defender already clear of the committed line can hold position. The recovery after the final hit also allows the defender to hold. Check eight directions up to 3 m away, limited by Move. Reject a lane that cuts through another fighter, including an ally. Prefer a clear lane with 3 m of separation, then room beside the nearest ally (up to 2.32 m), then the endpoint closer to the court center. Between attacks, if a nearby opponent pins the defender against a boundary, take a clear lane at least 1 m toward center that clears the boundary and ends at least 3 m from every enemy. Otherwise Brace.</td>
+</tr>
+<tr>
+<td>Each Own</td>
+<td>Let personality determine what each character does.</td>
+<td>Scout favors Rush across a gap with a blade. When the chosen opponent is visibly preparing or approaching with a melee attack aimed at Scout, Scout uses Flurry across that gap. With a bow, Scout uses the normal ranged attacks and approaches only as far as firing requires. While Scout is alive, Warden attempts Break against an attacker targeting Scout when it can reach a clear strike position within its movement allowance. Warden skips an approaching attacker if its remaining Move cannot get it to a position with both range and a clear line to Scout. For Sweep, Warden checks whether Scout is within the predicted swing area, including when the enemy targets Warden. Among attackers it can reach, Warden first covers one that Scout is not already trying to interrupt, then chooses the shortest walkable route. Otherwise it engages the nearest opponent.</td>
+</tr>
+<tr>
+<td>Safety</td>
+<td>Frequently recover to keep party members alive.</td>
+<td>Spend a Remedy on a fallen ally first. Otherwise treat the most injured living ally whose health will still be at or below two-thirds after any healing already committed by the party. Use a dressing first, then Mend for 2 level-one MP, then First Aid for 4 SP. When no such ally needs an available dressing, use Remedy on an affected ally who has no cure already on the way. When out of Remedies, cast Cure for 2 level-one MP on a poisoned living ally. With everyone at full HP, enhance an unboosted ally with a tonic, then Bolster for 4 SP or Enchant for 2 level-one MP.</td>
+</tr>
+<tr>
+<td>Power Up</td>
+<td>Improve party members’ capabilities before attacking.</td>
+<td>Use a tonic on an unboosted living ally, favoring the shortest Move range. When out of tonics, try Bolster for 4 SP, then Enchant for 2 level-one MP. If a companion is already preparing either enhancement for that ally, boost the other ally. Once both have a boost, attack even if a tonic remains.</td>
+</tr>
+<tr>
+<td>Go Wild</td>
+<td>Spend powerful moves and magic freely.</td>
+<td>Prefer Sweep when its approach fits one order. If a teammate is beside the target, is withdrawing into its melee range, or the opponent is preparing or approaching to attack any living party member (including the caster), cast Spark from outside melee range when the caster has a clear line from the current position and the target is within casting range. When Sweep is out of range or unavailable, spend level-one MP on Spark if the fighter can walk to a clear casting position within one order. Both checks use the target’s current position and the walkable route around cover. Otherwise use a normal attack. The cap, cost and recovery amounts are Crawl tuning.</td>
+</tr>
+<tr>
+<td>Meanie</td>
+<td>Interfere with the enemy’s ability to fight.</td>
+<td>Prefer Break against an opponent attacking a living ally when the fighter can reach a clear strike position this turn. A bow user needs an open firing line along the approach. A combo already in progress can draw Break while a follow-up remains and the defender has a clear strike from its current position. The defender can interrupt the second blow after the first lands. When two attackers qualify, choose the shorter walkable route. Feint uses the same reach check. Leave a confused enemy attacking its own side alone when choosing an interrupt. Favor a reachable awake opponent over waking a sleeper, and reserve Feint when the target’s only teammate is asleep. With two enemies still standing, spend SP on Feint against an active, unconfused target in travel range. Use a normal attack when a companion is already preparing, approaching or swinging with the same disruption against that target. The swing counts until its impact marker. Against a lone enemy, Meanie can spend an emberpot for Magic Block or cast Miasma for Plague.</td>
+</tr>
+</tbody>
+</table>
+<p>The manual describes priorities. It gives no numeric health thresholds, personality weights or selection probabilities on this page. Single Tactics applies to individuals and Party Tactics applies to the group. The screenshot shows individual Manual settings alongside a party Play Fair setting. The screenshot does not establish whether cancelling party automation restores a prior individual assignment. <a href="https://www.rpgamers.fr/contenus/manuels/Playstation/Grandia.pdf#page=30">PlayStation manual scan, PDF page 30</a></p>
+<p>In the original Rock Bird fight, the Play Fair indicator appears around 9:56 while Sue’s previously selected Puffy Kick sequence continues. Crawl applies the same handoff during a committed special. On keyboard or controller, you can enable Play Fair during Sweep, let it hit its chosen target, then take manual control during the next automatic attack. The manual prompt returns after that attack finishes. <a href="https://dl.speeddemosarchive.com/Grandia_102505_mp4/Grandia_102505_part03.mp4#t=593,605">Rock Bird recording, 9:53–10:05</a></p>
+<p>A firsthand playthrough reports that Safety switches to enhancement when the party is healthy. Crawl uses the available movement tonic for that behavior. <a href="https://forums.somethingawful.com/showthread.php?threadid=3627336">Playthrough with tactics screenshots</a></p>
+<p>Dalez’s combat walkthrough lists six automatic tactics and describes assigning them individually or party-wide. The PlayStation manual also lists Each Own. Use the manual for the full roster. The guide describes a confused fighter using an item on an enemy, which Crawl supports. It also describes items that revive fallen allies. Crawl uses its existing Remedy for in-battle revival. It restores 1 HP, clears disorders and restarts the fallen ally at the beginning of WAIT. The item and restored HP are Crawl choices. Dalez also attributes a better dodge chance to temporary Agility increases, without giving a formula. A PlayStation player also reports that Agility affects physical evasion. Crawl uses effective Move for weapon evasion during Relocate. Each metre adds 2.5 percentage points above a base of 20%, capped at 65%. Each net positive temporary Agility step also grants a stationary, conscious fighter a 2.5% weapon dodge chance per step. These values are trial tuning. <a href="https://gamefaqs.gamespot.com/boards/197483-grandia/55318265">PlayStation player observations</a>. <a href="https://gamefaqs.gamespot.com/ps/197483-grandia/faqs/6812">Dalez’s combat walkthrough</a> · <a href="https://www.rpgamers.fr/contenus/manuels/Playstation/Grandia.pdf#page=30">PlayStation manual scan, PDF page 30</a></p>
+<h2 id="combat-boundary">Combat boundary</h2>
+<p>For a basic-system comparison, follow an encounter from first contact through initiative, command selection, action preparation, travel, impact, recovery and battle results. Compare manual and automatic orders through that same sequence. The manual describes victory and escape as successful exits. It also distinguishes living characters eligible for victory experience from fallen characters. The manual’s named spells and skills are outside this comparison. Recovery, enhancement and resource expenditure still matter because several tactics explicitly depend on those capabilities. <a href="https://www.rpgamers.fr/contenus/manuels/Playstation/Grandia.pdf#page=30">PlayStation manual scan, PDF page 30</a></p>
+<p>The manual also pauses real-time combat during the execution motions of magic, powerful moves and enemy special attacks. In Crawl, MP-funded magic and SP-funded special attacks hold other fighters, initiative, status timers and projectiles during their execution animations. The approach and preparation still run in real time, leaving a window to interrupt before the attacker plants. Ordinary swings continue to allow counters during the pre-impact animation. <a href="https://www.rpgamers.fr/contenus/manuels/Playstation/Grandia.pdf#page=24">PlayStation manual, printed p. 42</a></p>
+<p>When all living fighters are waiting with their feet planted and no projectile is in flight, Crawl fills the waiting gauges at twice their usual rate. Status timers still use elapsed battle time. This follows a player’s observation that Grandia speeds up quiet intervals between actions. The multiplier is Crawl tuning. The same player reports other gauges becoming unusually fast when Justin is incapacitated and proposes that his Action is the reference for their rates. The experiment does not establish a retail PlayStation frame count for normal turns. Crawl uses each fighter’s own Action, including when Scout is paralyzed. <a href="https://www.reddit.com/r/grandia/comments/1h7gnjt/">Firsthand initiative investigation</a></p>
+<p>A fallen ally keeps a gray marker at the left end of the gauge. A defeated enemy’s marker disappears. At ACT, the marker moves back to a position determined by the command. A miss still spends the turn. For example, Scout’s Break returns to 2% when pursuit starts. If the target sidesteps the committed swing, Scout begins withdrawal at that same 2% unless an intervening hit has set the gauge back. The manual describes command-dependent return points. The percentage is Crawl tuning. <a href="https://www.rpgamers.fr/contenus/manuels/Playstation/Grandia.pdf#page=25">Manual, printed pp. 44–45</a></p>
+<h2 id="decisions-that-give-ordinary-fights-depth">Decisions that give ordinary fights depth</h2>
+<ul>
+<li><strong>Can I reach the threat in time?</strong> Combo trades interruption for quick successive hits. Critical takes longer to prepare and can cancel an order. The opponent’s position on the gauge tells only part of the story because the attacker must also cover the route. The same enemy winding up across an open lane or around a wall gives the player different reasons to attack, reposition or defend. The wall example is a Crawl application. The sources establish limited movement and the importance of distance. They do not establish a retail wall layout or collision radius. <a href="https://www.rpg-o-mania.com/coverage_battlesystems_grandia.php">RPG-o-Mania</a> · <a href="https://www.reddit.com/r/JRPG/comments/1ju1flk/can_grandias_battle_system_still_work_in_modern/">Players discussing positioning and interrupts</a></li>
+<li><strong>What can I learn before the enemy commits?</strong> Players describe enemies signalling an upcoming action during WAIT. The PlayStation walkthrough independently describes early enemy selection. In Crawl, an enemy that observes a clustered party in the final 12 percentage points before COM can choose its next order early. If it chooses Sweep, its badge shows <strong>Next order</strong> and <strong>Sweep</strong> during WAIT. Look names the intended target and highlights that fighter on the IP gauge. Once Sweep commits to the ground, the floor marker shows its aim. An ally reaching COM can issue Relocate before the enemy spends SP. Withdraw considers the same public warning and checks whether the projected swing can reach the companion. Separating the party after the warning leaves the chosen order and target in place. If the target dies, its route disappears, or the fighter can no longer use the order, the enemy chooses again at COM. The 12-point window is Crawl tuning. The sources give no universal reveal time. <a href="https://www.reddit.com/r/grandia/comments/od140q/battle_system/">Battle System discussion</a> · <a href="https://gamefaqs.gamespot.com/ps/197483-grandia/faqs/63755">Shotgunnova’s PlayStation walkthrough, IP Gauge</a></li>
+<li><strong>Why choose a different move in an easy fight?</strong> Rowan Kaiser credits visible practice goals for giving routine encounters value. The development guide distinguishes battle XP from weapon and element proficiency. Crawl exposes the equipped practice track, points and resulting stat gains. In Grandia, stars shorten preparation. For a move with one prerequisite, players report gaining one star per three levels above the required weapon or element level. Training another action that uses that proficiency also counts. Crawl’s SP and MP orders are available at skill level one, so Sweep earns its first star at Blade level four. Each star removes one fifth of the authored preparation time. At five stars, a move reaches ACT on the next battle tick and magic retains one tenth of its base preparation. The timing curve is Crawl tuning. <a href="https://gamefaqs.gamespot.com/ps/197483-grandia/faqs/72894">PlayStation debug menu observations</a> · <a href="https://gamefaqs.gamespot.com/boards/197483-grandia/80751739">Weapon and magic star progression</a>. <a href="https://www.engadget.com/2013-04-12-grandia-how-a-forgotten-jrpg-solved-the-problem-of-repetitive-c.html">Kaiser’s original column</a> · <a href="https://gamefaqs.gamespot.com/switch/246132-grandia-hd-collection/faqs/78628/how-the-system-works">Character development guide</a> · <a href="https://gamefaqs.gamespot.com/ps/197483-grandia/faqs/63755">PlayStation walkthrough</a></li>
+</ul>
+<p>The linked Steam guide covers Grandia II HD Remaster. It separates how often a character acts from how fast and far they run. Its stat definitions and evasion behavior belong to the sequel. Use the first game’s manual and footage when calibrating Crawl’s movement or initiative. <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=751972293">Grandia II beginner guide</a></p>
+<h2 id="reading-and-responding-to-an-order">Reading and responding to an order</h2>
+<p>Printed pages 46–47 show a command ring over the acting character, a shared initiative gauge and a separate character window. Crawl places Flurry, Break, Relocate, Brace, Tactics and Look in a ring above the acting fighter. Additional orders and party control use the lower command bar. At COM, <strong>Choose command</strong> identifies the acting fighter above its head. If another fighter is also ready, <strong>Awaiting command</strong> identifies the queued fighter. A fighter already preparing an attack keeps its order label. The shoulder buttons cycle party HP, SP and MP while you choose a target. <a href="https://www.rpgamers.fr/contenus/manuels/Playstation/Grandia.pdf#page=26">Manual, printed pp. 46–47</a></p>
+<p>During wind-up and approach, an SP or MP action shows “Preparing” and the action name above its user. The cue clears when the fighter plants to execute or the preparation is interrupted. The manual uses a special-attack indicator for this purpose. <a href="https://www.rpgamers.fr/contenus/manuels/Playstation/Grandia.pdf#page=26">Manual, printed p. 47</a></p>
+<p>In Look, tilt the left stick up or down to switch sides and left or right to select another fighter. Center it before the next selection. The fixed-angle camera pans to the inspected fighter while the command pause holds everyone in place. Closing Look returns the view to the ally choosing an order. Inspecting an enemy during attack preparation enlarges and brightens its intended victim’s initiative marker. The marker stays highlighted during single-target pursuit and clears when an area attack commits to a location. <a href="https://www.neoseeker.com/grandia/faqs/23675-a.html">PlayStation walkthrough, Look command</a> During inspection the status panel wraps long descriptions and grows upward so the target and Back buttons remain visible. Inspect a companion preparing Break to see its target and remaining wind-up before committing another ally to the same interruption. The directional pad and arrow keys also work. <a href="https://www.rpgamers.fr/contenus/manuels/Playstation/Grandia.pdf#page=29">Manual, printed p. 53</a></p>
+<p>On the battlefield, an HP bar below the fighter’s name shows the remaining fraction of maximum health. It appears for eligible attack or item targets, the inspected fighter and the most recently damaged fighter. The manual describes a relative HP gauge for the specified or damaged character. <a href="https://www.rpgamers.fr/contenus/manuels/Playstation/Grandia.pdf#page=26">Manual, printed p. 46</a></p>
+<p>During command selection, open Look or hold L (west controller button). Up or down switches sides. Left or right cycles fighters on that side. Cancel or release the held shortcut to return to the pending command with the previously highlighted choice in focus. Crawl exposes current and maximum HP and SP, the committed action or defensive state, effective Move and any tonic bonus. Look shows five icons for the temporary Attack, Defense, Agility, Move and maximum HP levels. Each arrow shows the number of steps gained or lost. A dash marks an unchanged attribute. An enhancement and Plague can affect Move at the same time, so both step counts appear beside the boot. Endure cuts both incoming damage and the chance of a status disorder to one third. In Crawl, Brace holds a blocking stance in place. A guarded hit plays a blocking reaction, and confirming the next order releases the stance. Hover or focus a rally choice to mark its destination on the court while the turn is paused. Rally choices display their walking distance and flag destinations beyond the acting fighter’s Move. A distant rally remains selectable for partial travel. Grandia lets the player choose among available Evasion destinations. Printed page 52 gives a positional use: get into the blind spot of an enemy with limited movement. Crawl offers three rally choices. Players can also choose any connected, exposed floor point with the mouse or aim there with the right stick and confirm. Evasion increases the chance to avoid an attack until the next command. Opening Look, browsing attack targets and backing out preserve evasion. Confirming the next order ends it. In Crawl, clearing the swing avoids it outright. From the start of the run through arrival, a weapon strike that still connects checks the defender’s effective Move. The rally prompt shows separate weapon and magic evasion chances. Against a 12-damage Spark, Brace takes 4 damage and reduces the 25% paralysis chance to about 8.3%. Relocate has a 35% chance to avoid the cast entirely. A hit deals all 12 damage and rolls the original paralysis chance. The dodge percentages and Spark values are trial tuning. <a href="https://www.rpgamers.fr/contenus/manuels/Playstation/Grandia.pdf#page=29">Manual, printed pp. 52–53</a></p>
+<p>Items can require a recipient. In Crawl the dressing list shows each living ally’s current and maximum HP. Healing uses the wound at execution and reports the HP actually restored. If the recipient falls during preparation, the report identifies the fallen ally and the spent item. Moves consume SP and magic consumes MP at the selected spell level. The command menu shows each cost alongside the acting fighter’s available reserve. Crawl’s existing Spark spends 2 level-one MP. Level-two and level-three reserves cannot cover a level-one shortfall. A landed Flurry hit restores 1 SP, a landed Break restores 2 SP and taking enemy damage restores 1 SP. Crawl uses the Critical value reported by the PlayStation walkthrough. <a href="https://gamefaqs.gamespot.com/ps/197483-grandia/faqs/42954">PlayStation combat commands</a> Escape uses the party’s combined Movement attribute, and some encounters prohibit escape. A successful escape forfeits ordinary experience and loot while retaining weapon, magic and skill experience. The manual gives no exact escape probability here. Crawl rolls once after wind-up, using the living party’s share of total living Move. Failed escape spends the order. Successful escape displays a separate result with zero gold and battle XP and retains earned weapon and magic XP. On victory the trial grants gold once and awards battle XP to living allies. Printed page 56 pairs cumulative XP with the next level threshold. Crawl shows both totals alongside the remaining gap. For example, a new level-two survivor has 100 / 200 total XP and needs 100 more. Next encounter carries party gold and each ally’s experience into a subsequent fight after victory or escape. The trial awards one dressing to a member with free space, preferring survivors and then the fewest dressings. A fallen member can carry the drop if the survivors’ packs are full. Item commands show the acting member’s remaining quantity. Escape forfeits the drop. Each member has 12 reserve slots. When all packs are full, the results let you leave the dressing, use it immediately on a wounded survivor, or replace a named member’s tonic or remedy. Gold uses no slots. <a href="https://www.rpgamers.fr/contenus/manuels/Playstation/Grandia.pdf#page=14">Manual, printed p. 23</a> <a href="https://www.rpgamers.fr/contenus/manuels/Playstation/Grandia.pdf#page=28">Manual, printed pp. 50–51</a></p>
+<p>The skill status screen tracks experience and levels separately for each weapon type and magic attribute. The Moves/Magic screen identifies which skills an action trains. Crawl assigns a practice skill to each eligible order. The command tooltip identifies that skill. While choosing a target, the player sees base power per hit, the skill trained and current experience in it. For a multi-hit order, the prompt also shows its hit count. Flurry displays 9 × 2 hits before attack, defense and evasion are resolved. A damaging Skipshot impact earns one Bow point, including a bounce to a second opponent. Melee hits train Blade and Spark trains its own magic track. Victory and escape show each ally’s equipped weapon, battle XP gained and new total. A bow-equipped Scout who only cast Spark sees Bow beside their name and Spark in the earned skill breakdown. Each skill trained during the encounter shows XP gained, resulting level and progress toward its next level. These track names and awards belong to the trial. Practice carries between encounters. Every 100 points raises the trained skill one level. The manual also ties skill growth to character attributes. Crawl uses the reported sword gains for Blade (+1 Strength and +2 Wit) and bow gains for Bow (+2 Strength and +1 maximum HP). Spark grants one Wit. <a href="https://gamefaqs.gamespot.com/ps/197483-grandia/faqs/13587">PlayStation skill guide</a> When practice raises a level, the results row shows its attribute gains and the increase in maximum SP or the affected MP tier. Spark’s mapping is trial tuning. <a href="https://www.rpgamers.fr/contenus/manuels/Playstation/Grandia.pdf#page=20">Manual, printed pp. 34–35</a> Blade and Bow each add one to maximum SP per level. Spark adds two to one MP reserve, cycling through tiers 1, 2 and 3. Current points rise by the same increment and preserve any existing deficit. The manual specifies weapon growth increases maximum SP and magic growth adds two maximum MP to one tier. The SP increment, tier rotation and immediate credit are trial tuning. <a href="https://www.rpgamers.fr/contenus/manuels/Playstation/Grandia.pdf#page=30">PlayStation manual scan, PDF page 30</a> <a href="https://www.rpgamers.fr/contenus/manuels/Playstation/Grandia.pdf#page=23">Manual, printed p. 40</a> and <a href="https://www.rpgamers.fr/contenus/manuels/Playstation/Grandia.pdf#page=28">printed pp. 50–51</a></p>
+<h2 id="hit-timing">Hit timing</h2>
+<p>Weapon choice changes where a normal attack can begin in Grandia. A PlayStation player describes equipping Sue with a bow to attack from a distance. Page 49 gives Combo and Critical as the normal attack commands and describes Combo switching to a nearby enemy if its target falls. On the trial field, use Scout’s weapon button before contact to equip blade or bow. The target list shows “In range” when the equipped attack can reach from the current position along a clear line. Bow changes Flurry into two single-target arrows and Break into one interrupting arrow. If an opponent interrupts Scout between releases, the first arrow keeps flying and the second stays unfired. When the first arrow defeats its target before the follow-up, Scout can fire the second at another opponent from the same spot if the firing lane is clear and in range. Look shows the time to release while the bow is drawn. A target that gets behind cover before release can spoil the shot while still inside bow range. When Scout has a clear release, the arrow deals damage after travelling to its target. The second consecutive arrow impact shows the two-hit count. Both use a 6 m reach, train Bow, and leave Scout at the firing position after release. Play Fair issues those same equipped orders. Skipshot remains a separate ricochet command. Bow reach and projectile speed are trial tuning. <a href="https://gamefaqs.gamespot.com/ps/197483-grandia/faqs/13587">PlayStation skill guide</a> · <a href="https://www.rpgamers.fr/contenus/manuels/Playstation/Grandia.pdf#page=27">Manual, printed p. 49</a></p>
+<p>The PlayStation walkthrough identifies Chain of Gems as equipment that adds a third Combo hit. In Crawl, Scout can equip the Combo Ring before field contact. The extra hit uses the equipped weapon and the same movement allowance as the first two. Break keeps its single hit. <a href="https://gamefaqs.gamespot.com/ps/197483-grandia/faqs/6812">Dalez’s PlayStation walkthrough, Accessories</a></p>
+<p>In segment 3 of the original US PlayStation run, Justin strikes Rock Bird twice under Play Fair. The orange impact flashes begin around 10:05.25 and 10:06.25, sampled at 0.1-second intervals. He then runs back past Sue. This gives a reference for an uninterrupted sword sequence against one target. Scout’s Flurry uses the diagonal slice and lands its second hit 62 physics ticks (1.03 seconds) after its first at close range. <a href="https://dl.speeddemosarchive.com/Grandia_102505_mp4/Grandia_102505_part03.mp4">Rock Bird recording</a> · <a href="https://speeddemosarchive.com/Grandia.html">Runner’s notes</a></p>
+<p>Focus an order with the keyboard or controller to read its description beside the acting fighter’s command prompt.</p>
+<p>From 1.25 m against a planted Reaver of equal Attack and Defense ratings to Scout, Flurry lands first at tick 56, deals 18 total damage and returns Scout to command at tick 357. Break lands at tick 71, deals 11 and returns Scout to command at tick 369. The timing smoke counts 60 physics ticks per second and holds the other fighters out of the exchange. Flurry now returns farther along the initiative gauge to offset its second swing. Break keeps its interrupt window and gives Scout a longer wait for the next command in this opening, as reported for Critical in the original. The tick counts are Crawl measurements. <a href="https://www.rpgfan.com/review/grandia-3/">Grandia combat review</a></p>
+<p>A Break that lands during the opponent’s pre-impact swing displays <strong>COUNTER + BREAK</strong>. The damage includes the counter bonus and the opponent loses the pending attack. Break can interrupt Flurry between hits. The first hit stands, and the remaining hit is lost. A strike in recovery after its final hit has no follow-up to cancel. Combo can switch to a nearby enemy when its selected target falls. If its target falls during preparation, Flurry can deliver both blows to a nearby replacement. If its first blow defeats the target, only the second remains. Flurry considers surviving opponents in order of shortest walkable route. It chooses the first one it can reach a clear attack position for using the movement left in the same order. If no such position is reachable, Flurry ends in place. This also applies to a bow when a wall blocks the second arrow. A fighter that can reach a replacement still needs a clear swing at impact. The PlayStation walkthrough describes running to the next enemy after a first-hit defeat. The distance allowance and obstacle check above are Crawl rules. <a href="https://gamefaqs.gamespot.com/ps/197483-grandia/faqs/6812">Dalez’s PlayStation walkthrough, Combat</a></p>
+<p>The manual distinguishes three effects. A normal hit pushes the victim back slightly on the initiative gauge. Critical and other cancelling attacks push the victim farther back and can erase a pending action. Striking someone who has already begun their attack motion can also deal counter damage. Crawl gives a waiting fighter a 6-point setback on a normal hit and a 24-point setback on Break. Crawl resolves impacts due on the same physics tick before offering a new command. An arrow arriving as a waiting fighter reaches COM can therefore delay that prompt. During preparation, a normal hit can move the marker back to COM. The fighter keeps the selected order and resumes preparing it without another prompt. A normal hit during approach, execution or withdrawal reduces the fighter’s gauge without canceling the order. The reduced gauge carries into the next wait. A canceled order loses 24 gauge points and returns its owner to at most 15% initiative. If the fighter already crossed ACT and reset below 24%, the gauge returns to zero. These amounts are Crawl tuning. Brace prevents hit-induced setbacks while the stance holds. A player who documented the Orc King fight describes Endure protecting Justin’s initiative as well as reducing incoming damage. <a href="https://forums.somethingawful.com/showthread.php?pagenumber=2&amp;perpage=40&amp;threadid=3627336&amp;userid=0">Orc King playthrough</a>. The manual specifies the relative setbacks. <a href="https://www.rpgamers.fr/contenus/manuels/Playstation/Grandia.pdf#page=27">Manual, printed p. 49</a></p>
+<h2 id="field-contact-and-initiative">Field contact and initiative</h2>
+<p>The manual’s field menu lists Items, Equip, Magic, Moves and Status. It shows no command to place individual fighters before contact. <a href="https://www.rpgamers.fr/contenus/manuels/Playstation/Grandia.pdf#page=18">Manual, printed pp. 30–36</a> Grandia derives starting positions and initial initiative from field contact. Catching an enemy follower or contacting an enemy outside its red flashing state favors the party. An enemy contacting a party follower favors the enemy. After combat, the party returns to the contact point with brief protection against another encounter. Crawl’s main-menu trial starts on a field with a patrolling pair of enemies. Scout contacting the alerted leader head-on gives a standard opening. Touching an unaware patrol gives a party advantage. Contact with Warden or pursuit into Scout’s rear gives an enemy advantage. The disadvantaged side starts at zero IP. If multiple pairs touch on the same physics tick, Crawl uses the closest pair. These openings change the starting formation and initiative. The opening report shows <strong>Your initiative!</strong>, <strong>Normal encounter</strong> or <strong>Ambushed!</strong> until the first combat event replaces it. The ally and enemy who touch determine the east-west orientation of the formation. Contact from the east mirrors the starting slots before the court checks wall clearance. Contact from the west or at equal X uses the original slots. Field contact also preserves which side of each leader its follower occupies along the court’s depth axis. The party and patrol can enter with opposite depth orders. Equal depth keeps that side’s default formation. Continuing after escape keeps the patrol in place. In the trial, touching it again creates both opponents at full HP. The manual establishes the return location and temporary protection but leaves enemy roster and HP carryover unspecified. Victory replaces it across the field and alternates standard and elite patrols. Elite patrols prevent escape and can use Sting and Spark. Both routes return the party to its contact position with two seconds of protection. The detection distance, patrol and protection duration are trial tuning. Direct battle rematches also allow selecting the opening. Before initiative starts, Crawl places any formation marker covered by a wall onto the baked court. When two living fighters project onto the same spot, the later roster member starts in a nearby walkable slot at least one body width away. <a href="https://www.rpgamers.fr/contenus/manuels/Playstation/Grandia.pdf#page=24">Manual, printed pp. 42–43</a></p>
+<p>Dalez describes visible monsters chasing a spotted party and the risk of a follower being caught during flight. The trial patrol spots Scout within 2.8 m in its forward half, pursues at 2.4 m/s, and breaks pursuit at 4.5 m. The leader stays tinted red throughout pursuit, including between flashes of the ground ring. Its follower keeps its usual color. Scout can run at 4 m/s. During the two-second return protection the patrol follows its route. These distances and speeds are Crawl tuning. <a href="https://gamefaqs.gamespot.com/ps/197483-grandia/faqs/6812">Dalez’s combat walkthrough</a></p>
+<p>The manual derives Attack from strength and equipment, and Defense from vitality and equipment. The trial gives each fighter starting Strength and Vitality and fixed weapon and armor bonuses. Look displays each contribution and the effective totals. At level one Warden has 8 Strength plus 3 from the weapon and 9 Vitality plus 3 from armor. A level raises the underlying attributes while the equipment bonuses stay fixed. A physical strike adds the attacker’s Attack to its authored power and subtracts the recipient’s Defense, with a minimum of one before guard or counter modifiers. Spark uses its authored magic damage. Warden has 11 Attack and 12 Defense. Blade Scout, Reaver and Sentinel have 10 of each. Bow Scout has 8 Attack and 10 Defense. Sentinel’s 10-power Sweep therefore deals 8 to an unguarded Warden and 10 to an unguarded Scout. The formula and ratings are Crawl tuning. <a href="https://www.rpgamers.fr/contenus/manuels/Playstation/Grandia.pdf#page=22">Manual, printed p. 39</a></p>
+<p>Wit plus equipment gives Action, and Agility plus equipment gives Move. The trial converts one Action point to one percentage point of the gauge per waiting second and four Move points to one metre per order. Warden starts with 16 Wit and 22 Agility. Its equipment adds 1 Action and 2 Move, giving 17% per second and 6 m before temporary effects. Each level adds one Wit and one Agility. When fighters on either side reach COM during the same physics tick, they receive their turns in crossing order. At a manual prompt, earlier enemies have already committed and Look shows their orders. Later fighters keep their place. During a pause the current fighter’s badge says “Choose command.” A fighter that has reached COM and still has to receive its turn shows “Awaiting command.” If another manual command is already due, its prompt opens before enemy wind-up, movement or status timers advance again. An exact tie uses roster order. Look shows this speed in percentage points of the full gauge per second. Warden gains 17 points per second while waiting. The chosen command determines the time from COM to ACT and its return point on the gauge. On reaching ACT the marker returns immediately, including while a melee attack is still approaching. The fighter resumes charging after it finishes the order. The gauge shows each fighter’s portrait and name. Each fighter has a separate row so coincident command times stay visible. Defeated enemies disappear from the gauge. Fallen party members keep a fixed marker at its left edge. The manual describes combatants waiting in place until command input. Crawl deliberately gives waiting enemies flank movement to preserve the requested active positioning. <a href="https://www.rpgamers.fr/contenus/manuels/Playstation/Grandia.pdf#page=25">Manual, printed pp. 44–45</a></p>
+<h2 id="automatic-parties-in-a-complete-encounter">Automatic parties in a complete encounter</h2>
+<p>Run <code>Tests/InitiativeBalanceSample.tscn -- --party-tactics</code> in Godot to assign the same tactic to both allies through the command menu. The sample runs eight seeds per tactic on standard open ground. It records actual orders, outcome and elapsed physics ticks. Add <code>--trace-fight Withdraw 4</code> after the tactics flag to run only that tactic and seed, log corner entry and exit, log automatic orders and their targets, print the living fighters’ health, positions and phases every 15 simulated seconds for that case and extend its limit to ten minutes. Each seed starts the battle's one random stream, which every enemy decision, evasion, status effect and escape roll draws from. Results below came from the earlier separate streams, so a given seed now plays a different fight. Manual control during a fight fails the check.</p>
+<table>
+<thead>
+<tr>
+<th>Tactic</th>
+<th style="text-align: right;">Both allies automatic</th>
+<th style="text-align: right;">Automatic Warden, manual Scout</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Play Fair</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Withdraw</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Each Own</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Safety</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Power Up</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Go Wild</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Meanie</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table>
+<p>Each cell counts wins in eight open-ground fights with Mend and Bolster available. Movement can vary between runs. Use <code>--companion-tactics</code> for the second column of results. It assigns the tactic to Warden alone, then exercises Scout’s normal command menu with the same threat-reading policy in every fight. A Warden command prompt fails the check. The order log in this mode counts only Warden’s decisions. Before Flurry’s recovery change, in eight open-ground Meanie losses with manual Scout, Warden ordered 16 Breaks. Ten reached a target, and all ten interrupted an enemy already executing a strike. Of the other six, Warden fell twice during preparation, an enemy interrupted two swings, and two swings reached their impact marker against a waiting opponent without registering a hit. These counts come from running each seed separately.</p>
+<p>With Flurry returning at 36% initiative, all 112 fights finished. The longest lasted 89.22 seconds with both allies automatic and 60.07 seconds with manual Scout. Only the fully automatic Safety party in seed 2 put all four living fighters in one corner (1 ticks, 0.02 s). This sample covers one opening and enemy pair.</p>
+<p>At the faster movement speeds (6.24 m/s for Flurry), a repeat with blade Scout under the same manual-input policy and automatic Warden finished all 168 standard-opening fights. Warden on Each Own won 8/8 on Open, 4/8 on Barricade and 2/8 on Offset Walls. Safety won 7/8, 7/8 and 6/8 respectively. All four living fighters entered the same outer corner rectangle in 0/56 Open fights, 12/56 Barricade fights and 21/56 Offset Walls fights across the seven tactics. On Barricade, Go Wild seed 1 accumulated 179 corner ticks (2.98 seconds). These counts describe this run with a fixed Scout policy and eight seeds per tactic.</p>
+<p>For a weapon comparison, add <code>--bow</code> to <code>--party-tactics</code> to equip Scout before the fight. Use <code>--layout Barricade</code> for the obstacle court. With the blade’s +2 Attack bonus on both weapons, bow Scout won 48/56 standard open fights and blade Scout won 27/56. Giving the bow zero bonus keeps its 6 m reach while reducing damage against Reaver to 7 per ordinary arrow or 9 for an uninterrupted, non-counter Break. Each cell below counts party wins across eight seeds with the current weapon bonuses. All 224 fights finished.</p>
+<table>
+<thead>
+<tr>
+<th>Tactic</th>
+<th style="text-align: right;">Open blade</th>
+<th style="text-align: right;">Open bow</th>
+<th style="text-align: right;">Barricade blade</th>
+<th style="text-align: right;">Barricade bow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Play Fair</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Withdraw</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Each Own</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Meanie</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Go Wild</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Safety</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>Power Up</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table>
+<p>Add <code>--second-encounter</code> to <code>--party-tactics</code> to send each winning party directly into the same opening with the same seed. The continuation uses the normal party carryover, including HP, consumables, SP, MP and fallen members. In one open-ground run, 26 of 56 parties won the first fight and all 26 lost the second. Go Wild won eight first fights with both members alive, but each survivor entered the next fight with 0–3 SP, below Sweep’s 4 SP cost. HP and MP also varied, so this comparison does not isolate the effect of SP.</p>
+<p>With range-aware Go Wild, both allies won 8/8 fresh starts on each of Open, Barricade and Offset Walls. Without resting, the same parties won 0/8, 2/8 and 0/8 follow-up fights respectively. Each pair used the same court, opening and random seed. These 48 fights measure the combined effect of damage and spent resources. They do not isolate either cost. Repeat with <code>--party-tactics --layout Barricade --trace-fight GoWild 1 --second-encounter</code>, varying layout and seed (1–8).</p>
+<p>Across those 24 rematches, 23 parties entered with both allies standing, 22 could cast at least one Spark, and only two could afford an opening Sweep. Open and Barricade seed 1 started with identical reported resources (Scout 26 HP, 2 SP, 4 level-one MP and Warden 51 HP, 1 SP, 4 level-one MP). Open lost and Barricade won. Opening HP, SP and level-one MP alone therefore do not explain the outcome.</p>
+<p>To compare continuing immediately with resting, run the sampler with <code>--party-tactics --layout Open --compare-rest</code>. Each first-fight winner supplies both follow-ups. Both inherit the same inventory, training and tactic and use the same enemy and status seeds. Rest also revives fallen allies, restores HP, SP and MP and clears disorders. Movement can vary between runs.</p>
+<p>Across eight seeds per tactic on each of the three courts, 95 of 168 blade parties won their opening fight and all 95 lost an immediate rematch. In a separate open-court comparison, 28 of 56 parties won the opener. Of those same 28, zero won without rest and 24 won after rest. The four rested losses were Power Up parties. The comparison measures rest as a whole. It does not establish which resource determined an individual fight. The results screen shows each ally’s remaining HP, SP and three MP reserves before the player chooses.</p>
+<p>Use <code>--compare-dressings</code> with the same sampler to compare immediate continuation with treating survivors on the results screen. Before the treated rematch, spend available survivors’ dressings on the living ally with the lowest fraction of HP until nobody needs or can supply one. Both branches use the same first-fight outcome and decision seeds. Across 168 blade openers, 87 parties won. Immediate continuations won 0/87. Treated continuations won 9/27 on Open, 3/35 on Barricade and 2/25 on Offset Walls. These outcomes include the cost of having fewer dressings in combat. Fallen allies stay down and spent SP and MP carry into both rematches.</p>
+<h2 id="status-disorders">Status disorders</h2>
+<p>Grandia distinguishes persistent disorders from combat-only disorders. Poison deals continuing damage. Plague can reduce attributes or cause other disorders. Move Block prohibits special moves and Magic Block prohibits magic. At zero HP the character falls. Rest and particular items can cure disorders. Sleep, confusion and paralysis apply during the current battle. An enemy attack can wake a sleeping fighter, confusion can redirect attacks to either side, and paralysis prevents actions. <a href="https://www.rpgamers.fr/contenus/manuels/Playstation/Grandia.pdf#page=22">Manual, printed p. 38</a> and <a href="https://www.rpgamers.fr/contenus/manuels/Playstation/Grandia.pdf#page=27">printed p. 48</a></p>
+<p>In Crawl’s trial, Skipshot can inflict Move Block on each target it damages. The recipient can still run, defend, make normal attacks and cast, while SP-funded special moves are unavailable. Emberpot has a 50% chance per damaged recipient to inflict Magic Block. Brace divides that chance by three. Look displays the disorder. The recipient can use an SP move or an item while MP-funded orders are unavailable. Crawl checks the block again at ACT. An order blocked during wind-up spends its turn without releasing, and its committed resource cost stays spent. This timing is a trial rule. A manual Remedy order clears both command blocks. A Safety companion can spend its own remedy on an affected ally. Rematches also clear disorders.</p>
+<p>Blight can inflict Plague. Every six active seconds it rolls one of four effects: weaken an attribute for this fight, confuse, put to sleep, or paralyze. Weakness picks Attack, Defense, Action, Move or maximum HP with equal probability and reduces that rating by two, down to one. Maximum HP loss caps healing and clamps current HP to the reduced maximum. Remedy and battle end restore the ceiling without healing. One Move reduction costs 0.5 m on subsequent orders. Defense loss increases incoming physical damage and Action loss slows progress toward COM. Repeated weakness accumulates up to seven steps. Each step costs two Attack, down to a minimum effective Attack of one. A tonic defaults to Move, adding two metres per order. Manual input can instead choose two points of Attack, Defense, Action or maximum HP per dose. Each Action step also adds 2.5 percentage points to weapon evasion while evading, within the existing 65% cap. Increasing maximum HP raises the healing ceiling and preserves current HP. These increments are Crawl tuning. Look displays the step count and effective change. Page 53 describes seven steps of temporary attribute change. The trial applies a seven-step limit separately to each effect. Remedy clears Plague and its penalties while preserving an active movement tonic. Victory, defeat and successful escape clear all five temporary attribute changes, including the tonic. A failed escape keeps them in effect. Continuing carries the Plague timer and rest clears it. Look identifies the Attack penalty. The interval, penalty, equal weights and 50% application chance are trial tuning.</p>
+<p>Sting can inflict Poison. A poisoned fighter loses 2 HP every three seconds of active battle time. Command selection freezes the timer. Continuing after victory or escape preserves it, and Remedy, Cure or rest clears it. Poison damage can defeat its recipient. These amounts, the interval and Sting’s 50% application chance are trial tuning.</p>
+<p>Drowsing Strike is a trial move that spends 4 SP for a light hit with a 50% Sleep chance. Sleep stops the current order, holds initiative and prevents movement. Further damage wakes the fighter, and a companion can use Remedy to wake them. The overhead label and Look both show Asleep. Falling ends Brace and Evasion, and Look shows Fallen. Move Block and Magic Block also appear on the overhead label alongside the current order. The six-second natural expiry and application odds are trial tuning. Command pauses also pause the timer.</p>
+<p>Paralysis prevents orders, movement and initiative gain until Remedy or expiry. Ordinary damage leaves it active. The trial gives Spark a 25% chance to inflict Paralysis on impact, reduced to one third of that chance against Brace. Look and the overhead label show Paralyzed. The chance and six-second duration are Crawl tuning.</p>
+<p>Confusion takes over the next two orders as they reach COM. For each order, the fighter picks another living fighter on either side. If it carries a usable dressing, remedy, tonic or emberpot, it has an even chance to pick a usable item at random or use Flurry. An empty pack always results in Flurry. A confused Scout can spend its last dressing healing Sentinel. Manual control or the assigned tactic resumes when the affected orders run out. Remedy clears remaining confusion. The trial’s Feint spends 4 SP and has a 50% chance to inflict it with a damaging hit. The duration and probabilities are Crawl tuning.</p>
+<p>The manual’s field Items command lets you choose the pack, item and recipient. In the trial, the results screen offers carried dressings after victory or escape, once any overflow loot is resolved. Treating a wounded survivor uses one dressing from the chosen living owner and restores up to 18 HP. The next encounter inherits the resulting HP and inventory. <a href="https://www.rpgamers.fr/contenus/manuels/Playstation/Grandia.pdf#page=18">Manual, printed pp. 30–31</a></p>
+<p>Normal rest at a camp or inn restores HP, SP and all three MP tiers, revives fallen party members and clears disorders. The trial exposes <strong>Rest and continue</strong> on a successful result screen. It starts another encounter with the same inventory, gold, training and tactics. <strong>Next encounter</strong> preserves the party’s current resources when it returns to the field or starts a direct arena rematch. <a href="https://www.rpgamers.fr/contenus/manuels/Playstation/Grandia.pdf#page=17">Manual, printed p. 28</a></p>
+<p>Overall level uses battle XP separately from weapon and magic practice. The manual raises strength, vitality, wit, agility and maximum HP on level-up. Crawl maps these gains to the combat ratings. Every 100 battle XP adds 1 Attack, 1 Defense, one initiative percentage point per waiting second, 0.25 m Move and 4 maximum HP. Current HP gains the same amount. The results show overall level and XP still needed. When a member levels up, its row also lists the gains in Strength, Vitality, Wit, Agility and maximum HP. These increments and the threshold are trial tuning. <a href="https://www.rpgamers.fr/contenus/manuels/Playstation/Grandia.pdf#page=31">Manual, printed p. 56</a></p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

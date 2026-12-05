@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Room themes | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Room themes | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="room-themes">Room themes</h1>
+
+<p>To configure a room theme for <code>DungeonVisuals</code>, use a file named for the theme: <code>crypt.yaml</code> is the <code>crypt</code> theme. To add
+a theme, copy a file, rename it, and add the name to an environment's <code>themes</code> list in <code>../environments/</code>. Each room
+picks one theme from its environment's list that suits its style and lists its purpose, by a hash of the room's area
+and position, so the same level always looks the same.</p>
+<p>Colours are RGB triples. Keys marked required must be present. The rest are optional.</p>
+<h2 id="purpose-and-style">Purpose and style</h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>purposes</code></td>
+<td>Required. Room purposes the theme suits: <code>entry</code>, <code>combat</code>, <code>hazard</code>, <code>npc</code>, <code>goal</code>, <code>camp</code> or <code>discovery</code>.</td>
+</tr>
+<tr>
+<td><code>styles</code></td>
+<td>Room styles the theme suits: <code>built</code>, <code>cave</code>, or both. Defaults to <code>[built]</code>. Cave rooms only pick themes that list <code>cave</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="light">Light</h2>
+<p>The palette sets the room-wide light while the party is in the room. Torch settings affect local lights.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>palette</code></td>
+<td>Required. The room's colour key. While the party stands in the room, <code>DungeonLighting</code> lights the whole view with it. Colours from 0 to 2: <code>key</code> (the sun), <code>shadow</code> (the shadow side of painted surfaces), <code>fill</code> (the sky fill), <code>tint</code> (the hue grey stone leans to), <code>grade</code> (the final colour multiply), <code>saturation</code> (0 to 2, default 1.1) and <code>haze</code> (0 to 1, default 0: thicker haze turned towards the fill).</td>
+</tr>
+<tr>
+<td><code>torch</code></td>
+<td>Required. The colour of the room's wall torches and brazier halos.</td>
+</tr>
+<tr>
+<td><code>torch_range</code></td>
+<td>How far the room's wall torches reach, in metres. Defaults to <code>range</code> in <code>../look/torches.yaml</code>.</td>
+</tr>
+<tr>
+<td><code>torch_energy</code></td>
+<td>How bright the room's wall torches are. Defaults to <code>energy</code> in <code>../look/torches.yaml</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="floor">Floor</h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>floor_bases</code></td>
+<td>The floor bases the theme picks from, one per room: <code>stone</code>, <code>dirt</code>, <code>wood</code> or <code>dark_wood</code>. Defaults to <code>[stone]</code>. Cave rooms always use dirt.</td>
+</tr>
+<tr>
+<td><code>floor_layers</code></td>
+<td>Up to 3 layers painted over the floor in soft patches that cross cell borders, bottom first. <code>layer</code> is <code>dirt</code>, <code>gravel</code> or <code>moss</code>, <code>coverage</code> the share covered (0 to 1), <code>scale</code> the patch size in metres (default 2), <code>softness</code> the edge width (default 0.04), <code>opacity</code> how strongly it covers (default 1), and <code>tint</code> an optional colour.</td>
+</tr>
+<tr>
+<td><code>floor_variation</code></td>
+<td>How far the floor's slow brightness drift strays from 1, from 0 to 0.5. Defaults to 0.12.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="walls-and-decor">Walls and decor</h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>walls</code>, <code>wall_chance</code></td>
+<td>Wall models that replace that share of the plain walls.</td>
+</tr>
+<tr>
+<td><code>decor</code></td>
+<td>Items placed against free walls, away from the paths between doorways. <code>model</code> is a file name in the building model folder (<code>../look/models.yaml</code>), a <code>res://</code> path to any model, a plant (<code>grass</code>, <code>fern</code>, <code>mushrooms</code>), a cave prop (<code>stalagmite</code>, <code>crystals</code>), or a builder registered in code with <code>PieceBuilders.Register</code>. <code>scale</code> multiplies the size (models start at the pack scale of 0.75; plants and cave props are that many metres tall), <code>height</code> hangs the item that many metres up the wall, and <code>turn: true</code> turns it half a turn.</td>
+</tr>
+<tr>
+<td><code>decor_density</code></td>
+<td>Decor items per free wall cell, from 0 to 1.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="atmosphere">Atmosphere</h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>moss</code></td>
+<td>Patchy green moss along the wall bases.</td>
+</tr>
+<tr>
+<td><code>fireflies</code></td>
+<td>Glowing fireflies drifting in the room.</td>
+</tr>
+<tr>
+<td><code>drips</code></td>
+<td>Water dripping from the rock above the room.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="nature">Nature</h2>
+<p><code>nature</code> scatters forest models in the room. Models are file names in the forest model folder without <code>_Color1.gltf</code>,
+such as <code>Tree_1_A</code>. Colours are <code>[light, dark]</code> pairs of RGB triples.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>amount</code></td>
+<td>How lush, from 0 to 1. Defaults to 1.</td>
+</tr>
+<tr>
+<td><code>trees</code></td>
+<td>Big trees against the walls, two cells or more from any path.</td>
+</tr>
+<tr>
+<td><code>bushes</code></td>
+<td>Round bushes along the walls and around trees.</td>
+</tr>
+<tr>
+<td><code>boulders</code></td>
+<td>Rocks near the walls, each with a moss cap.</td>
+</tr>
+<tr>
+<td><code>pebbles</code></td>
+<td>Small stones along the edges, at half scale.</td>
+</tr>
+<tr>
+<td><code>grass</code></td>
+<td>Grass tufts, thickest in corners and along the walls.</td>
+</tr>
+<tr>
+<td><code>water_plants</code></td>
+<td>Reeds on the shore and lily pads on the room's water.</td>
+</tr>
+<tr>
+<td><code>canopies</code></td>
+<td>Leaf gradients, one picked per tree.</td>
+</tr>
+<tr>
+<td><code>trunk</code>, <code>stone</code></td>
+<td>Trunk and rock gradients. Default to the pack's brown and grey.</td>
+</tr>
+<tr>
+<td><code>turf</code>, <code>moss</code></td>
+<td>Leaf gradients of grass and bushes, and of boulder caps. <code>moss</code> defaults to <code>turf</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="flood">Flood</h2>
+<p>Outdoors only, <code>flood</code> lays shallow water over part of the room's grass with ruins in it. Paths, fill, hazards and
+every room slot with the four cells beside it stay dry, so no figure stands in the water.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>coverage</code></td>
+<td>The share of the free floor cells that floods, from 0 to 1.</td>
+</tr>
+<tr>
+<td><code>ruins</code></td>
+<td>Building models standing tilted and half sunk in the water and on its shore.</td>
+</tr>
+<tr>
+<td><code>ruin_density</code></td>
+<td>Ruin pieces per flooded or shore cell, from 0 to 1.</td>
+</tr>
+<tr>
+<td><code>monolith</code></td>
+<td>The model of the one large leaning slab at the room's edge.</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

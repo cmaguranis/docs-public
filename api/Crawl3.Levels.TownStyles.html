@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class TownStyles | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class TownStyles | Crawl3 ">
+      
+      <meta name="description" content="The town look from the towns/ folder: town.yaml holds the ground colours by tile, the slab, storey
+height, tree theme and fallback style, styles/ one file per building style, and models/ one file per
+building kind or landmark a model replaces. Every key of town.yaml is optional, and models/ may be
+empty or missing.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl3.Levels.TownStyles' data-commentid='T:Crawl3.Levels.TownStyles' id='Crawl3_Levels_TownStyles'>Class TownStyles    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/TownStyles.cs#L89'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl3.Levels.html'>Crawl3.Levels</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl3.dll</dd></dl>
+</div><p>The town look from the <code>towns/</code> folder: <code>town.yaml</code> holds the ground colours by tile, the slab, storey
+height, tree theme and fallback style, <code>styles/</code> one file per building style, and <code>models/</code> one file per
+building kind or landmark a model replaces. Every key of <code>town.yaml</code> is optional, and <code>models/</code> may be
+empty or missing.</p>
+<pre><code class='lang-csharp'>public sealed record TownStyles : IEquatable&lt;TownStyles&gt;</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl3.Levels.TownStyles.html'>TownStyles</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.iequatable-1'>IEquatable&lt;TownStyles&gt;</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Examples</h2><pre><code class="lang-csharp">var towns = TownStyles.Current;
+GD.Print($"{towns.Styles.Count} styles, storeys {towns.StoreyHeight} m");
+// 6 styles, storeys 2.4 m</code></pre>
+<h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl3.Levels.TownStyles.Current' data-commentid='P:Crawl3.Levels.TownStyles.Current' id='Crawl3_Levels_TownStyles_Current'>Current    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/TownStyles.cs#L123'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The town look from <span class="xref">Crawl3.Levels.LookSheets.Towns</span> in <span class="xref">Crawl3.Levels.LookSheets.Folder</span>, loaded once.</p>
+<pre><code class='lang-csharp'>public static TownStyles Current { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl3.Levels.TownStyles.html'>TownStyles</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.invalidoperationexception'>InvalidOperationException</a>  </dt>
+<dd>
+
+
+<p>A file is invalid, <code>styles/</code> is missing or empty, or the look fails
+<span class="xref">Crawl3.Levels.TownStyles.Validate</span>.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.TownStyles.FallbackStyle' data-commentid='P:Crawl3.Levels.TownStyles.FallbackStyle' id='Crawl3_Levels_TownStyles_FallbackStyle'>FallbackStyle    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/TownStyles.cs#L110'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The style a town uses when its layout names a style the sheet does not have.</p>
+<pre><code class='lang-csharp'>public string FallbackStyle { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.TownStyles.GrassVariation' data-commentid='P:Crawl3.Levels.TownStyles.GrassVariation' id='Crawl3_Levels_TownStyles_GrassVariation'>GrassVariation    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/TownStyles.cs#L98'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The colour open grass drifts towards cell by cell, so a field is not one flat green.</p>
+<pre><code class='lang-csharp'>public float[] GrassVariation { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>[]  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.TownStyles.Ground' data-commentid='P:Crawl3.Levels.TownStyles.Ground' id='Crawl3_Levels_TownStyles_Ground'>Ground    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/TownStyles.cs#L95'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The ground colour of each tile kind, by lower-case <span class="xref">Crawl.Fields.TownTile</span> name, such as <code>road</code>. Tiles
+the sheet does not list keep their defaults.</p>
+<pre><code class='lang-csharp'>public Dictionary&lt;string, float[]&gt; Ground { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2'>Dictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>, <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>[]&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.TownStyles.Models' data-commentid='P:Crawl3.Levels.TownStyles.Models' id='Crawl3_Levels_TownStyles_Models'>Models    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/TownStyles.cs#L118'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Models that replace the built-in buildings and landmarks, by building kind (such as <code>inn</code>) or
+landmark id (such as <code>well</code>), one file each in <code>towns/models/</code>.</p>
+<pre><code class='lang-csharp'>public Dictionary&lt;string, TownModel&gt; Models { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2'>Dictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>, <a href='Crawl3.Levels.TownModel.html'>TownModel</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.TownStyles.Slab' data-commentid='P:Crawl3.Levels.TownStyles.Slab' id='Crawl3_Levels_TownStyles_Slab'>Slab    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/TownStyles.cs#L101'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The slab under the town.</p>
+<pre><code class='lang-csharp'>public TownSlab Slab { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl3.Levels.TownSlab.html'>TownSlab</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.TownStyles.StoreyHeight' data-commentid='P:Crawl3.Levels.TownStyles.StoreyHeight' id='Crawl3_Levels_TownStyles_StoreyHeight'>StoreyHeight    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/TownStyles.cs#L104'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The height of one storey in metres.</p>
+<pre><code class='lang-csharp'>public float StoreyHeight { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.TownStyles.Styles' data-commentid='P:Crawl3.Levels.TownStyles.Styles' id='Crawl3_Levels_TownStyles_Styles'>Styles    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/TownStyles.cs#L114'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Building styles by the name <code>settlements.yaml</code> gives them, such as <code>timber</code>, one file each in
+<code>towns/styles/</code>.</p>
+<pre><code class='lang-csharp'>public Dictionary&lt;string, TownStyle&gt; Styles { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2'>Dictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>, <a href='Crawl3.Levels.TownStyle.html'>TownStyle</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.TownStyles.TreeTheme' data-commentid='P:Crawl3.Levels.TownStyles.TreeTheme' id='Crawl3_Levels_TownStyles_TreeTheme'>TreeTheme    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/TownStyles.cs#L107'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The room theme in the <code>themes/</code> folder whose <code>nature</code> block grows the town's trees and bushes.</p>
+<pre><code class='lang-csharp'>public string TreeTheme { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl3.Levels.TownStyles.BuilderFor(System.String,System.String,System.String)' data-commentid='M:Crawl3.Levels.TownStyles.BuilderFor(System.String,System.String,System.String)' id='Crawl3_Levels_TownStyles_BuilderFor_System_String_System_String_System_String_'>BuilderFor(string, string, string)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/TownStyles.cs#L145'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets the builder for a town piece. A building takes the first of: its style's <code>kinds</code> entry, a file in
+<code>models/</code>, a builder registered as <code>building.&lt;kind&gt;</code>, then the style's <code>builder</code>. A landmark
+takes a file in <code>models/</code>, a builder registered as <code>landmark.&lt;id&gt;</code>, then <code>primitive</code>.</p>
+<pre><code class='lang-csharp'>public (string Builder, IReadOnlyDictionary&lt;string, object&gt; Settings) BuilderFor(string style, string name, string role)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>style</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The layout's style name, such as <code>timber</code>.</p>
+
+</dd><dt><code>name</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The building kind, such as <code>inn</code>, or the landmark id, such as <code>well</code>.</p>
+
+</dd><dt><code>role</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p><span class="xref">Crawl3.Levels.PieceRequest.Building</span> or <span class="xref">Crawl3.Levels.PieceRequest.Landmark</span>.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> (<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a> <a href='https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.collections.generic.ireadonlydictionary-system.string,system.object--.builder'>Builder</a>, <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>, <a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>&gt; <a href='https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.collections.generic.ireadonlydictionary-system.string,system.object--.settings'>Settings</a>)  </dt>
+<dd>
+
+
+<p>The builder's name and the settings to pass it.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.TownStyles.GroundColour(Crawl.Fields.TownTile)' data-commentid='M:Crawl3.Levels.TownStyles.GroundColour(Crawl.Fields.TownTile)' id='Crawl3_Levels_TownStyles_GroundColour_Crawl_Fields_TownTile_'>GroundColour(TownTile)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/TownStyles.cs#L128'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The ground colour of a tile.</p>
+<pre><code class='lang-csharp'>public Color GroundColour(TownTile tile)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>tile</code> <a href='Crawl.Fields.TownTile.html'>TownTile</a>  </dt>
+<dd>
+
+
+<p>The tile.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> Color  </dt>
+<dd>
+
+
+<p>The sheet's colour for it, or the built-in one.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.TownStyles.StyleFor(System.String)' data-commentid='M:Crawl3.Levels.TownStyles.StyleFor(System.String)' id='Crawl3_Levels_TownStyles_StyleFor_System_String_'>StyleFor(string)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/TownStyles.cs#L134'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The style for a layout's style name.</p>
+<pre><code class='lang-csharp'>public TownStyle StyleFor(string name)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>name</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The name from the layout, such as <code>timber</code>.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl3.Levels.TownStyle.html'>TownStyle</a>  </dt>
+<dd>
+
+
+<p>The named style, or <span class="xref">Crawl3.Levels.TownStyles.FallbackStyle</span>.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.TownStyles.Validate' data-commentid='M:Crawl3.Levels.TownStyles.Validate' id='Crawl3_Levels_TownStyles_Validate'>Validate()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/TownStyles.cs#L170'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Checks the colours, the tile names, the fallback style, the builders and the model paths.</p>
+<pre><code class='lang-csharp'>public void Validate()</code></pre><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.invalidoperationexception'>InvalidOperationException</a>  </dt>
+<dd>
+
+
+<p>A colour is not three numbers from 0 to 2, a ground key is not a
+tile, the fallback style is missing, a builder is not registered, a size is not positive, or a model path is not a res:// path.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Run and extend the exchange fixture | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Run and extend the exchange fixture | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="run-and-extend-the-exchange-fixture">Run and extend the exchange fixture</h1>
+
+<p>Open <code>ExchangeFixture.tscn</code> to follow a solver-gated choice from movement through a Guard change and a cue.
+Use the fixture to test changes to interaction YAML, object data or C# procedures.</p>
+<h2 id="run-the-exchange">Run the exchange</h2>
+<ol>
+<li>Install the project's Godot Mono version and <a href="../../src/clingo/README.html">clingo</a>, then open <a href="https://github.com/cmaguranis/crawl/blob/main/Tests/ExchangeFixture.tscn">ExchangeFixture.tscn</a> and press <strong>F6</strong>.</li>
+<li>Click <strong>Start exchange</strong> and choose <strong>Engage</strong>. The Rogue moves toward the configured approach point. After it arrives, the Knight's Guard changes from <code>5</code> to <code>3</code> and the Knight plays the result cue. <strong>Start exchange</strong> becomes available after the cue marker releases the final step. Restart the scene to replay from the initial positions.</li>
+<li>Press <strong>F3</strong>, open <strong>World analyzer</strong>, and select the Knight under <strong>Entities</strong>. The detail view shows its component values, scene-local position, encounter, effects and visible node path, and <strong>Facts</strong> shows the atoms the solver received for it. An immediate Guard change leaves the ongoing effects list empty. <a href="../../scripts/docs/inspect-a-running-scene.html">Inspect a running scene</a></li>
+<li>In <strong>Output</strong>, follow the offer, the solver query, the offered choice, the selected option, the go-to, the effect result and the cue. <strong>Start exchange</strong> submits <code>Offer(actor, catalog)</code>, an <code>OfferInteractions</code> block wrapped as the move <code>exchange</code>. It asks the solver for the Rogue's candidates, and the rules compiled from <code>interactions.yaml</code> derive <code>candidate(exchange, (Rogue, Knight))</code>. The offer lists that candidate under the label <code>exchange-engage</code> and adds a Decline row. Choosing Engage runs the <code>exchange</code> procedure with the Rogue and the Knight as its <code>actor</code> and <code>opponent</code>. In Output, the runtime move ID links the move's action frames, and the session sequence orders its events.</li>
+<li>Stop the scene and press <strong>F6</strong> again. Start the exchange and choose <strong>Decline</strong>. The session returns to idle with both actors at their spawn positions and Guard at <code>5</code>.</li>
+</ol>
+<p>The scene composes the same framework used by <a href="https://github.com/cmaguranis/crawl/blob/main/scenes/world/World.tscn">the mixed arena</a>. The exchange is a scene module, the <strong>Exchange</strong> child node, that registers its own projector, the compiled interaction rules for the scene's solver, procedure and effect handler. The actors' components come from <a href="https://github.com/cmaguranis/crawl/blob/main/Tests/fixtures/exchange/objects.yaml">objects.yaml</a>: each <code>SceneActor</code> names an object (<code>player</code> or <code>knight</code>) and the module applies it, so no C# sets the Rogue's <code>ExchangeReady</code> or the Knight's <code>Guard</code>. The <code>exchange</code> encounter kind comes from <a href="https://github.com/cmaguranis/crawl/blob/main/Tests/fixtures/exchange/encounters.yaml">encounters.yaml</a>, with its name in the Fluent key <code>encounter-exchange</code>. Its sibling modules supply the figures, the cue mapping, the navigation and the inspector. <a href="scene-composition.html">Compose a scene</a> · <a href="../../src/world/docs/compose-a-move.html">Compose a move</a> · <a href="../../src/navigation/docs/go-to-a-destination.html">Queue a go-to</a> · <a href="../../src/world/docs/add-an-effect.html">Apply an effect</a> · <a href="../../scripts/docs/present-a-cue.html">Present a cue</a></p>
+<h2 id="change-an-interaction-in-yaml">Change an interaction in YAML</h2>
+<ol>
+<li>In <a href="https://github.com/cmaguranis/crawl/blob/main/Tests/fixtures/exchange/interactions.yaml">interactions.yaml</a>, change the <code>lower-guard</code> effect's <code>amount</code> from <code>2</code> to <code>1</code>.</li>
+<li>Restart the scene with <strong>F6</strong>, click <strong>Start exchange</strong> and choose <strong>Engage</strong>. Guard ends at <code>4</code>. The existing C# procedure runs with the new value.</li>
+<li>Restore the file after trying the example.</li>
+</ol>
+<p>The row names its roles, its requirements, the procedure, the effect (<code>lower-guard</code>), the amount and the cue (<code>exchange.recoil</code>). The labels are Fluent keys. The catalog reads <code>args</code> into the procedure's <code>ExchangeArgs</code> record at startup. An unknown effect kind, an amount outside 1 through 5 or a misspelled field fails then, naming the file, line, interaction and field. Change the cue to a name that <a href="https://github.com/cmaguranis/crawl/blob/main/Tests/fixtures/exchange/cues.yaml">cues.yaml</a> does not map and the scene fails at startup with an error that lists the cue and the line that names it, because the exchange module gives the cue check the cues its catalog names. The fixture has two buttons, so it shows one interaction and the Decline row. Another interaction in the sheet would need another button. <a href="../../src/content/docs/author-an-interaction.html">Author an interaction</a> · <a href="../../src/content/README.html#interaction-sheets">Content library</a> · <a href="../../scripts/docs/present-a-cue.html#check-that-content-cues-have-a-mapping">Present a cue</a></p>
+<h2 id="change-an-object-in-yaml">Change an object in YAML</h2>
+<ol>
+<li>In <a href="https://github.com/cmaguranis/crawl/blob/main/Tests/fixtures/exchange/objects.yaml">objects.yaml</a>, change the <code>knight</code> entry's <code>guard</code> to <code>{ value: 7 }</code>. Press <strong>F6</strong>, then start the exchange and choose <strong>Engage</strong>. Guard ends at <code>5</code>, because the move still lowers it by <code>2</code>.</li>
+<li>Remove <code>armoured</code> from the <code>knight</code> entry's <code>tags</code>, so it reads <code>tags: []</code>, and restart the scene. Click <strong>Start exchange</strong>. The result reads &quot;The exchange is unavailable.&quot; The <code>exchange</code> interaction requires <code>tag(opponent, armoured)</code>, so the generated rule derives no candidate for the Rogue, and the offer runs its <code>Otherwise</code> action, which reports that the exchange is unavailable.</li>
+<li>Restore the file when you finish. The smokes and tests expect Guard <code>5</code> and the <code>armoured</code> tag.</li>
+</ol>
+<p>A misspelled component key or field fails at startup with the file, line, object and field. <a href="../../src/content/docs/define-an-object.html">Define an object</a> · <a href="../../src/content/docs/add-an-encounter-kind.html">Add an encounter kind</a></p>
+<h2 id="register-a-c-procedure">Register a C# procedure</h2>
+<p>Register a procedure with no arguments that fixes the approach and lowers Guard by <code>3</code>. The procedure builds the same go-to, effect and cue actions as the existing one. To add a new effect kind or an effect with a lifetime, follow <a href="../../src/content/docs/add-an-effect-kind-to-yaml.html">Add an effect kind to YAML</a>.</p>
+<ol>
+<li><p>In <a href="https://github.com/cmaguranis/crawl/blob/main/Tests/ExchangeFixtureActions.cs">ExchangeFixtureActions</a>, add this record inside the class. It has no parameters, so the binder rejects any field under <code>args</code>.</p>
+<pre><code class="lang-csharp">internal sealed record SteadyArgs;
+</code></pre>
+</li>
+<li><p>Chain a second procedure onto the <code>Procedures</code> property in the same file. The compiler receives the interaction ID and the bound arguments, and returns the factory that the offer runs with the chosen candidate's bindings.</p>
+<pre><code class="lang-csharp">internal static ProcedureRegistry&lt;InteractionBindings&gt; Procedures { get; } =
+  new ProcedureRegistry&lt;InteractionBindings&gt;()
+    .Add&lt;ExchangeArgs&gt;(
+      &quot;exchange&quot;,
+      (_, args) =&gt; bindings =&gt; Engage(bindings.Actor, bindings[&quot;opponent&quot;], args.Approach, args.Effects, args.Cue))
+    .Add&lt;SteadyArgs&gt;(
+      &quot;steady-exchange&quot;,
+      (_, _) =&gt; bindings =&gt; Engage(
+        bindings.Actor, bindings[&quot;opponent&quot;], new Position(0.10, 0.05, 0.0), [new LowerGuard(3)], new CueName(&quot;exchange.recoil&quot;)));
+</code></pre>
+</li>
+<li><p>In <code>interactions.yaml</code>, point the row at the new procedure and clear its arguments.</p>
+<pre><code class="lang-yaml">procedure: steady-exchange
+args: {}
+</code></pre>
+</li>
+<li><p>Restart with <strong>F6</strong>. Engage and verify Guard ends at <code>2</code>. Restore the edits when you finish.</p>
+</li>
+</ol>
+<p>The cue in this procedure is a C# string, so the startup check does not see it. A cue that a sheet names with a <code>CueName</code> field is checked.</p>
+<h2 id="verify-from-the-terminal">Verify from the terminal</h2>
+<p>With clingo installed, build and import once, then run the smoke. It instantiates the F6 scene and drives its buttons through Engage and Decline.</p>
+<pre><code class="lang-sh">GODOT=/Applications/Godot_mono.app/Contents/MacOS/Godot
+dotnet build Crawl3.slnx
+&quot;$GODOT&quot; --path . --headless --editor --import
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/ExchangeFixtureSmoke.tscn
+# CRAWL3_EXCHANGE_FIXTURE_OK
+</code></pre>
+<p>The exchange attaches no debug terminal. If you add one, the module that attaches it sets <code>DrivesClientAutomatically</code> to false, so the scene stops advancing on process frames while the terminal is attached, so the smoke's button presses no longer advance it. Skip the terminal in that smoke or step with <code>crawl_step</code>. <a href="../../scripts/docs/attach-a-scene-client.html">Attach a scene client</a></p>
+<p><a href="trace-the-exchange-projector.html">Trace and change the exchange projector</a>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

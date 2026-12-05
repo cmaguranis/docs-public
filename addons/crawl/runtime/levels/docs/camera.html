@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Track subjects and direct cutscenes | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Track subjects and direct cutscenes | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../../index.html">
+            <img id="logo" class="svg" src="../../../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="track-subjects-and-direct-cutscenes">Track subjects and direct cutscenes</h1>
+
+<p>Use <code>Crawl3.Levels.IsometricCamera</code> with a YAML shot sheet to track a moving party, cut to other subjects, and return to gameplay framing.</p>
+<h2 id="author-the-framing">Author the framing</h2>
+<p>Save this sheet as <code>res://data/presentation/camera.yaml</code>. Include <code>*.yaml</code> in the Godot export preset's non-resource file filter.</p>
+<pre><code class="lang-yaml">shots:
+  exploration: { distance: 28, pitch: 52, yaw: 45, fov: 34, blend: 0.6 }
+  close: { distance: 12, pitch: 30, yaw: -15, aim_height: 2, blend: 1, ease: in_out }
+cutscenes:
+  arrival:
+    - { shot: close, subject: gate, hold: 1.5 }
+    - { shot: close, subject: guide, hold: 0.5 }
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Shot field</th>
+<th>Default</th>
+<th>Meaning and limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>distance</code></td>
+<td>28 m</td>
+<td>Dolly zoom. Must be positive.</td>
+</tr>
+<tr>
+<td><code>fov</code></td>
+<td>34°</td>
+<td>Lens zoom, from 1° to 179°.</td>
+</tr>
+<tr>
+<td><code>pitch</code></td>
+<td>52°</td>
+<td>Angle strictly between −90° and 90°.</td>
+</tr>
+<tr>
+<td><code>yaw</code></td>
+<td>45°</td>
+<td>Rotation from positive Z toward positive X along the shortest arc.</td>
+</tr>
+<tr>
+<td><code>aim_height</code></td>
+<td>1 m</td>
+<td>Vertical offset from the subject.</td>
+</tr>
+<tr>
+<td><code>blend</code></td>
+<td>0 s</td>
+<td>Travel time to this shot. Zero cuts straight to it.</td>
+</tr>
+<tr>
+<td><code>ease</code></td>
+<td><code>in_out</code></td>
+<td>Blend curve. Also accepts <code>linear</code>, <code>in</code> and <code>out</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Each cutscene beat accepts only <code>shot</code>, <code>subject</code> and <code>hold</code>. Hold is time spent tracking after arrival and defaults to
+zero. The camera returns automatically using the gameplay shot's blend and ease.</p>
+<h2 id="bind-scene-subjects">Bind scene subjects</h2>
+<p>Create the camera after the party enters the scene tree. The subject map binds the YAML names <code>gate</code> and <code>guide</code> to live <code>Node3D</code> instances. Use a <code>Marker3D</code> for a fixed point.</p>
+<pre><code class="lang-csharp">var camera = new IsometricCamera
+{
+  Name = &quot;Camera&quot;,
+  Target = party,
+  SheetPath = &quot;res://data/presentation/camera.yaml&quot;,
+  InitialShot = &quot;exploration&quot;,
+};
+AddChild(camera);
+camera.PlayCutscene(&quot;arrival&quot;, new Dictionary&lt;string, Node3D&gt;
+{
+  [&quot;gate&quot;] = gateMarker,
+  [&quot;guide&quot;] = guideActor,
+});
+</code></pre>
+<pre><code class="lang-mermaid">flowchart LR
+  party[&quot;Track the party&quot;] --&gt;|Blend 1 s| gate[&quot;Track the gate for 1.5 s&quot;]
+  gate --&gt;|Blend 1 s| guide[&quot;Track the guide for 0.5 s&quot;]
+  guide --&gt;|Blend 0.6 s| party
+</code></pre>
+<p>A missing subject or unknown shot raises an error before playback changes.</p>
+<p>Call <code>camera.FocusOn(&quot;close&quot;, companion)</code> to switch gameplay tracking, including during playback. To zoom or orbit the same subject, pass it again with a different shot. Call <code>camera.StopCutscene()</code> to start the return early. A replacement transition starts at the displayed pose. <code>PlayingCutscene</code> becomes false as the return begins. A subject removed during its beat leaves the camera aimed at its last sampled location until the next beat.</p>
+<p>Trigger sequences, handle input and branch on game state in scene C#. To change the camera's motion itself, edit <code>IsometricCamera.cs</code>. Shot data and validation live beside it in <code>CameraSheet.cs</code>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

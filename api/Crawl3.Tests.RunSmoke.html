@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class RunSmoke | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class RunSmoke | Crawl3 ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl3.Tests.RunSmoke' data-commentid='T:Crawl3.Tests.RunSmoke' id='Crawl3_Tests_RunSmoke'>Class RunSmoke    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/Tests/RunSmoke.cs#L21'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl3.Tests.html'>Crawl3.Tests</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl3.dll</dd></dl>
+</div><pre><code class='lang-csharp'>[ScriptPath(&quot;res://Tests/RunSmoke.cs&quot;)]
+public class RunSmoke : SmokeRunner, IDisposable</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+GodotObject
+</div>
+<div>
+Node
+</div>
+<div>
+<a href='Crawl3.Tests.SmokeRunner.html'>SmokeRunner</a>
+</div>
+<div>
+<a href='Crawl3.Tests.RunSmoke.html'>RunSmoke</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.idisposable'>IDisposable</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='Crawl3.Tests.SmokeRunner.html#Crawl3_Tests_SmokeRunner_OkLine'>SmokeRunner.OkLine</a>
+</div>
+<div>
+<a href='Crawl3.Tests.SmokeRunner.html#Crawl3_Tests_SmokeRunner_FailPrefix'>SmokeRunner.FailPrefix</a>
+</div>
+<div>
+<a href='Crawl3.Tests.SmokeRunner.html#Crawl3_Tests_SmokeRunner_WaitTimeoutSeconds'>SmokeRunner.WaitTimeoutSeconds</a>
+</div>
+<div>
+<a href='Crawl3.Tests.SmokeRunner.html#Crawl3_Tests_SmokeRunner_Run'>SmokeRunner.Run()</a>
+</div>
+<div>
+<a href='Crawl3.Tests.SmokeRunner.html#Crawl3_Tests_SmokeRunner__Ready'>SmokeRunner._Ready()</a>
+</div>
+<div>
+<a href='Crawl3.Tests.SmokeRunner.html#Crawl3_Tests_SmokeRunner_PrintOk'>SmokeRunner.PrintOk()</a>
+</div>
+<div>
+<a href='Crawl3.Tests.SmokeRunner.html#Crawl3_Tests_SmokeRunner_Check_System_Boolean_System_String_'>SmokeRunner.Check(bool, string)</a>
+</div>
+<div>
+<a href='Crawl3.Tests.SmokeRunner.html#Crawl3_Tests_SmokeRunner_NextFrame'>SmokeRunner.NextFrame()</a>
+</div>
+<div>
+<a href='Crawl3.Tests.SmokeRunner.html#Crawl3_Tests_SmokeRunner_WaitUntil_System_Func_System_Boolean__System_String_'>SmokeRunner.WaitUntil(Func&lt;bool&gt;, string)</a>
+</div>
+<div>
+<a href='Crawl3.Tests.SmokeRunner.html#Crawl3_Tests_SmokeRunner_FindButton_Godot_Node_System_String_'>SmokeRunner.FindButton(Node, string)</a>
+</div>
+<div>
+<a href='Crawl3.Tests.SmokeRunner.html#Crawl3_Tests_SmokeRunner_Press_Godot_Node_System_String_'>SmokeRunner.Press(Node, string)</a>
+</div>
+<div>
+<a href='Crawl3.Tests.SmokeRunner.html#Crawl3_Tests_SmokeRunner_ExecuteTerminal_Godot_Node_System_String_'>SmokeRunner.ExecuteTerminal(Node, string)</a>
+</div>
+<div>
+<a href='Crawl3.Tests.SmokeRunner.html#Crawl3_Tests_SmokeRunner_ChoicePrefix_Crawl_World_ChoicesOffered_'>SmokeRunner.ChoicePrefix(ChoicesOffered)</a>
+</div>
+<div>
+Node.NotificationEnterTree
+</div>
+<div>
+Node.NotificationExitTree
+</div>
+<div>
+Node.NotificationMovedInParent
+</div>
+<div>
+Node.NotificationReady
+</div>
+<div>
+Node.NotificationPaused
+</div>
+<div>
+Node.NotificationUnpaused
+</div>
+<div>
+Node.NotificationPhysicsProcess
+</div>
+<div>
+Node.NotificationProcess
+</div>
+<div>
+Node.NotificationParented
+</div>
+<div>
+Node.NotificationUnparented
+</div>
+<div>
+Node.NotificationSceneInstantiated
+</div>
+<div>
+Node.NotificationDragBegin
+</div>
+<div>
+Node.NotificationDragEnd
+</div>
+<div>
+Node.NotificationPathRenamed
+</div>
+<div>
+Node.NotificationChildOrderChanged
+</div>
+<div>
+Node.NotificationInternalProcess
+</div>
+<div>
+Node.NotificationInternalPhysicsProcess
+</div>
+<div>
+Node.NotificationPostEnterTree
+</div>
+<div>
+Node.NotificationDisabled
+</div>
+<div>
+Node.NotificationEnabled
+</div>
+<div>
+Node.NotificationResetPhysicsInterpolation
+</div>
+<div>
+Node.NotificationEditorPreSave
+</div>
+<div>
+Node.NotificationEditorPostSave
+</div>
+<div>
+Node.NotificationWMMouseEnter
+</div>
+<div>
+Node.NotificationWMMouseExit
+</div>
+<div>
+Node.NotificationWMWindowFocusIn
+</div>
+<div>
+Node.NotificationWMWindowFocusOut
+</div>
+<div>
+Node.NotificationWMCloseRequest
+</div>
+<div>
+Node.NotificationWMGoBackRequest
+</div>
+<div>
+Node.NotificationWMSizeChanged
+</div>
+<div>
+Node.NotificationWMDpiChange
+</div>
+<div>
+Node.NotificationVpMouseEnter
+</div>
+<div>
+Node.NotificationVpMouseExit
+</div>
+<div>
+Node.NotificationWMPositionChanged
+</div>
+<div>
+Node.NotificationWMOutputMaxLinearValueChanged
+</div>
+<div>
+Node.NotificationOsMemoryWarning
+</div>
+<div>
+Node.NotificationTranslationChanged
+</div>
+<div>
+Node.NotificationWMAbout
+</div>
+<div>
+Node.NotificationCrash
+</div>
+<div>
+Node.NotificationOsImeUpdate
+</div>
+<div>
+Node.NotificationApplicationResumed
+</div>
+<div>
+Node.NotificationApplicationPaused
+</div>
+<div>
+Node.NotificationApplicationFocusIn
+</div>
+<div>
+Node.NotificationApplicationFocusOut
+</div>
+<div>
+Node.NotificationTextServerChanged
+</div>
+<div>
+Node.NotificationApplicationPipModeEntered
+</div>
+<div>
+Node.NotificationApplicationPipModeExited
+</div>
+<div>
+Node.NotificationAccessibilityUpdate
+</div>
+<div>
+Node.NotificationAccessibilityInvalidate
+</div>
+<div>
+Node.GetNode&lt;T&gt;(NodePath)
+</div>
+<div>
+Node.GetNodeOrNull&lt;T&gt;(NodePath)
+</div>
+<div>
+Node.GetChild&lt;T&gt;(int, bool)
+</div>
+<div>
+Node.GetChildOrNull&lt;T&gt;(int, bool)
+</div>
+<div>
+Node.GetOwner&lt;T&gt;()
+</div>
+<div>
+Node.GetOwnerOrNull&lt;T&gt;()
+</div>
+<div>
+Node.GetParent&lt;T&gt;()
+</div>
+<div>
+Node.GetParentOrNull&lt;T&gt;()
+</div>
+<div>
+Node._EnterTree()
+</div>
+<div>
+Node._ExitTree()
+</div>
+<div>
+Node._GetAccessibilityConfigurationWarnings()
+</div>
+<div>
+Node._GetConfigurationWarnings()
+</div>
+<div>
+Node._GetFocusedAccessibilityElement()
+</div>
+<div>
+Node._Input(InputEvent)
+</div>
+<div>
+Node._PhysicsProcess(double)
+</div>
+<div>
+Node._Process(double)
+</div>
+<div>
+Node._Ready()
+</div>
+<div>
+Node._ShortcutInput(InputEvent)
+</div>
+<div>
+Node._UnhandledInput(InputEvent)
+</div>
+<div>
+Node._UnhandledKeyInput(InputEvent)
+</div>
+<div>
+Node.PrintOrphanNodes()
+</div>
+<div>
+Node.GetOrphanNodeIds()
+</div>
+<div>
+Node.AddSibling(Node, bool)
+</div>
+<div>
+Node.AddChild(Node, bool, Node.InternalMode)
+</div>
+<div>
+Node.RemoveChild(Node)
+</div>
+<div>
+Node.Reparent(Node, bool)
+</div>
+<div>
+Node.GetChildCount(bool)
+</div>
+<div>
+Node.GetChildren(bool)
+</div>
+<div>
+Node.GetChild(int, bool)
+</div>
+<div>
+Node.HasNode(NodePath)
+</div>
+<div>
+Node.GetNode(NodePath)
+</div>
+<div>
+Node.GetNodeOrNull(NodePath)
+</div>
+<div>
+Node.GetParent()
+</div>
+<div>
+Node.FindChild(string, bool, bool)
+</div>
+<div>
+Node.FindChildren(string, string, bool, bool)
+</div>
+<div>
+Node.FindParent(string)
+</div>
+<div>
+Node.HasNodeAndResource(NodePath)
+</div>
+<div>
+Node.GetNodeAndResource(NodePath)
+</div>
+<div>
+Node.IsInsideTree()
+</div>
+<div>
+Node.IsPartOfEditedScene()
+</div>
+<div>
+Node.IsAncestorOf(Node)
+</div>
+<div>
+Node.IsGreaterThan(Node)
+</div>
+<div>
+Node.GetPath()
+</div>
+<div>
+Node.GetPathTo(Node, bool)
+</div>
+<div>
+Node.AddToGroup(StringName, bool)
+</div>
+<div>
+Node.RemoveFromGroup(StringName)
+</div>
+<div>
+Node.IsInGroup(StringName)
+</div>
+<div>
+Node.MoveChild(Node, int)
+</div>
+<div>
+Node.GetGroups()
+</div>
+<div>
+Node.GetIndex(bool)
+</div>
+<div>
+Node.PrintTree()
+</div>
+<div>
+Node.PrintTreePretty()
+</div>
+<div>
+Node.GetTreeString()
+</div>
+<div>
+Node.GetTreeStringPretty()
+</div>
+<div>
+Node.PropagateNotification(int)
+</div>
+<div>
+Node.PropagateCall(StringName, Array, bool)
+</div>
+<div>
+Node.SetPhysicsProcess(bool)
+</div>
+<div>
+Node.GetPhysicsProcessDeltaTime()
+</div>
+<div>
+Node.IsPhysicsProcessing()
+</div>
+<div>
+Node.GetProcessDeltaTime()
+</div>
+<div>
+Node.SetProcess(bool)
+</div>
+<div>
+Node.IsProcessing()
+</div>
+<div>
+Node.SetProcessInput(bool)
+</div>
+<div>
+Node.IsProcessingInput()
+</div>
+<div>
+Node.SetProcessShortcutInput(bool)
+</div>
+<div>
+Node.IsProcessingShortcutInput()
+</div>
+<div>
+Node.SetProcessUnhandledInput(bool)
+</div>
+<div>
+Node.IsProcessingUnhandledInput()
+</div>
+<div>
+Node.SetProcessUnhandledKeyInput(bool)
+</div>
+<div>
+Node.IsProcessingUnhandledKeyInput()
+</div>
+<div>
+Node.CanProcess()
+</div>
+<div>
+Node.QueueAccessibilityUpdate()
+</div>
+<div>
+Node.GetAccessibilityElement()
+</div>
+<div>
+Node.SetDisplayFolded(bool)
+</div>
+<div>
+Node.IsDisplayedFolded()
+</div>
+<div>
+Node.SetProcessInternal(bool)
+</div>
+<div>
+Node.IsProcessingInternal()
+</div>
+<div>
+Node.SetPhysicsProcessInternal(bool)
+</div>
+<div>
+Node.IsPhysicsProcessingInternal()
+</div>
+<div>
+Node.IsPhysicsInterpolated()
+</div>
+<div>
+Node.IsPhysicsInterpolatedAndEnabled()
+</div>
+<div>
+Node.ResetPhysicsInterpolation()
+</div>
+<div>
+Node.CanAutoTranslate()
+</div>
+<div>
+Node.SetTranslationDomainInherited()
+</div>
+<div>
+Node.GetWindow()
+</div>
+<div>
+Node.GetLastExclusiveWindow()
+</div>
+<div>
+Node.GetTree()
+</div>
+<div>
+Node.CreateTween()
+</div>
+<div>
+Node.Duplicate(int)
+</div>
+<div>
+Node.ReplaceBy(Node, bool)
+</div>
+<div>
+Node.SetSceneInstanceLoadPlaceholder(bool)
+</div>
+<div>
+Node.GetSceneInstanceLoadPlaceholder()
+</div>
+<div>
+Node.SetEditableInstance(Node, bool)
+</div>
+<div>
+Node.IsEditableInstance(Node)
+</div>
+<div>
+Node.GetViewport()
+</div>
+<div>
+Node.QueueFree()
+</div>
+<div>
+Node.RequestReady()
+</div>
+<div>
+Node.IsNodeReady()
+</div>
+<div>
+Node.SetMultiplayerAuthority(int, bool)
+</div>
+<div>
+Node.GetMultiplayerAuthority()
+</div>
+<div>
+Node.IsMultiplayerAuthority()
+</div>
+<div>
+Node.RpcConfig(StringName, Variant)
+</div>
+<div>
+Node.GetNodeRpcConfig()
+</div>
+<div>
+Node.Atr(string, StringName)
+</div>
+<div>
+Node.AtrN(string, StringName, int, StringName)
+</div>
+<div>
+Node.Rpc(StringName, params Variant[])
+</div>
+<div>
+Node.Rpc(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+Node.RpcId(long, StringName, params Variant[])
+</div>
+<div>
+Node.RpcId(long, StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+Node.UpdateConfigurationWarnings()
+</div>
+<div>
+Node.CallDeferredThreadGroup(StringName, params Variant[])
+</div>
+<div>
+Node.CallDeferredThreadGroup(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+Node.SetDeferredThreadGroup(StringName, Variant)
+</div>
+<div>
+Node.NotifyDeferredThreadGroup(int)
+</div>
+<div>
+Node.CallThreadSafe(StringName, params Variant[])
+</div>
+<div>
+Node.CallThreadSafe(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+Node.SetThreadSafe(StringName, Variant)
+</div>
+<div>
+Node.NotifyThreadSafe(int)
+</div>
+<div>
+Node.EmitSignalReady()
+</div>
+<div>
+Node.EmitSignalRenamed()
+</div>
+<div>
+Node.EmitSignalTreeEntered()
+</div>
+<div>
+Node.EmitSignalTreeExiting()
+</div>
+<div>
+Node.EmitSignalTreeExited()
+</div>
+<div>
+Node.EmitSignalChildEnteredTree(Node)
+</div>
+<div>
+Node.EmitSignalChildExitingTree(Node)
+</div>
+<div>
+Node.EmitSignalChildOrderChanged()
+</div>
+<div>
+Node.EmitSignalReplacingBy(Node)
+</div>
+<div>
+Node.EmitSignalEditorDescriptionChanged(Node)
+</div>
+<div>
+Node.EmitSignalEditorStateChanged()
+</div>
+<div>
+Node.InvokeGodotClassMethod(in godot_string_name, NativeVariantPtrArgs, out godot_variant)
+</div>
+<div>
+Node.HasGodotClassMethod(in godot_string_name)
+</div>
+<div>
+Node.HasGodotClassSignal(in godot_string_name)
+</div>
+<div>
+Node.Name
+</div>
+<div>
+Node.UniqueNameInOwner
+</div>
+<div>
+Node.SceneFilePath
+</div>
+<div>
+Node.Owner
+</div>
+<div>
+Node.Multiplayer
+</div>
+<div>
+Node.ProcessMode
+</div>
+<div>
+Node.ProcessPriority
+</div>
+<div>
+Node.ProcessPhysicsPriority
+</div>
+<div>
+Node.ProcessThreadGroup
+</div>
+<div>
+Node.ProcessThreadGroupOrder
+</div>
+<div>
+Node.ProcessThreadMessages
+</div>
+<div>
+Node.PhysicsInterpolationMode
+</div>
+<div>
+Node.AutoTranslateMode
+</div>
+<div>
+Node.EditorDescription
+</div>
+<div>
+Node.Ready
+</div>
+<div>
+Node.Renamed
+</div>
+<div>
+Node.TreeEntered
+</div>
+<div>
+Node.TreeExiting
+</div>
+<div>
+Node.TreeExited
+</div>
+<div>
+Node.ChildEnteredTree
+</div>
+<div>
+Node.ChildExitingTree
+</div>
+<div>
+Node.ChildOrderChanged
+</div>
+<div>
+Node.ReplacingBy
+</div>
+<div>
+Node.EditorDescriptionChanged
+</div>
+<div>
+Node.EditorStateChanged
+</div>
+<div>
+GodotObject.NotificationPostinitialize
+</div>
+<div>
+GodotObject.NotificationPredelete
+</div>
+<div>
+GodotObject.NotificationExtensionReloaded
+</div>
+<div>
+GodotObject.InstanceFromId(ulong)
+</div>
+<div>
+GodotObject.IsInstanceIdValid(ulong)
+</div>
+<div>
+GodotObject.IsInstanceValid(GodotObject?)
+</div>
+<div>
+GodotObject.WeakRef(GodotObject?)
+</div>
+<div>
+GodotObject.Dispose()
+</div>
+<div>
+GodotObject.Dispose(bool)
+</div>
+<div>
+GodotObject.ToString()
+</div>
+<div>
+GodotObject.ToSignal(GodotObject, StringName)
+</div>
+<div>
+GodotObject._Get(StringName)
+</div>
+<div>
+GodotObject._GetPropertyList()
+</div>
+<div>
+GodotObject._IterGet(Variant)
+</div>
+<div>
+GodotObject._IterInit(Array)
+</div>
+<div>
+GodotObject._IterNext(Array)
+</div>
+<div>
+GodotObject._Notification(int)
+</div>
+<div>
+GodotObject._PropertyCanRevert(StringName)
+</div>
+<div>
+GodotObject._PropertyGetRevert(StringName)
+</div>
+<div>
+GodotObject._Set(StringName, Variant)
+</div>
+<div>
+GodotObject._ValidateProperty(Dictionary)
+</div>
+<div>
+GodotObject.Free()
+</div>
+<div>
+GodotObject.GetClass()
+</div>
+<div>
+GodotObject.IsClass(StringName)
+</div>
+<div>
+GodotObject.Set(StringName, Variant)
+</div>
+<div>
+GodotObject.Get(StringName)
+</div>
+<div>
+GodotObject.SetIndexed(NodePath, Variant)
+</div>
+<div>
+GodotObject.GetIndexed(NodePath)
+</div>
+<div>
+GodotObject.GetPropertyList()
+</div>
+<div>
+GodotObject.GetMethodList()
+</div>
+<div>
+GodotObject.PropertyCanRevert(StringName)
+</div>
+<div>
+GodotObject.PropertyGetRevert(StringName)
+</div>
+<div>
+GodotObject.Notification(int, bool)
+</div>
+<div>
+GodotObject.GetInstanceId()
+</div>
+<div>
+GodotObject.SetScript(Variant)
+</div>
+<div>
+GodotObject.GetScript()
+</div>
+<div>
+GodotObject.SetMeta(StringName, Variant)
+</div>
+<div>
+GodotObject.RemoveMeta(StringName)
+</div>
+<div>
+GodotObject.GetMeta(StringName, Variant)
+</div>
+<div>
+GodotObject.HasMeta(StringName)
+</div>
+<div>
+GodotObject.GetMetaList()
+</div>
+<div>
+GodotObject.AddUserSignal(string, Array)
+</div>
+<div>
+GodotObject.HasUserSignal(StringName)
+</div>
+<div>
+GodotObject.RemoveUserSignal(StringName)
+</div>
+<div>
+GodotObject.EmitSignal(StringName, params Variant[])
+</div>
+<div>
+GodotObject.EmitSignal(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+GodotObject.Call(StringName, params Variant[])
+</div>
+<div>
+GodotObject.Call(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+GodotObject.CallDeferred(StringName, params Variant[])
+</div>
+<div>
+GodotObject.CallDeferred(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+GodotObject.SetDeferred(StringName, Variant)
+</div>
+<div>
+GodotObject.Callv(StringName, Array)
+</div>
+<div>
+GodotObject.HasMethod(StringName)
+</div>
+<div>
+GodotObject.GetMethodArgumentCount(StringName)
+</div>
+<div>
+GodotObject.HasSignal(StringName)
+</div>
+<div>
+GodotObject.GetSignalList()
+</div>
+<div>
+GodotObject.GetSignalConnectionList(StringName)
+</div>
+<div>
+GodotObject.GetIncomingConnections()
+</div>
+<div>
+GodotObject.Connect(StringName, Callable, uint)
+</div>
+<div>
+GodotObject.Disconnect(StringName, Callable)
+</div>
+<div>
+GodotObject.IsConnected(StringName, Callable)
+</div>
+<div>
+GodotObject.HasConnections(StringName)
+</div>
+<div>
+GodotObject.SetBlockSignals(bool)
+</div>
+<div>
+GodotObject.IsBlockingSignals()
+</div>
+<div>
+GodotObject.NotifyPropertyListChanged()
+</div>
+<div>
+GodotObject.SetMessageTranslation(bool)
+</div>
+<div>
+GodotObject.CanTranslateMessages()
+</div>
+<div>
+GodotObject.Tr(StringName, StringName)
+</div>
+<div>
+GodotObject.TrN(StringName, StringName, int, StringName)
+</div>
+<div>
+GodotObject.GetTranslationDomain()
+</div>
+<div>
+GodotObject.SetTranslationDomain(StringName)
+</div>
+<div>
+GodotObject.IsQueuedForDeletion()
+</div>
+<div>
+GodotObject.CancelFree()
+</div>
+<div>
+GodotObject.EmitSignalScriptChanged()
+</div>
+<div>
+GodotObject.EmitSignalPropertyListChanged()
+</div>
+<div>
+GodotObject.InvokeGodotClassMethod(in godot_string_name, NativeVariantPtrArgs, out godot_variant)
+</div>
+<div>
+GodotObject.HasGodotClassMethod(in godot_string_name)
+</div>
+<div>
+GodotObject.HasGodotClassSignal(in godot_string_name)
+</div>
+<div>
+GodotObject.NativeInstance
+</div>
+<div>
+GodotObject.ScriptChanged
+</div>
+<div>
+GodotObject.PropertyListChanged
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone'>object.MemberwiseClone()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl3.Tests.RunSmoke.OkLine' data-commentid='P:Crawl3.Tests.RunSmoke.OkLine' id='Crawl3_Tests_RunSmoke_OkLine'>OkLine    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/Tests/RunSmoke.cs#L23'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets the line printed after <span class="xref">Crawl3.Tests.SmokeRunner.Run</span> completes. It must end with <code>_OK</code>.</p>
+<pre><code class='lang-csharp'>protected override string OkLine { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Tests.RunSmoke.WaitTimeoutSeconds' data-commentid='P:Crawl3.Tests.RunSmoke.WaitTimeoutSeconds' id='Crawl3_Tests_RunSmoke_WaitTimeoutSeconds'>WaitTimeoutSeconds    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/Tests/RunSmoke.cs#L25'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets how long <span class="xref">Crawl3.Tests.SmokeRunner.WaitUntil(System.Func{System.Boolean},System.String)</span> waits before it fails, in seconds. The default is 5. The wait fails only once
+this much game time (physics ticks) and this much wall-clock time have both passed. Game time keeps a slow or busy
+machine from failing a <code>--fixed-fps</code> run early. Wall-clock time lets audio and background threads, which run
+in real time, finish when <code>--fixed-fps</code> runs the game faster than real time.</p>
+<pre><code class='lang-csharp'>protected override double WaitTimeoutSeconds { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl3.Tests.RunSmoke.Run' data-commentid='M:Crawl3.Tests.RunSmoke.Run' id='Crawl3_Tests_RunSmoke_Run'>Run()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/Tests/RunSmoke.cs#L27'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Runs the smoke's assertions. A thrown exception fails the smoke.</p>
+<pre><code class='lang-csharp'>protected override Task Run()</code></pre><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.threading.tasks.task'>Task</a>  </dt>
+<dd>
+
+
+<p>A task that completes when every assertion has passed.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

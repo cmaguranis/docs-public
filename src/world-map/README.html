@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>World map | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="World map | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="world-map">World map</h1>
+
+<p>Use <code>Crawl.WorldMap</code> to generate 20 to 40 biome regions from a seed, their connecting routes, and each region's fields and exits. It builds the world map and region scopes of <a href="../../docs/procgen/world-structure.html">World structure</a>.
+<a href="../fields/README.html"><code>Crawl.Fields</code></a> generates the fields themselves.</p>
+<p>Do not confuse it with <a href="../world/README.html"><code>Crawl.World</code></a>, which holds a scene's entity state.</p>
+<pre><code class="lang-mermaid">flowchart TD
+  seed[&quot;World spec and seed&quot;] --&gt; generator[&quot;WorldGenerator&quot;]
+  generator --&gt; regions[&quot;Regions and field descriptors&quot;]
+  generator --&gt; routes[&quot;Routes between regions&quot;]
+  routes --&gt; exits[&quot;Route exits from wild fields&quot;]
+  regions --&gt; fields[&quot;FieldGenerator builds each field on demand&quot;]
+  fields --&gt; town[&quot;TownField and building layout&quot;]
+  town --&gt;|Building kind and seed| interiors[&quot;InteriorGenerator builds room layout&quot;]
+  fields --&gt; level[&quot;Wild field, grove or entrance layout&quot;]
+  level --&gt;|Entrance supplies RunSpec and seed| dungeon[&quot;DungeonRun&quot;]
+</code></pre>
+<h2 id="generate-a-map">Generate a map</h2>
+<pre><code class="lang-csharp">using Crawl.WorldMap;
+
+var map = new WorldGenerator(BiomeCatalog.Default()).Generate(new WorldSpec(), seed: 3);
+var start = map.Regions[map.Start];
+Console.WriteLine($&quot;{map.Regions.Count} regions, {map.Routes.Count} routes, start {start.Id}: {start.Biome} {start.Settlement}&quot;);
+foreach (var field in start.Fields)
+{
+  Console.WriteLine($&quot;  {field.Key} exits to {string.Join(&quot;, &quot;, start.ExitsOf(field.Index))}&quot;);
+}
+
+Console.WriteLine(WorldAnalysis.Measure(map).Passes ? &quot;all checks pass&quot; : &quot;checks fail&quot;);
+</code></pre>
+<p>The output:</p>
+<pre><code class="lang-text">30 regions, 33 routes, start 14: meadow Village
+  village exits to wild-1, entrance-1
+  wild-1 exits to village, wild-2
+  wild-2 exits to wild-1, wild-3
+  wild-3 exits to wild-2
+  entrance-1 exits to village
+all checks pass
+</code></pre>
+<p>The same spec and seed always give the same map. The biome check needs clingo installed.</p>
+<p>To see maps, run the <code>world</code> command of the dungeon report. It writes a dark HTML sheet with each region coloured by
+biome, routes labelled with the story step they open at, settlements, groves and entrances, and a table of fields:</p>
+<pre><code class="lang-sh">dotnet run --project src/tools/dungeon-report -- world docs/procgen/world-sample.html 1 3
+</code></pre>
+<h2 id="how-a-map-is-built">How a map is built</h2>
+<p><code>WorldGenerator.Generate</code> runs these steps:</p>
+<ol>
+<li><strong>Grid.</strong> Regions sit on a <code>Columns</code> by <code>Rows</code> grid with jittered centres. Random edge cells are dropped, keeping
+the grid connected, until <code>Regions</code> remain. The start region sits near the middle. Regions that share a grid edge
+border each other (<code>WorldMap.Borders</code>).</li>
+<li><strong>Climate.</strong> Temperature falls one way across the map. Elevation grows with distance from the start and along a
+ridge. Moisture is high near the coast edge (<code>WorldMap.CoastSide</code>) and along rivers that run from high ground to
+the coast. Mild climate sits round the start and the extremes sit far out.</li>
+<li><strong>Biomes.</strong> Each region takes the surface biome whose axis ranges fit its climate best. A <code>coast</code> biome is only
+picked on the coast edge and a <code>river</code> biome only on a river. The start is always a meadow.</li>
+<li><strong>Repair.</strong> <a href="https://github.com/cmaguranis/crawl/blob/main/src/world-map/Rules/biomes.lp"><code>Rules/biomes.lp</code></a> reports bordering regions whose biomes may not touch, and how many
+neighbours each biome would break in each region. C# gives the region farther from the start the biome with the
+fewest misfits, which is a transition biome, and checks again.</li>
+<li><strong>Routes.</strong> A random spanning tree over the borders, plus <code>Loops</code> routes that join regions far apart on the tree. A
+route opens at story step <code>(distance of its far end - 1) / StepBand</code>.</li>
+<li><strong>Difficulty.</strong> 1 at the start, otherwise 1 + route distance + the biome's harshness, raised to the difficulty of
+any nearer neighbour, so it never falls along a route away from the start.</li>
+<li><strong>Settlements.</strong> The start holds the first village. Towns go where three or more routes meet, two routes apart.
+Forts go beside harshness 2 regions. Villages go in harshness 0 regions near water. Camps fill some of the rest,
+then every region left with no settlement within two routes.</li>
+<li><strong>Fields.</strong> Each region holds 3 to 6 fields: its settlement first (a town may add a port on the coast or a
+market), 1 to 3 wild fields in a chain, maybe a grove, and 1 to 3 dungeon entrances. The first entrance sits next
+to the settlement. Each route leaves from a wild field (<code>Region.Exits</code>).</li>
+</ol>
+<p>Each dungeon entrance leads into an underground biome that lies under the region's biome. Its run is one level harder
+than the region and has 1 to 2 floors in the nearest third of the map, 2 to 4 in the middle and 3 to 5 in the far
+third.</p>
+<p>The generator keeps the first of <code>WorldGenerator.Attempts</code> attempts that passes <code>WorldAnalysis.Measure</code>.</p>
+<ul>
+<li>The start is a meadow village.</li>
+<li>Every region is reachable with all routes open and at the story step when its first route opens.</li>
+<li>Neighboring regions obey the biome rules.</li>
+<li>Every region has a settlement within two routes.</li>
+<li>Difficulty never falls along a route away from the start.</li>
+</ul>
+<h2 id="biomes">Biomes</h2>
+<p><a href="https://github.com/cmaguranis/crawl/blob/main/src/world-map/Data/biomes.yaml"><code>Data/biomes.yaml</code></a> holds the 12 surface biomes and 9 underground biomes of the world structure.
+Its header comment describes every field. Two biomes may touch when their ranges are at most one step apart on each
+axis. Pairs listed under <code>forbidden</code> never touch, and pairs listed under <code>chains</code> always may.</p>
+<pre><code class="lang-csharp">var catalog = BiomeCatalog.Default();
+var check = BiomeRules.Check(catalog, [&quot;meadow&quot;, &quot;snowfields&quot;], [new RegionPair(0, 1)]);
+Console.WriteLine(check.Illegal.Count);
+</code></pre>
+<p>This prints <code>1</code>, because a meadow is low and snowfields are high.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

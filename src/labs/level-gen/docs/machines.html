@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Author and expand Brogue machines | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Author and expand Brogue machines | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../index.html">
+            <img id="logo" class="svg" src="../../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="author-and-expand-brogue-machines">Author and expand Brogue machines</h1>
+
+<p>Define multi-room Brogue-style machines in <a href="https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/data/machines.yaml">machines.yaml</a>, let each route node draw one, expand them into a <code>SemanticGraph</code> with <code>MachineCatalog</code>, and verify solvability and cut-set non-bypassability with <code>BrogueMachineAnalyzer</code>.</p>
+<h2 id="mission-first-machine-model">Mission-first machine model</h2>
+<p>Unlike Brogue, which carves rooms first and searches the finished tilemap for accidental chokepoints, Crawl expands machines directly into the semantic graph before spatial realization. Each machine template declares:</p>
+<ul>
+<li><strong><code>anchor</code></strong>: The role that sits on the route node that draws the machine. Its <code>beats</code> say which beats can draw it, and its <code>blueprints</code> and <code>sites</code> say what the node can look like.</li>
+<li><strong><code>needs</code></strong>: Roles the machine places elsewhere, such as a key vault or a control room. A need claims an existing route node or adds a new one.</li>
+<li><strong><code>features</code></strong>: Structured gameplay tags (<code>physicalFunctions</code>, <code>enemies</code>, <code>traps</code>, <code>hazards</code>, <code>triggers</code>, <code>rewards</code>) stored on <code>SemanticNode.Features</code>.</li>
+<li><strong><code>edges</code></strong>: Causal and traversable edges between the machine's roles.</li>
+<li><strong><code>variants</code></strong>: Optional alternative forms of the machine, such as a vertical one. Each has its own <code>frequency</code>.</li>
+</ul>
+<h2 id="how-machines-are-selected">How machines are selected</h2>
+<p>Every route node (a room or a corridor) draws its own machine. <code>LevelPipeline</code> builds the route first, then visits the nodes in reverse route order: resolution lanes, then the encounter, then approach lanes, each lane from its last node back. For each node it does this:</p>
+<ol>
+<li>List the machines whose <code>anchor.beats</code> include the node's beat and whose <code>phases</code> include the node's phase (any phase when <code>phases</code> is omitted). A machine whose anchor sets <code>branch: triggered</code> only qualifies on a resolution that a trigger enters. The anchor's <code>blueprints</code> must share one with the beat's list in <a href="https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/data/beats.yaml">beats.yaml</a>, and each of its needs must have a node to claim or an add.</li>
+<li>Draw a machine weighted by its <code>frequency</code>, then one of its variants weighted by the variant's <code>frequency</code>. A machine with no <code>variants</code> has one variant, <code>default</code>.</li>
+<li>Solve <a href="https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Rules/machines.lp"><code>Rules/machines.lp</code></a> with the draw. The solver places every need, which is a claimed route node or an added node, and picks a blueprint for every node. If it has no answer, the pair is removed and the node draws again, up to 50 tries. A node with no pair left gets no machine.</li>
+</ol>
+<p>A node holds at most one role of one machine. A node that an earlier draw claimed skips its own draw.</p>
+<p><strong>Needs.</strong> A need says where its role goes:</p>
+<ul>
+<li><code>claim: { beats: [...], at: earlier | later, branch: triggered }</code> takes an existing route node with one of those beats that comes before or after the anchor in route order (approach lanes, then the encounter, then resolutions, then position within a lane). A claimed node keeps its beat, lane edges and place on the route, and gains the role's features. A claim can cross phases, so a setup <code>discovery</code> can hold the encounter's key.</li>
+<li><code>orAdd: { from, link, label }</code> adds a node when no claim fits, and <code>add:</code> always adds one. The solver claims before it adds, so a key holder claimed on an earlier discovery needs no spur. An added node hangs off its <code>from</code> role, which is a reversible <code>MachineSpur</code> unless <code>link</code> makes it a link between floors.</li>
+</ul>
+<p><strong>Beat expansion.</strong> A beat in <a href="https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/data/beats.yaml">beats.yaml</a> can list <code>expansion: [machine, flavor]</code> (the default) or <code>[flavor, machine]</code>. A node takes the first kind that works. A flavor-first beat (<code>atmosphere</code>, <code>evidence</code>, <code>interlude</code>, <code>refuge</code>, <code>reflection</code>) never draws its own machine, and another machine may claim its node only as a last resort, when its need has no other node and no add. A node that no machine claimed is dressed: it keeps its blueprint and gets no machine features. Dressing never uses a <code>machineOnly</code> blueprint (<code>key</code>, <code>lock</code> in <a href="https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/data/blueprints.yaml">blueprints.yaml</a>).</p>
+<p><strong>Corridors.</strong> A node's site shape comes from its blueprint. A blueprint with <code>spatial: path</code> (<code>passage</code>, <code>trail</code>) makes a corridor and any other makes a room. A role lists the shapes it fits in <code>sites</code>, which defaults to <code>[room]</code>. <code>beats.yaml</code> allows <code>passage</code> on <code>barrier</code>, so a barrier node can be a gated corridor. A role that fits a corridor cannot have a <code>shaft</code>, a <code>verticalGroup</code> or an <code>elevationSpan</code> above 1.</p>
+<p>The pipeline reports each draw as a <code>MachineAssignment</code> in <code>PipelineResult.Machines</code>.</p>
+<p>To get a map that holds one machine, pass <code>requiredMachineId</code>. The pipeline draws that machine first, on the first route node in draw order that qualifies, and throws if none does. <code>requiredVariantId</code> pins one of its variants the same way. The Level Lab takes the same values as the <code>machine</code> and <code>variant</code> query parameters.</p>
+<pre><code class="lang-csharp">using Crawl.Labs.LevelGen;
+
+var pipeline = new LevelPipeline(&quot;src/labs/level-gen/data&quot;);
+var result = pipeline.Generate(&quot;lock-and-key&quot;, seed: 1, requiredMachineId: &quot;remote-gate&quot;, requiredVariantId: &quot;counterweight&quot;);
+var drawn = result.Machines!.Single(m =&gt; m.MachineId == &quot;remote-gate&quot;);
+Console.WriteLine($&quot;{drawn.MachineId}/{drawn.VariantId}&quot;);
+// remote-gate/counterweight
+</code></pre>
+<pre><code class="lang-text">http://localhost:5088/realizations?encounter=obstruction&amp;seed=1&amp;machine=remote-gate&amp;variant=light-well
+</code></pre>
+<h2 id="edge-kinds">Edge kinds</h2>
+<p>Every <code>SemanticEdge</code> carries a single canonical <code>EdgeKind</code>:</p>
+<table>
+<thead>
+<tr>
+<th><code>EdgeKind</code></th>
+<th>Traversable</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Progression</code></td>
+<td>Yes</td>
+<td>Forward route link along the mission spine or branch.</td>
+</tr>
+<tr>
+<td><code>MachineSpur</code></td>
+<td>Yes</td>
+<td>Reversible branch off a machine's near side (such as a key vault or control room).</td>
+</tr>
+<tr>
+<td><code>Lateral</code></td>
+<td>Yes</td>
+<td>Flanking or sibling loop edge added by consolidation or <code>PhaseTopologyBias</code>.</td>
+</tr>
+<tr>
+<td><code>LevelLink</code></td>
+<td>Yes</td>
+<td>The one way between floors. It carries a <code>LinkKind</code> (<code>Stairs</code>, <code>Drop</code>, <code>Climb</code> or <code>Shortcut</code>). Realized as a <code>RealizedLink</code>, not a corridor.</td>
+</tr>
+<tr>
+<td><code>TriggerLink</code></td>
+<td>No</td>
+<td>Causal link from a control, key, or pressure plate to the gate, trap, or hazard it affects.</td>
+</tr>
+<tr>
+<td><code>HazardPropagation</code></td>
+<td>No</td>
+<td>Causal link from a hazard source to an exposed zone.</td>
+</tr>
+<tr>
+<td><code>Overlook</code></td>
+<td>No</td>
+<td>Sightline from a higher floor to a lower one. Carried by the graph only.</td>
+</tr>
+</tbody>
+</table>
+<p>Non-traversable causal edges (<code>TriggerLink</code>, <code>HazardPropagation</code>) are stored in <code>SemanticGraph.CausalEdges</code> and excluded from corridor routing, <code>Ranks</code> cycle checks, and <code>TraversableEdges</code>.</p>
+<h2 id="tiles">Tiles</h2>
+<p>Prefab glyphs are the authoring and display format. <a href="https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/LabTiles.cs"><code>LabTiles</code></a> maps each glyph to a <code>Crawl.Dungeon.Tile</code>, and every walk rule asks <code>Dungeon.IsWalkable</code> or <code>Dungeon.IsPassable</code> about that tile (through <code>LabTiles.IsWalkable</code> and <code>LabTiles.IsPassable</code>). A glyph that is not in the table throws, and prefab loading rejects it.</p>
+<table>
+<thead>
+<tr>
+<th>Glyph</th>
+<th><code>Tile</code></th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code> </code>, <code>#</code></td>
+<td><code>Rock</code></td>
+<td>Wall.</td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td><code>Floor</code></td>
+<td>Plain floor, where a stair or landing may sit.</td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td><code>Chasm</code></td>
+<td>Gap.</td>
+</tr>
+<tr>
+<td><code>=</code></td>
+<td><code>Bridge</code></td>
+<td>Bridge over a gap.</td>
+</tr>
+<tr>
+<td><code>+</code></td>
+<td><code>Gate</code></td>
+<td>Closed gate. It admits only when the walk knows the gate is open.</td>
+</tr>
+<tr>
+<td><code>s</code>, <code>k</code>, <code>*</code></td>
+<td><code>Floor</code></td>
+<td>Activation site: a switch, a key, a fixture. <code>LabTiles.IsActivationSite</code> is true.</td>
+</tr>
+<tr>
+<td><code>o</code></td>
+<td><code>Floor</code></td>
+<td>Occupant.</td>
+</tr>
+<tr>
+<td><code>!</code></td>
+<td><code>Floor</code></td>
+<td>Hazard marker.</td>
+</tr>
+<tr>
+<td><code>v</code></td>
+<td><code>UnstableFloor</code></td>
+<td>Unstable footing. A drop leaves from it.</td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td><code>Aperture</code></td>
+<td>Open hole with a railing. A column passes through it.</td>
+</tr>
+<tr>
+<td><code>x</code></td>
+<td><code>FloorSeal</code></td>
+<td>Floor seal. A closed seal is walkable. A drop leaves from it once its control opens the drop.</td>
+</tr>
+<tr>
+<td><code>w</code></td>
+<td><code>DeepWater</code></td>
+<td>Water. It blocks the walk while its room's water is <code>flooded</code> and is <code>ShallowWater</code> once <code>drained</code> (<code>LabTiles.DrainedTileOf</code>). Only a room whose water control can drain it takes a prefab with <code>w</code> cells.</td>
+</tr>
+</tbody>
+</table>
+<p>Unstable footing is an ordinary hazard slot: a prefab slot with <code>kind: hazard</code> and <code>whenBoundTile: v</code> stamps <code>v</code> when the node carries a hazard feature (see <a href="#author-a-prefab-for-a-fall">Author a prefab for a fall</a>).</p>
+<h2 id="links">Links</h2>
+<p>One <code>EdgeKind.LevelLink</code> edge is every way between floors. Build it in C# with <code>SemanticEdge.LevelLink</code> or in YAML with <code>link:</code> instead of <code>kind:</code>.</p>
+<ul>
+<li><strong>Kind.</strong> <code>LinkKind.Stairs</code> goes both ways. <code>Drop</code> and <code>Climb</code> are one way. <code>Shortcut</code> is one way until it is opened. The graph derives <code>Reversible</code> from the kind (<code>SemanticEdge.OneWay</code>), so you never author it for a link.</li>
+<li><strong><code>return: true</code>.</strong> Marks a back link, such as the climb out of a fall. Rank calculation skips it.</li>
+<li><strong><code>control:</code>.</strong> An optional control the link follows (see <a href="#controls">Controls</a>). The link is usable only while the control is at its <code>open_at</code> position.</li>
+<li><strong>Realized.</strong> <code>RealizedMap.Links</code> holds <code>RealizedLink</code> records. Each wraps one <code>LevelLinkPlan</code>, plus <code>FromRegion</code> (every cell a drop can leave from, see <code>RealizedLink.DropSourceCells</code>) and the edge's label. <code>LinkEnd.Floor</code> counts from 0 at the top: <code>RealizedLink.FloorOf(elevation, topElevation)</code> is <code>topElevation - elevation</code>, so a drop goes to a higher floor index.</li>
+<li><strong>Stair placement.</strong> A link between neighbouring floors (any kind but <code>Drop</code>) may stand in a wall notch, as in Brogue: a wall cell with floor of the room's side in front of it and wall on the other three sides (<code>NodeStamper.StairNotches</code>). The player takes the stair from the floor cell in front of the notch, so two rooms need to share only one wall column. A stair between rooms outside one vertical group may also stand in different columns when the rooms share none, and the realizer places the room as close to its columns as it fits (<code>EnvelopeWalkRealizer.IsLooseLink</code>). A link across more than one floor runs up a column of apertures and stands on floor in that column.</li>
+<li><strong>Shortcut.</strong> <code>LinkKind.Shortcut</code> starts closed and goes only from its <code>From</code> end to its <code>To</code> end. It opens both ways the first time the player takes it from <code>From</code> (<code>SemanticEdge.OpensFromStart</code>). The <code>shortcut-ladder</code> variant of <code>locked-progression</code> uses it (see <a href="#shortcut-ladder-variant-of-locked-progression-shortcut-ladder">Shortcut ladder</a>).</li>
+<li><strong>Causal effects.</strong> A <code>TriggerLink</code> is never a link. A <code>TriggerLink</code> between two roles of one vertical group runs on their shaft (see <a href="#vertical-groups">Vertical groups</a>).</li>
+</ul>
+<h2 id="controls">Controls</h2>
+<p>A machine role declares the framework components it holds in <a href="https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/data/machines.yaml">machines.yaml</a>. The keys are snake_case:</p>
+<table>
+<thead>
+<tr>
+<th>Role key</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>control</code></td>
+<td>What stands at the role's activation site: <code>activatable</code> (<code>mode</code>, <code>max_uses</code>) plus a <code>switch</code> or a <code>selector</code>.</td>
+</tr>
+<tr>
+<td><code>gate</code></td>
+<td>What stands on the role's gate tiles: a <code>door</code> plus either a <code>lock</code> (<code>key</code>) or a <code>door_control</code> (<code>control</code>, <code>open_at</code>).</td>
+</tr>
+<tr>
+<td><code>key</code></td>
+<td>The item the role's activation site holds, a pickup.</td>
+</tr>
+</tbody>
+</table>
+<p>A gate or a link names its control by role: <code>door_control: { control: control-room }</code> or <code>control: { control: hub }</code> on an edge. <code>open_at</code> defaults to <code>on</code>. Validation checks that the named role has a <code>control</code>, that a lock's key is the <code>key:</code> of a role of the same machine, and that a link joins roles on different floors. This anchor and need of <code>remote-gate</code> show the <code>gate</code> and <code>control</code> keys (the need holds the control), and <code>locked-progression</code> holds the <code>key</code>:</p>
+<pre><code class="lang-yaml">  anchor:
+    role: gated-passage
+    beats: [barrier]
+    blueprints: [lock, mechanism, passage]
+    sites: [room, corridor]
+    features:
+      physicalFunctions: [remote-gate]
+    gate:
+      door: {}
+      door_control: { control: control-room }
+  needs:
+    - role: control-room
+      claim: { beats: [discovery], at: earlier }
+      orAdd: { from: gated-passage, label: Control spur }
+      blueprints: [station, key]
+      features:
+        physicalFunctions: [control-console]
+        triggers: [gate-lever]
+      control:
+        activatable: { max_uses: 1 }
+        switch: {}
+</code></pre>
+<p>The control decides latch or hold, never the machine kind or the edge. <code>max_uses: 1</code> latches: the first use moves the control for good. A switch without it is held: the player can put it back. <code>MachineControl.Latched</code> reports it.</p>
+<p><strong>Water.</strong> <code>selector: { water: true }</code> marks a water-level selector. You do not author its positions. <code>WaterLevels.Selector</code> derives one position per floor the water spans, lowest first: the valve room's floor and the far ends of the links the valve controls. Each position is named by its offset from the valve floor (<code>down-1</code>, <code>valve-floor</code>, <code>up-1</code>), and the water starts at <code>valve-floor</code>. A link the valve controls opens at the position of its end away from the valve room, so you must not author <code>open_at</code> for it. A gate that follows the water opens at its own floor's position. Water that spans one floor has the positions <code>flooded</code> and <code>drained</code> instead, starts <code>flooded</code>, and a gate that follows it opens at <code>drained</code>.</p>
+<pre><code class="lang-csharp">using Crawl.Labs.LevelGen;
+
+var hub = WaterLevels.Selector(valveElevation: 0, farEndElevations: [-1, 1]);
+Console.WriteLine($&quot;{string.Join(&quot;, &quot;, hub.Positions)} (starts at {hub.Current})&quot;);
+// down-1, valve-floor, up-1 (starts at valve-floor)
+</code></pre>
+<h3 id="gates">Gates</h3>
+<p>A role that declares a <code>gate</code> part is a gate. A prefab that stamps a gate tile (<code>+</code>) matches only a node whose role declares a gate (<code>PrefabCatalog.MatchCandidates</code>), and such a node takes only gate prefabs when its blueprint has one. The map is rejected with <code>gate_has_tiles</code> when a declared gate has no <code>+</code> tile and with <code>gate_has_opener</code> when <code>+</code> tiles have no gate that opens them.</p>
+<p>A gate does not have to sit on the route. A confinement gate shuts a cell inside its room and guards what stands there until a release switch opens it. <code>vault-confinement</code> and the <code>caged</code> variant of <code>guarded-treasure-vault</code> declare one on a <code>confinement</code> room, and the room holds its own control:</p>
+<pre><code class="lang-yaml">    - id: caged
+      frequency: 3
+      roles:
+        treasure-room:
+          blueprints: [confinement]
+          control: { activatable: { max_uses: 1 }, switch: {} }
+          gate: { door: {}, door_control: { control: treasure-room } }
+</code></pre>
+<p>Validation reads gates like this:</p>
+<ul>
+<li><strong>Every control needed.</strong> A control that a gate or link follows must be needed: without using it the exit, an occupant (<code>o</code>) or an activation site in a room whose gate follows it is out of reach. A control with <code>activatable: { mode: auto }</code> fires when the player walks onto it, so it is not a choice and the check skips it.</li>
+<li><strong>Sides.</strong> A gate that divides its room (<code>topology.divided</code> in its prefab) cuts the route, so <code>non_bypassable_cut</code> requires that the rooms behind it cannot be reached while it is shut. A gate that shuts only a cell inside an undivided room holds back what the cell holds, which the occupant check covers.</li>
+</ul>
+<h2 id="the-ambush-machine-and-its-fall-ambush">The ambush machine and its fall (<code>ambush</code>)</h2>
+<p><code>ambush</code> is a machine of its own, not a variant of a strongpoint: a strongpoint guards a route and an ambush springs on entry. Its anchor <code>ambush-room</code> sits on an <code>opposition</code> node of a resolution a trigger enters. The anchor's control is an auto-activating, one-use <code>Activatable</code> driving a <code>Switch</code> that releases the ambushers, so it fires when the player first enters the room by any way in. The machine owns the fall, as four variants:</p>
+<table>
+<thead>
+<tr>
+<th>Variant</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>flat</code></td>
+<td>No fall. The ambush room stays on its floor and the trigger route reaches it.</td>
+</tr>
+<tr>
+<td><code>fall-climb-back</code></td>
+<td>An earlier <code>hazard</code> node (<code>drop-source</code>, a <code>crossing</code> with unstable footing) collapses and drops the player into the ambush room one floor down. The rest of the ambush's lane goes down with it (<code>lane: { moves: true, exit: closed }</code>), and the only way out is the <code>Climb</code> link from the lane's last node (<code>lane-end</code>) back to the crossing.</td>
+</tr>
+<tr>
+<td><code>fall-stair-out</code></td>
+<td>The same drop, but only the ambush room moves down. Its edge on to the lane's next node crosses floors, so it becomes a stair, and the lane leaves by its own exit.</td>
+</tr>
+<tr>
+<td><code>trapdoor</code></td>
+<td>The earlier <code>hazard</code> node (<code>drop-source</code>) is a <code>crossing</code> with the <code>trapdoor</code> hazard and an <code>auto</code>, one-use control. Walking onto the control springs it, and the <code>Drop</code> link <code>Trapdoor</code> (<code>control: { control: drop-source, open_at: on }</code>) opens from the crossing's <code>x</code> cells to the ambush room. Only the ambush room moves down, as in <code>fall-stair-out</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The fall variants claim the <code>drop-source</code> from an earlier <code>hazard</code> node. With no hazard node before the ambush, they have nothing to claim and the node draws another pair. The graph and realizer build a fall like this:</p>
+<ul>
+<li>The crossing node carries the <code>unstable-footing</code> hazard tag (the <code>trapdoor</code> tag in <code>trapdoor</code>) and stays on the top floor.</li>
+<li>One <code>LevelLink</code> of kind <code>Drop</code> leaves the <code>v</code> cells of the crossing room (the <code>x</code> cells in <code>trapdoor</code>) and lands on a <code>.</code> cell of the ambush room, in the same <code>(x, y)</code> column one floor down.</li>
+<li>In <code>fall-climb-back</code>, one <code>LevelLink</code> of kind <code>Climb</code> with <code>return: true</code> climbs from a <code>.</code> cell of the lane's last room to the crossing room. The stair arrives on the crossing's near side, the side its <code>near</code> ports reach (<code>NodeStamper.SideCells</code>).</li>
+</ul>
+<p><code>BrogueMachineAnalyzer</code> checks a fall like any other link. The drop is a one-way link, so the <code>non_bypassable_cut</code> check cannot be bypassed by falling past a shut gate, and the no-softlock state search (<code>no_state_softlock</code>) fails the map when a position on the lower floor cannot reach the exit, which is what a missing way back looks like. <code>RealizationMetrics</code> reports <code>RecoveryMedianTiles</code>, <code>RecoveryMaxTiles</code>, <code>RecoveryUnreachableCount</code> and <code>FallExtraTravel</code> for every one-way drop: the tiles from the landing back to the near side of the drop's room, and how much longer falling is than walking on from there to the far side. In the Level Lab, step onto a <code>v</code> cell and the player drops to the lower floor. Pin a form with <code>&amp;machine=ambush&amp;variant=fall-climb-back</code>.</p>
+<h3 id="author-a-prefab-for-a-fall">Author a prefab for a fall</h3>
+<p>A prefab can host a fall when it uses three things:</p>
+<ul>
+<li><strong><code>v</code> glyph and a hazard slot.</strong> Mark candidate drop cells with a slot letter of <code>kind: hazard</code>. The slot stays a plain <code>defaultTile</code> unless the node carries a hazard feature, in which case its cells are stamped with <code>whenBoundTile</code> (<code>v</code>). Place the markers on the walkable approach, not on the cut. A slot with <code>tags</code> binds only a listed tag, so one prefab can hold two hazards: slot <code>U</code> lists <code>unstable-footing</code> and stamps <code>v</code>, and slot <code>D</code> lists <code>trapdoor</code> and stamps the floor seal <code>x</code>. A slot without <code>tags</code> takes the node's tags of its <code>bind</code> categories in order.</li>
+<li><strong><code>topology.cutSlots</code>.</strong> List the one-letter slot markers that form the cut between the sides (for example the bridge slot <code>B</code>).</li>
+<li><strong><code>near</code> and <code>far</code> port zones.</strong> The walkable cells the <code>near</code> ports reach without crossing a gate, bridge or gap are the near side, and the same from the <code>far</code> ports gives the far side (<code>NodeStamper.SideCells</code>). Doors and stairs that arrive use the near side, and those that leave toward later progress use the far side.</li>
+</ul>
+<pre><code class="lang-yaml">topology:
+  divided: true
+  cutPointCapable: true
+  cutSlots: [B]
+
+slots:
+  U:
+    id: landing-hazard
+    kind: hazard
+    bind: [hazards]
+    tags: [unstable-footing]
+    defaultTile: '.'
+    whenBoundTile: v
+  D:
+    id: landing-trapdoor
+    kind: hazard
+    bind: [hazards]
+    tags: [trapdoor]
+    defaultTile: '.'
+    whenBoundTile: x
+</code></pre>
+<p><code>PrefabInstantiator.TryInstantiate</code> rejects a variant when sealing its cut still leaves a walkable near-to-far path, or when no near-to-far path avoids every <code>v</code> cell. The realizer then tries another variant. <a href="https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/prefabs/crossing-island.yaml">crossing-island.yaml</a> is a complete example, and the same pattern is in <code>crossing.yaml</code> and <code>crossing-cavern.yaml</code>.</p>
+<p>Any <code>v</code> cell in a room that has a <code>Drop</code> link drops the player to that link's landing cell, not only the cell the link was built from. A <code>v</code> cell in a room without a drop link is plain floor.</p>
+<h2 id="water-level-variant-of-local-barrier-water-level">Water-level variant of <code>local-barrier</code> (<code>water-level</code>)</h2>
+<p>The <code>water-level</code> variant turns a <code>barrier</code> node into a three-floor column whose water level decides which stairs you can take. The anchor <code>barrier-site</code> becomes a key-locked gate (<code>hub-key</code>) and the variant adds three roles:</p>
+<ul>
+<li><code>hub</code> claims an earlier <code>hazard</code> node (an <code>emitter</code>). It holds a water selector, so its positions are <code>down-1</code>, <code>valve-floor</code> and <code>up-1</code>, and it starts at <code>valve-floor</code>.</li>
+<li><code>key-vault</code> is added one floor down and holds <code>hub-key</code>. <code>ledge</code> is added one floor up.</li>
+<li>Water changes links only, never room tiles. The hub's valves are <code>*</code> tiles. Using one moves the water to another position, and you stay where you are.</li>
+</ul>
+<p><code>Drained stair</code> (hub to <code>key-vault</code>) has <code>control: { control: hub }</code>, so it opens at <code>down-1</code>. <code>Swim shaft</code> (hub to <code>ledge</code>) opens at <code>up-1</code>. <code>Ledge stair</code> (ledge to <code>barrier-site</code>) has no control. To win you drain the water, take the key, raise the water, swim up and walk down to the gate, so <code>RequiredStateSwitches</code> is 2.</p>
+<h2 id="flooded-room-flooded-room">Flooded room (<code>flooded-room</code>)</h2>
+<p><code>flooded-room</code> is a single room on one floor. Its <code>pool</code> role holds a water selector that spans one floor, so the positions are <code>flooded</code> and <code>drained</code>, and it starts <code>flooded</code>. While the room's water is <code>flooded</code>, its <code>DeepWater</code> tiles block the walk in the state search. The realization checks that treat every gate as open also treat the water as drained, and a check that closes the room's bridge closes its water too (<code>LabTiles.IsOpen</code>). Any <code>barrier</code> node can draw it.</p>
+<h2 id="vertical-groups">Vertical groups</h2>
+<p>Connected stories with overlapping floor tiles form one physical chamber when they share a cavern or architectural theme. A three-story cavern can change size on each floor. A building on top of two cavern floors starts a separate room. On maps with drops, placement preserves the recovery route and combines the overlapping stories that fit. Each chamber in <code>MultiStoryRooms</code> contains its positioned story footprints, including their doors, controls and traversal links. In Level Lab, the location bar shows the chamber type and story count.</p>
+<p>A vertical group is a set of rooms on different floors that share one <code>(x, y)</code> shaft column. The <code>counterweight</code>, <code>ceiling-breach</code> and <code>light-well</code> variants of <code>remote-gate</code> pass an effect down it, and the overlook variants look down it (see <a href="#overlooks-overlook-and-sniper-gallery">Overlooks</a>). Each role names its shaft cell with <code>shaft: landing | aperture | seal</code> and joins a vertical group with <code>verticalGroup: &lt;name&gt;</code>. Roles of one machine that use the same name form one group, and their shaft cells share <code>(x, y)</code>. Every room of a group needs a <code>shaft</code>, a group needs at least two roles, and every <code>TriggerLink</code> between two roles of one group runs through the shaft. A role can also stand on a partner's platform with <code>alignment: { kind: Platform, partner: &lt;role&gt; }</code>, as the balcony of the <code>three-tier</code> variant does. The realizer stamps one shaft cell per shaft room and gives every room of a vertical group the same offset:</p>
+<table>
+<thead>
+<tr>
+<th>Glyph</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>Aperture. An open hole in the floor with a railing. Nobody stands on it and a column passes through it.</td>
+</tr>
+<tr>
+<td><code>x</code></td>
+<td>Floor seal. A closed seal is walkable. Once its drop's control is open, the seal drops the player along the room's <code>Drop</code> link.</td>
+</tr>
+<tr>
+<td><code>.</code> at the shaft cell</td>
+<td>Landing. The column ends on a plain floor cell.</td>
+</tr>
+</tbody>
+</table>
+<p>A floor seal is a drop source like <code>v</code>. A role with <code>shaft: seal</code> must be the from end of a <code>Drop</code> link that has a control, which is what opens the seal. A drop that starts from a seal needs no shaft: the <code>trapdoor</code> variant of <code>ambush</code> drops from <code>x</code> cells that its crossing prefab stamps. Every floor strictly between the two ends of a column must hold an aperture at its <code>(x, y)</code>: rock, floor and walls obstruct it and <code>RealizationValidator</code> rejects the map with <code>obstructed_middle_aperture</code>. <code>RealizationMetrics.VerticalGroupAlignmentError</code> is the largest distance between a group member's shaft cell and the shaft cell of the first member of its group. It is <code>0</code> on a validated map and <code>null</code> when no group has two shaft cells.</p>
+<p>A vertical variant overrides the base roles, so it is its controls plus its links:</p>
+<table>
+<thead>
+<tr>
+<th>Variant of <code>remote-gate</code></th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>counterweight</code></td>
+<td><code>deck</code> (added, +1) holds a one-use <code>auto</code> switch</td>
+<td>Drops the <code>control-room</code> need and adds a <code>deck</code> and a <code>key-vault</code> (-1). Reaching the deck's <code>*</code> latches the switch on. The <code>Empty socket</code> <code>Drop</code> from the deck's seal to the <code>key-vault</code> follows it (<code>open_at: on</code>), so the seal now drops you into the vault, where the key opens the <code>gated-passage</code> lock. <code>Vault climb</code> is the <code>Climb</code> with <code>return: true</code> back to the gate.</td>
+</tr>
+<tr>
+<td><code>ceiling-breach</code></td>
+<td><code>control-room</code> (the catwalk, added, +1) holds a one-use switch</td>
+<td>The catwalk starts intact: its shaft cell is a closed floor seal (<code>shaft: seal</code>) and the lower gate is sealed. Using the lever collapses the catwalk. The controlled <code>Drop</code> <code>Collapsed catwalk</code> (<code>control: { control: control-room, open_at: on }</code>) then opens from the seal onto the gate room, and the gate's <code>door_control</code> follows the same control, so the debris bursts the gate. The gate carries the <code>ceiling-debris</code> physical function.</td>
+</tr>
+<tr>
+<td><code>light-well</code></td>
+<td><code>control-room</code> (the shutter, added, +1) holds a plain (held) switch</td>
+<td>The gate is at -1 and a <code>relay</code> at 0 sits between it and the shutter. The gate's <code>door_control</code> follows the shutter, so the gate is open only while the shutter is on. The player can switch it off again.</td>
+</tr>
+</tbody>
+</table>
+<p>The exact search runs on every map and decides solvability (see <a href="#state-search">State search</a>). Failures are prefixed with the invariant name: <code>activation_before_gate</code>, <code>non_bypassable_cut</code>, <code>no_state_softlock</code> and <code>every_control_needed</code>. Because these maps have controls, their <code>RequiredStateSwitches</code>, <code>VisitedTileStates</code> and <code>StateSearchMs</code> are not <code>null</code>.</p>
+<p>Read the shaft cells and links from a realized map:</p>
+<pre><code class="lang-csharp">using Crawl.Dungeon;
+using Crawl.Labs.LevelGen;
+
+var pipeline = new LevelPipeline(&quot;src/labs/level-gen/data&quot;);
+var graph = SemanticGraphAdapter.FromPipeline(pipeline.Generate(&quot;lock-and-key&quot;, seed: 1, requiredMachineId: &quot;remote-gate&quot;, requiredVariantId: &quot;counterweight&quot;));
+var map = new EnvelopeWalkRealizer().Realize(graph, seed: 1);
+RealizationValidator.Validate(graph, map);
+
+var shafts = map.Rooms
+  .Where(room =&gt; room.ShaftCell is not null &amp;&amp; graph.NodesById[room.Id].MachineId!.StartsWith(&quot;remote-gate&quot;, StringComparison.Ordinal))
+  .ToList();
+foreach (var room in shafts)
+{
+  var node = graph.NodesById[room.Id];
+  Console.WriteLine($&quot;{node.MachineRole} Z{room.Elevation} {node.Shaft}&quot;);
+}
+
+Console.WriteLine($&quot;{shafts.Select(room =&gt; room.ShaftCell).Distinct().Count()} shaft column&quot;);
+
+foreach (var link in map.Links.Where(link =&gt; link.Kind == LinkKind.Drop))
+{
+  Console.WriteLine($&quot;{link.Kind} floor {link.Plan.From.Floor} -&gt; floor {link.Plan.To.Floor}, controlled: {link.Control is not null}&quot;);
+}
+// gated-passage Z0 Aperture
+// deck Z1 Seal
+// key-vault Z-1 Landing
+// 1 shaft column
+// Drop floor 0 -&gt; floor 2, controlled: True
+</code></pre>
+<h2 id="three-tier-variant-of-guarded-treasure-vault-three-tier">Three-tier variant of <code>guarded-treasure-vault</code> (<code>three-tier</code>)</h2>
+<p>The <code>three-tier</code> variant makes the <code>vault-door</code> a chamber whose <code>elevationSpan</code> is 3 with the slices <code>WalkablePlatform</code>, <code>OpenShaft</code>, <code>WalkablePlatform</code>. You walk only on the base slice. The <code>treasure-room</code> is added two floors up inside the chamber's top slice and aligns with the chamber, and a <code>Stairs</code> link through the open shaft joins them. The chamber reserves its <code>(x, y)</code> cells on the shaft floor, so no other room can overlap them. Slices on a room are <code>SolidFloor</code>, <code>OpenShaft</code> or <code>WalkablePlatform</code>.</p>
+<h2 id="overlooks-overlook-and-sniper-gallery">Overlooks (<code>overlook</code> and <code>sniper-gallery</code>)</h2>
+<p>An <code>Overlook</code> edge is a sightline from a viewer room on a higher floor to a target room below. It is not traversable and carries no effect. Two variants use it:</p>
+<table>
+<thead>
+<tr>
+<th>Variant</th>
+<th>Viewer</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>overlook</code> of <code>guarded-treasure-vault</code></td>
+<td><code>balcony</code>, one floor above the <code>vault-door</code>, reached by a stair from it</td>
+<td><code>treasure-room</code>, reached by a stair down from the balcony, so the player sees the treasure before reaching it (<code>foreshadowed-treasure</code> reward)</td>
+</tr>
+<tr>
+<td><code>sniper-gallery</code> of <code>contested-strongpoint</code></td>
+<td><code>flank-alcove</code> (the gallery, +1) with <code>elevated-archers</code>, reached by a <code>Gallery stair</code></td>
+<td><code>strongpoint</code>, which the archers shoot down onto (<code>Arrow fire</code> is a <code>HazardPropagation</code> edge)</td>
+</tr>
+</tbody>
+</table>
+<p>Both put the viewer and the target in one vertical group named <code>sightline</code>, the viewer with <code>shaft: aperture</code> and the target with <code>shaft: landing</code>, so the viewer's floor has a hole over the target:</p>
+<pre><code class="lang-yaml">      roles:
+        balcony:
+          add: { from: vault-door, link: Stairs, label: Balcony stair }
+          elevation: 1
+          shaft: aperture
+          verticalGroup: sightline
+      edges:
+        - { from: balcony, to: treasure-room, kind: Overlook, label: Sees the treasure }
+</code></pre>
+<p><code>RealizationValidator</code> rejects a map where an overlook's viewer and target share no <code>(x, y)</code> footprint cell (<code>overlook_in_view</code>). <code>RealizationMetrics.ForeshadowingLeadHops</code> is the fewest room hops by which the entry reaches an overlook's viewer before its target, or <code>null</code> when no overlook qualifies. The Level Lab draws an overlook as a violet dotted sightline with an eye at the viewer.</p>
+<h2 id="shortcut-ladder-variant-of-locked-progression-shortcut-ladder">Shortcut ladder (variant of <code>locked-progression</code>, <code>shortcut-ladder</code>)</h2>
+<p>The <code>shortcut-ladder</code> variant adds a <code>cellar</code> one floor below a later room (<code>far-room</code>, claimed from a later <code>refuge</code>, <code>reward</code>, <code>reflection</code> or <code>transition</code>). The cellar is reached from <code>far-room</code> by a stair and so only after the player has come through the gate. A <code>Shortcut</code> link with <code>return: true</code> joins the cellar to the gate room, whose <code>sites</code> this variant limits to <code>room</code>:</p>
+<pre><code class="lang-yaml">      edges:
+        - { from: cellar, to: gate, link: Shortcut, return: true, label: Bolted hatch }
+</code></pre>
+<p>The hatch is bolted from above. Until the player climbs the ladder from the cellar (the link's <code>From</code> end), it goes only from the cellar to the gate. Once taken, it works both ways and is a quick route back to the gate's near side. The state search records the first use as a persistent fact.</p>
+<h2 id="state-search">State search</h2>
+<p><code>BrogueMachineAnalyzer.SearchStates</code> runs an exact search over (position, persistent facts, machine state) on every map. <code>MachineStateLayout</code> builds the bit layout from the graph:</p>
+<ul>
+<li><strong>Persistent facts</strong> are set once. There is one bit per latched switch (<code>graph.Controls</code>) and one per key (<code>graph.Keys</code>, keyed by machine instance and key ID).</li>
+<li><strong>Machine state</strong> has one field per control the player can move back: a held switch takes one bit and a selector takes enough bits for its positions.</li>
+</ul>
+<p>Gates, links and seals read that state. A door control or a link control is open while its control is at <code>open_at</code>, a lock opens once its key is picked up, a shortcut opens both ways once it has been taken from its <code>From</code> end, and a closed floor seal is ordinary floor until its control opens it. A replayed path is a list of generic steps: <code>Walk</code>, <code>Door</code>, <code>Link</code> (with its <code>LinkKind</code>), <code>Use</code> and <code>Pickup</code>.</p>
+<p><code>BrogueMachineAnalyzer.Validate</code> runs the search and fails a map with:</p>
+<ul>
+<li><code>no_state_softlock</code>: every state you can reach must still be able to reach the exit. The failure message lists the steps from the spawn to the first losing state.</li>
+<li><code>every_control_needed</code>: a control that a gate or link follows must be needed. With the control never used, either the exit is unreachable or something its gates hold back is (an occupant or an activation site in a gate's room). A control that is neither fails. An <code>auto</code> control is never listed, because walking onto it is not a choice.</li>
+<li><code>state_search_budget</code> and <code>state_encoding_overflow</code>: the candidate is too large for the search limits.</li>
+</ul>
+<p>Metrics <code>RequiredStateSwitches</code> (fewest uses of held switches and selectors on a winning path), <code>VisitedTileStates</code>, <code>StateSpaceExpansion</code> and <code>StateSearchMs</code> are <code>null</code> on maps without controls.</p>
+<h2 id="expand-a-multi-room-machine-in-c">Expand a multi-room machine in C#</h2>
+<p>Build the route nodes and edges, describe each drawn machine with a <code>MachineExpansion</code>, and call <code>MachineCatalog.Default.ExpandMachines</code>. <code>RoleNodes</code> maps each role to the route node that holds it, or to <code>null</code> for a node the machine adds. The anchor always names a route node. Use <code>VariantId: &quot;default&quot;</code> for a machine with no variants. <code>LaneAfterAnchor</code> and <code>LaneExit</code> matter only to a variant that moves its lane.</p>
+<pre><code class="lang-csharp">using Crawl.Labs.LevelGen;
+
+SemanticNode[] placeholders =
+[
+  new(&quot;e0&quot;, &quot;Entry&quot;, SemanticPhase.Start, &quot;&quot;),
+  new(&quot;d0&quot;, &quot;discovery&quot;, SemanticPhase.Encounter, &quot;key&quot;),
+  new(&quot;g0&quot;, &quot;barrier&quot;, SemanticPhase.Encounter, &quot;lock&quot;),
+  new(&quot;x0&quot;, &quot;Exit&quot;, SemanticPhase.End, &quot;&quot;)
+];
+
+SemanticEdge[] edges =
+[
+  new(&quot;e0&quot;, &quot;d0&quot;, Reversible: true),
+  new(&quot;d0&quot;, &quot;g0&quot;, Reversible: true),
+  new(&quot;g0&quot;, &quot;x0&quot;, Reversible: false)
+];
+
+MachineExpansion[] expansions =
+[
+  new(
+    InstanceId: &quot;locked-progression@g0&quot;,
+    MachineId: &quot;locked-progression&quot;,
+    VariantId: &quot;flat&quot;,
+    Phase: SemanticPhase.Encounter,
+    RoleNodes: new Dictionary&lt;string, string?&gt; { [&quot;gate&quot;] = &quot;g0&quot;, [&quot;key-vault&quot;] = &quot;d0&quot; },
+    RoleBlueprints: new Dictionary&lt;string, string&gt; { [&quot;gate&quot;] = &quot;lock&quot;, [&quot;key-vault&quot;] = &quot;key&quot; },
+    LaneAfterAnchor: [],
+    LaneExit: null)
+];
+
+var graph = MachineCatalog.Default.ExpandMachines(placeholders, edges, expansions);
+var map = RealizationCatalog.Get(&quot;envelope-walk&quot;).Realize(graph, seed: 11);
+RealizationValidator.Validate(graph, map);
+BrogueMachineAnalyzer.Validate(graph, map);
+
+Console.WriteLine($&quot;{graph.Nodes.Count} sites, {graph.CausalEdges.Count} causal link, {graph.Machines.Count} machine&quot;);
+// 4 sites, 1 causal link, 1 machine
+</code></pre>
+<p>Here the key vault claims the earlier <code>discovery</code> node <code>d0</code>, so the machine adds no node. Set <code>[&quot;key-vault&quot;] = null</code> and the machine adds a node <code>locked-progression@g0:key-vault</code> off the gate instead. These rules apply to every machine and variant in <code>ExpandMachines</code>:</p>
+<ul>
+<li>A role on a route node keeps the node's ID, beat, lane edges and approach tag. An added role becomes node <code>{instance}:{role}</code>, taking the anchor's approach tag and theme.</li>
+<li>Elevation, <code>verticalGroup</code>, <code>shaft</code>, <code>alignment</code> and features apply the same way for every variant.</li>
+<li>A key or control role claimed on a route node before its anchor stays reachable: every route edge on a path from the claimed node to the anchor becomes two-way, so a player who passed the key or lever can walk back for it.</li>
+<li>A variant with <code>lane.exit: closed</code> removes the lane's edge to its exit, and the exit node too when nothing else leads to it.</li>
+<li>Every progression or spur edge between nodes on different floors becomes a <code>Stairs</code> link.</li>
+</ul>
+<h2 id="see-controls-and-links-in-the-level-lab">See controls and links in the Level Lab</h2>
+<p>Open <code>lock-and-key</code> with <code>&amp;machine=remote-gate&amp;variant=counterweight</code>, <code>obstruction</code> with <code>&amp;machine=remote-gate&amp;variant=ceiling-breach</code>, <code>&amp;variant=light-well</code> or <code>&amp;machine=flooded-room</code>, or <code>environmental-puzzle</code> with <code>&amp;machine=local-barrier&amp;variant=water-level</code>, on the Room realization tab. Pin <code>&amp;machine=ambush&amp;variant=trapdoor</code> for a trapdoor, <code>&amp;machine=guarded-treasure-vault&amp;variant=overlook</code> for an overlook and <code>&amp;machine=locked-progression&amp;variant=shortcut-ladder</code> for a shortcut. An <code>auto</code> control fires when you step on its cell. Press <code>E</code> on a control's cell to use it: a held switch toggles and a selector, such as a water valve, moves to its next position. A latched control stays used until you press <code>Reset to Entry</code>. A gate or link that follows a control is closed until the control is at its <code>open_at</code> position. Step onto an open <code>x</code> to drop through its <code>Drop</code> link. <code>Z</code> buttons change which floor is drawn, and the state bar shows each control's position.</p>
+<h2 id="bundled-machine-catalog">Bundled machine catalog</h2>
+<p><a href="https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/data/machines.yaml">machines.yaml</a> ships with twelve machines. The <code>frequency</code> of a machine weights its draw among the machines that qualify for a node, and each variant has its own <code>frequency</code>, shown in parentheses.</p>
+<table>
+<thead>
+<tr>
+<th>Machine ID (frequency)</th>
+<th>Anchor beats</th>
+<th>Needs</th>
+<th>Variants</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>locked-progression</code> (12)</td>
+<td><code>barrier</code> (room or corridor)</td>
+<td><code>key-vault</code> claims an earlier <code>discovery</code> or is added. <code>TriggerLink</code> (<code>unlocks</code>) to the gate.</td>
+<td><code>flat</code> (4), <code>shortcut-ladder</code> (3)</td>
+</tr>
+<tr>
+<td><code>remote-gate</code> (12)</td>
+<td><code>barrier</code> (room or corridor)</td>
+<td><code>control-room</code> claims an earlier <code>discovery</code> or is added. <code>TriggerLink</code> (<code>opens-gate</code>) to the gate.</td>
+<td><code>flat</code> (5), <code>ceiling-breach</code> (3), <code>light-well</code> (3), <code>counterweight</code> (3)</td>
+</tr>
+<tr>
+<td><code>guarded-treasure-vault</code> (6)</td>
+<td><code>discovery</code>, <code>reward</code></td>
+<td><code>treasure-room</code> is added with <code>vault-guardian</code> enemies and an <code>ambush-after-pickup</code> <code>TriggerLink</code>.</td>
+<td><code>flat</code> (9), <code>caged</code> (3), <code>three-tier</code> (1), <code>overlook</code> (2)</td>
+</tr>
+<tr>
+<td><code>trap-and-trigger</code> (6)</td>
+<td><code>hazard</code>, <code>crisis</code></td>
+<td><code>trap-emitter</code> is added. <code>TriggerLink</code> (<code>fires-trap</code>) from the trigger site.</td>
+<td><code>default</code></td>
+</tr>
+<tr>
+<td><code>emitter-and-shutoff</code> (5)</td>
+<td><code>hazard</code></td>
+<td><code>shutoff-room</code> claims a later <code>crisis</code> or is added. <code>HazardPropagation</code> from the zone, <code>TriggerLink</code> (<code>disables-hazard</code>) back.</td>
+<td><code>default</code></td>
+</tr>
+<tr>
+<td><code>guarded-strongpoint</code> (5)</td>
+<td><code>opposition</code></td>
+<td><code>flank-route</code> claims a later <code>barrier</code> or is added.</td>
+<td><code>default</code></td>
+</tr>
+<tr>
+<td><code>contested-strongpoint</code> (5)</td>
+<td><code>opposition</code></td>
+<td><code>flank-alcove</code> is added.</td>
+<td><code>flat</code> (4), <code>sniper-gallery</code> (1)</td>
+</tr>
+<tr>
+<td><code>ambush</code> (6)</td>
+<td><code>opposition</code> on a triggered resolution</td>
+<td>None in <code>flat</code>. <code>drop-source</code> claims an earlier <code>hazard</code> in the fall variants.</td>
+<td><code>flat</code> (5), <code>fall-climb-back</code> (2), <code>fall-stair-out</code> (2), <code>trapdoor</code> (2)</td>
+</tr>
+<tr>
+<td><code>local-barrier</code> (10)</td>
+<td><code>barrier</code></td>
+<td>None in <code>flat</code>. <code>hub</code> claims an earlier <code>hazard</code>, and <code>key-vault</code> and <code>ledge</code> are added in <code>water-level</code>.</td>
+<td><code>flat</code> (5), <code>water-level</code> (4)</td>
+</tr>
+<tr>
+<td><code>vault-confinement</code> (4)</td>
+<td><code>crisis</code>, <code>reward</code></td>
+<td>None. A confinement gate on the anchor.</td>
+<td><code>default</code></td>
+</tr>
+<tr>
+<td><code>bridge-span</code> (5)</td>
+<td><code>hazard</code>, <code>barrier</code>, <code>transition</code></td>
+<td>None.</td>
+<td><code>default</code></td>
+</tr>
+<tr>
+<td><code>flooded-room</code> (3)</td>
+<td><code>barrier</code></td>
+<td>None. A one-floor water selector on the anchor.</td>
+<td><code>default</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="author-a-new-machine-template">Author a new machine template</h2>
+<p>Add a new entry to <a href="https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/data/machines.yaml">machines.yaml</a>. Keep all declarations static with no expressions or loops. This is <code>remote-gate</code> without its vertical variants:</p>
+<pre><code class="lang-yaml">- id: remote-gate
+  description: A gate on the route opened from a control room, claimed on an earlier discovery or added off the gate.
+  frequency: 12
+  phases: [encounter]
+  anchor:
+    role: gated-passage
+    beats: [barrier]
+    blueprints: [lock, mechanism, passage]
+    sites: [room, corridor]
+    features:
+      physicalFunctions: [remote-gate]
+    gate:
+      door: {}
+      door_control: { control: control-room }
+  needs:
+    - role: control-room
+      claim: { beats: [discovery], at: earlier }
+      orAdd: { from: gated-passage, label: Control spur }
+      blueprints: [station, key]
+      features:
+        physicalFunctions: [control-console]
+        triggers: [gate-lever]
+      control:
+        activatable: { max_uses: 1 }
+        switch: {}
+  edges:
+    - { from: control-room, to: gated-passage, kind: TriggerLink, label: opens-gate }
+  variants:
+    - { id: flat, frequency: 5 }
+</code></pre>
+<p>A variant's <code>roles</code> entry changes fields of the anchor or a need with the same name. Each field it sets replaces the base field. A role name that the machine does not have declares a new need with its own <code>claim</code>, <code>orAdd</code> or <code>add</code>. A variant cannot change the anchor's beats. These keys change the base form:</p>
+<ul>
+<li><code>add</code> makes a need add-only, and <code>omit: true</code> drops a need and its edges. <code>unset: [control]</code> clears a part (<code>control</code>, <code>gate</code> or <code>key</code>) the base role holds.</li>
+<li><code>elevation</code> moves a role's node to another floor, and <code>lane: { moves: true, exit: closed }</code> moves the anchor's whole lane with it and removes the lane's edge to its exit. An edge can name the lane's last node as <code>lane-end</code>.</li>
+<li>An edge in a variant with the same ends and kind as a machine edge replaces it. An authored traversable edge between two roles replaces the default edge that joins them, as the <code>counterweight</code> variant's controlled drop does.</li>
+</ul>
+<p>An edge uses <code>kind:</code> (<code>Progression</code>, <code>MachineSpur</code>, <code>Lateral</code>, <code>TriggerLink</code>, <code>HazardPropagation</code>, <code>Overlook</code>) or <code>link:</code> (a <code>LinkKind</code>), never both. A link takes <code>return: true</code> and <code>control:</code> and never <code>reversible</code>. This compact link edge is from the <code>counterweight</code> variant:</p>
+<pre><code class="lang-yaml">        - { from: deck, to: key-vault, link: Drop, control: { control: deck, open_at: on }, label: Empty socket }
+</code></pre>
+<p>The anchor's and every claimed role's <code>blueprints</code> must overlap the blueprints that <a href="https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/data/beats.yaml">beats.yaml</a> allows for the beat of the node that holds the role. An added role has no beat, so it needs only a blueprint from its own list.</p>
+<h2 id="gate-checks-and-invariants">Gate checks and invariants</h2>
+<p>A gate is a node whose role declares a <code>gate</code> part. <code>BrogueMachineAnalyzer.IdentifyMachines</code> makes one <code>DungeonMachine</code> for each, and its opener is the node that holds the key of the gate's lock or the control its door follows. The analyzer never looks at blueprint names. A prefab that stamps a gate (<code>+</code>) or a switch (<code>s</code>) needs a role that declares the matching part, or the gate has no opener and the map is rejected.</p>
+<p>Every check below runs inside <code>RealizationValidator.Validate(graph, map)</code>, whose last step is <code>BrogueMachineAnalyzer.Validate(graph, map)</code>. <code>EnvelopeWalkRealizer.Realize</code> calls it on every candidate map and keeps only a candidate that passes, so each map the realizer returns has passed all of them. A failed check throws <code>InvalidOperationException</code> and the message starts with the check name when it has one. Calling <code>Validate</code> yourself, as the examples on this page do, repeats the check on the map you hold.</p>
+<p>The checks run in this order. The analyzer's checks come first in the table because they read the gates.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Guarantees</th>
+<th>Runs in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>control_has_site</code></td>
+<td>A control that a gate, link, corridor or water follows has an activation site (<code>s</code>, <code>k</code> or <code>*</code>) in its room, so the player can use it.</td>
+<td><code>BrogueMachineAnalyzer.Validate</code>, first</td>
+</tr>
+<tr>
+<td><code>gate_has_tiles</code></td>
+<td>A role that declares a gate has <code>+</code> tiles in its room.</td>
+<td><code>BrogueMachineAnalyzer.Validate</code>, per room</td>
+</tr>
+<tr>
+<td><code>gate_has_opener</code></td>
+<td><code>+</code> tiles have a declared gate that opens them.</td>
+<td><code>BrogueMachineAnalyzer.Validate</code>, per room</td>
+</tr>
+<tr>
+<td><code>activation_before_gate</code></td>
+<td>The key or control that opens a gate can be reached while that gate is shut, with every other gate open.</td>
+<td><code>BrogueMachineAnalyzer.Validate</code>, per gate</td>
+</tr>
+<tr>
+<td><code>non_bypassable_cut</code></td>
+<td>Shutting a gate that divides its room cuts off every room the graph puts behind it and the far side of its own room. The graph is walked across floors with door sides, and links keep their direction. The cut comes from the graph and the realized tiles, never from authoring.</td>
+<td><code>BrogueMachineAnalyzer.Validate</code>, per gate</td>
+</tr>
+<tr>
+<td>Occupants (message <code>Gate in '&lt;room&gt;' allows reaching 'o' before it opens.</code> or <code>leaves 'o' unreachable after it opens.</code>)</td>
+<td>An occupant (<code>o</code>) behind a gate stays shut in until the gate opens, and is reachable after.</td>
+<td><code>BrogueMachineAnalyzer.Validate</code>, per gate</td>
+</tr>
+<tr>
+<td>Every room reachable (message <code>Site '&lt;room&gt;' (&lt;pattern&gt;) is unreachable ...</code>)</td>
+<td>Every room is reachable from the spawn once the gates open.</td>
+<td><code>BrogueMachineAnalyzer.Validate</code></td>
+</tr>
+<tr>
+<td><code>no_state_softlock</code></td>
+<td>Every state the player can reach, with its keys, latched controls, held switches and water levels, can still reach the exit. The message lists the steps to the first losing state.</td>
+<td><code>BrogueMachineAnalyzer.ValidateStates</code>, last</td>
+</tr>
+<tr>
+<td><code>every_control_needed</code></td>
+<td>A control that a gate or link follows is needed: without using it, the exit, an occupant or an activation site behind its gate is out of reach. An <code>auto</code> control is skipped.</td>
+<td><code>BrogueMachineAnalyzer.ValidateStates</code></td>
+</tr>
+<tr>
+<td><code>state_search_budget</code>, <code>state_encoding_overflow</code></td>
+<td>Not a guarantee. The map is too large for the search limits (<code>StateSearchBudget.Generated</code>), so it is rejected.</td>
+<td><code>BrogueMachineAnalyzer.SearchStates</code></td>
+</tr>
+<tr>
+<td>Sites (no check name)</td>
+<td>One site per node, inside the map, with whole rows, on the node's floor, overlapping no other site on any floor, and the spawn on walkable floor in the entry.</td>
+<td><code>RealizationValidator.Validate</code></td>
+</tr>
+<tr>
+<td>Corridors (no check name)</td>
+<td>One corridor per same-floor edge, on the floor of both its rooms, with unique doorways on <code>#</code> wall tiles that step onto walkable floor, never leaving the map or cutting through a site. Widened tiles stay off sites and other corridors and connect to their corridor.</td>
+<td><code>RealizationValidator.Validate</code></td>
+</tr>
+<tr>
+<td>Room traversal (no check name)</td>
+<td>Every doorway of a room connects inside it with gates open, every switch is reachable before the gate it opens, and a divided room that holds a bridge or water cannot reach an outgoing port without crossing it.</td>
+<td><code>RealizationValidator.Validate</code>, per room</td>
+</tr>
+<tr>
+<td>Links (no check name)</td>
+<td>Every link end is walkable floor on its room's floor. A drop leaves from every drop-source cell of its room and any other link from its from cell only. The links match the graph's cross-floor edges one to one, with their kind and control.</td>
+<td><code>RealizationValidator.Validate</code> (<code>ValidateLinks</code>)</td>
+</tr>
+<tr>
+<td><code>incompatible_slots</code></td>
+<td>Every room of a vertical group has its shaft cell on the same <code>(x, y)</code> with the glyph its <code>shaft</code> asks for, and a drop down a shaft starts and ends on shaft cells.</td>
+<td><code>RealizationValidator.Validate</code> (<code>ValidateColumns</code>)</td>
+</tr>
+<tr>
+<td><code>obstructed_middle_aperture</code></td>
+<td>Every floor strictly between the two ends of a link across two floors or more has an aperture at the link's column.</td>
+<td><code>RealizationValidator.Validate</code> (<code>ValidateColumns</code>)</td>
+</tr>
+<tr>
+<td><code>platform_outside_host</code>, <code>platform_slice_occupied</code></td>
+<td>A room that stands on a partner's platform lies inside the partner, and no other room or corridor uses that platform.</td>
+<td><code>RealizationValidator.Validate</code> (<code>ValidateColumns</code>)</td>
+</tr>
+<tr>
+<td><code>floor_overlap</code></td>
+<td>The ceiling breach shares at least 70% of each room’s floor area and the treasure overlook shares at least 40%. Set <code>minFloorOverlapPercent</code> on a vertical group role. The check counts traversable tiles with gates open and excludes walls, void and apertures.</td>
+<td><code>RealizationValidator.Validate</code> (vertical groups)</td>
+</tr>
+<tr>
+<td><code>overlook_in_view</code></td>
+<td>An overlook's viewer and target share at least one <code>(x, y)</code> footprint cell.</td>
+<td><code>RealizationValidator.Validate</code> (<code>ValidateColumns</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Two checks run before a map exists. <code>PrefabInstantiator.TryInstantiate</code> rejects a prefab variant when sealing its cut still leaves a walkable near-to-far path (see <a href="#author-a-prefab-for-a-fall">Author a prefab for a fall</a>), and <code>MachineCatalog.Load</code> rejects a machine whose gate names a role with no control, whose lock names a key no role of the machine holds, or whose link joins roles on one floor.</p>
+<p>The state search decides returning from a key, recovering from a fall and every other way back from the real control positions (see <a href="#state-search">State search</a>). The analyzer does not check how long a fall costs. That is the <a href="drop-pacing.html">drop-pacing check</a> in <code>realization_metrics.py</code>, and <a href="generation-baseline.html">generation time</a> has its own baseline.</p>
+<p>Negative tests that name these checks: <code>GatePartTests</code> and <code>GateChecksTests</code> (the gate checks and <code>overlook_in_view</code>), <code>BrogueMachineTests</code>, <code>StateSearchTests</code> and <code>VerticalAnalyzerTests</code> (the cut, the opener and the state search), <code>ControlledDropVariantTests</code> (<code>control_has_site</code>), and <code>Pre2ApertureTests</code> and <code>Pre2PlatformTests</code> (the column and platform checks). The unnamed site, corridor, room traversal and link checks have no test of their own. Every map the suite realizes passes them.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

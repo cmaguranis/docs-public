@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class BrainDriver | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class BrainDriver | Crawl3 ">
+      
+      <meta name="description" content="Decides when each NPC&#39;s brain thinks and submits the  actions to the scene.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl3.AI.BrainDriver' data-commentid='T:Crawl3.AI.BrainDriver' id='Crawl3_AI_BrainDriver'>Class BrainDriver    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl_ai/runtime/BrainDriver.cs#L24'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl3.AI.html'>Crawl3.AI</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl3.dll</dd></dl>
+</div><p>Decides when each NPC's brain thinks and submits the <span class="xref">Crawl.AI.Think</span> actions to the scene.</p>
+<pre><code class='lang-csharp'>public sealed class BrainDriver</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl3.AI.BrainDriver.html'>BrainDriver</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Remarks</h2><p>
+An NPC outside every encounter thinks in game time. The scene passes each world clock tick's game time to
+<span class="xref">Crawl3.AI.BrainDriver.Advance(System.TimeSpan)</span> (through <code>BrainsModule.Tick</code>), and every NPC whose accumulated time reached
+<span class="xref">Crawl3.AI.BrainDriver.ThinkInterval</span> thinks in that tick: the thinks run in the same submission as the tick's
+<code>AdvanceClock</code>, so they never compete with the clock for the client. An NPC in an encounter thinks on demand:
+the encounter's turn code calls <span class="xref">Crawl3.AI.BrainDriver.TryThink(Crawl.Entities.EntityId)</span> when it is that NPC's turn.
+</p>
+<p>
+The NPC's mode follows its encounter membership. Switching mode clears the NPC's accumulated time and keeps its
+brain state. Debugging tools can pause one NPC, step it once, or override its mode.
+</p>
+<h2 class='section'>Constructors</h2><h3 class='section api' data-uid='Crawl3.AI.BrainDriver.#ctor(Crawl.Scene.SceneSession,Crawl.Scene.SceneClient,Crawl.AI.BrainRoster)' data-commentid='M:Crawl3.AI.BrainDriver.#ctor(Crawl.Scene.SceneSession,Crawl.Scene.SceneClient,Crawl.AI.BrainRoster)' id='Crawl3_AI_BrainDriver__ctor_Crawl_Scene_SceneSession_Crawl_Scene_SceneClient_Crawl_AI_BrainRoster_'>BrainDriver(SceneSession, SceneClient, BrainRoster)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl_ai/runtime/BrainDriver.cs#L24'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Decides when each NPC's brain thinks and submits the <span class="xref">Crawl.AI.Think</span> actions to the scene.</p>
+<pre><code class='lang-csharp'>public BrainDriver(SceneSession session, SceneClient client, BrainRoster roster)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>session</code> <a href='Crawl.Scene.SceneSession.html'>SceneSession</a>  </dt>
+<dd>
+
+
+<p>The scene's session, read for encounter membership.</p>
+
+</dd><dt><code>client</code> <a href='Crawl.Scene.SceneClient.html'>SceneClient</a>  </dt>
+<dd>
+
+
+<p>The scene's client, used to submit on-demand thinks and debugger steps.</p>
+
+</dd><dt><code>roster</code> <a href='Crawl.AI.BrainRoster.html'>BrainRoster</a>  </dt>
+<dd>
+
+
+<p>The scene's brains. Register the same roster as an action service.</p>
+
+</dd></dl><h4 class='section'>Remarks</h4><p>
+An NPC outside every encounter thinks in game time. The scene passes each world clock tick's game time to
+<span class="xref">Crawl3.AI.BrainDriver.Advance(System.TimeSpan)</span> (through <code>BrainsModule.Tick</code>), and every NPC whose accumulated time reached
+<span class="xref">Crawl3.AI.BrainDriver.ThinkInterval</span> thinks in that tick: the thinks run in the same submission as the tick's
+<code>AdvanceClock</code>, so they never compete with the clock for the client. An NPC in an encounter thinks on demand:
+the encounter's turn code calls <span class="xref">Crawl3.AI.BrainDriver.TryThink(Crawl.Entities.EntityId)</span> when it is that NPC's turn.
+</p>
+<p>
+The NPC's mode follows its encounter membership. Switching mode clears the NPC's accumulated time and keeps its
+brain state. Debugging tools can pause one NPC, step it once, or override its mode.
+</p>
+<h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl3.AI.BrainDriver.Roster' data-commentid='P:Crawl3.AI.BrainDriver.Roster' id='Crawl3_AI_BrainDriver_Roster'>Roster    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl_ai/runtime/BrainDriver.cs#L35'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The scene's brains.</p>
+<pre><code class='lang-csharp'>public BrainRoster Roster { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.AI.BrainRoster.html'>BrainRoster</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.AI.BrainDriver.ThinkInterval' data-commentid='P:Crawl3.AI.BrainDriver.ThinkInterval' id='Crawl3_AI_BrainDriver_ThinkInterval'>ThinkInterval    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl_ai/runtime/BrainDriver.cs#L32'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The shortest game time between two real-time thinks of the same NPC. With the default clock tick of 0.1 seconds,
+the default makes each NPC think once per tick.</p>
+<pre><code class='lang-csharp'>public TimeSpan ThinkInterval { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.timespan'>TimeSpan</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl3.AI.BrainDriver.Advance(System.TimeSpan)' data-commentid='M:Crawl3.AI.BrainDriver.Advance(System.TimeSpan)' id='Crawl3_AI_BrainDriver_Advance_System_TimeSpan_'>Advance(TimeSpan)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl_ai/runtime/BrainDriver.cs#L64'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Adds one world clock tick to every NPC outside an encounter and returns a think for each NPC that is due.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;Think&gt; Advance(TimeSpan elapsed)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>elapsed</code> <a href='https://learn.microsoft.com/dotnet/api/system.timespan'>TimeSpan</a>  </dt>
+<dd>
+
+
+<p>The game time the tick adds. Zero or more.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.AI.Think.html'>Think</a>&gt;  </dt>
+<dd>
+
+
+<p>The real-time thinks to run in this tick, in roster order.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception'>ArgumentOutOfRangeException</a>  </dt>
+<dd>
+
+
+<p><code class="paramref">elapsed</code> is negative.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.AI.BrainDriver.IsPaused(Crawl.Entities.EntityId)' data-commentid='M:Crawl3.AI.BrainDriver.IsPaused(Crawl.Entities.EntityId)' id='Crawl3_AI_BrainDriver_IsPaused_Crawl_Entities_EntityId_'>IsPaused(EntityId)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl_ai/runtime/BrainDriver.cs#L53'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether a debugging tool paused the NPC.</p>
+<pre><code class='lang-csharp'>public bool IsPaused(EntityId npc)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>npc</code> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+<p>The NPC.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>Whether real-time thinks and turns skip the NPC.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.AI.BrainDriver.ModeOf(Crawl.Entities.EntityId)' data-commentid='M:Crawl3.AI.BrainDriver.ModeOf(Crawl.Entities.EntityId)' id='Crawl3_AI_BrainDriver_ModeOf_Crawl_Entities_EntityId_'>ModeOf(EntityId)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl_ai/runtime/BrainDriver.cs#L40'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Reports how an NPC's brain is driven right now.</p>
+<pre><code class='lang-csharp'>public BrainMode ModeOf(EntityId npc)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>npc</code> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+<p>The NPC.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.AI.BrainMode.html'>BrainMode</a>  </dt>
+<dd>
+
+
+<p><span class="xref">Crawl.AI.BrainMode.OnDemand</span> inside an encounter or when overridden, otherwise <span class="xref">Crawl.AI.BrainMode.RealTime</span>.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.AI.BrainDriver.OverrideMode(Crawl.Entities.EntityId,System.Nullable{Crawl.AI.BrainMode})' data-commentid='M:Crawl3.AI.BrainDriver.OverrideMode(Crawl.Entities.EntityId,System.Nullable{Crawl.AI.BrainMode})' id='Crawl3_AI_BrainDriver_OverrideMode_Crawl_Entities_EntityId_System_Nullable_Crawl_AI_BrainMode__'>OverrideMode(EntityId, BrainMode?)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl_ai/runtime/BrainDriver.cs#L46'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Forces an NPC's mode, or returns it to following encounter membership.</p>
+<pre><code class='lang-csharp'>public void OverrideMode(EntityId npc, BrainMode? mode)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>npc</code> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+<p>The NPC.</p>
+
+</dd><dt><code>mode</code> <a href='Crawl.AI.BrainMode.html'>BrainMode</a>?  </dt>
+<dd>
+
+
+<p>The forced mode, or null to follow encounter membership.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.AI.BrainDriver.SetPaused(Crawl.Entities.EntityId,System.Boolean)' data-commentid='M:Crawl3.AI.BrainDriver.SetPaused(Crawl.Entities.EntityId,System.Boolean)' id='Crawl3_AI_BrainDriver_SetPaused_Crawl_Entities_EntityId_System_Boolean_'>SetPaused(EntityId, bool)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl_ai/runtime/BrainDriver.cs#L58'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Pauses or resumes one NPC. A paused NPC thinks only through <span class="xref">Crawl3.AI.BrainDriver.Step(Crawl.Entities.EntityId)</span>.</p>
+<pre><code class='lang-csharp'>public void SetPaused(EntityId npc, bool paused)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>npc</code> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+<p>The NPC.</p>
+
+</dd><dt><code>paused</code> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>Whether to pause.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.AI.BrainDriver.Step(Crawl.Entities.EntityId)' data-commentid='M:Crawl3.AI.BrainDriver.Step(Crawl.Entities.EntityId)' id='Crawl3_AI_BrainDriver_Step_Crawl_Entities_EntityId_'>Step(EntityId)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl_ai/runtime/BrainDriver.cs#L111'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Submits one think for an NPC even when it is paused, using its current mode.</p>
+<pre><code class='lang-csharp'>public bool Step(EntityId npc)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>npc</code> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+<p>The NPC.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>Whether the think was submitted. False when the client is busy or the NPC has no active brain.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.AI.BrainDriver.TryThink(Crawl.Entities.EntityId)' data-commentid='M:Crawl3.AI.BrainDriver.TryThink(Crawl.Entities.EntityId)' id='Crawl3_AI_BrainDriver_TryThink_Crawl_Entities_EntityId_'>TryThink(EntityId)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl_ai/runtime/BrainDriver.cs#L97'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Submits one on-demand think for an NPC's turn.</p>
+<pre><code class='lang-csharp'>public bool TryThink(EntityId npc)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>npc</code> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+<p>The NPC whose turn it is.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>Whether the think was submitted. False when the client is busy, or the NPC is paused or has no active brain.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

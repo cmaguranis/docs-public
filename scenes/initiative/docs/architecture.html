@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Initiative combat architecture | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Initiative combat architecture | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="initiative-combat-architecture">Initiative combat architecture</h1>
+
+<p><code>InitiativeBattle</code> advances initiative points (IP) on Godot physics ticks. Its combat stack runs beside the scene's
+primary stack on the same world. A pending command pauses combat without blocking scene shortcuts.</p>
+<p>To follow one order, open the trial, select <strong>Skipshot</strong> and pick an opponent. The command enters wind-up, the actor finds a clear firing position, and an animation marker releases the arrow. On arrival, the stack applies damage and emits an impact cue. The arrow can then select a different target. <a href="../README.html">Playable example and YAML authoring guide</a></p>
+<h2 id="state-ownership">State ownership</h2>
+<table>
+<thead>
+<tr>
+<th>Owner</th>
+<th>State and responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/cmaguranis/crawl/blob/main/scenes/initiative/InitiativeBattle.cs">InitiativeBattle</a></td>
+<td>Owns the roster, current player choice, target selection and active shots. Schedules fighters and shots, checks range and cover, and ends or restarts the encounter.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/initiative/InitiativeActions.cs">InitiativeActions</a></td>
+<td>Owns the companion combat stack. Offers and confirms commands, runs effect and cue actions, and returns their events. Stores fighter identity and HP in scene world entities.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/initiative/InitiativeFighter.cs">InitiativeFighter</a></td>
+<td>Holds IP, phase, guard state, queued order, target and animation completions. Its Godot body supplies the current position.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/initiative/InitiativeProjectile.cs">InitiativeProjectile</a></td>
+<td>Captures the ability at release and owns flight, previously struck targets, landing point and fuse. Submits hits through the same battle callback as melee.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/framework/BaseGameScene.cs">BaseGameScene</a> session</td>
+<td>The field and the battle have separate sessions. In battle, the session owns the world and ID allocator. The primary stack handles <code>PlayerInput</code> shortcuts and is independent of the pending combat choice.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cmaguranis/crawl/blob/main/scenes/initiative/InitiativeCamera.cs">Camera</a> and <a href="https://github.com/cmaguranis/crawl/blob/main/scenes/initiative/InitiativeHud.cs">HUD</a></td>
+<td>Follow the choice or action, project world labels, show IP and translate player input into a pending selection or confirmation.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="tick-and-choice-ordering">Tick and choice ordering</h2>
+<p>At the top of the tick, a pending or newly offered player command holds the battle. During an exclusive special, the
+tick advances only the performer and resolves its impact or recovery. After navigation is ready, a normal active tick
+settles animation markers and existing projectiles before advancing the gauge to COM.</p>
+<pre><code class="lang-mermaid">flowchart TD
+  start[&quot;Active physics tick&quot;] --&gt; ready{&quot;Pending or newly offered&lt;br/&gt;player choice?&quot;}
+  ready --&gt;|Yes| pause[&quot;Pause battle simulation&quot;]
+  ready --&gt;|No| special{&quot;Exclusive special in progress?&quot;}
+  special --&gt;|Yes| solo[&quot;Advance the performer only&quot;]
+
+  subgraph normal[&quot;Normal tick&quot;]
+    advance[&quot;Resolve animation markers&lt;br/&gt;Advance shots, newest first&lt;br/&gt;Update disorders, WAIT and prep&quot;]
+    advance --&gt; offer{&quot;New COM arrival offers&lt;br/&gt;a player choice?&quot;}
+    offer --&gt;|No| fighters[&quot;Visit fighters in roster order&quot;]
+  end
+
+  special --&gt;|No| advance
+  offer --&gt;|Yes| pause
+</code></pre>
+<p>Exact COM ties follow roster order. While the stack awaits a player choice, IP, movement, combat animations, shots
+and fuses hold. Back returns from target selection to the same offer. A resolved projectile can set a fighter back
+before it reaches COM. During the last pass through the roster, enemies maneuver, wind-ups complete, bodies move and
+fighters recover. That pass stops when the battle ends or an exclusive special starts. A new shot from that pass
+first advances on a later tick. Confirming a choice binds the order and target.</p>
+<p><code>SceneSession.CreateBeside</code> gives the combat stack the scene's world and ID allocator without submitting to the
+primary stack. Inspect fighter components through the battle's <code>Session</code>. The two stacks keep separate pending choices
+and event sequences. The combat stack drains synchronously until idle or suspended, so a marker can apply damage
+before the tick continues.</p>
+<p>The <a href="https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html">Godot physics tick</a>
+supplies elapsed time. It does not choose when to advance the scene's world clock. Initiative does not advance
+that clock. Fighter phases, navigation and projectile timers keep their existing physics order. Camera smoothing and
+HUD projection run on render frames, including during command selection.</p>
+<h2 id="movement-and-contact">Movement and contact</h2>
+<p>The court builds a navigation mesh from its walkable cells. Attacks check reach and a clear route to the target. Cover testing uses the navigation mesh to check the straight route and both endpoints. Enemy flanking and post-strike withdrawal change where subsequent approaches begin. <a href="https://github.com/cmaguranis/crawl/blob/main/scenes/initiative/InitiativeCourt.cs">Court construction</a></p>
+<p>Each living fighter has a 0.50 m physical radius and a 0.58 m avoidance radius. The navigation agent supplies waypoints and an avoidance-adjusted velocity. The mover chooses a passing side around a fighter blocking its approach, bounds the step on the court, and sweeps the character body with <code>MoveAndCollide</code>. Defeat removes the fighter from avoidance and collision. Rematch starts a fresh roster on the open court.</p>
+<h2 id="ability-execution-and-extension">Ability execution and extension</h2>
+<p>At ACT, <a href="https://github.com/cmaguranis/crawl/blob/main/scenes/initiative/InitiativeBattle.Procedures.cs">the game procedure class</a> runs through the <a href="../../../src/combat/README.html">combat session</a>. The optional ability field <code>action</code> selects an entry in <code>data/initiative/procedures.yaml</code>. Its default is the PascalCase procedure family name. The definition separates four responsibilities.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Controls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Procedure family</td>
+<td>Command targeting and actor behavior.</td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td>Where and when a released attack finds recipients.</td>
+</tr>
+<tr>
+<td>Effects</td>
+<td>The ordered changes to apply to each recipient.</td>
+</tr>
+<tr>
+<td>Cues</td>
+<td>The animation, sound and visual feedback for execution events.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Delivery</th>
+<th>Impact contract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direct</td>
+<td>Check the live target at the animation marker. A direct melee strike also checks the target against the swing line fixed at commitment. An area strike measures from the attacker. An area cast measures from the target.</td>
+</tr>
+<tr>
+<td>Ricochet</td>
+<td>Follow the target during each flight leg. On arrival, check that it is alive and the route is clear, apply effects, then select the nearest eligible opponent inside bounce reach. Each opponent can be hit once per shot.</td>
+</tr>
+<tr>
+<td>Lob</td>
+<td>Capture a ground position at release. Start the fuse on landing. At detonation, emit the world burst and sample living opponents inside the radius with a clear route from that point. The selected opponent can escape and another can enter.</td>
+</tr>
+</tbody>
+</table>
+<p>For each eligible hit, the battle checks sustained evasion, then adjusts damage for guard or a counter during the target’s pending melee impact and submits <code>ApplyEffects</code> followed by <code>EmitCue</code> to the stack. The damage handler updates world Health. The battle consumes the resulting events to display damage, cancel eligible orders and handle defeat. An attacker cue supplies the release marker, an actor impact cue addresses each recipient, and a lob’s world cue addresses the ground even when it hits nobody.</p>
+<p>Use standalone YAML and Fluent files for another ability that combines existing behavior. Add an effect specification and handler for a new state change. Extend C# delivery or procedure code when targeting, timing or control flow changes. The catalog binds definitions on scene entry and checks cue addresses against the scene’s mappings. <a href="https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/initiative/InitiativeAbilities.cs">Catalog loader</a> · <a href="https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/presentation/CuePlayback.cs">Cue playback</a></p>
+<h2 id="verification">Verification</h2>
+<p>Run the Godot smokes from the <a href="../../../README.html">repository verification guide</a>. The <a href="https://github.com/cmaguranis/crawl/blob/main/Tests/InitiativeTrialSmoke.cs">encounter smoke</a> exercises the menu, shared command pause, camera, interrupt, movement, body clearance, battle result and rematch. It checks that scene inspection reads the combat stack's damage while the primary stack remains available during a combat choice. The <a href="https://github.com/cmaguranis/crawl/blob/main/Tests/InitiativeDeliverySmoke.cs">delivery smoke</a> uses controlled actor positions to isolate successive bounce impacts, pause during flight, the landed fuse and target escape. The expected completion lines are <code>CRAWL3_INITIATIVE_TRIAL_OK</code> and <code>CRAWL3_INITIATIVE_DELIVERY_OK</code>.</p>
+<h2 id="authored-game-rules">Authored game rules</h2>
+<p>The four marker rows in <code>data/initiative/fighters.yaml</code> supply the trial's starting stats, equipment ratings, equipment choices and battle <code>role</code>. The HUD and field use Scout, Warden, Reaver and Sentinel in that order. Ability rows supply costs, preparation, recovery, targeting family, cues and effects. The <code>enemy_orders</code> and <code>tactics</code> mappings choose enemy defaults, opportunity probabilities and companion support priorities. The C# tactics still consider range, cover and observed intent.</p>
+<p>The procedure catalog compiles healing amounts once. Safety counts the actual amount of each pending heal before choosing a patient.</p>
+<p>The trial stores each fighter's pack in the <a href="../../../src/content/README.html#items-and-equipment">inventory component</a>.
+An ability with an <code>item</code> requires a carried copy when it is queued and spends it immediately.
+Items with <code>use.consume: false</code> can be carried or worn. The dressing's YAML supplies combat and results-screen
+healing, and the emberpot's YAML supplies the damage on its lobbed impact. Scout's field choices equip the blade or bow and optional Combo Ring when the
+arena opens. Bow delivery comes from the equipped weapon, and Flurry reads the ring's authored hit bonus. Carried
+quantities follow the party to the next encounter.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

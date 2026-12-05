@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class BrainBlocks | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class BrainBlocks | Crawl3 ">
+      
+      <meta name="description" content="The C# building blocks that brain YAML can name: actions, decisions, utility inputs and target filters.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.AI.Catalog.BrainBlocks' data-commentid='T:Crawl.AI.Catalog.BrainBlocks' id='Crawl_AI_Catalog_BrainBlocks'>Class BrainBlocks    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Catalog/BrainBlocks.cs#L19'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.AI.Catalog.html'>Crawl.AI.Catalog</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl.AI.dll</dd></dl>
+</div><p>The C# building blocks that brain YAML can name: actions, decisions, utility inputs and target filters.</p>
+<pre><code class='lang-csharp'>public sealed class BrainBlocks</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.AI.Catalog.BrainBlocks.html'>BrainBlocks</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Remarks</h2><p>A compiler receives the block's arguments, validates them, and returns a factory. The catalog calls the factory
+once per NPC, so blocks can keep per-NPC fields. Register the same blocks in the game and the editor so
+both compile YAML the same way.</p>
+<h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl.AI.Catalog.BrainBlocks.Action(System.String,System.Func{Crawl.AI.Catalog.BlockArgs,System.Func{Crawl.AI.BrainAction}})' data-commentid='M:Crawl.AI.Catalog.BrainBlocks.Action(System.String,System.Func{Crawl.AI.Catalog.BlockArgs,System.Func{Crawl.AI.BrainAction}})' id='Crawl_AI_Catalog_BrainBlocks_Action_System_String_System_Func_Crawl_AI_Catalog_BlockArgs_System_Func_Crawl_AI_BrainAction___'>Action(string, Func&lt;BlockArgs, Func&lt;BrainAction&gt;&gt;)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Catalog/BrainBlocks.cs#L32'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Registers an action block.</p>
+<pre><code class='lang-csharp'>public BrainBlocks Action(string name, Func&lt;BlockArgs, Func&lt;BrainAction&gt;&gt; compile)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>name</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The name YAML uses.</p>
+
+</dd><dt><code>compile</code> <a href='https://learn.microsoft.com/dotnet/api/system.func-2'>Func</a>&lt;<a href='Crawl.AI.Catalog.BlockArgs.html'>BlockArgs</a>, <a href='https://learn.microsoft.com/dotnet/api/system.func-1'>Func</a>&lt;<a href='Crawl.AI.BrainAction.html'>BrainAction</a>&gt;&gt;  </dt>
+<dd>
+
+
+<p>Validates the arguments and returns a factory for fresh instances.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.AI.Catalog.BrainBlocks.html'>BrainBlocks</a>  </dt>
+<dd>
+
+
+<p>This registry, for chaining.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentexception'>ArgumentException</a>  </dt>
+<dd>
+
+
+<p>The name is empty or already registered.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.AI.Catalog.BrainBlocks.Decision(System.String,System.Func{Crawl.AI.Catalog.BlockArgs,System.Func{Crawl.AI.BrainDecision}})' data-commentid='M:Crawl.AI.Catalog.BrainBlocks.Decision(System.String,System.Func{Crawl.AI.Catalog.BlockArgs,System.Func{Crawl.AI.BrainDecision}})' id='Crawl_AI_Catalog_BrainBlocks_Decision_System_String_System_Func_Crawl_AI_Catalog_BlockArgs_System_Func_Crawl_AI_BrainDecision___'>Decision(string, Func&lt;BlockArgs, Func&lt;BrainDecision&gt;&gt;)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Catalog/BrainBlocks.cs#L39'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Registers a decision block.</p>
+<pre><code class='lang-csharp'>public BrainBlocks Decision(string name, Func&lt;BlockArgs, Func&lt;BrainDecision&gt;&gt; compile)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>name</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The name YAML uses.</p>
+
+</dd><dt><code>compile</code> <a href='https://learn.microsoft.com/dotnet/api/system.func-2'>Func</a>&lt;<a href='Crawl.AI.Catalog.BlockArgs.html'>BlockArgs</a>, <a href='https://learn.microsoft.com/dotnet/api/system.func-1'>Func</a>&lt;<a href='Crawl.AI.BrainDecision.html'>BrainDecision</a>&gt;&gt;  </dt>
+<dd>
+
+
+<p>Validates the arguments and returns a factory for fresh instances.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.AI.Catalog.BrainBlocks.html'>BrainBlocks</a>  </dt>
+<dd>
+
+
+<p>This registry, for chaining.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentexception'>ArgumentException</a>  </dt>
+<dd>
+
+
+<p>The name is empty or already registered.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.AI.Catalog.BrainBlocks.Filter(System.String,Crawl.AI.Catalog.TargetFilter)' data-commentid='M:Crawl.AI.Catalog.BrainBlocks.Filter(System.String,Crawl.AI.Catalog.TargetFilter)' id='Crawl_AI_Catalog_BrainBlocks_Filter_System_String_Crawl_AI_Catalog_TargetFilter_'>Filter(string, TargetFilter)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Catalog/BrainBlocks.cs#L53'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Registers a target filter that detect blocks name with their <code>filter</code> argument.</p>
+<pre><code class='lang-csharp'>public BrainBlocks Filter(string name, TargetFilter filter)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>name</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The name YAML uses.</p>
+
+</dd><dt><code>filter</code> <a href='Crawl.AI.Catalog.TargetFilter.html'>TargetFilter</a>  </dt>
+<dd>
+
+
+<p>The test.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.AI.Catalog.BrainBlocks.html'>BrainBlocks</a>  </dt>
+<dd>
+
+
+<p>This registry, for chaining.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentexception'>ArgumentException</a>  </dt>
+<dd>
+
+
+<p>The name is empty or already registered.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.AI.Catalog.BrainBlocks.Input(System.String,System.Func{Crawl.AI.Catalog.BlockArgs,System.Func{Crawl.AI.Utility.UtilityInput}})' data-commentid='M:Crawl.AI.Catalog.BrainBlocks.Input(System.String,System.Func{Crawl.AI.Catalog.BlockArgs,System.Func{Crawl.AI.Utility.UtilityInput}})' id='Crawl_AI_Catalog_BrainBlocks_Input_System_String_System_Func_Crawl_AI_Catalog_BlockArgs_System_Func_Crawl_AI_Utility_UtilityInput___'>Input(string, Func&lt;BlockArgs, Func&lt;UtilityInput&gt;&gt;)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Catalog/BrainBlocks.cs#L46'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Registers a utility input block.</p>
+<pre><code class='lang-csharp'>public BrainBlocks Input(string name, Func&lt;BlockArgs, Func&lt;UtilityInput&gt;&gt; compile)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>name</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The name YAML uses.</p>
+
+</dd><dt><code>compile</code> <a href='https://learn.microsoft.com/dotnet/api/system.func-2'>Func</a>&lt;<a href='Crawl.AI.Catalog.BlockArgs.html'>BlockArgs</a>, <a href='https://learn.microsoft.com/dotnet/api/system.func-1'>Func</a>&lt;<a href='Crawl.AI.Utility.UtilityInput.html'>UtilityInput</a>&gt;&gt;  </dt>
+<dd>
+
+
+<p>Validates the arguments, including <code>min</code> and <code>max</code>, and returns a factory.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.AI.Catalog.BrainBlocks.html'>BrainBlocks</a>  </dt>
+<dd>
+
+
+<p>This registry, for chaining.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentexception'>ArgumentException</a>  </dt>
+<dd>
+
+
+<p>The name is empty or already registered.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.AI.Catalog.BrainBlocks.ReadFilter(Crawl.AI.Catalog.BlockArgs)' data-commentid='M:Crawl.AI.Catalog.BrainBlocks.ReadFilter(Crawl.AI.Catalog.BlockArgs)' id='Crawl_AI_Catalog_BrainBlocks_ReadFilter_Crawl_AI_Catalog_BlockArgs_'>ReadFilter(BlockArgs)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Catalog/BrainBlocks.cs#L80'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Finds a target filter by name, for block compilers.</p>
+<pre><code class='lang-csharp'>public TargetFilter ReadFilter(BlockArgs args)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>args</code> <a href='Crawl.AI.Catalog.BlockArgs.html'>BlockArgs</a>  </dt>
+<dd>
+
+
+<p>The block arguments. The filter name is read from <code>filter</code>.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.AI.Catalog.TargetFilter.html'>TargetFilter</a>  </dt>
+<dd>
+
+
+<p>The filter.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.formatexception'>FormatException</a>  </dt>
+<dd>
+
+
+<p>The argument is missing or names no registered filter.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.AI.Catalog.BrainBlocks.ReadRules(Crawl.AI.Catalog.BlockArgs)' data-commentid='M:Crawl.AI.Catalog.BrainBlocks.ReadRules(Crawl.AI.Catalog.BlockArgs)' id='Crawl_AI_Catalog_BrainBlocks_ReadRules_Crawl_AI_Catalog_BlockArgs_'>ReadRules(BlockArgs)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Catalog/BrainBlocks.cs#L67'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Finds a registered rule program by name, for block compilers.</p>
+<pre><code class='lang-csharp'>public RuleSet ReadRules(BlockArgs args)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>args</code> <a href='Crawl.AI.Catalog.BlockArgs.html'>BlockArgs</a>  </dt>
+<dd>
+
+
+<p>The block arguments. The program name is read from <code>rules</code>.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.RuleSet.html'>RuleSet</a>  </dt>
+<dd>
+
+
+<p>The rule set.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.formatexception'>FormatException</a>  </dt>
+<dd>
+
+
+<p>The argument is missing or names no registered program.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.AI.Catalog.BrainBlocks.Rules(System.String,Crawl.Grounding.RuleSet)' data-commentid='M:Crawl.AI.Catalog.BrainBlocks.Rules(System.String,Crawl.Grounding.RuleSet)' id='Crawl_AI_Catalog_BrainBlocks_Rules_System_String_Crawl_Grounding_RuleSet_'>Rules(string, RuleSet)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Catalog/BrainBlocks.cs#L61'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Registers a clingo rule program that the <code>solver</code> decision names with its <code>rules</code> argument.</p>
+<pre><code class='lang-csharp'>public BrainBlocks Rules(string name, RuleSet program)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>name</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The name YAML uses.</p>
+
+</dd><dt><code>program</code> <a href='Crawl.Grounding.RuleSet.html'>RuleSet</a>  </dt>
+<dd>
+
+
+<p>The loaded rule set. Its shown relations include the decision's <code>atom</code>.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.AI.Catalog.BrainBlocks.html'>BrainBlocks</a>  </dt>
+<dd>
+
+
+<p>This registry, for chaining.</p>
+
+</dd></dl><h4 class='section'>Remarks</h4><p>Load the program from a <code>data/rules/*.lp</code> file with <span class="xref">Crawl.Grounding.RuleSet.Load(System.String,System.String,System.Collections.Generic.IEnumerable{Crawl.Grounding.Relation},System.Collections.Generic.IEnumerable{Crawl.Grounding.Relation})</span>. Rules are code, so brain YAML only names them.</p>
+<h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentexception'>ArgumentException</a>  </dt>
+<dd>
+
+
+<p>The name is empty or already registered.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

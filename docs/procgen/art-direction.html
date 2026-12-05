@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Woodland art direction | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Woodland art direction | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="woodland-art-direction">Woodland art direction</h1>
+
+<p>The generated scenery and characters share a <a href="https://github.com/cmaguranis/crawl/blob/main/data/presentation/look/palette.yaml">woodland palette</a>.
+Use broad matte shapes, moss and pine greens, warm dirt paths, muted teal water and rust accents. Low-contrast ground
+leaves silhouettes, route edges and gameplay markers readable. Trees have broad crowns, water has a pale shore band,
+and the same light bands cover figures and props.</p>
+<p>See the <a href="../../addons/crawl/runtime/levels/docs/level-visuals.html#lighting">rendering and palette controls</a> to tune the look.</p>
+<h2 id="earlier-storybook-direction">Earlier storybook direction</h2>
+<p>The earlier dungeon style used AFK Journey as its visual target: a hand-painted storybook world seen from a high three-quarter camera,
+with soft light, rich color, and organic shapes instead of blocks. This replaces the ink-drawing experiment. The
+gameplay grid and height levels stay as they are, and only what you see changes.</p>
+<h2 id="what-the-look-is-made-of">What the look is made of</h2>
+<ul>
+<li><strong>Painted surfaces.</strong> Ground, rock and wood read as brush-painted color with soft value changes. There are no
+photographic textures, no hard specular highlights and no black outlines. Detail comes from color and value, not
+geometry noise.</li>
+<li><strong>Soft, colored light.</strong> A warm key light with soft shadows. Shadows are tinted cool blue or violet, not grey. A
+gentle sky fill keeps the shade readable. Interiors use shafts of light through openings, glowing windows or
+crystals, and pools of warm torch light against cool stone.</li>
+<li><strong>Rich but soft palette.</strong> Each area has a clear color key: green and gold for forest, warm sand for desert, and cool
+teal and violet for castles and caves. Saturation is high in the midtones and lower in the shadows.</li>
+<li><strong>Organic forms.</strong> Ground edges, cliffs, pools and paths curve. Cliffs show painted rock bands. Big rounded tree
+canopies, bushes, flowers and grass tufts break up the edges. Nothing reads as a grid of tiles.</li>
+<li><strong>Height and framing.</strong> Ledges, cliffs and stairs give layered height. Foreground foliage and darker edges frame the
+play area. Depth of field softens the far edges of the view.</li>
+<li><strong>Camera.</strong> A high three-quarter view, steeper than isometric, at about 50 to 55 degrees of pitch, with a moderate
+field of view.</li>
+</ul>
+<h2 id="reference-board">Reference board</h2>
+<p>The env-inspo Pinterest board (pinterest.com/calvinmaguranis/env-inspo) narrows the target:</p>
+<ul>
+<li><strong>Ground:</strong> flat painted color fields with soft, wobbly edges. Bright grass, sand-colored dirt paths that wind and
+branch, and paler worn patches. Small tufts and pebbles sit along the edges.</li>
+<li><strong>Water:</strong> clear blue to teal with a pale shore band and soft ripples. Ponds have rounded, irregular outlines, with
+lily pads and reeds.</li>
+<li><strong>Rock and cliffs:</strong> chunky faceted grey rock in stepped layers with grass or moss caps. Cliffs frame paths and drop
+to rivers, sometimes with waterfalls and stone steps cut into them.</li>
+<li><strong>Trees and bushes:</strong> low-poly but soft, with big rounded canopy clumps in saturated greens and autumn oranges, and
+birch-white trunks. Bushes are round clusters.</li>
+<li><strong>Pieces as dioramas:</strong> single trees on a grass-topped soil block, and a town on a cliff island. Edges show soil or
+rock layers.</li>
+<li><strong>Shading:</strong> soft, mostly flat shading with gentle gradients and no outlines. Shadows are soft and slightly cool.</li>
+</ul>
+<p>The aspcube-game board (pinterest.com/calvinmaguranis/aspcube-game) holds 103 pins in seven sections. Its environment
+sections (dungeon crawl, building kits, env, and Environment + UI) are mostly ink sketches. AFK Journey stays the target
+for rendering, so they set structure, not line style:</p>
+<ul>
+<li><strong>Isometric dioramas.</strong> Rooms and whole levels are cut-away slabs with thick stone or earth sides, floating on a plain
+background. Several floors of a dungeon stack in one view, joined by stairs.</li>
+<li><strong>Square-tile stone rooms.</strong> Thick walls, pillars, stairs between heights and doorways, as the built themes already have.</li>
+<li><strong>Towns.</strong> Tall, narrow half-timbered houses with steep roofs, towers and overhangs, and tents and wagons for a camp.</li>
+<li><strong>Scopes.</strong> One pin splits play into exploration (an overworld of named places), location (a town street) and
+building (an inn interior), which is the field and room split of <a href="world-structure.html">World structure</a>.</li>
+<li><strong>Woods and ruins.</strong> Forests of tall straight trunks under high canopies, a flooded monolith ruin, and a sunken town.</li>
+</ul>
+<p>Step 12 builds the slab edges, tall trunks, town buildings and stacked floors. The board's other sections, model ref
+(character sheets) and combat UI (battle screens on small tiled slab arenas), are characters and UI. Of the pins outside
+any section, the environment ones are maps that fit what exists: an isometric map of cavern levels as linked slabs at
+several heights, a town map with a cathedral over dungeons, a cave, a tree and a pool, and a temple sketch with a
+sunken secret town beneath it. The rest are character models.</p>
+<h2 id="steps">Steps</h2>
+<p>The numbered decisions below record the visual direction and its successive refinements. Use the reference board above to compare the intended look, then consult the relevant step for its detailed choices.</p>
+<ol>
+<li><strong>Rendering.</strong> Painted materials: a stylized toon-ramp shader with soft bands, cool tinted shadows, warm
+highlights, a soft rim, and value variation painted in world space. Warm key light, cool fill, soft bloom on light
+sources, light shafts, tilt-shift depth of field, and a soft vignette. Per-theme color keys live in
+<code>dungeon-themes.yaml</code>.</li>
+<li><strong>Organic ground and edges.</strong> Curved outlines for rooms, cliffs and pools built from the cell map plus noise, with
+ledge faces drawn as painted rock bands.</li>
+<li><strong>Lush nature.</strong> KayKit Forest trees, bushes, grass and rocks, placed with noise along edges and in nature and cave
+rooms, recolored by theme.</li>
+<li><strong>Compare and iterate.</strong> Shots from the same views as the reference, revised until they read as the same family.</li>
+</ol>
+<h2 id="step-1-decisions">Step 1 decisions</h2>
+<p>The rendering step is in place. See the <a href="../../addons/crawl/runtime/levels/docs/level-visuals.html#lighting">lighting guide</a> for the details and
+the before and after shots.</p>
+<ul>
+<li><strong>One painted lighting model.</strong> <code>painted.gdshaderinc</code> holds the toon ramp, cool shadow side, warmed highlight, rim
+and world-space value and hue drift. KayKit models (<code>painted.gdshader</code>), floors and cave rock include it, so every
+surface shares one look. <code>DungeonModels.Painted</code> replaces the old matte and floor-tint copies in one place, and the
+occlusion fade uses the painted shader's own <code>fade</code> uniform, so <code>fade_dither.gdshader</code> is gone.</li>
+<li><strong>The palette follows the party's room.</strong> Each theme has a required <code>palette</code> block (key, shadow, fill, tint, grade,
+saturation). The shadow and tint reach the shaders through two global uniforms, so one change recolours every
+material without touching them. The old <code>mist</code> key is removed and fails the sheet load.</li>
+<li><strong>Post is a screen shader.</strong> The Compatibility renderer has no depth of field, so a 12-tap tilt-shift blur, the
+vignette and the grade run in <code>post.gdshader</code> on a canvas layer. It costs about 2.7 ms at 824 x 464 on an Apple M4
+Max: floor 2 of seed 4 in the isometric view went from 4.75 ms to 6.90 ms a frame, and 4.19 ms without the pass.</li>
+<li><strong>Light shafts are cards, not lights.</strong> Caves get an additive beam and floor pool where the sun would slant through
+the roof. A real gap in the shadow roof left hard square patches, so the roof stays closed.</li>
+<li><strong>Walls light warm.</strong> Wall shadow boxes are thinner than the walls, so a wall's sunward face is no longer inside its
+own shadow, which had left every wall in cool shade.</li>
+<li><strong>Removed or restyled.</strong> Room ground mist is gone. Flame halos are fainter and saturated, and bloom does the bright
+core. Contact shadows are weaker (0.3) and shade towards the palette's shadow colour. Water is clear teal and blue
+with a pale shore band and ripple rings.</li>
+<li><strong>Camera.</strong> <code>IsometricCamera</code> looks down at 52 degrees with a 34 degree field of view from 28 m. The cutaway and the
+occlusion fade work unchanged at the new angle.</li>
+<li><strong>Known gaps for later steps.</strong> Rooms still read as square tiles with flat floors, the nature floor is olive rather
+than bright grass, and KayKit walls stay blue-grey in shade. Steps 2 and 3 (organic edges, lush nature) address
+the shapes, and the palettes can be tuned per theme in YAML.</li>
+</ul>
+<h2 id="step-2-decisions">Step 2 decisions</h2>
+<p>The organic ground step is in place for caves, tunnels and nature rooms. See
+<a href="../../addons/crawl/runtime/levels/docs/level-visuals.html#organic-ground">organic ground</a> for the details and the shots.</p>
+<ul>
+<li><strong>One height field, not tiles plus walls.</strong> Organic rooms get a continuous ground mesh sampled 8 times per cell
+side. A higher cell spills into the lower one as a stepped cliff with a noisy reach, so the same rule draws rock
+around a room, ledges between height levels and pond banks. Corners between two higher cells round off. This keeps
+the gameplay grid: cells, heights and stairs are unchanged, and the spill takes less than 1 m of a lower cell.</li>
+<li><strong>Rock replaces walls in organic rooms.</strong> Nature rooms lose their KayKit walls, posts, doorways and plinths, like
+caves. Rock around a nature room is a 1.7 to 2.3 m cliff with a grass cap, so the room stays open to the sky. Cave
+rock is 2.6 to 3.1 m with a moss cap, under the existing cave roof.</li>
+<li><strong>Paths come from the walk.</strong> Each organic room gets a tree of smoothed lines between its doorways and stairs, pushed
+about by noise, and the shader paints sand within <code>PathWidth</code> of it with a worn halo.</li>
+<li><strong>The cutaway runs in the shader.</strong> One mesh cannot be scaled per wall, so the ground shader lowers rock on the
+camera's side of the party, with a soft edge. It also does so while the occlusion fade is on, because the ground is
+not a fade occluder. Rock casts its shadow from boxes, so cutting never moves a shadow.</li>
+<li><strong>Pools are rounder.</strong> The water shader blurs its map over half a cell and bends the lookup more, and pond beds are
+smooth bowls instead of dark boxes.</li>
+<li><strong>Known gaps.</strong> Built rooms keep KayKit tile floors and walls, with no rubble transition where they meet caves, and
+raised built cells still stand on plain plinths. Pool outlines still follow the cell shape with softened corners.
+The ground colours and rises are constants in <code>DungeonVisuals.Ground.cs</code> and <code>ground.gdshader</code>, not per-theme YAML.</li>
+</ul>
+<h2 id="step-3-decisions">Step 3 decisions</h2>
+<p>Lush nature is in place. See the <a href="../../addons/crawl/runtime/levels/docs/level-visuals.html#nature-scatter">nature scatter guide</a> for the keys
+and the shots.</p>
+<ul>
+<li><strong>KayKit Forest models, recoloured by theme.</strong> Trees, bushes, rocks and grass come from the free KayKit Forest
+Nature Pack. Every model reads one atlas in three gradient bands (leaves, trunks, stone), so a theme recolours them
+by building a small atlas from its own gradients instead of editing shaders. The nature theme mixes green, deep
+green, autumn orange and gold canopies on birch-white trunks.</li>
+<li><strong>Painted like everything else.</strong> Forest models use <code>painted.gdshader</code>, so they take the room palette, the toon
+ramp and the fade uniform with no new shader.</li>
+<li><strong>Placement is data, rules are code.</strong> Each theme's <code>nature</code> block lists models, colours and an amount. Where things
+grow (edges, clumps, spacing, margins, path clearance) is fixed in <code>DungeonVisuals.Nature.cs</code>, as AGENTS.md asks.</li>
+<li><strong>Trees frame the room.</strong> Trees grow on edge cells and ledge tops, so canopies overhang the walls and the room's
+middle stays open. Trees on the camera side fade with the existing occlusion fade, which needed no change.</li>
+<li><strong>Small plants are batched.</strong> Bushes, grass, pebbles, reeds and lily pads are one multimesh per room and model, so a
+nature room costs a handful of draw calls. Trees and boulders stay separate nodes so they can fade.</li>
+<li><strong>The old procedural plants are retired from the themes.</strong> The spiky grass and fern cards and the glowing mushrooms
+read as weak next to the forest models. <code>DungeonAtmosphere.AddPlant</code> still builds them, and wall ivy still uses the
+grass card.</li>
+<li><strong>Known gaps.</strong> Trees do not sway. Ivy on walls is still the grass card. Bushes and grass share one turf gradient, so
+in a bright green room they can melt into the ground. Lily pads are plain discs without a notch or flowers.</li>
+</ul>
+<h2 id="step-4-decisions">Step 4 decisions</h2>
+<p>Shots of the seed 3 nature room (near and wide), the seed 3 overview, a seed 2 cave pool, the seed 2 goal room and the
+seed 3 camp room were compared side by side with AFK Journey gameplay and environment shots and the env-inspo board,
+over four rounds. See <a href="../../addons/crawl/runtime/levels/docs/level-visuals.html#landscape">landscape</a> for the details. The final shots are the
+<code>afk2-*.png</code> files in <a href="https://github.com/cmaguranis/crawl/tree/main/docs/procgen/visuals">visuals</a>.</p>
+<ul>
+<li><strong>The level sits in a landscape, not a void.</strong> The references are continuous countryside, while the level floated in
+black. Rock within 10 cells of the level is now part of the organic ground mesh: hillside about a wall's height up
+next to rooms, then plateaus and valleys in 0.7 m terraces with the same stepped cliffs and grass caps. A forest of
+KayKit trees and bushes grows on it in chunked multimeshes, and the outer edge fades into a deep blue-green that is
+also the background, like the dark forest that frames AFK Journey's clearings. The landscape uses 4 samples per
+cell side, half the rooms' detail. On floor 2 of seed 4 it adds about 120 draw calls and 0.3 ms a frame.</li>
+<li><strong>The party stays in view.</strong> The ground cutaway lowers landscape like rock, forest trees in the cutaway shrink away,
+and no trees grow within 3 cells of the level on the camera's side.</li>
+<li><strong>Built rooms read as ruins in the hillside.</strong> The ground comes up to their outer walls, so only the wall tops show
+from outside, and corridors run in trenches between hills. Walls take a warm sandstone tint (<code>WallTint</code>), and the
+built themes' palettes tint stone warm instead of blue.</li>
+<li><strong>Ponds are round.</strong> Pond beds and the water map follow a smooth field over the water cells instead of the cells, so
+a pool's outline, shore band and bed match. Organic water drops its square caustics and damp patches.</li>
+<li><strong>Caves are warm earth with teal fill.</strong> The cave palette moves from blue-violet to a warm key, teal fill and cool
+blue-teal shadow, with warm grey-brown rock. Light pools are fainter, warmer and fade from the middle out, and the
+beams are a little brighter.</li>
+<li><strong>Greens match the board.</strong> Grass runs from blue-green shade to yellow-green light with less contrast between patches.
+Tree canopies are deeper, bluer greens with a yellow-green highlight, and autumn is one canopy of six in nature rooms
+and 5% of landscape trees. Landscape trees vary in size, turn and lean. Reeds are less yellow.</li>
+<li><strong>Remaining gaps.</strong> Wall tops are whole KayKit walls, not broken ruins, and there is no rubble or ivy where the
+hillside meets them. Valleys hold no rivers or ponds. Grass on plateau tops still reads brighter and more yellow
+than the board. Trees still do not sway, and canopies are single smooth balls rather than clustered clumps. The
+landscape colours and heights are constants in code, not per-theme YAML, and the trees' camera-side clearing assumes
+the default isometric yaw.</li>
+</ul>
+<h2 id="step-5-decisions">Step 5 decisions</h2>
+<p>The user asked to keep nature separate from the dungeon, so a level is now built in one of two environments. Shots of
+both were compared with AFK Journey and the env-inspo board over several rounds. See
+<a href="../../addons/crawl/runtime/levels/docs/level-visuals.html#environments">environments</a>. The final shots are the <code>afk3-*.png</code> files in
+<a href="https://github.com/cmaguranis/crawl/tree/main/docs/procgen/visuals">visuals</a>.</p>
+<ul>
+<li><strong>Two environments, one generator.</strong> <code>DungeonVisuals.Environment</code> picks <code>Dungeon</code> (the default) or <code>Nature</code>, from
+<code>data/presentation/environments.yaml</code>: the theme pool, whether the level is outdoors, the background, the landscape
+heights, the autumn share and how much low ground holds water. The generator, cells, heights, stairs and fill are the
+same. <code>DungeonPreview --env=nature</code> shows the nature environment.</li>
+<li><strong>The dungeon is carved into rock.</strong> Its rooms pick only built themes and <code>cave</code>. The landscape stays as stepped
+terraces, but higher (1.4 to 4.2 m) and painted as dark warm rock with lighter caps and sparse moss that darkens away
+from the level, into a near-black warm background. No forest grows on it.</li>
+<li><strong>Built rooms are warm ruins.</strong> About one wall in seven is cracked and one in eight broken, with fallen blocks at its
+foot, and wall tops step between 82 and 100% height. Stone floors are irregular warm flagstones with grass in the
+cracks in patches. Built palettes use a warm-neutral shadow and fill, so walls in shade no longer go blue. The crypt,
+armory and shrine have moss and ivy.</li>
+<li><strong>The nature environment is all outdoors.</strong> Every room takes the <code>nature</code> theme and every open cell is organic grass
+ground, corridors included, with grass-capped cliffs and the forest.</li>
+<li><strong>Canopies are clumps.</strong> <code>ClumpCanopy</code> replaces each KayKit tree's single smooth canopy with 4 to 7 squashed,
+jittered icosphere lumps with mostly flat facets, light on top and dark underneath. Leaves sway slowly.</li>
+<li><strong>Low ground holds water.</strong> A winding river runs along ground at least a terrace below the level, and round ponds lie
+in hollows sunk a terrace below the floor, using the organic pond bed and <code>water.gdshader</code>.</li>
+<li><strong>Grass is calmer.</strong> Light grass and worn patches are less yellow and less common, with deep shady patches and sparse
+white and yellow flower dots. Nature cliffs are warm grey with a less blue shadow.</li>
+<li><strong>The faded edge has no band.</strong> The lit colour fades before the background comes in, and the skirt at the outer edge
+is all background.</li>
+<li><strong>Remaining gaps.</strong> Landscape ponds are few near the level and the river rarely shows in the isometric view, as the
+low ground lies mostly 6 or more cells out. The outdoor corridors are trenches between cliffs, which reads more like a
+maze of canyons than the board's open paths. Clump canopies come from four tree models, so their shapes repeat.
+Darker grass under trees is noise, not tied to the trees. The dungeon still has a sun and sky light, so it reads as
+roofless ruins rather than lit by torches alone. Cave rooms in the nature environment keep their rock roof. The
+trees' camera-side clearing assumes the default isometric yaw. Per-theme landscape colours (grass, rock, mass
+colours) are still <code>ground.gdshader</code> uniforms, not YAML.</li>
+</ul>
+<h2 id="step-6-decisions">Step 6 decisions</h2>
+<p>The Step 5 shots were compared again with AFK Journey and the env-inspo board. The outdoor level read as a maze of
+canyons, and the dungeon as sunlit ruins with pale floors. See <a href="../../addons/crawl/runtime/levels/docs/level-visuals.html#environments">environments</a>
+and <a href="../../addons/crawl/runtime/levels/docs/level-visuals.html#landscape">landscape</a>. The final shots are the <code>afk4-*.png</code> files in
+<a href="https://github.com/cmaguranis/crawl/tree/main/docs/procgen/visuals">visuals</a>.</p>
+<ul>
+<li><strong>Outdoors is open countryside.</strong> Rock beside the level, other than beside caves, is ground at the floor's height,
+with a grass bank one terrace up where a slow noise field is high and a rock outcrop on 2% of cells. The nature
+landscape stands 0 to 1 m up beside the level and -1 to 2.8 m further out. Cliffs show only at outcrops and where the
+level's heights step, and corridors are sand paths through grass and woods. Cells, heights and stairs do not change.</li>
+<li><strong>Woods frame the clearings.</strong> Trees and bushes grow on the open ground beside the level as well as the landscape.
+On the camera's side only low bushes grow, so paths and the party stay in view, and the cutaway still shrinks trees.</li>
+<li><strong>Water is near the rooms.</strong> Each room with no water within 4 cells gets a round pond close to its doorways, at the
+floor's height over a bed the water field sinks. Where rooms are packed tight, as around the party in the seed 3
+quiet room, there is no room for one, and the pond shows in the wider shot.</li>
+<li><strong>Grass is fresher and shade follows the trees.</strong> Grass runs from blue-green to fresh mid green with less yellow, and
+the grass under and around each tree and bush turns dark blue-green from a shade map instead of noise. Flowers are
+sparser.</li>
+<li><strong>The dungeon is lit by its fires.</strong> Underground, the sun drops to 0.28 and the sky fill to 55% with a cooler colour,
+so torches, braziers, crystals and light shafts make warm pools against cooler stone.</li>
+<li><strong>Flagstones are smaller and darker.</strong> Stones are about 0.65 m across in warm grey, each its own value, with dark
+grout and chipped rims. Stone rooms no longer use the KayKit rocks tile, whose rocks read as brown paw prints.</li>
+<li><strong>Ivy is moss green,</strong> dark and muted with no glow.</li>
+<li><strong>The rock mass has shape.</strong> Facets take their own value, broad patches and thin cracks break up the caps, and the
+rock darkens more into the void.</li>
+<li><strong>Remaining gaps.</strong> Some square gameplay pools in nature rooms still read as square basins. Flagstones still lean
+orange under torch light and the warm palette tint. The pond for the seed 3 quiet room lies outside the near view.
+Clump canopies still repeat their four tree models, and cave rooms in the nature environment keep their rock roof.
+The trees' camera-side clearing still assumes the default isometric yaw.</li>
+</ul>
+<h2 id="step-7-decisions">Step 7 decisions</h2>
+<p>The Step 6 shots were compared again with AFK Journey. Square water, an orange cast on lit stone and repeated tree
+shapes still broke the storybook look. See <a href="../../addons/crawl/runtime/levels/docs/level-visuals.html#water-and-caves">water and caves</a> and
+<a href="../../addons/crawl/runtime/levels/docs/level-visuals.html#organic-ground">organic ground</a>. The final shots are the <code>afk5-*.png</code> files in
+<a href="https://github.com/cmaguranis/crawl/tree/main/docs/procgen/visuals">visuals</a>.</p>
+<ul>
+<li><strong>Nature water is round.</strong> The square pools of seed 3 were landscape ponds in hollows sunk a terrace, whose stepped
+banks followed the cells. Ponds now lie at the ground's own height, and the bed sinks from the water field. Organic
+pools two or more cells thick spread the water field wider and steepen it back to the same shore width, and noise
+bends the outline, so even a rectangle of water cells reads as a rounded pond. Gameplay cells do not change.</li>
+<li><strong>Deep water is a bowl.</strong> The water map's depth rises from the edge of a deep area to its middle, and the bed sinks
+the same way, so a cave pool darkens gradually instead of showing a square deep patch.</li>
+<li><strong>Lit stone is warm grey.</strong> Wall torches and braziers in built rooms are a pale warm amber instead of orange, built
+themes tint grey surfaces only slightly warm, and flagstones start from a neutral grey. Flames keep their orange, and
+the rooms stay lit by their fires.</li>
+<li><strong>Trees vary.</strong> Each tree model grows three shapes: a round crown, a tall tiered crown on a longer trunk, and a broad
+low crown on a shorter leaning trunk, each with its own lump count, sizes and squash. The nature view draws 311 calls,
+up from 301.</li>
+<li><strong>Remaining gaps.</strong> The tall tiered crown shows its birch trunk between tiers, which reads a little stacked from
+above. Cave rooms in the nature environment keep their rock roof, and the trees' camera-side clearing still assumes
+the default isometric yaw. Wood floors in camp rooms are still brown-orange under torch light, though less so.</li>
+</ul>
+<h2 id="step-8-decisions">Step 8 decisions</h2>
+<p>The Step 7 gaps were fixed and checked in new shots, including a nature room with gameplay water and a nature cave
+room. See <a href="../../addons/crawl/runtime/levels/docs/level-visuals.html#water-and-caves">water and caves</a>. The final shots are the <code>afk6-*.png</code> files
+in <a href="https://github.com/cmaguranis/crawl/tree/main/docs/procgen/visuals">visuals</a>.</p>
+<ul>
+<li><strong>Tall crowns are one mass.</strong> The tall tree shape grows a tall core lump down the middle first, and its three tiers
+sit closer, reach less far out and are rounder, so they overlap the core and each other. From the isometric camera
+the crown reads as one tall rounded mass, and no trunk shows between tiers.</li>
+<li><strong>Wood is honey, not orange.</strong> Wood floors keep about a tenth of the plank atlas's saturation and lean slightly cool,
+so the warm torch light lands them on honey and grey-brown, in step with the warm-grey flagstones.</li>
+<li><strong>Outdoor caves are grottoes.</strong> In the nature environment a cave room has no roof in the sun's shadow and no light
+shafts, so it is open to the sky. Its floor is packed earth and moss with a little grass, and its high rock rim keeps
+grass caps, so it reads as a rocky hollow, not a clearing. Underground caves keep their roof and shafts.</li>
+<li><strong>Pond shores wobble more.</strong> A slow noise octave now bends organic pool outlines up to about half a cell into bays and
+points, and a quicker one roughens them, so the long straight sides of rectangular gameplay pools no longer show.
+Landscape ponds lay their surface over the organic level cells beside them too, which removes a straight cut where a
+pond met a path.</li>
+<li><strong>Remaining gaps.</strong> A stair down outdoors is still a dark square hole in the grass. The trees' camera-side clearing
+still assumes the default isometric yaw.</li>
+</ul>
+<h2 id="step-9-decisions">Step 9 decisions</h2>
+<p>Two bugs from the Step 8 shots were fixed. The final shots are the <code>afk7-*.png</code> files in <a href="https://github.com/cmaguranis/crawl/tree/main/docs/procgen/visuals">visuals</a>. The other
+<code>afk6-*</code> nature views did not change.</p>
+<ul>
+<li><strong>Outdoor stairs down are cave mouths.</strong> In the nature environment a stair down, and each drop, shortcut or secret
+stair opening, no longer cuts a square pit into the grass. Grass covers the cell, a round hollow darkens from an earth
+rim to near black, three mossy rocks ring its back with a dark round arch at the foot of the tallest, and two flat
+stones step in from the room's side. Underground the stairs down keep their pit and sunken flight. See
+<a href="../../addons/crawl/runtime/levels/docs/level-visuals.html#organic-ground">organic ground</a>.</li>
+<li><strong>Trees behind a figure stay solid.</strong> The green dotted square over the party in the seed 2 grotto was a small tree
+just behind the skeleton, dithered out by the occlusion fade. The fade tested sight lines against each occluder's
+bounding box, and the skeleton stood inside the tree's wide crown box, so every line to it counted as blocked. A line
+that ends inside an occluder's bounds now must cross one of its triangles too.</li>
+<li><strong>Remaining gaps.</strong> An outdoor shortcut's grate still lies flat on the grass in front of its cave mouth. The trees'
+camera-side clearing still assumes the default isometric yaw.</li>
+</ul>
+<h2 id="step-10-decisions">Step 10 decisions</h2>
+<p>Two leftovers of the outdoor cave mouths were fixed. The shots are the <code>afk8-*.png</code> files in <a href="https://github.com/cmaguranis/crawl/tree/main/docs/procgen/visuals">visuals</a>.</p>
+<ul>
+<li><strong>An outdoor shortcut is a gate in its cave mouth.</strong> The flat grate in front of the mouth is gone. A wooden barred
+gate stands in the arch, shut until the party climbs up from below, then swung open into the room.</li>
+<li><strong>An outdoor secret stair is a hidden cave mouth.</strong> Its sunken wooden flight sat under the grass, so only the dust
+draft and floor chips showed. Two bushes and a rock now hide the mouth, with the draft rising between them. They
+cover it while the link is closed and stand parted while it is open. Secret stairs start open, since the run has no
+discovery state yet, so a new run shows the parted bushes.</li>
+<li>Underground both links keep the grate and the sunken flight. See
+<a href="../../scenes/dungeon/README.html#walk-a-run-of-floors">runs of floors</a>.</li>
+</ul>
+<h2 id="step-11-decisions">Step 11 decisions</h2>
+<p>A reference board pin showed a huge ruined slab leaning out of a flooded green field, with still water over grass,
+moss on the stone and soft misty light. The nature environment now has a flooded ruins room theme in that spirit,
+painted rather than photoreal. See <a href="../../addons/crawl/runtime/levels/docs/level-visuals.html#flooded-ruins">flooded ruins</a>. The shots are the
+<code>afk9-*.png</code> files in <a href="https://github.com/cmaguranis/crawl/tree/main/docs/procgen/visuals">visuals</a>.</p>
+<ul>
+<li><strong>Flooded ruins is a second nature theme.</strong> <code>flooded_ruins</code> sits in the nature environment's theme pool beside
+<code>nature</code>, so built rooms pick between the two by the room hash. Cave rooms and the dungeon environment never take it.</li>
+<li><strong>The flood is presentation only.</strong> Shallow water covers the free floor cells a cell or more from every path, stair,
+fill and hazard, ranked by slow noise so it gathers in broad sheets. Gameplay tiles do not change, and the dirt
+paths stay dry and route around it.</li>
+<li><strong>Flood water is still and clear.</strong> A sheet on its own is green-grey, calm and half see-through, so the grass shows
+under it. A sheet that joins a gameplay pool or a landscape pond takes the teal pond look, so no seam shows where two
+water materials meet.</li>
+<li><strong>Ruins stand in the water.</strong> Broken KayKit walls, pillars, columns, arches and rubble stand tilted, half sunk and
+moss capped in and beside the water. One stretched wall slab about 5 m high leans at the room's far edge, off the
+paths, as the frame the reference shows. All of them use the painted shader and the occlusion fade.</li>
+<li><strong>The palette is cooler and misty.</strong> A palette's new <code>haze</code> thickens the fog and turns it towards the sky fill.
+The flooded ruins theme uses 0.55 with a paler sun and bluer shade, still bright.</li>
+<li><strong>Remaining gaps.</strong> Ruin pieces are separate nodes, so the flooded room view draws more calls (393 on floor 2 of
+seed 4) than the entry room view (303, down from 311).</li>
+<li><strong>Follow-up fixes (afk10 shots).</strong> Flood water no longer switches to the teal pond look when it touches a pond. A
+clearness layer in the water map blends it, still and green-grey across the sheet, teal within a few cells of gameplay
+water or a landscape pond. Grass runs up to flood water with a darker damp rim, and ponds keep their sandy shore. Every
+room slot and the four cells beside it stay dry, so fill the level manager places or moves never stands in the water.
+That leaves fewer cells free to flood, so the theme's <code>coverage</code> rises from 0.7 to 0.9. The shots are the
+<code>afk10-*.png</code> files.</li>
+</ul>
+<h2 id="step-12-decisions">Step 12 decisions</h2>
+<p>The aspcube-game board shows levels and towns as isometric dioramas. The shots are the <code>slab-*.png</code> and <code>town-*.png</code>
+files in <a href="https://github.com/cmaguranis/crawl/tree/main/docs/procgen/visuals">visuals</a>.</p>
+<ul>
+<li><strong>Levels stand on diorama slabs.</strong> In both environments the landscape fills a rectangle 6 cells beyond the level's
+bounding box and ends in a straight cut side down to 6 m below the floor. The side is painted with a grass or moss
+lip, dark soil, then wavy layers of earth and rock. Before, the landscape faded into the background on a noisy
+outline. See <a href="../../addons/crawl/runtime/levels/docs/level-visuals.html#environments">environments</a>.</li>
+<li><strong>The background is separate from the haze.</strong> Outdoors the slab stands against a pale blue-grey sky, while distant
+ground still hazes towards deep forest blue-green, so the level does not wash out. Underground the slab stands
+against dark slate. The <code>haze</code> key in <code>environments.yaml</code> holds the old background colours.</li>
+<li><strong>Old trees have tall trunks.</strong> <code>ClumpCanopy.TallTrunk</code> stretches a tree's trunk 2.3 to 2.7 times and thickens it by
+half under a broad high crown. Deep in the woods, where they are thickest, almost half the trees are old ones. Room
+trees never are, so they do not block the isometric view.</li>
+<li><strong>Towns are half-timbered.</strong> <code>TownVisuals</code> builds each building from primitives, as no building models are in the
+project. Timber houses are narrow and two or three storeys high, jettied, framed in dark beams and braces, with steep
+gables facing the street, as in the board's building kits. Other styles change the walls, frame and roof. See
+<a href="../../scenes/town/README.html">town scenes</a>.</li>
+<li><strong>Floors stack in one view.</strong> <code>DungeonPreview --stack=3</code> shows floors of a run as slabs one under another, each
+moved so its stair up lies under the stair down above, joined by a spiral stair, like the board's layered dungeons.
+The stairs mostly hide under the slab above. See <a href="../../addons/crawl/runtime/levels/docs/level-visuals.html#environments">preview a level</a>.</li>
+<li><strong>Remaining gaps.</strong> No scene draws building interiors yet, and the stacked view is a preview, not a play mode.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

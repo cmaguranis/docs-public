@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class EnvironmentLook | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class EnvironmentLook | Crawl3 ">
+      
+      <meta name="description" content="One environment from environments/&amp;lt;name&amp;gt;.yaml: the room themes its rooms pick from and the look of
+the land around the level. Colours are RGB triples from 0 to 1. Every block is optional.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl3.Levels.EnvironmentLook' data-commentid='T:Crawl3.Levels.EnvironmentLook' id='Crawl3_Levels_EnvironmentLook'>Class EnvironmentLook    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelEnvironments.cs#L122'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl3.Levels.html'>Crawl3.Levels</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl3.dll</dd></dl>
+</div><p>One environment from <code>environments/&lt;name&gt;.yaml</code>: the room themes its rooms pick from and the look of
+the land around the level. Colours are RGB triples from 0 to 1. Every block is optional.</p>
+<pre><code class='lang-csharp'>public sealed record EnvironmentLook : IEquatable&lt;EnvironmentLook&gt;</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl3.Levels.EnvironmentLook.html'>EnvironmentLook</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.iequatable-1'>IEquatable&lt;EnvironmentLook&gt;</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl3.Levels.EnvironmentLook.Background' data-commentid='P:Crawl3.Levels.EnvironmentLook.Background' id='Crawl3_Levels_EnvironmentLook_Background'>Background    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelEnvironments.cs#L137'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The background colour: what the diorama stands against, or what the landscape fades into.</p>
+<pre><code class='lang-csharp'>public required float[] Background { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>[]  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.EnvironmentLook.BackgroundColour' data-commentid='P:Crawl3.Levels.EnvironmentLook.BackgroundColour' id='Crawl3_Levels_EnvironmentLook_BackgroundColour'>BackgroundColour    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelEnvironments.cs#L162'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The background as a colour.</p>
+<pre><code class='lang-csharp'>public Color BackgroundColour { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> Color  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.EnvironmentLook.Caves' data-commentid='P:Crawl3.Levels.EnvironmentLook.Caves' id='Crawl3_Levels_EnvironmentLook_Caves'>Caves    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelEnvironments.cs#L150'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Cave rock, grottos and light shafts.</p>
+<pre><code class='lang-csharp'>public EnvironmentCaves Caves { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl3.Levels.EnvironmentCaves.html'>EnvironmentCaves</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.EnvironmentLook.Forest' data-commentid='P:Crawl3.Levels.EnvironmentLook.Forest' id='Crawl3_Levels_EnvironmentLook_Forest'>Forest    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelEnvironments.cs#L156'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The landscape forest.</p>
+<pre><code class='lang-csharp'>public EnvironmentForest Forest { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl3.Levels.EnvironmentForest.html'>EnvironmentForest</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.EnvironmentLook.Haze' data-commentid='P:Crawl3.Levels.EnvironmentLook.Haze' id='Crawl3_Levels_EnvironmentLook_Haze'>Haze    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelEnvironments.cs#L141'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The colour distant things fade towards in the haze, or null to use <span class="xref">Crawl3.Levels.EnvironmentLook.Background</span>. A diorama
+against a pale background keeps a darker haze, so the level does not wash out.</p>
+<pre><code class='lang-csharp'>public float[]? Haze { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>[]?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.EnvironmentLook.HazeColour' data-commentid='P:Crawl3.Levels.EnvironmentLook.HazeColour' id='Crawl3_Levels_EnvironmentLook_HazeColour'>HazeColour    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelEnvironments.cs#L159'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The haze as a colour.</p>
+<pre><code class='lang-csharp'>public Color HazeColour { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> Color  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.EnvironmentLook.Landscape' data-commentid='P:Crawl3.Levels.EnvironmentLook.Landscape' id='Crawl3_Levels_EnvironmentLook_Landscape'>Landscape    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelEnvironments.cs#L147'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Landscape heights, terraces, cliffs and paths.</p>
+<pre><code class='lang-csharp'>public EnvironmentLandscape Landscape { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl3.Levels.EnvironmentLandscape.html'>EnvironmentLandscape</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.EnvironmentLook.Outdoor' data-commentid='P:Crawl3.Levels.EnvironmentLook.Outdoor' id='Crawl3_Levels_EnvironmentLook_Outdoor'>Outdoor    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelEnvironments.cs#L134'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether every open cell gets organic grass ground and no KayKit walls, and the landscape grows grass caps,
+a forest and ponds. When false, the landscape is bare rock and the level reads as carved underground.</p>
+<pre><code class='lang-csharp'>public bool Outdoor { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.EnvironmentLook.Passes' data-commentid='P:Crawl3.Levels.EnvironmentLook.Passes' id='Crawl3_Levels_EnvironmentLook_Passes'>Passes    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelEnvironments.cs#L130'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Level passes switched on or off for every room of the environment, such as <code>forest: off</code>. A room
+template file's <code>passes</code> win for its rooms. See <span class="xref">Crawl3.Levels.LevelPasses</span>.</p>
+<pre><code class='lang-csharp'>public Dictionary&lt;string, string&gt; Passes { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2'>Dictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>, <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.EnvironmentLook.Slab' data-commentid='P:Crawl3.Levels.EnvironmentLook.Slab' id='Crawl3_Levels_EnvironmentLook_Slab'>Slab    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelEnvironments.cs#L144'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The diorama slab.</p>
+<pre><code class='lang-csharp'>public EnvironmentSlab Slab { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl3.Levels.EnvironmentSlab.html'>EnvironmentSlab</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.EnvironmentLook.Themes' data-commentid='P:Crawl3.Levels.EnvironmentLook.Themes' id='Crawl3_Levels_EnvironmentLook_Themes'>Themes    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelEnvironments.cs#L126'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The room themes from the <code>themes/</code> folder that rooms pick from, such as <code>crypt</code> or
+<code>cave</code>. Rooms pick among them in this order.</p>
+<pre><code class='lang-csharp'>public required string[] Themes { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>[]  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.EnvironmentLook.Water' data-commentid='P:Crawl3.Levels.EnvironmentLook.Water' id='Crawl3_Levels_EnvironmentLook_Water'>Water    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelEnvironments.cs#L153'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Ponds and water depths.</p>
+<pre><code class='lang-csharp'>public EnvironmentWater Water { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl3.Levels.EnvironmentWater.html'>EnvironmentWater</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl3.Levels.EnvironmentLook.Validate(System.String)' data-commentid='M:Crawl3.Levels.EnvironmentLook.Validate(System.String)' id='Crawl3_Levels_EnvironmentLook_Validate_System_String_'>Validate(string)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelEnvironments.cs#L168'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Checks the colours, the ranges and that every theme exists.</p>
+<pre><code class='lang-csharp'>public void Validate(string name)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>name</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The environment's name, for the error message.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.invalidoperationexception'>InvalidOperationException</a>  </dt>
+<dd>
+
+
+<p>A theme is not in the theme folder, a colour is not three numbers from
+0 to 1, a rise is not two increasing numbers, a share is outside 0 to 1, or a size, depth or count is out of range.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

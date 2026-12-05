@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title> | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content=" | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../../index.html">
+            <img id="logo" class="svg" src="../../../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+
+<p>This directory holds a Godot client: the Godot project (<code>project.godot</code>, <code>Crawl3.csproj</code>) with its <code>scripts/</code>,
+<code>scenes/</code> and <code>addons/</code> folders. Godot is at <code>/Applications/Godot_mono.app/Contents/MacOS/Godot</code>.</p>
+<p><code>scenes/vault/</code> is your folder. Learn the client from the documentation in <code>docs/</code>.</p>
+<h2 id="task-a-shrine-next-to-a-locked-door">Task: a shrine next to a locked door</h2>
+<p>Build a small vault scene where the framework's interactables and a scene module of your own share one scene. Names in
+<strong>bold</strong> are fixed, because a hidden smoke test uses them. Choose every other name yourself. Put all your files under
+<code>scenes/vault/</code>.</p>
+<ol>
+<li><p>Create the scene <strong><code>res://scenes/vault/Vault.tscn</code></strong>. Its root runs a Crawl session using the framework's scene root
+script. It has four actors: a <strong>hero</strong>, a <strong>stranger</strong>, a <strong>door</strong> and a <strong>shrine</strong>.</p>
+</li>
+<li><p>The scene uses the framework's interactables module. The door is a closed door locked with a <strong><code>brass-key</code></strong>. The
+hero carries one <code>brass-key</code> and one <strong><code>moon-pearl</code></strong>. The stranger carries nothing. Author these as YAML objects.</p>
+</li>
+<li><p>Add your own scene module, a child node of the root of type <strong><code>ShrineModule</code></strong> (a public class in the global
+namespace) named <strong><code>Shrine</code></strong>. It compiles its own interaction sheet, and its rules are answered by the same scene
+as the interactables' rules. Its shrine accepts an offering:</p>
+<ul>
+<li>The shrine names the item it wants. This shrine wants a <code>moon-pearl</code>, but the interaction row must not hard-code
+the item: it must require that the actor carries whatever item the shrine names.</li>
+<li>An actor who carries that item can activate the shrine with the framework's activation action and the module's
+catalog. The offering removes one of that item from the actor's inventory.</li>
+<li>An actor without the item is denied.</li>
+</ul>
+</li>
+<li><p><code>ShrineModule</code> exposes these public read-only properties, valid once the scene has started:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>Catalog</code></strong></td>
+<td><code>Crawl.Content.InteractionCatalog</code></td>
+<td>The shrine module's interactions</td>
+</tr>
+<tr>
+<td><strong><code>Hero</code></strong></td>
+<td><code>Crawl.Entities.EntityId</code></td>
+<td>The hero</td>
+</tr>
+<tr>
+<td><strong><code>Stranger</code></strong></td>
+<td><code>Crawl.Entities.EntityId</code></td>
+<td>The stranger</td>
+</tr>
+<tr>
+<td><strong><code>Door</code></strong></td>
+<td><code>Crawl.Entities.EntityId</code></td>
+<td>The door</td>
+</tr>
+<tr>
+<td><strong><code>ShrineEntity</code></strong></td>
+<td><code>Crawl.Entities.EntityId</code></td>
+<td>The shrine</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+<p>The hidden smoke opens <code>Vault.tscn</code>, submits activation actions through the scene's client, the door with the
+interactables module's catalog and the shrine with <code>ShrineModule.Catalog</code>, and checks the components and events.
+Write your own headless smoke scene under <code>scenes/vault/</code> that shows the door opening for the hero, the hero offering the
+pearl, and the stranger being denied at the shrine. Run it with
+<code>/Applications/Godot_mono.app/Contents/MacOS/Godot --path . --headless --audio-driver Dummy res://scenes/vault/&lt;YourSmoke&gt;.tscn</code>
+after <code>dotnet build Crawl3.csproj</code>. Run the Godot import first (<code>--headless --import</code>) after adding new scripts. The rule
+sets need clingo, which is installed.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

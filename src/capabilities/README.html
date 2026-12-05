@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Capabilities | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Capabilities | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="capabilities">Capabilities</h1>
+
+<p>Use <code>Crawl.Capabilities</code> components and actions for gait, stance, facing, dashing, sight, hearing, and stun.</p>
+<pre><code class="lang-csharp">using Crawl.Capabilities;
+using Crawl.Entities;
+using Crawl.Identity;
+using Crawl.Navigation;
+using Crawl.World;
+
+var allocator = new UidAllocator();
+var world = new WorldState(allocator);
+var id = world.Entities.Create().Id;
+world.Entities.Set(id, new Position(0, 0, 0));
+world.Entities.Set(id, new Dasher(2));
+
+// The scene supplies its own IPathfinder, because a dash finds its path the same way GoTo does.
+var services = ActionServices.Empty.With&lt;IPathfinder&gt;(pathfinder);
+var machine = new ActionStackMachine(world, allocator, services);
+
+machine.Run(new Face(id, 1, 0, 0), new Dash(id, 10, 0, 0));
+var faced = machine.Step();   // Faced
+var dashed = machine.Step(); // PathFollowed, then the &quot;dash&quot; cue
+</code></pre>
+<p><code>Face</code> stores the yaw toward the target in <code>Facing</code>. <code>Dash</code> moves up to <code>Dasher.Distance</code> toward the target, keeps
+the actor's height, and emits <code>PathFollowed</code> and the <code>dash</code> cue.</p>
+<p>Every action starts with <code>StunCheck.TryLoseAction</code>. While the actor has <code>Stun</code> with a positive <code>Remaining</code>, the action
+is dropped, the count goes down, and <code>ActionLostToStun</code> reports the remaining count. Set <code>Locomotion</code> and <code>Stance</code>
+through <code>SetGait</code> and <code>SetStance</code> so presentation hears about the change.</p>
+<p>Yaw uses the <code>Crawl.Geometry.Angles</code> convention: radians about the vertical Y axis, 0 faces +Z, positive turns toward
++X.</p>
+<p><code>Faction(Name)</code> marks the side an entity is on. Brains use it to tell the player and hostiles apart.</p>
+<h2 id="health-and-stun-effects">Health and stun effects</h2>
+<p><code>Damage</code>, <code>Heal</code>, <code>Revive</code> and <code>ApplyStun</code> are effect specs. Register their handlers with the scene's <code>EffectResolver</code>.</p>
+<pre><code class="lang-csharp">var services = ActionServices.Empty.With&lt;EffectResolver&gt;(
+  new EffectResolver(new DamageHandler(), new HealHandler(), new ReviveHandler(), new ApplyStunHandler()));
+var machine = new ActionStackMachine(world, allocator, services);
+
+machine.Run(new ApplyEffect(new EffectRequest(null, new EffectTarget.Actor(id), new Damage(3))));
+var events = machine.Step(); // Damaged, then EffectApplied
+</code></pre>
+<p><code>Health(Current, Maximum, Hits)</code> counts <code>Hits</code> as the number of damage applications the entity has taken. Damage clamps
+the current value at zero, emits <code>Damaged</code> and, only when the entity was alive before the hit, <code>Died</code>. Healing caps at
+the maximum and skips a dead entity. Reviving brings a dead entity back with the given hit points, capped at the maximum,
+and emits <code>Revived</code>. A living entity is unchanged. <code>ApplyStun</code> keeps the larger of the existing and requested turn counts
+and emits <code>StunApplied</code>. It takes 1 through <code>Stun.MaxTurns</code> (1000) turns, the range of the <code>stunned</code> relation.</p>
+<h2 id="perception">Perception</h2>
+<p><code>Perception.CanSee</code> checks the distance against <code>Vision.Range</code>, the direction against the viewer's <code>Facing</code> yaw and
+<code>Vision.FieldOfView</code>, then asks the scene's <code>ILineOfSight</code> whether the line is clear. <code>Perception.Visible</code> returns every
+entity with a <code>Position</code> that passes those checks, nearest first.</p>
+<h2 id="facts">Facts</h2>
+<p><code>CapabilityProjectors.All</code> projects <code>health(e, current, maximum)</code>, <code>running(e)</code>, <code>crouched(e)</code> and
+<code>stunned(e, remaining)</code>. Register the list with <code>new FactProjectors(CapabilityProjectors.All)</code>.</p>
+<h2 id="submit-a-visual-or-audio-stimulus">Submit a visual or audio stimulus</h2>
+<p>Call <code>SensoryStimuli.Tick</code> from the scene's physics update with the events since the last tick. The event needs a
+position and an authored kind. Set either range to zero to disable that channel.</p>
+<pre><code class="lang-csharp">world.Entities.Set(npc, new Position(2, 0, 0));
+world.Entities.Set(npc, new Hearing(9));
+SensoryStimuli.Tick(world, 1.0 / 60, [new(&quot;detonate&quot;, new Position(0, 0, 0), 8, 7)], sight);
+// The NPC's SensoryMemory contains detonate with Sense.Hearing.
+</code></pre>
+<p>Sight uses <code>Vision</code>, <code>Facing</code> and the scene's <code>ILineOfSight</code>. Hearing uses the smaller of the event's audible radius
+and <code>Hearing.Range</code>. You can pass a separate sound path check for walls that block sound. The optional source skips
+its own pulse. Call with an empty event batch on quiet ticks to expire memory after three seconds. The memory retains
+the newest observed position for each event kind and sense. Brain sheets can react with
+<a href="../ai/docs/blocks.html#stimulus-decisions"><code>notice_stimulus</code> and <code>investigate_stimulus</code></a>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

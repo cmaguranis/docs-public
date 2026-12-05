@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Scene inspection | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Scene inspection | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="scene-inspection">Scene inspection</h1>
+
+<p>Use <code>Crawl.Scene.Inspection</code> to add world, solver, and event reports to an inspector or headless driver. Reference
+<code>scene-inspection.csproj</code> and import <code>Crawl.Scene</code>. A host that only runs actions or logs events needs just
+<a href="../scene/README.html"><code>Crawl.Scene</code></a>, which does not reference the solver.</p>
+<p><code>SceneInspection.Capture(session.ReadWorld(), solves, events)</code> returns an <code>InspectionReport</code> with every entity, the
+world's resources, the kept solve history, and the event lines. Each <code>InspectedEntity</code> carries the text of
+<code>CaptureEntity</code> and the facts that entity contributed to the latest solve. Each <code>InspectedSolve</code> carries a one-line
+summary and the full <code>DescribeSolve</code> text, newest first. Pass the scene's <code>SolveInspection</code> for <code>solves</code> and an
+<code>EventLog</code> you fill from the events <code>Step</code> returns. Pass null for either when the scene has none.</p>
+<p>An event describes itself when it implements <code>IDescribedEvent</code>. Any other event prints as its type name followed by its
+JSON, for example <code>Plain {&quot;Amount&quot;:4}</code>.</p>
+<p>This program runs three solves, then prints the counter's facts from the latest solve, the summaries of the last two
+solves, and the last event line. It needs clingo installed. The <code>Counter</code> has no fact projector, so its only fact is
+the built-in <code>entity/1</code>.</p>
+<pre><code class="lang-csharp">using Crawl.Entities;
+using Crawl.Grounding;
+using Crawl.Scene;
+using Crawl.World;
+
+var rules = RuleSet.Load(&quot;quiet.lp&quot;, &quot;#show.&quot;, [], []);
+var solves = new SolveInspection();
+var events = new EventLog();
+EntityId counter = default;
+using var session = SceneSession.Create(
+  world =&gt;
+  {
+    counter = world.Entities.Create().Id;
+    world.Entities.Set(counter, new Counter(0));
+  },
+  world =&gt; ActionServices.Empty.With&lt;ISolver&gt;(new WorldSolver(world, [rules], inspection: solves)));
+
+for (var value = 1; value &lt;= 3; value++)
+{
+  session.Submit(new SetCounter(counter, value, rules));
+  foreach (var entry in session.Step())
+  {
+    events.Add(entry);
+  }
+}
+
+var report = SceneInspection.Capture(session.ReadWorld(), solves, events);
+Console.Write(report.Entities[0].Facts);
+foreach (var solve in report.Solves.Take(2))
+{
+  Console.WriteLine(solve.Summary);
+}
+
+Console.WriteLine(report.Events[^1]);
+
+sealed record Counter(int Value) : IComponent;
+
+sealed record CounterSet(int Value) : IDescribedEvent
+{
+  public string Describe() =&gt; $&quot;CounterSet({Value})&quot;;
+}
+
+sealed record SetCounter(EntityId Target, int Value, RuleSet Rules) : GameAction
+{
+  public override StepResult Execute(ActionContext context)
+  {
+    context.World.Entities.Set(Target, new Counter(Value));
+    context.Service&lt;ISolver&gt;().Solve(context.ActionId, Rules, [], modelLimit: 1);
+    context.Emit(new CounterSet(Value));
+    return StepResult.Done;
+  }
+}
+</code></pre>
+<p>The program prints this. IDs differ on each run.</p>
+<pre><code class="lang-text">Facts (solve #3):
+  entity(e(&quot;5854c7e1f22c4274878616d984e1f55c&quot;))  [WorldFacts.Entity]
+#3 action=70aa04e4a45b4386bd0119702ef0c2a3 satisfiable models=1
+#2 action=1d6564d2ea5546c4b0e5804a4445856e satisfiable models=1
+Crawl event #3 action=70aa04e4a45b4386bd0119702ef0c2a3 move=- CounterSet(3)
+</code></pre>
+<p>The facts come from the atoms the solver received, not from a second projection, so they match what the rules saw.
+An atom is listed for an entity when one of its origins names that entity. That covers the entity, its component
+facts, and its <code>in_encounter</code> membership facts. The <code>encounter/1</code> fact has no entity and is not listed.</p>
+<p>The Godot editor shows the same report in its Crawl tab. <a href="../../scripts/docs/inspect-a-running-scene.html">Inspect a running scene</a></p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

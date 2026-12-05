@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Crawl3 architecture | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Crawl3 architecture | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="crawl3-architecture">Crawl3 architecture</h1>
+
+<p>Crawl3 keeps game state and rules in plain .NET libraries and wires them to input and presentation in Godot.</p>
+<ul>
+<li><a href="#level-realization">Level realization</a> covers the WFC engine, its inputs and the Godot renderer.</li>
+<li><a href="#runtime-flow">Runtime flow</a> shows how input reaches the action stack and how committed events reach Godot.</li>
+<li><a href="#world">World</a>, <a href="#moves">Moves</a>, and <a href="#grounding-and-clingo">Grounding and clingo</a> cover state changes, authored
+procedures and solver queries.</li>
+<li><a href="#godot-client">Godot client</a> identifies the scene host, visual modules and debug tools.</li>
+</ul>
+<p>To follow one action through those boundaries, read <a href="action-lifecycle.html">The life of an action</a>.</p>
+<h2 id="layers">Layers</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Where</th>
+<th>Depends on Godot</th>
+<th>Owns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Framework libraries</td>
+<td><code>src/&lt;library&gt;/</code></td>
+<td>No</td>
+<td>Reusable C# procedures, state, events, rules queries, and content contracts</td>
+</tr>
+<tr>
+<td>Godot framework</td>
+<td><code>addons/crawl/runtime/</code>, <code>src/wfc-realization-godot/</code></td>
+<td>Yes</td>
+<td>Reusable scene modules, lifecycle bridges, input, presentation, navigation, and inspection</td>
+</tr>
+<tr>
+<td>Crawl game</td>
+<td><code>scripts/</code>, <code>scenes/</code></td>
+<td>Yes</td>
+<td>Crawl-specific scenes, wiring, presentation, and procedures that do not belong in the framework</td>
+</tr>
+<tr>
+<td>Authored content</td>
+<td><code>data/</code>, <code>Tests/fixtures/</code></td>
+<td>No</td>
+<td>YAML composition, Fluent text, character presets, cue media, and fixture sheets</td>
+</tr>
+<tr>
+<td>Fixtures</td>
+<td><code>Tests/</code></td>
+<td>Yes</td>
+<td>Development scenes and headless smoke checks, such as the exchange fixture</td>
+</tr>
+<tr>
+<td>Unit tests</td>
+<td><code>src/tests/</code></td>
+<td>No</td>
+<td>xUnit suites, one project per library, plus <code>scene.Tests</code> for the session, the client and tests that span libraries</td>
+</tr>
+</tbody>
+</table>
+<p>The framework does not depend on the game built on it. Plain .NET framework projects do not reference Godot or
+the game project. Positions are plain <code>double</code> metres in scene-local X, Y, and Z, with Y vertical. The Godot
+framework converts between those values and Godot types.</p>
+<p><strong>C# defines procedures. YAML composes them.</strong> For example, the framework defines an interaction procedure and its
+typed arguments. A Crawl interaction sheet names the procedure, fills its arguments, and lists its requirements.
+If an interaction needs a new step, branch, or loop, implement it in C# on the game side first. Move it into the
+framework when it is reusable without Crawl's content or rules. Keep scene lifecycle and execution order in C#.
+See <a href="framework-and-game.html">Keep the framework reusable</a> for where to put a dependency, procedure, or content
+setting, and <a href="#moves">Moves</a> for how the loader checks a YAML row against a registered procedure.</p>
+<h2 id="project-dependencies">Project dependencies</h2>
+<p>Use the <a href="../../README.html#library-dependencies">dependency overview</a> to see how library groups fit together.
+Each library's <code>.csproj</code> lists its direct references.
+<code>Crawl3.csproj</code> compiles the Godot scripts in <code>addons/crawl/runtime/</code>, <code>scripts/</code>, <code>scenes/</code> and <code>Tests/</code>.</p>
+<h2 id="level-realization">Level realization</h2>
+<p>A game supplies its open cells and elevations to the <a href="../../src/wfc-realization/README.html">constrained WFC engine</a>.
+The footprint fixes the passages. The solver chooses compatible wall profiles along them. With room and link data,
+you can also fit multi-cell cave boundaries or solve a third-story ledge connected to a stair.</p>
+<p>The <a href="../../src/level-gen-wfc/README.html">level-gen adapter</a> supplies those inputs from a generated map and graph or a workbench export.
+The <a href="../../src/wfc-realization-godot/README.html">Godot renderer</a> reads the solved plan and builds a mesh from procedural primitives.</p>
+<h2 id="runtime-flow">Runtime flow</h2>
+<p>One scene owns one session. Input reaches the action stack through the client, and committed events come back
+through the same client to the scene's presentation handlers.</p>
+<pre><code class="lang-mermaid">flowchart TD
+  subgraph io[&quot;Scene input and presentation&quot;]
+    input[&quot;Buttons, terminal or test&quot;] --&gt;|Submit or Select| client[SceneClient]
+    client --&gt;|events in order| recipients[Recipients]
+    recipients -.-&gt;|WaitFor| client
+  end
+
+  subgraph runtime[&quot;Action runtime&quot;]
+    session[SceneSession] --&gt; machine[ActionStackMachine]
+    machine --&gt;|executes| action[GameAction]
+    action --&gt;|reads and writes| world[WorldState]
+    action --&gt;|looks up| services[&quot;ActionServices&lt;br/&gt;ISolver · EffectResolver&lt;br/&gt;IPathfinder&quot;]
+  end
+
+  client --&gt;|Step| session
+  session -.-&gt;|committed events| client
+</code></pre>
+<p>Follow an <code>ISolver</code> query from world snapshot to typed answer in the <a href="../../src/grounding/README.html">grounding guide</a>.</p>
+<h2 id="parts">Parts</h2>
+<h3 id="identity">Identity</h3>
+<p><code>Crawl.Identity.UidAllocator</code> issues every runtime ID as a full <code>Guid</code>. It retains entity, encounter, and effect IDs and
+resolves short, unique prefixes for them within the session that issued them. Action, move, and choice IDs are transient:
+the allocator does not retain them, so they have no prefix lookup. Each library wraps the <code>Guid</code> in its own typed ID:
+<code>EntityId</code>, <code>EncounterId</code>, <code>EffectId</code>, <code>ActionId</code>, <code>MoveId</code>, and <code>ChoiceId</code>. <code>SceneSession.Create</code> shares one allocator between the world and the action
+machine. Authored keys, such as move IDs in YAML and cue IDs, are plain strings and never come from the allocator.
+<a href="../../src/identity/README.html">Identity README</a></p>
+<h3 id="entities">Entities</h3>
+<p>An entity is an ID with a set of components. A component is an immutable record that implements <code>IComponent</code>.
+<code>EntityStore</code> creates entities and replaces components by their concrete type. <code>Position</code> is the one component
+the framework defines. Gameplay systems define the rest, such as <code>Guard</code> in the exchange fixture. <code>Tags</code> is a built-in
+component that holds names such as <code>armoured</code>, so a rule can test a property without a C# projector.
+<a href="../../src/entities/README.html">Entities README</a></p>
+<h3 id="world">World</h3>
+<p><code>Crawl.World</code> owns the scene's mutable model, the action stack, the effect vocabulary, and the events that report what
+one step changed. <a href="../../src/world/README.html">World README</a></p>
+<p><code>WorldState</code> holds the <code>EntityStore</code>, encounters, and ongoing effects. An encounter groups entities under an authored
+kind with typed member data. An ongoing effect stays registered across steps until its lifetime runs out.
+<code>WorldState.Capture()</code> returns a detached <code>WorldSnapshot</code> that later steps cannot change.</p>
+<p>The <code>WorldClock</code> resource holds the world's game time, and every timed system counts it: interactable cooldowns,
+platform waits, respawn timers, brains and directors. Only the <code>AdvanceClock</code> action moves it, and each advance emits
+<code>ClockAdvanced</code>. In Godot, <code>BaseGameScene.TickClock(elapsed)</code> passes each tick to every module's <code>Tick</code>, then submits
+<code>AdvanceClock</code> with the actions the modules returned. <code>WorldClockModule</code> calls it in real time while the client can
+submit. A turn-based scene calls <code>TickClock</code> once per turn, or registers <code>AdvanceClockOn&lt;TEvent&gt;</code>, which moves only the
+clock. See <a href="../../src/world/README.html#advance-the-world-clock">Advance the world clock</a>.</p>
+<p><code>GameAction</code> is one unit of executable work. <code>ActionStackMachine</code> holds a stack of frames and runs
+the top frame once per <code>Step</code>. During <code>Execute</code>, an action can change <code>context.World</code>, emit events, push child
+actions, return a continuation that runs after its children, or offer a choice with <code>ChoiceAction</code>. A
+choice suspends the machine until something calls <code>Select</code> with the offer's ID and an option index. Actions get
+scene services, such as a solver or pathfinder, from <code>context.Service&lt;T&gt;()</code>.</p>
+<p>An effect is a typed change request. <code>EffectSpec</code> describes it, <code>EffectRequest</code> adds a target and an optional
+source, and a scene registers one <code>EffectHandler&lt;TEffect&gt;</code> per spec type in an <code>EffectResolver</code>. The <code>ApplyEffect</code>
+action validates the request against the world, runs the handler, and emits <code>EffectApplied</code>. An <code>OngoingEffect</code>
+handler registers the effect in the world with <code>context.Register()</code>, with a lifetime of uses, until an encounter ends,
+until removed, or until a number of game events. A reaction can respond to a committed event by pushing actions, which run
+before the rest of the stack. See <a href="../../src/world/docs/ongoing-effects.html">Ongoing effects</a>.</p>
+<p>An event is an immutable record that implements <code>IGameEvent</code>. <code>Step</code> returns the step's events as <code>SequencedEvent</code>s,
+numbering them from one in emission order and recording the <code>ActionId</code> and <code>MoveId</code> of the frame that emitted each.
+The framework defines <code>ChoicesOffered</code>, <code>CueTriggered</code>, <code>PathFollowed</code>, <code>EffectApplied</code>, and <code>EffectExpired</code>. Systems
+define their own events, such as <code>GuardLowered</code>. Logs, the debugger terminal, and the world analyzer print each event on one
+line. An event that implements <code>IDescribedEvent</code> writes that line in <code>Describe()</code>, as the framework events do, and any
+other event prints as its type name followed by its JSON.</p>
+<h3 id="navigation">Navigation</h3>
+<p><code>GoTo</code> moves a positioned entity to a destination. It asks the scene's <code>IPathfinder</code> for a path, commits the path's
+last point to the actor's <code>Position</code> only when <code>PathCheck</code> accepts it, and emits <code>PathFollowed</code>. The library has no
+pathfinder of its own. <a href="../../src/navigation/README.html">Navigation README</a></p>
+<h3 id="platforms">Platforms</h3>
+<p>A platform entity has authored stops, a cycle mode and a speed. One step moves it to its next stop, moves every entity
+with a <code>Riding</code> component for it by the same offset, and emits <code>PlatformMoved</code>, which presentation tweens.
+The <code>PlatformTimers</code> reaction moves due platforms as the world clock advances, and <code>AdvancePlatform</code> moves one on demand. Boarding and leaving hop
+the rider without the pathfinder, because the moving deck is not part of the navigation mesh.
+<a href="../../src/platforms/README.html">Platforms README</a></p>
+<h3 id="moves">Moves</h3>
+<p>A move is an action that implements <code>IMoveAction</code>. The stack gives each new move frame a fresh <code>MoveId</code>, and every
+child frame inherits it, so events from one move execution share that ID. <code>MoveCatalog&lt;TInput&gt;</code> loads YAML sheets at
+scene startup. Each row names a move ID, a C# procedure, and arguments. <code>YamlBinder</code> reads the arguments into the
+procedure's record, including effect rows by kind name, cue IDs and Fluent keys, and rejects a mismatch with the file,
+line and field. The procedure's compiler checks what the types cannot and returns a factory that builds the root
+action from runtime input, such as an entity ID. Conditional logic stays in C#. A module that compiles content returns
+the catalog's cues from <code>UsedCues</code>, and <code>CuePlaybackModule</code> fails the scene at startup when one has no mapping.</p>
+<p>Two more sheets use the same binder. An object sheet (<code>ObjectCatalog</code>) lists components by registered key and a
+reserved <code>tags</code> list, and a module applies an object to an entity, usually the one that names it in
+<code>SceneActor.Object</code>. An encounter sheet (<code>EncounterKindCatalog</code>) gives each encounter kind its ID and Fluent name, and
+C# registers the kind's member data type. Neither sheet creates encounters or sets their members. A module does that in
+C#. <a href="../../src/content/docs/define-an-object.html">Define an object</a> ·
+<a href="../../src/content/docs/add-an-encounter-kind.html">Add an encounter kind</a></p>
+<p>An interaction sheet (<code>InteractionCatalog</code>) says what an actor can do and when. Each row has roles, <code>requires</code> patterns
+over declared relations and a procedure registered in a <code>ProcedureRegistry&lt;InteractionBindings&gt;</code>. The compiler turns the
+patterns into one clingo rule for each interaction, in the <code>#program actor(a).</code> part of a rule set. The solver grounds
+that part once for each actor it is asked about and returns <code>candidate(Id, Bindings)</code> atoms, and <code>OfferInteractions</code>
+offers one choice for each candidate. Selecting one runs the procedure with the bound entities. A cue and a Fluent key
+named in the sheet are checked like those of a move. <a href="../../src/content/docs/author-an-interaction.html">Author an interaction</a> ·
+<a href="../../src/content/README.html">Content README</a></p>
+<h3 id="directors">Directors</h3>
+<p>A director, such as the dungeon spawn director, watches the party over time and changes the scene around it. It runs as
+an external monitor on its own <code>ActionStackMachine</code> beside the game's, sharing the world, and ticks only while the game
+machine is idle. Its events stay on their own sequence. <a href="directors.html">Directors and brains</a> ·
+<a href="../../src/director/README.html">Director README</a></p>
+<h3 id="grounding-and-clingo">Grounding and clingo</h3>
+<p>These two libraries let an action ask an answer set program a question about the current world.</p>
+<ul>
+<li><code>Crawl.Grounding</code> declares relations, projects the world into typed facts, loads rule sets and solves them. The
+framework writes <code>entity/1</code>, <code>encounter/1</code>, <code>in_encounter/2</code>, <code>effect/2</code>, and <code>tag/2</code>. A system adds its own facts with a
+<code>FactProjector&lt;T&gt;</code> per component type, and each projector lists the relations it emits. A <code>RuleSet</code> is an ASP program
+with the relations it reads and shows. <code>RuleSet.Load</code> checks it once at startup. <code>ISolver</code> is the action's entry
+point, and the scene builds the one solver for every module's rule sets. <code>WorldSolver</code> captures the world, projects facts, runs the rule set in a fresh clingo session, and returns an
+<code>Answer</code> of typed facts that the action tests with <code>Holds</code> or lists with <code>Facts</code>. A rule set can also have a
+<code>#program actor(a).</code> part, which <code>ISolver.Solve(..., actors, ...)</code> grounds once for each actor, and
+<code>Answer.Candidates(actor)</code> reads that actor's answers. <a href="../../src/grounding/docs/ground-actor-parts.html">Ground actor parts</a></li>
+<li><code>Crawl.Clingo</code> wraps the clingo 5.8.3 C API. It needs the native <code>libclingo</code> library when a rule set loads or a solve
+runs.</li>
+</ul>
+<p>ASP programs read facts and derive answers. They never change state. The action reads the answer and makes any
+change in C#. <a href="../../src/grounding/README.html">Grounding README</a></p>
+<h3 id="text-and-localization">Text and localization</h3>
+<p><code>Crawl.Texts.Text</code> carries a Fluent message key and named arguments from game code to the display layer.
+<code>Crawl.Localization</code> formats a <code>Text</code> for a locale from the Fluent files the host embeds from <code>data/text/&lt;locale&gt;/</code>,
+falling back to the language and then the host's default locale. In Godot, the <code>LocalizationModule</code> autoload calls
+<code>GameText.Configure</code>, and <code>GameText.Format</code> formats with the current Godot locale. <code>GameText</code> has no localizer until the autoload runs, so formatting before <code>Configure</code> throws. To add French, put <code>fr</code> files under <code>data/text/fr/</code> and rebuild. No code changes.
+Libraries and actions never format strings for players.
+<a href="../../src/localization/README.html">Localization README</a></p>
+<h3 id="godot-client">Godot client</h3>
+<p>The client turns the libraries into a running scene. Its reusable scripts are in the
+<a href="../../addons/crawl/README.html">Crawl addon</a>, and this repository's demo code is in <code>scripts/</code> and <code>scenes/</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BaseGameScene</code></td>
+<td>Root node script. Creates entities from spawn markers, calls the scene's modules, and builds the session and client. Releases the modules and disposes the session on exit.</td>
+</tr>
+<tr>
+<td><code>ISceneModule</code></td>
+<td>One feature of a scene, usually a child node of the root. Adds world state, services, fact projectors, reactions and recipients. See <a href="../../scripts/docs/write-a-scene-module.html">Write a scene module</a>.</td>
+</tr>
+<tr>
+<td><code>SceneSession</code></td>
+<td>Owns the world, action machine, event sequence, and pause state for one scene.</td>
+</tr>
+<tr>
+<td><code>SceneClient</code></td>
+<td>Accepts input only when ready, steps the session, and delivers events to recipients one at a time with waits.</td>
+</tr>
+<tr>
+<td><code>PresentationContext</code></td>
+<td>Passed to each recipient. <code>WaitFor(task)</code> holds the next event until the task completes.</td>
+</tr>
+<tr>
+<td><code>CueRouter</code></td>
+<td>Sends a <code>CueTriggered</code> to the recipient registered for its target, its source, or the world.</td>
+</tr>
+<tr>
+<td><code>CuePlaybackModule</code>, <code>FiguresModule</code></td>
+<td>Modules that play mapped clips, sounds, and effects, and that build the figures and move them along a <code>PathFollowed</code> path.</td>
+</tr>
+<tr>
+<td><code>KayKitComposer</code>, <code>CharacterAnimator</code></td>
+<td>Build a rigged figure from a preset and play locomotion and one-shot clips with markers.</td>
+</tr>
+<tr>
+<td><code>WorldClockModule</code></td>
+<td>Ticks the world clock in real time through <code>BaseGameScene.TickClock</code> while the client can submit. Turn-based scenes leave it out.</td>
+</tr>
+<tr>
+<td><code>DirectorsModule</code></td>
+<td>Runs the scene's directors beside the session on each world clock tick.</td>
+</tr>
+<tr>
+<td><code>NavMeshRoutesModule</code>, <code>NavMeshRoutes</code></td>
+<td>The module bakes scene meshes into a private navigation map, and <code>NavMeshRoutes</code> implements <code>IPathfinder</code>.</td>
+</tr>
+<tr>
+<td><code>InspectorModule</code>, <code>SceneTerminal</code></td>
+<td>Debug-build Output tracing and the ImGui world analyzer (entities, facts, resources, solves, events), and workbench commands that submit, step, and choose. See <a href="../../scripts/docs/inspect-a-running-scene.html">Inspect a running scene</a>.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../../scripts/README.html">Client README</a> · <a href="../../scenes/README.html">Scenes README</a></p>
+<h2 id="rules-that-hold-across-parts">Rules that hold across parts</h2>
+<ul>
+<li>State changes happen in C# actions and effect handlers during a step. Presentation and ASP programs only read.</li>
+<li>A step either commits all its events or none. If an action throws, the machine clears its stack and pending choice,
+the step's events are dropped, and world writes already made stay. Validate before you write.</li>
+<li>Events reach presentation after the step commits. A handler that reads the session sees the whole step's changes.</li>
+<li>The client gates new input and steps on presentation. A pending wait holds the next event, the next step, and
+<code>AvailableChoice</code>.</li>
+<li>Godot types belong in the client and Godot adapters. Library code uses <code>Position</code>, typed IDs, and <code>Text</code>.</li>
+</ul>
+<p>The <a href="https://github.com/cmaguranis/crawl/blob/main/AGENTS.md">AGENTS.md</a> table &quot;Where things go&quot; lists which kind of code belongs in C#, YAML, Fluent, and ASP.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

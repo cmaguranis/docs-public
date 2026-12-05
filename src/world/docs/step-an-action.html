@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Write an action | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Write an action | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="write-an-action">Write an action</h1>
+
+<p>Change the world and report what happened in one step by implementing <code>GameAction.Execute</code>.</p>
+<h2 id="change-an-entity-component">Change an entity component</h2>
+<p>Derive from <code>GameAction</code>. Store the target's <code>EntityId</code> on the action, then use
+<code>context.World.Entities</code> to change its components. Read a value that exists once per world with
+<code>context.World.Resources.Get&lt;T&gt;()</code>.</p>
+<p>State that changes during play is a component (per entity) or a resource (one per world). Services in <code>ActionServices</code>
+are host objects such as a pathfinder, solver or effect resolver, never game state, because they are not captured in
+snapshots, not projected as facts and not visible to rules.</p>
+<p>This example runs an action directly on the machine. The action reads a <code>CounterValue</code> resource, replaces a counter, and
+emits an event for the host to deliver.</p>
+<pre><code class="lang-csharp">using Crawl.Entities;
+using Crawl.Identity;
+using Crawl.World;
+
+var allocator = new UidAllocator();
+var world = new WorldState(allocator);
+var entity = world.Entities.Create();
+world.Entities.Set(entity.Id, new Counter(0));
+world.Resources.Set(new CounterValue(12));
+var machine = new ActionStackMachine(world, allocator);
+
+machine.Run(new SetCounter(entity.Id));
+// The counter is still 0.
+var sequenced = machine.Step().Single();
+var value = entity.Get&lt;Counter&gt;().Value;
+// value is 12, sequenced.Event is CounterSet(12), sequenced.Seq is 1,
+// and machine.Status is MachineStatus.Idle.
+
+sealed record Counter(int Value) : IComponent;
+sealed record CounterValue(int Value) : IWorldResource;
+sealed record CounterSet(int Value) : IGameEvent;
+
+sealed record SetCounter(EntityId Target) : GameAction
+{
+  public override StepResult Execute(ActionContext context)
+  {
+    var value = context.World.Resources.Get&lt;CounterValue&gt;().Value;
+    context.World.Entities.Set(Target, new Counter(value));
+    context.Emit(new CounterSet(value));
+    return StepResult.Done;
+  }
+}
+</code></pre>
+<p>In a scene module, set the resource in <code>InitializeWorld</code> with <code>world.Resources.Set(new CounterValue(12))</code>. Once the
+client can submit, call <code>Client.Submit(new SetCounter(entityId))</code>. The counter remains at <code>0</code> after
+submission and becomes <code>12</code> when the client advances. The client then delivers <code>CounterSet(12)</code> to
+its handlers. In the manual fixture, type <code>crawl_submit action:set-counter</code> followed by <code>crawl_step</code>
+to see the result. <a href="../../../scripts/docs/drive-a-scene-from-the-terminal.html">Drive the fixture</a> · <a href="change-step-event-delivery.html">Event delivery</a></p>
+<h2 id="describe-an-event">Describe an event</h2>
+<p>Logs, the terminal, and the editor inspector print one line for each event. To control that line, implement
+<code>IDescribedEvent</code> instead of <code>IGameEvent</code> and return text that starts with the type name. Without it, the line is the type
+name followed by the event's JSON.</p>
+<pre><code class="lang-csharp">sealed record CounterSet(int Value) : IDescribedEvent
+{
+  public string Describe() =&gt; $&quot;CounterSet({Value})&quot;;
+}
+// EventLog.DescribeEvent prints: Crawl event #1 action=&lt;N&gt; move=- CounterSet(12)
+// With IGameEvent it would print:       Crawl event #1 action=&lt;N&gt; move=- CounterSet {&quot;Value&quot;:12}
+</code></pre>
+<p>Use <code>DisplayValue.FormatId(guid)</code> for IDs so they print as 32 hyphen-free digits, or <code>-</code> when there is none.</p>
+<h2 id="call-a-service">Call a service</h2>
+<p>Register a host object by type with <code>ActionServices.With&lt;T&gt;()</code> and ask for that same type with <code>context.Service&lt;T&gt;()</code>.
+Register it as the type the action asks for, such as an interface. Lookup throws <code>InvalidOperationException</code> when that
+type is missing, so <code>With(new FixedDice(4))</code> does not satisfy <code>Service&lt;IDiceRoller&gt;()</code>.</p>
+<pre><code class="lang-csharp">var services = ActionServices.Empty.With&lt;IDiceRoller&gt;(new FixedDice(4));
+var diceMachine = new ActionStackMachine(world, allocator, services);
+diceMachine.Run(new RollDie(entity.Id, 6));
+var roll = diceMachine.Step().Single();
+// roll.Event is CounterSet(4), and the entity's Counter is 4.
+
+interface IDiceRoller
+{
+  int Roll(int sides);
+}
+
+sealed class FixedDice(int result) : IDiceRoller
+{
+  public int Roll(int sides) =&gt; result;
+}
+
+sealed record RollDie(EntityId Target, int Sides) : GameAction
+{
+  public override StepResult Execute(ActionContext context)
+  {
+    var roll = context.Service&lt;IDiceRoller&gt;().Roll(Sides);
+    context.World.Entities.Set(Target, new Counter(roll));
+    context.Emit(new CounterSet(roll));
+    return StepResult.Done;
+  }
+}
+</code></pre>
+<p>The program continues the one above, so it reuses <code>world</code>, <code>allocator</code>, <code>entity</code>, <code>Counter</code> and <code>CounterSet</code>. A real
+game registers a dice roller that uses a random number generator. A test registers the fixed one, as in
+<a href="test-an-action.html#substitute-a-service">Test an action</a>.</p>
+<h2 id="emit-a-cue">Emit a cue</h2>
+<p>Emit <code>CueTriggered</code> (in <code>Crawl.World</code>, like <code>IGameEvent</code>) to ask the scene for presentation by ID, without naming any
+Godot node or clip. Any library that references <code>world</code> can emit one.</p>
+<pre><code class="lang-csharp">context.Emit(new CueTriggered(&quot;counter.confirmed&quot;, Target: counterEntity));
+</code></pre>
+<p>The <a href="../../scene/README.html">scene library</a>'s <code>CueRouter</code> routes the cue to the target's recipient, or the source's if there is no target, or the world's if there is
+neither. An unmapped cue does nothing and does not block delivery. See <a href="../../../scripts/docs/present-a-cue.html">Present a cue</a>.</p>
+<h2 id="schedule-follow-up-steps">Schedule follow-up steps</h2>
+<p>Return <code>Done</code> when the current action is finished. Call <code>context.Push(...)</code> with as many child actions
+as you need, in the order you want them to run. Each child gets its own action ID.</p>
+<p>Return <code>Continue(...)</code> to resume the current action after the children finish. The continuation keeps
+the current action ID. For example, if a step pushes <code>openDoor</code>, <code>enterRoom</code>, and <code>closeDoor</code> and returns
+<code>Continue(reportArrival)</code>, the host steps through the three door and movement actions in that order
+before running <code>reportArrival</code>. A <a href="ongoing-effects.html#when-reactions-run">reaction</a> to an event this step emitted can push
+more actions, and they run before the continuation too. After stepping, check the status before stepping again. A choice suspends
+execution until the host selects an option. <a href="compose-a-move.html">Compose a move</a></p>
+<p>If <code>Execute</code> throws, <code>Step</code> discards pending work and rethrows. Changes the action already made to the world remain.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

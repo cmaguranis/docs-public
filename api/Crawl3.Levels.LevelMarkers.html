@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class LevelMarkers | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class LevelMarkers | Crawl3 ">
+      
+      <meta name="description" content="Turns a level&#39;s cells into markers: floors, walls, doorways, gates, posts, torches, stairs, pits, basins, bridges,
+barriers, hazards and cave mouths. It reads only the level, so it decides what goes where and leaves every model
+to the kit.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl3.Levels.LevelMarkers' data-commentid='T:Crawl3.Levels.LevelMarkers' id='Crawl3_Levels_LevelMarkers'>Class LevelMarkers    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L131'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl3.Levels.html'>Crawl3.Levels</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl3.dll</dd></dl>
+</div><p>Turns a level's cells into markers: floors, walls, doorways, gates, posts, torches, stairs, pits, basins, bridges,
+barriers, hazards and cave mouths. It reads only the level, so it decides what goes where and leaves every model
+to the kit.</p>
+<pre><code class='lang-csharp'>public static class LevelMarkers</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl3.Levels.LevelMarkers.html'>LevelMarkers</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone'>object.MemberwiseClone()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Examples</h2><pre><code class="lang-csharp">var markers = LevelMarkers.Emit(source);
+GD.Print(markers.Count(m =&gt; m.Kind == LevelMarkers.Wall));</code></pre>
+<h2 class='section'>Fields</h2><h3 class='section api' data-uid='Crawl3.Levels.LevelMarkers.Barrier' data-commentid='F:Crawl3.Levels.LevelMarkers.Barrier' id='Crawl3_Levels_LevelMarkers_Barrier'>Barrier    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L182'><i class='bi bi-code-slash'></i></a></h3>
+ <p>A barrier tile.</p>
+<pre><code class='lang-csharp'>public const string Barrier = &quot;barrier&quot;</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelMarkers.Basin' data-commentid='F:Crawl3.Levels.LevelMarkers.Basin' id='Crawl3_Levels_LevelMarkers_Basin'>Basin    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L176'><i class='bi bi-code-slash'></i></a></h3>
+ <p>A deep water basin.</p>
+<pre><code class='lang-csharp'>public const string Basin = &quot;basin&quot;</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelMarkers.Bridge' data-commentid='F:Crawl3.Levels.LevelMarkers.Bridge' id='Crawl3_Levels_LevelMarkers_Bridge'>Bridge    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L179'><i class='bi bi-code-slash'></i></a></h3>
+ <p>A plank bridge over deep water.</p>
+<pre><code class='lang-csharp'>public const string Bridge = &quot;bridge&quot;</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelMarkers.CaveFloor' data-commentid='F:Crawl3.Levels.LevelMarkers.CaveFloor' id='Crawl3_Levels_LevelMarkers_CaveFloor'>CaveFloor    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L140'><i class='bi bi-code-slash'></i></a></h3>
+ <p>A cave room or tunnel floor tile without a hazard.</p>
+<pre><code class='lang-csharp'>public const string CaveFloor = &quot;cave_floor&quot;</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelMarkers.CaveMouth' data-commentid='F:Crawl3.Levels.LevelMarkers.CaveMouth' id='Crawl3_Levels_LevelMarkers_CaveMouth'>CaveMouth    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L185'><i class='bi bi-code-slash'></i></a></h3>
+ <p>An outdoor cave mouth.</p>
+<pre><code class='lang-csharp'>public const string CaveMouth = &quot;cave_mouth&quot;</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelMarkers.CorridorFloor' data-commentid='F:Crawl3.Levels.LevelMarkers.CorridorFloor' id='Crawl3_Levels_LevelMarkers_CorridorFloor'>CorridorFloor    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L137'><i class='bi bi-code-slash'></i></a></h3>
+ <p>A corridor floor tile.</p>
+<pre><code class='lang-csharp'>public const string CorridorFloor = &quot;corridor_floor&quot;</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelMarkers.Decor' data-commentid='F:Crawl3.Levels.LevelMarkers.Decor' id='Crawl3_Levels_LevelMarkers_Decor'>Decor    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L192'><i class='bi bi-code-slash'></i></a></h3>
+ <p>A free wall cell the room theme's <code>decor_density</code> picks for decor. A kit that lists <code>decor</code>
+places it; otherwise the theme's <code>decor</code> list does.</p>
+<pre><code class='lang-csharp'>public const string Decor = &quot;decor&quot;</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelMarkers.Doorway' data-commentid='F:Crawl3.Levels.LevelMarkers.Doorway' id='Crawl3_Levels_LevelMarkers_Doorway'>Doorway    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L149'><i class='bi bi-code-slash'></i></a></h3>
+ <p>An open doorway between two areas.</p>
+<pre><code class='lang-csharp'>public const string Doorway = &quot;doorway&quot;</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelMarkers.Floor' data-commentid='F:Crawl3.Levels.LevelMarkers.Floor' id='Crawl3_Levels_LevelMarkers_Floor'>Floor    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L134'><i class='bi bi-code-slash'></i></a></h3>
+ <p>A room floor tile.</p>
+<pre><code class='lang-csharp'>public const string Floor = &quot;floor&quot;</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelMarkers.Gate' data-commentid='F:Crawl3.Levels.LevelMarkers.Gate' id='Crawl3_Levels_LevelMarkers_Gate'>Gate    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L152'><i class='bi bi-code-slash'></i></a></h3>
+ <p>A blocked arena exit.</p>
+<pre><code class='lang-csharp'>public const string Gate = &quot;gate&quot;</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelMarkers.HazardPrefix' data-commentid='F:Crawl3.Levels.LevelMarkers.HazardPrefix' id='Crawl3_Levels_LevelMarkers_HazardPrefix'>HazardPrefix    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L188'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The prefix of hazard markers, followed by the hazard family, such as <code>hazard.fire</code>.</p>
+<pre><code class='lang-csharp'>public const string HazardPrefix = &quot;hazard.&quot;</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelMarkers.Kinds' data-commentid='F:Crawl3.Levels.LevelMarkers.Kinds' id='Crawl3_Levels_LevelMarkers_Kinds'>Kinds    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L199'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Every marker kind except the hazard kinds, which are <span class="xref">Crawl3.Levels.LevelMarkers.HazardPrefix</span> and a family.</p>
+<pre><code class='lang-csharp'>public static readonly IReadOnlySet&lt;string&gt; Kinds</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlyset-1'>IReadOnlySet</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelMarkers.LevelStairs' data-commentid='F:Crawl3.Levels.LevelMarkers.LevelStairs' id='Crawl3_Levels_LevelMarkers_LevelStairs'>LevelStairs    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L170'><i class='bi bi-code-slash'></i></a></h3>
+ <p>A flight between two height levels of one floor.</p>
+<pre><code class='lang-csharp'>public const string LevelStairs = &quot;level_stairs&quot;</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelMarkers.PassageFloor' data-commentid='F:Crawl3.Levels.LevelMarkers.PassageFloor' id='Crawl3_Levels_LevelMarkers_PassageFloor'>PassageFloor    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L143'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The floor just past an arena's open exit.</p>
+<pre><code class='lang-csharp'>public const string PassageFloor = &quot;passage_floor&quot;</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelMarkers.Pit' data-commentid='F:Crawl3.Levels.LevelMarkers.Pit' id='Crawl3_Levels_LevelMarkers_Pit'>Pit    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L173'><i class='bi bi-code-slash'></i></a></h3>
+ <p>A pit: a chasm, or an opening to the floor below.</p>
+<pre><code class='lang-csharp'>public const string Pit = &quot;pit&quot;</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelMarkers.Post' data-commentid='F:Crawl3.Levels.LevelMarkers.Post' id='Crawl3_Levels_LevelMarkers_Post'>Post    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L155'><i class='bi bi-code-slash'></i></a></h3>
+ <p>A post in the corner where two walls meet.</p>
+<pre><code class='lang-csharp'>public const string Post = &quot;post&quot;</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelMarkers.SlotPrefix' data-commentid='F:Crawl3.Levels.LevelMarkers.SlotPrefix' id='Crawl3_Levels_LevelMarkers_SlotPrefix'>SlotPrefix    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L196'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The prefix of slot markers, followed by the slot kind: <code>slot.wall</code>, <code>slot.corner</code> or
+<code>slot.centre</code>. A slot the room's fill leaves empty gets one.</p>
+<pre><code class='lang-csharp'>public const string SlotPrefix = &quot;slot.&quot;</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelMarkers.StairsDown' data-commentid='F:Crawl3.Levels.LevelMarkers.StairsDown' id='Crawl3_Levels_LevelMarkers_StairsDown'>StairsDown    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L167'><i class='bi bi-code-slash'></i></a></h3>
+ <p>A room's stairs down, sunk into a pit.</p>
+<pre><code class='lang-csharp'>public const string StairsDown = &quot;stairs_down&quot;</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelMarkers.StairsUp' data-commentid='F:Crawl3.Levels.LevelMarkers.StairsUp' id='Crawl3_Levels_LevelMarkers_StairsUp'>StairsUp    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L164'><i class='bi bi-code-slash'></i></a></h3>
+ <p>A room's stairs up.</p>
+<pre><code class='lang-csharp'>public const string StairsUp = &quot;stairs_up&quot;</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelMarkers.Torch' data-commentid='F:Crawl3.Levels.LevelMarkers.Torch' id='Crawl3_Levels_LevelMarkers_Torch'>Torch    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L161'><i class='bi bi-code-slash'></i></a></h3>
+ <p>A wall torch.</p>
+<pre><code class='lang-csharp'>public const string Torch = &quot;torch&quot;</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelMarkers.Wall' data-commentid='F:Crawl3.Levels.LevelMarkers.Wall' id='Crawl3_Levels_LevelMarkers_Wall'>Wall    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L146'><i class='bi bi-code-slash'></i></a></h3>
+ <p>A wall between an open cell and rock.</p>
+<pre><code class='lang-csharp'>public const string Wall = &quot;wall&quot;</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelMarkers.WallRubble' data-commentid='F:Crawl3.Levels.LevelMarkers.WallRubble' id='Crawl3_Levels_LevelMarkers_WallRubble'>WallRubble    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L158'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Fallen blocks at the foot of a wall, emitted by a kit candidate's <code>then</code>.</p>
+<pre><code class='lang-csharp'>public const string WallRubble = &quot;wall_rubble&quot;</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl3.Levels.LevelMarkers.Emit(Crawl3.Levels.MarkerSource)' data-commentid='M:Crawl3.Levels.LevelMarkers.Emit(Crawl3.Levels.MarkerSource)' id='Crawl3_Levels_LevelMarkers_Emit_Crawl3_Levels_MarkerSource_'>Emit(MarkerSource)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L215'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Emits the markers of a level, cell by cell in <span class="xref">Crawl3.Levels.MarkerSource.Open</span> order.</p>
+<pre><code class='lang-csharp'>public static List&lt;Marker&gt; Emit(MarkerSource source)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>source</code> <a href='Crawl3.Levels.MarkerSource.html'>MarkerSource</a>  </dt>
+<dd>
+
+
+<p>The level.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1'>List</a>&lt;<a href='Crawl3.Levels.Marker.html'>Marker</a>&gt;  </dt>
+<dd>
+
+
+<p>The markers.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelMarkers.Hash(Crawl.Dungeon.Cell,System.Int32)' data-commentid='M:Crawl3.Levels.LevelMarkers.Hash(Crawl.Dungeon.Cell,System.Int32)' id='Crawl3_Levels_LevelMarkers_Hash_Crawl_Dungeon_Cell_System_Int32_'>Hash(Cell, int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L342'><i class='bi bi-code-slash'></i></a></h3>
+ <p>A number from 0 to 999 for a cell and a salt, the same for the same inputs.</p>
+<pre><code class='lang-csharp'>public static int Hash(Cell cell, int salt)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>cell</code> <a href='Crawl.Dungeon.Cell.html'>Cell</a>  </dt>
+<dd>
+
+
+<p>The cell.</p>
+
+</dd><dt><code>salt</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The salt.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The number.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.LevelMarkers.IsKind(System.String)' data-commentid='M:Crawl3.Levels.LevelMarkers.IsKind(System.String)' id='Crawl3_Levels_LevelMarkers_IsKind_System_String_'>IsKind(string)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/LevelMarkers.cs#L208'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether a name is a marker kind.</p>
+<pre><code class='lang-csharp'>public static bool IsKind(string kind)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>kind</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The name.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> for one of <span class="xref">Crawl3.Levels.LevelMarkers.Kinds</span>, <code>hazard.&lt;family&gt;</code> or a slot kind.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

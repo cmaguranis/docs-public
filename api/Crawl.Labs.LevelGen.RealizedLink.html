@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class RealizedLink | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class RealizedLink | Crawl3 ">
+      
+      <meta name="description" content="A realized way between two floors of a map: one framework link plan plus what the plan cannot hold.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.Labs.LevelGen.RealizedLink' data-commentid='T:Crawl.Labs.LevelGen.RealizedLink' id='Crawl_Labs_LevelGen_RealizedLink'>Class RealizedLink    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedLink.cs#L21'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.Labs.LevelGen.html'>Crawl.Labs.LevelGen</a></dd></dl><dl><dt>Assembly</dt><dd>labs.dll</dd></dl>
+</div><p>A realized way between two floors of a map: one framework link plan plus what the plan cannot hold.</p>
+<pre><code class='lang-csharp'>public sealed record RealizedLink : IEquatable&lt;RealizedLink&gt;</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.Labs.LevelGen.RealizedLink.html'>RealizedLink</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.iequatable-1'>IEquatable&lt;RealizedLink&gt;</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Remarks</h2><p>The plan's ends name rooms by <span class="xref">Crawl.Dungeon.LinkEnd.Area</span>, an index into the map's rooms, and floors by
+<span class="xref">Crawl.Dungeon.LinkEnd.Floor</span>, counted from 0 at the map's top elevation (<span class="xref">Crawl.Labs.LevelGen.RealizedMap.TopElevation</span>), so a drop
+goes to a higher floor index. A drop leaves from any drop-source cell of its room, such as unstable floor or a floor seal,
+so <span class="xref">Crawl.Labs.LevelGen.RealizedLink.FromRegion</span> lists all of them.</p>
+<pre><code class="lang-csharp">var link = new RealizedLink(plan, [new GridCell3D(4, 2, 1)], "Deck stair");
+link.FromCell(topElevation: 1);  // (plan.From.Cell.X, plan.From.Cell.Y, 1 - plan.From.Floor)
+map.Rooms[link.Plan.From.Area];  // the room the link leaves</code></pre>
+<h2 class='section'>Constructors</h2><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizedLink.#ctor(Crawl.Dungeon.LevelLinkPlan,System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.GridCell3D},System.String)' data-commentid='M:Crawl.Labs.LevelGen.RealizedLink.#ctor(Crawl.Dungeon.LevelLinkPlan,System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.GridCell3D},System.String)' id='Crawl_Labs_LevelGen_RealizedLink__ctor_Crawl_Dungeon_LevelLinkPlan_System_Collections_Generic_IReadOnlyList_Crawl_Labs_LevelGen_GridCell3D__System_String_'>RealizedLink(LevelLinkPlan, IReadOnlyList&lt;GridCell3D&gt;, string?)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedLink.cs#L21'><i class='bi bi-code-slash'></i></a></h3>
+ <p>A realized way between two floors of a map: one framework link plan plus what the plan cannot hold.</p>
+<pre><code class='lang-csharp'>public RealizedLink(LevelLinkPlan Plan, IReadOnlyList&lt;GridCell3D&gt; FromRegion, string? Label)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>Plan</code> <a href='Crawl.Dungeon.LevelLinkPlan.html'>LevelLinkPlan</a>  </dt>
+<dd>
+
+
+<p>The framework plan of the link.</p>
+
+</dd><dt><code>FromRegion</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Labs.LevelGen.GridCell3D.html'>GridCell3D</a>&gt;  </dt>
+<dd>
+
+
+<p>Every cell the link can be taken from, on its from floor. A drop lists every drop-source
+cell of its room (see <span class="xref">Crawl.Labs.LevelGen.RealizedLink.DropSourceCells(System.Collections.Generic.IReadOnlyList{System.String})</span>); any other link lists only its from cell.</p>
+
+</dd><dt><code>Label</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>?  </dt>
+<dd>
+
+
+<p>The label the graph edge carried, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+
+</dd></dl><h4 class='section'>Remarks</h4><p>The plan's ends name rooms by <span class="xref">Crawl.Dungeon.LinkEnd.Area</span>, an index into the map's rooms, and floors by
+<span class="xref">Crawl.Dungeon.LinkEnd.Floor</span>, counted from 0 at the map's top elevation (<span class="xref">Crawl.Labs.LevelGen.RealizedMap.TopElevation</span>), so a drop
+goes to a higher floor index. A drop leaves from any drop-source cell of its room, such as unstable floor or a floor seal,
+so <span class="xref">Crawl.Labs.LevelGen.RealizedLink.FromRegion</span> lists all of them.</p>
+<pre><code class="lang-csharp">var link = new RealizedLink(plan, [new GridCell3D(4, 2, 1)], "Deck stair");
+link.FromCell(topElevation: 1);  // (plan.From.Cell.X, plan.From.Cell.Y, 1 - plan.From.Floor)
+map.Rooms[link.Plan.From.Area];  // the room the link leaves</code></pre>
+<h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizedLink.Control' data-commentid='P:Crawl.Labs.LevelGen.RealizedLink.Control' id='Crawl_Labs_LevelGen_RealizedLink_Control'>Control    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedLink.cs#L34'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets the control the link follows, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> when nothing closes it.</p>
+<pre><code class='lang-csharp'>public LinkControlPlan? Control { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Dungeon.LinkControlPlan.html'>LinkControlPlan</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizedLink.FromRegion' data-commentid='P:Crawl.Labs.LevelGen.RealizedLink.FromRegion' id='Crawl_Labs_LevelGen_RealizedLink_FromRegion'>FromRegion    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedLink.cs#L21'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Every cell the link can be taken from, on its from floor. A drop lists every drop-source
+cell of its room (see <span class="xref">Crawl.Labs.LevelGen.RealizedLink.DropSourceCells(System.Collections.Generic.IReadOnlyList{System.String})</span>); any other link lists only its from cell.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;GridCell3D&gt; FromRegion { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Labs.LevelGen.GridCell3D.html'>GridCell3D</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizedLink.Kind' data-commentid='P:Crawl.Labs.LevelGen.RealizedLink.Kind' id='Crawl_Labs_LevelGen_RealizedLink_Kind'>Kind    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedLink.cs#L24'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets what sort of way the link is.</p>
+<pre><code class='lang-csharp'>public LinkKind Kind { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Dungeon.LinkKind.html'>LinkKind</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizedLink.Label' data-commentid='P:Crawl.Labs.LevelGen.RealizedLink.Label' id='Crawl_Labs_LevelGen_RealizedLink_Label'>Label    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedLink.cs#L21'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The label the graph edge carried, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+<pre><code class='lang-csharp'>public string? Label { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizedLink.OneWay' data-commentid='P:Crawl.Labs.LevelGen.RealizedLink.OneWay' id='Crawl_Labs_LevelGen_RealizedLink_OneWay'>OneWay    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedLink.cs#L27'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets whether the link only goes from its from end to its to end.</p>
+<pre><code class='lang-csharp'>public bool OneWay { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizedLink.OpensFromStart' data-commentid='P:Crawl.Labs.LevelGen.RealizedLink.OpensFromStart' id='Crawl_Labs_LevelGen_RealizedLink_OpensFromStart'>OpensFromStart    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedLink.cs#L31'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets whether the link starts closed and opens the first time it is taken from its from end, as a
+<span class="xref">Crawl.Dungeon.LinkKind.Shortcut</span> does (see <span class="xref">Crawl.Dungeon.LevelLinkPlan.StartsOpen</span>).</p>
+<pre><code class='lang-csharp'>public bool OpensFromStart { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizedLink.Plan' data-commentid='P:Crawl.Labs.LevelGen.RealizedLink.Plan' id='Crawl_Labs_LevelGen_RealizedLink_Plan'>Plan    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedLink.cs#L21'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The framework plan of the link.</p>
+<pre><code class='lang-csharp'>public LevelLinkPlan Plan { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Dungeon.LevelLinkPlan.html'>LevelLinkPlan</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizedLink.ControlPlan(Crawl.Labs.LevelGen.SemanticGraph,Crawl.Labs.LevelGen.ControlRef)' data-commentid='M:Crawl.Labs.LevelGen.RealizedLink.ControlPlan(Crawl.Labs.LevelGen.SemanticGraph,Crawl.Labs.LevelGen.ControlRef)' id='Crawl_Labs_LevelGen_RealizedLink_ControlPlan_Crawl_Labs_LevelGen_SemanticGraph_Crawl_Labs_LevelGen_ControlRef_'>ControlPlan(SemanticGraph, ControlRef?)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedLink.cs#L86'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns the framework control plan of a link whose graph edge follows <code class="paramref">control</code>.</p>
+<pre><code class='lang-csharp'>public static LinkControlPlan? ControlPlan(SemanticGraph graph, ControlRef? control)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>graph</code> <a href='Crawl.Labs.LevelGen.SemanticGraph.html'>SemanticGraph</a>  </dt>
+<dd>
+
+
+<p>The graph that holds the control.</p>
+
+</dd><dt><code>control</code> <a href='Crawl.Labs.LevelGen.ControlRef.html'>ControlRef</a>?  </dt>
+<dd>
+
+
+<p>The control the edge follows, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.Dungeon.LinkControlPlan.html'>LinkControlPlan</a>?  </dt>
+<dd>
+
+
+<p>The plan, which starts open when the control starts at its open position, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> without a control.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizedLink.DropSourceCells(System.Collections.Generic.IReadOnlyList{System.String})' data-commentid='M:Crawl.Labs.LevelGen.RealizedLink.DropSourceCells(System.Collections.Generic.IReadOnlyList{System.String})' id='Crawl_Labs_LevelGen_RealizedLink_DropSourceCells_System_Collections_Generic_IReadOnlyList_System_String__'>DropSourceCells(IReadOnlyList&lt;string&gt;)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedLink.cs#L58'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns the room-local cells of a room a drop can leave from: every <span class="xref">Crawl.Dungeon.Tile.UnstableFloor</span> and
+<span class="xref">Crawl.Dungeon.Tile.FloorSeal</span> tile. A floor seal drops the player only once its drop's control opens it.</p>
+<pre><code class='lang-csharp'>public static IReadOnlyList&lt;Cell&gt; DropSourceCells(IReadOnlyList&lt;string&gt; tiles)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>tiles</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>&gt;  </dt>
+<dd>
+
+
+<p>The room's tile rows.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>&gt;  </dt>
+<dd>
+
+
+<p>The drop-source cells in row order.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizedLink.FloorOf(System.Int32,System.Int32)' data-commentid='M:Crawl.Labs.LevelGen.RealizedLink.FloorOf(System.Int32,System.Int32)' id='Crawl_Labs_LevelGen_RealizedLink_FloorOf_System_Int32_System_Int32_'>FloorOf(int, int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedLink.cs#L40'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns the floor index of an elevation: 0 at the top.</p>
+<pre><code class='lang-csharp'>public static int FloorOf(int elevation, int topElevation)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>elevation</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The elevation of a room.</p>
+
+</dd><dt><code>topElevation</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The highest elevation of the map.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p><code class="paramref">topElevation</code> minus <code class="paramref">elevation</code>.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizedLink.FromCell(System.Int32)' data-commentid='M:Crawl.Labs.LevelGen.RealizedLink.FromCell(System.Int32)' id='Crawl_Labs_LevelGen_RealizedLink_FromCell_System_Int32_'>FromCell(int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedLink.cs#L45'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns the link's from cell as a map cell.</p>
+<pre><code class='lang-csharp'>public GridCell3D FromCell(int topElevation)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>topElevation</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The highest elevation of the map.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.Labs.LevelGen.GridCell3D.html'>GridCell3D</a>  </dt>
+<dd>
+
+
+<p>The from cell, with the elevation of its floor as Z.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizedLink.IsDropSource(System.Char)' data-commentid='M:Crawl.Labs.LevelGen.RealizedLink.IsDropSource(System.Char)' id='Crawl_Labs_LevelGen_RealizedLink_IsDropSource_System_Char_'>IsDropSource(char)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedLink.cs#L79'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns whether a drop can leave from a glyph's tile: unstable floor or a floor seal.</p>
+<pre><code class='lang-csharp'>public static bool IsDropSource(char glyph)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>glyph</code> <a href='https://learn.microsoft.com/dotnet/api/system.char'>char</a>  </dt>
+<dd>
+
+
+<p>The room tile glyph.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> for a <span class="xref">Crawl.Dungeon.Tile.UnstableFloor</span> or <span class="xref">Crawl.Dungeon.Tile.FloorSeal</span> tile.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizedLink.ToCell(System.Int32)' data-commentid='M:Crawl.Labs.LevelGen.RealizedLink.ToCell(System.Int32)' id='Crawl_Labs_LevelGen_RealizedLink_ToCell_System_Int32_'>ToCell(int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedLink.cs#L50'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns the link's to cell as a map cell.</p>
+<pre><code class='lang-csharp'>public GridCell3D ToCell(int topElevation)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>topElevation</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The highest elevation of the map.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.Labs.LevelGen.GridCell3D.html'>GridCell3D</a>  </dt>
+<dd>
+
+
+<p>The to cell, with the elevation of its floor as Z.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

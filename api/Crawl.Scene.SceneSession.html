@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class SceneSession | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class SceneSession | Crawl3 ">
+      
+      <meta name="description" content="Owns one scene&#39;s world, queued actions, pending choice, and event sequence.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.Scene.SceneSession' data-commentid='T:Crawl.Scene.SceneSession' id='Crawl_Scene_SceneSession'>Class SceneSession    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/scene/SceneSession.cs#L14'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.Scene.html'>Crawl.Scene</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl.Scene.dll</dd></dl>
+</div><p>Owns one scene's world, queued actions, pending choice, and event sequence.</p>
+<pre><code class='lang-csharp'>public sealed class SceneSession : IDisposable</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.Scene.SceneSession.html'>SceneSession</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.idisposable'>IDisposable</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Remarks</h2><p>Use one session per scene instance. Initialize entities in <span class="xref">Crawl.Scene.SceneSession.Create(System.Action{Crawl.World.WorldState},System.Func{Crawl.World.WorldState,Crawl.World.ActionServices},System.Collections.Generic.IEnumerable{Crawl.World.IReaction})</span>, queue work
+with <span class="xref">Crawl.Scene.SceneSession.Submit(Crawl.World.GameAction[])</span>, and call <span class="xref">Crawl.Scene.SceneSession.Step</span> when the scene is ready to advance.
+Steps are synchronous. Select an offered option after <span class="xref">Crawl.Scene.SceneSession.Step</span> returns.
+The scene disposes its session when it leaves the tree.</p>
+<h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl.Scene.SceneSession.DebugOutput' data-commentid='P:Crawl.Scene.SceneSession.DebugOutput' id='Crawl_Scene_SceneSession_DebugOutput'>DebugOutput    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/scene/SceneSession.cs#L50'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Receives one line for each action started, choice selected, and event committed, or null to log nothing.</p>
+<pre><code class='lang-csharp'>public Action&lt;string&gt;? DebugOutput { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.action-1'>Action</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>&gt;?  </dt>
+<dd>
+
+
+
+</dd></dl><h4 class='section'>Remarks</h4><p>The host sets this, for example to print to its console. Dispose clears it. A step that runs an
+<span class="xref">Crawl.World.AdvanceClock</span> is left out unless <span class="xref">Crawl.Scene.SceneSession.DebugOutputShowsClockSteps</span> is true.</p>
+<h3 class='section api' data-uid='Crawl.Scene.SceneSession.DebugOutputShowsClockSteps' data-commentid='P:Crawl.Scene.SceneSession.DebugOutputShowsClockSteps' id='Crawl_Scene_SceneSession_DebugOutputShowsClockSteps'>DebugOutputShowsClockSteps    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/scene/SceneSession.cs#L57'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether <span class="xref">Crawl.Scene.SceneSession.DebugOutput</span> receives the lines of steps that run an <span class="xref">Crawl.World.AdvanceClock</span>. Such a step only
+moves the clock and emits <span class="xref">Crawl.World.ClockAdvanced</span>, and a real-time scene runs several each second, so the
+default is false. Actions that reactions push in answer to the clock run on later steps and are always logged.</p>
+<pre><code class='lang-csharp'>public bool DebugOutputShowsClockSteps { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Scene.SceneSession.IsDisposed' data-commentid='P:Crawl.Scene.SceneSession.IsDisposed' id='Crawl_Scene_SceneSession_IsDisposed'>IsDisposed    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/scene/SceneSession.cs#L60'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether this session has been disposed.</p>
+<pre><code class='lang-csharp'>public bool IsDisposed { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Scene.SceneSession.IsPaused' data-commentid='P:Crawl.Scene.SceneSession.IsPaused' id='Crawl_Scene_SceneSession_IsPaused'>IsPaused    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/scene/SceneSession.cs#L64'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether the session currently rejects execution commands.</p>
+<pre><code class='lang-csharp'>public bool IsPaused { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.objectdisposedexception'>ObjectDisposedException</a>  </dt>
+<dd>
+
+
+<p>The scene session is disposed.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Scene.SceneSession.PendingChoice' data-commentid='P:Crawl.Scene.SceneSession.PendingChoice' id='Crawl_Scene_SceneSession_PendingChoice'>PendingChoice    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/scene/SceneSession.cs#L95'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The pending offer's display data, or null when there is no pending choice.</p>
+<pre><code class='lang-csharp'>public ChoicesOffered? PendingChoice { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.World.ChoicesOffered.html'>ChoicesOffered</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.objectdisposedexception'>ObjectDisposedException</a>  </dt>
+<dd>
+
+
+<p>The scene session is disposed.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Scene.SceneSession.Status' data-commentid='P:Crawl.Scene.SceneSession.Status' id='Crawl_Scene_SceneSession_Status'>Status    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/scene/SceneSession.cs#L91'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether the action machine is idle, running, or waiting for a choice selection.</p>
+<pre><code class='lang-csharp'>public MachineStatus Status { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.World.MachineStatus.html'>MachineStatus</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.objectdisposedexception'>ObjectDisposedException</a>  </dt>
+<dd>
+
+
+<p>The scene session is disposed.</p>
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl.Scene.SceneSession.Create(System.Action{Crawl.World.WorldState},System.Func{Crawl.World.WorldState,Crawl.World.ActionServices},System.Collections.Generic.IEnumerable{Crawl.World.IReaction})' data-commentid='M:Crawl.Scene.SceneSession.Create(System.Action{Crawl.World.WorldState},System.Func{Crawl.World.WorldState,Crawl.World.ActionServices},System.Collections.Generic.IEnumerable{Crawl.World.IReaction})' id='Crawl_Scene_SceneSession_Create_System_Action_Crawl_World_WorldState__System_Func_Crawl_World_WorldState_Crawl_World_ActionServices__System_Collections_Generic_IEnumerable_Crawl_World_IReaction__'>Create(Action&lt;WorldState&gt;, Func&lt;WorldState, ActionServices&gt;?, IEnumerable&lt;IReaction&gt;?)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/scene/SceneSession.cs#L32'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Creates an independent session with no queued actions.</p>
+<pre><code class='lang-csharp'>public static SceneSession Create(Action&lt;WorldState&gt; initialize, Func&lt;WorldState, ActionServices&gt;? createServices = null, IEnumerable&lt;IReaction&gt;? reactions = null)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>initialize</code> <a href='https://learn.microsoft.com/dotnet/api/system.action-1'>Action</a>&lt;<a href='Crawl.World.WorldState.html'>WorldState</a>&gt;  </dt>
+<dd>
+
+
+<p>Populates the new world before services are created.</p>
+
+</dd><dt><code>createServices</code> <a href='https://learn.microsoft.com/dotnet/api/system.func-2'>Func</a>&lt;<a href='Crawl.World.WorldState.html'>WorldState</a>, <a href='Crawl.World.ActionServices.html'>ActionServices</a>&gt;?  </dt>
+<dd>
+
+
+<p>Creates this session’s action services from its initialized world, if needed.</p>
+
+</dd><dt><code>reactions</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1'>IEnumerable</a>&lt;<a href='Crawl.World.IReaction.html'>IReaction</a>&gt;?  </dt>
+<dd>
+
+
+<p>Reactions to call for each committed event, in this order, or null for none.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.Scene.SceneSession.html'>SceneSession</a>  </dt>
+<dd>
+
+
+<p>The initialized session, owned by the caller.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentnullexception'>ArgumentNullException</a>  </dt>
+<dd>
+
+
+<p><code class="paramref">initialize</code> is null.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Scene.SceneSession.CreateBeside``1(System.Func{Crawl.World.ActionStackMachine,Crawl.Identity.UidAllocator,``0})' data-commentid='M:Crawl.Scene.SceneSession.CreateBeside``1(System.Func{Crawl.World.ActionStackMachine,Crawl.Identity.UidAllocator,``0})' id='Crawl_Scene_SceneSession_CreateBeside__1_System_Func_Crawl_World_ActionStackMachine_Crawl_Identity_UidAllocator___0__'>CreateBeside&lt;T&gt;(Func&lt;ActionStackMachine, UidAllocator, T&gt;)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/scene/SceneSession.cs#L157'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Creates something that runs beside this session on an action stack of its own, such as a director runner.</p>
+<pre><code class='lang-csharp'>public T CreateBeside&lt;T&gt;(Func&lt;ActionStackMachine, UidAllocator, T&gt; create)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>create</code> <a href='https://learn.microsoft.com/dotnet/api/system.func-3'>Func</a>&lt;<a href='Crawl.World.ActionStackMachine.html'>ActionStackMachine</a>, <a href='Crawl.Identity.UidAllocator.html'>UidAllocator</a>, T&gt;  </dt>
+<dd>
+
+
+<p>Receives this session's machine and ID allocator and returns the new object. It may read the machine's
+<span class="xref">Crawl.World.ActionStackMachine.Status</span> and <span class="xref">Crawl.World.ActionStackMachine.World</span>, but it must never run or select
+on it. Queue game work with <span class="xref">Crawl.Scene.SceneSession.Submit(Crawl.World.GameAction[])</span> instead.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> T  </dt>
+<dd>
+
+
+<p>What <code class="paramref">create</code> returned.</p>
+
+</dd></dl><h4 class='section'>Type Parameters</h4><dl class='parameters'><dt><code>T</code>   </dt>
+<dd>
+
+
+<p>The type <code class="paramref">create</code> returns.</p>
+
+</dd></dl><h4 class='section'>Examples</h4><p><code>var runner = session.CreateBeside((game, ids) =&gt; new DirectorRunner(game, ids, services));</code></p>
+<h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.objectdisposedexception'>ObjectDisposedException</a>  </dt>
+<dd>
+
+
+<p>The scene session is disposed.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentnullexception'>ArgumentNullException</a>  </dt>
+<dd>
+
+
+<p><code class="paramref">create</code> is null.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Scene.SceneSession.Dispose' data-commentid='M:Crawl.Scene.SceneSession.Dispose' id='Crawl_Scene_SceneSession_Dispose'>Dispose()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/scene/SceneSession.cs#L215'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Discards the scene's state and pending work.</p>
+<pre><code class='lang-csharp'>public void Dispose()</code></pre><h3 class='section api' data-uid='Crawl.Scene.SceneSession.IsInAnyEncounter(Crawl.Entities.EntityId)' data-commentid='M:Crawl.Scene.SceneSession.IsInAnyEncounter(Crawl.Entities.EntityId)' id='Crawl_Scene_SceneSession_IsInAnyEncounter_Crawl_Entities_EntityId_'>IsInAnyEncounter(EntityId)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/scene/SceneSession.cs#L133'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Checks whether an entity is a member of any active encounter, without capturing the world.</p>
+<pre><code class='lang-csharp'>public bool IsInAnyEncounter(EntityId entity)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>entity</code> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+<p>The entity to check.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>True when at least one active encounter has the entity as a member.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.objectdisposedexception'>ObjectDisposedException</a>  </dt>
+<dd>
+
+
+<p>The scene session is disposed.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Scene.SceneSession.Pause' data-commentid='M:Crawl.Scene.SceneSession.Pause' id='Crawl_Scene_SceneSession_Pause'>Pause()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/scene/SceneSession.cs#L75'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Holds work and pending input until the session resumes.</p>
+<pre><code class='lang-csharp'>public void Pause()</code></pre><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.objectdisposedexception'>ObjectDisposedException</a>  </dt>
+<dd>
+
+
+<p>The scene session is disposed.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Scene.SceneSession.ReadClock' data-commentid='M:Crawl.Scene.SceneSession.ReadClock' id='Crawl_Scene_SceneSession_ReadClock'>ReadClock()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/scene/SceneSession.cs#L138'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Reads the world's game time without capturing the world.</p>
+<pre><code class='lang-csharp'>public TimeSpan ReadClock()</code></pre><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.timespan'>TimeSpan</a>  </dt>
+<dd>
+
+
+<p>The time in the world's <span class="xref">Crawl.World.WorldClock</span>, or zero before the clock first advances.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.objectdisposedexception'>ObjectDisposedException</a>  </dt>
+<dd>
+
+
+<p>The scene session is disposed.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Scene.SceneSession.ReadPositions' data-commentid='M:Crawl.Scene.SceneSession.ReadPositions' id='Crawl_Scene_SceneSession_ReadPositions'>ReadPositions()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/scene/SceneSession.cs#L114'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns a detached list of the positioned entities.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;(EntityId Id, Position Position)&gt; ReadPositions()</code></pre><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;(<a href='Crawl.Entities.EntityId.html'>EntityId</a> <a href='https://learn.microsoft.com/dotnet/api/system.valuetuple-crawl.entities.entityid,crawl.entities.position-.id'>Id</a>, <a href='Crawl.Entities.Position.html'>Position</a> <a href='https://learn.microsoft.com/dotnet/api/system.valuetuple-crawl.entities.entityid,crawl.entities.position-.position'>Position</a>)&gt;  </dt>
+<dd>
+
+
+<p>Each positioned entity's ID and its <span class="xref">Crawl.Entities.Position</span> component at the time of the call.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.objectdisposedexception'>ObjectDisposedException</a>  </dt>
+<dd>
+
+
+<p>The scene session is disposed.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Scene.SceneSession.ReadWorld' data-commentid='M:Crawl.Scene.SceneSession.ReadWorld' id='Crawl_Scene_SceneSession_ReadWorld'>ReadWorld()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/scene/SceneSession.cs#L109'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Captures the current world without exposing mutable state.</p>
+<pre><code class='lang-csharp'>public WorldSnapshot ReadWorld()</code></pre><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.World.WorldSnapshot.html'>WorldSnapshot</a>  </dt>
+<dd>
+
+
+<p>A detached snapshot that remains readable after the session is disposed. If the world has a seeded
+<span class="xref">Crawl.World.SessionRandom</span>, <span class="xref">Crawl.World.WorldSnapshot.Random</span> holds its position.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.objectdisposedexception'>ObjectDisposedException</a>  </dt>
+<dd>
+
+
+<p>The scene session is disposed.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Scene.SceneSession.Resume' data-commentid='M:Crawl.Scene.SceneSession.Resume' id='Crawl_Scene_SceneSession_Resume'>Resume()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/scene/SceneSession.cs#L83'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Allows the same work or pending input to continue.</p>
+<pre><code class='lang-csharp'>public void Resume()</code></pre><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.objectdisposedexception'>ObjectDisposedException</a>  </dt>
+<dd>
+
+
+<p>The scene session is disposed.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Scene.SceneSession.Select(Crawl.World.ChoiceId,System.Int32)' data-commentid='M:Crawl.Scene.SceneSession.Select(Crawl.World.ChoiceId,System.Int32)' id='Crawl_Scene_SceneSession_Select_Crawl_World_ChoiceId_System_Int32_'>Select(ChoiceId, int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/scene/SceneSession.cs#L169'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Queues the selected option to run on the next step.</p>
+<pre><code class='lang-csharp'>public void Select(ChoiceId choiceId, int optionIndex)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>choiceId</code> <a href='Crawl.World.ChoiceId.html'>ChoiceId</a>  </dt>
+<dd>
+
+
+<p>The full ID of the pending offer.</p>
+
+</dd><dt><code>optionIndex</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The zero-based option index in the offer.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.objectdisposedexception'>ObjectDisposedException</a>  </dt>
+<dd>
+
+
+<p>The scene session is disposed.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.invalidoperationexception'>InvalidOperationException</a>  </dt>
+<dd>
+
+
+<p>The session is paused or no choice with this ID is pending.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception'>ArgumentOutOfRangeException</a>  </dt>
+<dd>
+
+
+<p>The index is outside the offered options.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Scene.SceneSession.Step' data-commentid='M:Crawl.Scene.SceneSession.Step' id='Crawl_Scene_SceneSession_Step'>Step()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/scene/SceneSession.cs#L186'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Runs one machine step and numbers its emitted events.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;SequencedEvent&gt; Step()</code></pre><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.World.SequencedEvent.html'>SequencedEvent</a>&gt;  </dt>
+<dd>
+
+
+<p>The read-only event batch in emission order. Read <span class="xref">Crawl.Scene.SceneSession.Status</span> for the machine status after the step.</p>
+
+</dd></dl><h4 class='section'>Remarks</h4><p>Actions that reactions push run on the following steps, before the rest of the stack. A reaction that keeps
+pushing actions keeps <span class="xref">Crawl.Scene.SceneSession.Status</span> at <span class="xref">Crawl.World.MachineStatus.Running</span>.</p>
+<h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.objectdisposedexception'>ObjectDisposedException</a>  </dt>
+<dd>
+
+
+<p>The scene session is disposed.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.invalidoperationexception'>InvalidOperationException</a>  </dt>
+<dd>
+
+
+<p>The session is paused, or the machine is idle or suspended.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Scene.SceneSession.Submit(Crawl.World.GameAction[])' data-commentid='M:Crawl.Scene.SceneSession.Submit(Crawl.World.GameAction[])' id='Crawl_Scene_SceneSession_Submit_Crawl_World_GameAction___'>Submit(params GameAction[])    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/scene/SceneSession.cs#L144'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Queues root actions without executing them.</p>
+<pre><code class='lang-csharp'>public void Submit(params GameAction[] actions)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>actions</code> <a href='Crawl.World.GameAction.html'>GameAction</a>[]  </dt>
+<dd>
+
+
+<p>The actions to run, in this order, when the caller steps the session.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.objectdisposedexception'>ObjectDisposedException</a>  </dt>
+<dd>
+
+
+<p>The scene session is disposed.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.invalidoperationexception'>InvalidOperationException</a>  </dt>
+<dd>
+
+
+<p>The session is paused or the machine already has work.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Scene.SceneSession.TryRead``1(Crawl.Entities.EntityId,``0@)' data-commentid='M:Crawl.Scene.SceneSession.TryRead``1(Crawl.Entities.EntityId,``0@)' id='Crawl_Scene_SceneSession_TryRead__1_Crawl_Entities_EntityId___0__'>TryRead&lt;T&gt;(EntityId, out T)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/scene/SceneSession.cs#L123'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Reads one immutable component without exposing the entity store.</p>
+<pre><code class='lang-csharp'>public bool TryRead&lt;T&gt;(EntityId entity, out T component) where T : IComponent</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>entity</code> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+<p>The entity to inspect.</p>
+
+</dd><dt><code>component</code> T  </dt>
+<dd>
+
+
+<p>The component when present.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>Whether the entity has the requested component.</p>
+
+</dd></dl><h4 class='section'>Type Parameters</h4><dl class='parameters'><dt><code>T</code>   </dt>
+<dd>
+
+
+<p>The component type.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.objectdisposedexception'>ObjectDisposedException</a>  </dt>
+<dd>
+
+
+<p>The scene session is disposed.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Scene.SceneSession.TryResolveIdPrefix(System.String,System.Guid@)' data-commentid='M:Crawl.Scene.SceneSession.TryResolveIdPrefix(System.String,System.Guid@)' id='Crawl_Scene_SceneSession_TryResolveIdPrefix_System_String_System_Guid__'>TryResolveIdPrefix(string?, out Guid)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/scene/SceneSession.cs#L102'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Resolves a GUID prefix across the retained IDs this session issued: entity, encounter, and effect IDs.</p>
+<pre><code class='lang-csharp'>public bool TryResolveIdPrefix(string? prefix, out Guid id)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>prefix</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>?  </dt>
+<dd>
+
+
+<p>One to 32 hexadecimal characters from the start of a hyphen-free GUID.</p>
+
+</dd><dt><code>id</code> <a href='https://learn.microsoft.com/dotnet/api/system.guid'>Guid</a>  </dt>
+<dd>
+
+
+<p>The uniquely matching ID, or <span class="xref">System.Guid.Empty</span> on failure.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>True when the prefix uniquely identifies one retained ID. Action, move, and choice IDs are transient and never match.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.objectdisposedexception'>ObjectDisposedException</a>  </dt>
+<dd>
+
+
+<p>The scene session is disposed.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

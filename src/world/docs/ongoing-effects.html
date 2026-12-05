@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Ongoing effects | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Ongoing effects | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="ongoing-effects">Ongoing effects</h1>
+
+<p>Use an ongoing effect to retain state beyond the step that applied it, react to later events, and report when it ends.</p>
+<p>An ongoing effect is a record in the world's effect registry. The framework counts its lifetime down and removes it.
+It does nothing else on its own. A <a href="#when-reactions-run">reaction</a> or an action reads the registry and does the work,
+such as dealing poison damage each turn. This guide builds a poison that deals 1 damage at the end of each of 3 turns.
+To write the handler and spec first, read <a href="add-an-effect.html">Add an effect</a>.</p>
+<h2 id="build-a-poison-for-3-turns">Build a poison for 3 turns</h2>
+<p>The framework has no turn model. Your game emits its own <code>TurnEnded</code> event from its actions, and the poison counts
+those events. Three pieces make it work:</p>
+<ul>
+<li>The spec <code>Poison</code> derives from <code>OngoingEffect</code> and starts with <code>EffectLifetime.UntilEvent&lt;TurnEnded&gt;(3)</code>.</li>
+<li>The handler calls <code>context.Register()</code>, which adds the entry to the registry.</li>
+<li>A reaction, <code>PoisonReaction</code>, watches for <code>TurnEnded</code> and pushes a <code>Hurt</code> action for each active poison.</li>
+</ul>
+<pre><code class="lang-csharp">using Crawl.Entities;
+using Crawl.Identity;
+using Crawl.World;
+
+var allocator = new UidAllocator();
+var world = new WorldState(allocator);
+var victim = world.Entities.Create().Id;
+world.Entities.Set(victim, new Health(10));
+
+var services = ActionServices.Empty.With(new EffectResolver(new PoisonHandler()));
+var machine = new ActionStackMachine(world, allocator, services, [new PoisonReaction()]);
+
+var poison = new Poison(1, new EffectLifetime.UntilEvent&lt;TurnEnded&gt;(3));
+machine.Run(new ApplyEffect(new EffectRequest(null, new EffectTarget.Actor(victim), poison)));
+Drain();
+for (var turn = 1; turn &lt;= 3; turn++)
+{
+  machine.Run(new EndTurn());
+  Drain();
+}
+
+Console.WriteLine($&quot;health {world.Entities.Get(victim).Get&lt;Health&gt;().Value}&quot;);
+
+void Drain()
+{
+  while (machine.Status == MachineStatus.Running)
+  {
+    foreach (var entry in machine.Step())
+    {
+      var text = entry.Event switch
+      {
+        EffectExpired expired =&gt; $&quot;EffectExpired {expired.Reason}&quot;,
+        Damaged damaged =&gt; $&quot;Damaged {damaged.Amount}, health {damaged.Health}&quot;,
+        var other =&gt; other.GetType().Name,
+      };
+      Console.WriteLine($&quot;{entry.Seq} {text}&quot;);
+    }
+  }
+}
+
+sealed record Health(int Value) : IComponent;
+sealed record TurnEnded : IGameEvent;
+sealed record Damaged(int Amount, int Health) : IGameEvent;
+sealed record PoisonStarted : IGameEvent;
+sealed record PoisonEnded : IGameEvent;
+
+sealed record Poison(int Damage, EffectLifetime StartingLifetime) : OngoingEffect(StartingLifetime);
+
+sealed class PoisonHandler : EffectHandler&lt;Poison&gt;
+{
+  public override void Apply(EffectContext context, Poison effect) =&gt; context.Register();
+
+  protected override void OnAdded(EffectContext context, Poison effect, ActiveEffect added) =&gt;
+    context.Emit(new PoisonStarted());
+
+  protected override void OnExpired(EffectContext context, Poison effect, ActiveEffect expired, EffectExpiredReason reason) =&gt;
+    context.Emit(new PoisonEnded());
+}
+
+sealed record EndTurn : GameAction
+{
+  public override StepResult Execute(ActionContext context)
+  {
+    context.Emit(new TurnEnded());
+    return StepResult.Done;
+  }
+}
+
+sealed record Hurt(EntityId Target, int Amount) : GameAction
+{
+  public override StepResult Execute(ActionContext context)
+  {
+    var health = context.World.Entities.Get(Target).Get&lt;Health&gt;().Value - Amount;
+    context.World.Entities.Set(Target, new Health(health));
+    context.Emit(new Damaged(Amount, health));
+    return StepResult.Done;
+  }
+}
+
+sealed class PoisonReaction : IReaction
+{
+  public void React(ReactionContext context, SequencedEvent committed)
+  {
+    if (committed.Event is not TurnEnded)
+    {
+      return;
+    }
+
+    foreach (var active in context.World.Capture().Effects)
+    {
+      if (active is { Effect: Poison poison, Target: EffectTarget.Actor actor })
+      {
+        context.Push(new Hurt(actor.Id, poison.Damage));
+      }
+    }
+  }
+}
+</code></pre>
+<p>The program prints:</p>
+<pre><code class="lang-text">1 PoisonStarted
+2 EffectApplied
+3 TurnEnded
+4 Damaged 1, health 9
+5 TurnEnded
+6 Damaged 1, health 8
+7 TurnEnded
+8 Damaged 1, health 7
+9 EffectExpired EventCountReached
+10 PoisonEnded
+health 7
+</code></pre>
+<p>The poison deals its third damage on the third <code>TurnEnded</code> and expires right after it. <code>UntilEvent&lt;TEvent&gt;</code> counts every
+committed event that is a <code>TEvent</code>, whoever it is about. If two creatures each end a turn, a 3-turn poison on one of
+them ends after 1.5 rounds. Emit <code>TurnEnded</code> once per round, or use a separate event type for each timeline you count.</p>
+<p>A machine with no reactions still counts down <code>UntilEvent</code> lifetimes. Your reaction decides what the effect does.</p>
+<h2 id="follow-one-effect-from-apply-to-expiry">Follow one effect from apply to expiry</h2>
+<pre><code class="lang-mermaid">sequenceDiagram
+  participant Game as Your action
+  participant Apply as ApplyEffect
+  participant Handler as EffectHandler
+  participant Registry as Effect registry
+  participant Machine as Machine and reactions
+  Game-&gt;&gt;Apply: Push(ApplyEffect(request))
+  Apply-&gt;&gt;Handler: Apply(context, effect)
+  Handler-&gt;&gt;Registry: context.Register()
+  Note right of Registry: Stacking policy runs here
+  Registry-&gt;&gt;Handler: OnAdded (new entries only)
+  Apply-&gt;&gt;Machine: EffectApplied is committed
+  Note over Registry,Machine: Each time the game emits TurnEnded
+  Game-&gt;&gt;Machine: A step commits TurnEnded
+  Machine-&gt;&gt;Machine: Run your reactions, then count down
+  Machine-&gt;&gt;Registry: Decrement the count
+  Registry--&gt;&gt;Machine: Entries removed at zero
+  Machine-&gt;&gt;Machine: Emit EffectExpired
+  Machine-&gt;&gt;Handler: OnExpired
+</code></pre>
+<ol>
+<li>A game action pushes <code>ApplyEffect(request)</code>. On its step, the resolver finds the handler for the spec's exact type
+and calls <code>Apply</code>.</li>
+<li>The handler calls <code>context.Register()</code>. Call it instead of <code>WorldState.RegisterEffect</code>, which stacks the same
+way but emits no event and runs no hook, and seeds a world outside a step. <code>Register</code> applies the spec's <a href="#choose-a-stacking-policy">stacking policy</a>.
+If the policy replaced older entries, their <code>EffectExpired(..., Replaced)</code> events and <code>OnExpired</code> hooks come first.</li>
+<li>A new entry then runs the handler's <code>OnAdded</code> hook. A refreshed entry runs no hook, and <code>Register</code> emits nothing for it.</li>
+<li>After <code>Apply</code> returns, <code>ApplyEffect</code> emits <code>EffectApplied</code>.</li>
+<li>Each committed event that matches the lifetime lowers its count by one. After your reactions to the event, the
+machine pushes a countdown action that does this, and it runs after the actions your reactions pushed. An event
+counts only the effects registered before it was emitted. An event emitted earlier in the step that registered the
+effect does not count it, and neither does the <code>EffectApplied</code> of the application that registered it. An effect your
+reaction applies in response to <code>TurnEnded</code> is not counted by that same <code>TurnEnded</code>. A refresh counts as a new
+registration, so a refresh that a reaction applies in response to <code>TurnEnded</code> is not counted by it either.</li>
+<li>When the count reaches zero, the registry removes the entry, the machine emits <code>EffectExpired</code> with
+<code>EffectExpiredReason.EventCountReached</code>, and then the handler's <code>OnExpired</code> hook runs.</li>
+</ol>
+<p>The hooks are <code>protected virtual</code> methods on <code>EffectHandler&lt;TEffect&gt;</code>: <code>OnAdded(context, effect, added)</code> and
+<code>OnExpired(context, effect, expired, reason)</code>. Both do nothing by default. The hook's <code>EffectContext</code> can <code>Emit</code> events and
+change the world. Its <code>Request</code> describes the entry that was added or that expired. A hook runs inside the step that
+caused it, so its events join that step's events in emission order.</p>
+<p>Your game decides what counts as a use and when to remove an effect. Push the <code>ConsumeEffect(effectId)</code> action for each
+use and the <code>RemoveEffect(effectId)</code> action to remove an effect early. Both report the expiry like the other lifetimes.</p>
+<table>
+<thead>
+<tr>
+<th>Lifetime</th>
+<th>Expires when</th>
+<th><code>EffectExpired</code> reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Uses(count)</code></td>
+<td>Your action pushes <code>ConsumeEffect</code> for the last use.</td>
+<td><code>UsedUp</code></td>
+</tr>
+<tr>
+<td><code>UntilRemoved</code></td>
+<td>Your action pushes <code>RemoveEffect</code>.</td>
+<td><code>Removed</code></td>
+</tr>
+<tr>
+<td><code>UntilEncounterEnds(id)</code></td>
+<td>The <code>EndEncounter</code> action ends that encounter.</td>
+<td><code>EncounterEnded</code></td>
+</tr>
+<tr>
+<td><code>UntilEvent&lt;TEvent&gt;(count)</code></td>
+<td>The <code>count</code>th committed <code>TEvent</code>.</td>
+<td><code>EventCountReached</code></td>
+</tr>
+</tbody>
+</table>
+<p>An effect that targets an encounter also expires with <code>EncounterEnded</code> when that encounter ends. An effect that a newer
+one replaces expires with <code>Replaced</code>, whatever its lifetime. An effect that targets an entity expires with
+<code>TargetDestroyed</code> when the <a href="#destroy-an-entity"><code>Destroy</code> action</a> removes that entity. <code>RemoveEffect</code> expires any effect
+with <code>Removed</code>, whatever its lifetime.</p>
+<h2 id="when-reactions-run">When reactions run</h2>
+<p>A reaction is an <code>IReaction</code>. The machine calls <code>React(context, committed)</code> after a step commits, once for each event
+of that step. A reaction reads the event and the world and pushes actions with <code>context.Push</code>. It changes the world
+only through the actions it pushes.</p>
+<p>Pass reactions as the fourth argument of the <code>ActionStackMachine</code> constructor, as the example above does.
+<code>SceneSession.Create(initialize, createServices, reactions)</code> takes the same two arguments after its
+service factory.</p>
+<p>The order is part of your game's rules, so rely on it deliberately:</p>
+<ul>
+<li><strong>Event order, then registration order.</strong> The machine takes the step's events in emission order. For each event it
+calls the reactions in the order you registered them.</li>
+<li><strong>The built-in countdown runs last.</strong> The machine always pushes its countdown after your reactions' actions. A reaction to
+<code>TurnEnded</code> therefore still sees the poison that this <code>TurnEnded</code> is about to count down, which is why the third
+damage above happens before the expiry.</li>
+<li><strong>Reactions see the finished step.</strong> All reactions run after the whole step, before any action they push has run.
+They read the world as the step left it.</li>
+<li><strong>Pushed actions run next.</strong> They run before the rest of the stack: before the continuation and the children of the
+action whose step emitted the event. They run in the order the reactions pushed them. The actions of the first event's
+reactions come before those of the second event. When the step offered a choice, the reactions to <code>ChoicesOffered</code>
+also run before the selected option.</li>
+<li><strong>Pushed actions emit events too.</strong> Reactions see those events when they commit. A <code>Hurt</code> action that emits <code>Damaged</code>
+can trigger a reaction to <code>Damaged</code>.</li>
+</ul>
+<h3 id="reactions-that-keep-triggering">Reactions that keep triggering</h3>
+<p>Reactions queue actions, and the machine runs them on later steps. Nothing recurses, so the machine never blocks and has no
+limit on how long reactions can keep triggering each other. A reaction that pushes an action emitting the event it reacts to
+keeps the machine <code>Running</code>. Each <code>Step</code> call does one frame and returns, so your host decides how long to keep stepping.
+The scene inspector shows the next action and the committed events for each step, so a loop is visible as the same events
+repeating.</p>
+<p>This program uses a reaction that sends a new <code>Ping</code> for every <code>Ping</code>. After five steps the machine is still running:</p>
+<pre><code class="lang-csharp">using Crawl.Identity;
+using Crawl.World;
+
+var allocator = new UidAllocator();
+var world = new WorldState(allocator);
+var machine = new ActionStackMachine(world, allocator, null, [new PingEcho()]);
+machine.Run(new SendPing());
+for (var step = 0; step &lt; 5; step++)
+{
+  machine.Step();
+}
+
+Console.WriteLine(machine.Status);
+
+sealed record Ping : IGameEvent;
+
+sealed record SendPing : GameAction
+{
+  public override StepResult Execute(ActionContext context)
+  {
+    context.Emit(new Ping());
+    return StepResult.Done;
+  }
+}
+
+sealed class PingEcho : IReaction
+{
+  public void React(ReactionContext context, SequencedEvent committed)
+  {
+    if (committed.Event is Ping)
+    {
+      context.Push(new SendPing());
+    }
+  }
+}
+</code></pre>
+<p>It prints the machine's status:</p>
+<pre><code class="lang-text">Running
+</code></pre>
+<p>If you want a reaction to stop, make it check the world, for example by reacting only while an effect is still active.</p>
+<h2 id="choose-a-stacking-policy">Choose a stacking policy</h2>
+<p>Set <code>Stacking</code> through the second argument of the <code>OngoingEffect</code> base constructor. The registry matches existing
+entries by the spec's exact type and the target. The source entity does not matter.</p>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>When the target already has an entry of this type</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Separate</code> (default)</td>
+<td>Adds a second, independent entry.</td>
+<td>Effects that stack, such as bleeding from two attackers.</td>
+</tr>
+<tr>
+<td><code>Refresh</code></td>
+<td>Keeps the existing entry's ID and spec, and gives it the new starting lifetime. Runs no hook and emits no event.</td>
+<td>Effects where reapplying only restarts the timer, such as burning.</td>
+</tr>
+<tr>
+<td><code>Replace</code></td>
+<td>Swaps the existing entry for the new one, emits <code>EffectExpired(..., Replaced)</code>, runs <code>OnExpired</code>, then runs <code>OnAdded</code>. <code>OnExpired</code> already sees the new entry in the world.</td>
+<td>Effects where the newest values win, such as a stronger poison.</td>
+</tr>
+</tbody>
+</table>
+<p>Under <code>Refresh</code> the existing spec stays as it was. A reapplied <code>Poison(5, ...)</code> restarts the timer but keeps the old
+damage. Use <code>Replace</code> when the new values should take effect.</p>
+<h2 id="end-an-encounter">End an encounter</h2>
+<p><code>EndEncounter(encounterId)</code> is a <code>GameAction</code>, so push it from your action. It removes the encounter and its memberships.
+Then, for each effect that targeted the encounter or lasted <code>UntilEncounterEnds</code>, it emits
+<code>EffectExpired(effect, EncounterEnded)</code> in registration order and runs the handler's <code>OnExpired</code> hook. The hooks need
+an <code>EffectResolver</code> registered as a service. The action emits no event of its own for the encounter, so emit one from
+your action if the client needs it. <code>WorldState.EndEncounter</code> is internal, so this action is the only way to end one.</p>
+<p>Add this to the program above to end an encounter that holds a poison:</p>
+<pre><code class="lang-csharp">var fight = world.CreateEncounter(new EncounterKind&lt;FightMember&gt;(&quot;fight&quot;));
+world.JoinEncounter(fight, victim, new FightMember());
+var lasting = new Poison(1, new EffectLifetime.UntilEncounterEnds(fight));
+machine.Run(new ApplyEffect(new EffectRequest(null, new EffectTarget.Actor(victim), lasting)));
+Drain();
+machine.Run(new EndEncounter(fight));
+Drain();
+Console.WriteLine($&quot;effects left {world.Capture().Effects.Count}&quot;);
+
+sealed record FightMember : IEncounterMemberData;
+</code></pre>
+<p>It prints these lines after the poison run's output, which the first example already ran:</p>
+<pre><code class="lang-text">11 PoisonStarted
+12 EffectApplied
+13 EffectExpired EncounterEnded
+14 PoisonEnded
+effects left 0
+</code></pre>
+<h2 id="destroy-an-entity">Destroy an entity</h2>
+<p><code>Destroy(entityId)</code> is a <code>GameAction</code> that removes an entity. Before it removes the entity, it removes the entity from
+every encounter and removes every effect that targets it. For each removed effect it emits
+<code>EffectExpired(effect, TargetDestroyed)</code> in registration order and runs the handler's <code>OnExpired</code> hook right after the
+event. The entity still exists while the hook runs, so the hook can read its components. If the hooks give the entity
+new effects or encounter memberships, <code>Destroy</code> removes those too and expires the new effects the same way. After the
+entity is gone, it emits <code>EntityDestroyed(entityId)</code>. Presentation uses that event to remove the entity's figure. The
+action emits no event for the encounters the entity left. Emit your own death event from your action before you push
+<code>Destroy</code> if your game rules need one. It needs an <code>EffectResolver</code> registered as a service to run the hooks, like
+<code>EndEncounter</code>.</p>
+<p>An effect that the entity caused keeps running. <code>Destroy</code> matches the effect's target, never its <code>Source</code>. The entity's
+ID no longer resolves by prefix, and <code>Entities.Get</code> throws <code>KeyNotFoundException</code> for it. The IDs of ended encounters
+and expired effects stop resolving the same way.</p>
+<p>Add this to the first program, instead of the encounter example, to destroy a poisoned victim:</p>
+<pre><code class="lang-csharp">var lasting = new Poison(1, new EffectLifetime.UntilRemoved());
+machine.Run(new ApplyEffect(new EffectRequest(null, new EffectTarget.Actor(victim), lasting)));
+Drain();
+machine.Run(new Destroy(victim));
+Drain();
+Console.WriteLine($&quot;victim exists {world.Entities.TryGet(victim, out _)}, effects left {world.Capture().Effects.Count}&quot;);
+</code></pre>
+<p>It prints these lines after the poison run's output:</p>
+<pre><code class="lang-text">11 PoisonStarted
+12 EffectApplied
+13 EffectExpired TargetDestroyed
+14 PoisonEnded
+15 EntityDestroyed
+victim exists False, effects left 0
+</code></pre>
+<h2 id="show-the-end-of-an-effect">Show the end of an effect</h2>
+<p><code>EffectExpired</code>, <code>EffectApplied</code>, and the events your hooks emit travel to presentation like any other event. A
+<code>SceneClient</code> recipient can match <code>EffectExpired</code> and play a &quot;poison wore off&quot; cue from <code>Reason</code> and <code>Effect</code>.
+See <a href="../../scene/README.html">the scene library</a>.</p>
+<h2 id="test-it">Test it</h2>
+<p>Drive a machine directly or through a <code>SceneSession</code>, step until it is idle, and assert on the events by type. The
+repository's tests are in <a href="https://github.com/cmaguranis/crawl/blob/main/src/tests/scene.Tests/ReactionTests.cs">ReactionTests.cs</a> for reactions, and in
+<a href="https://github.com/cmaguranis/crawl/blob/main/src/tests/scene.Tests/OngoingEffectTests.cs">OngoingEffectTests.cs</a> for lifetimes, hooks, stacking, and encounters.</p>
+<table>
+<thead>
+<tr>
+<th>To check</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A &quot;for 3 turns&quot; effect</td>
+<td>Register a reaction, run <code>EndTurn</code> three times, and assert the damage events then the <code>EffectExpired</code> event.</td>
+</tr>
+<tr>
+<td>Reaction order</td>
+<td>Register two reactions that push different actions for one event, and assert the order the actions emit events.</td>
+</tr>
+<tr>
+<td>A looping reaction</td>
+<td>Step a machine whose reaction re-triggers itself a fixed number of times, and assert <code>Status</code> is still <code>Running</code>.</td>
+</tr>
+<tr>
+<td>A stacking policy</td>
+<td>Apply the effect twice and read <code>world.Capture().Effects</code>. Look for one or two entries, the entry's ID, and its <code>RemainingLifetime</code>. Assert <code>EffectExpired(..., Replaced)</code> for <code>Replace</code>.</td>
+</tr>
+<tr>
+<td>A hook</td>
+<td>Emit a marker event from <code>OnAdded</code> or <code>OnExpired</code>, and assert where it falls among the step's events.</td>
+</tr>
+<tr>
+<td>Ending an encounter</td>
+<td>Push <code>EndEncounter</code> and assert one <code>EffectExpired(..., EncounterEnded)</code> for each effect.</td>
+</tr>
+<tr>
+<td>Destroying an entity</td>
+<td>Push <code>Destroy</code> and assert one <code>EffectExpired(..., TargetDestroyed)</code> for each effect that targets it, then <code>EntityDestroyed</code>, and that effects it caused remain.</td>
+</tr>
+</tbody>
+</table>
+<p>Run them from the repository root:</p>
+<pre><code class="lang-sh">dotnet test src/tests/scene.Tests/scene.Tests.csproj --filter 'FullyQualifiedName~ReactionTests|FullyQualifiedName~OngoingEffectTests'
+</code></pre>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

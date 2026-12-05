@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class HazardSpawner | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class HazardSpawner | Crawl3 ">
+      
+      <meta name="description" content="Creates passage and hazard entities in a world from a level and its placements.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.Hazards.HazardSpawner' data-commentid='T:Crawl.Hazards.HazardSpawner' id='Crawl_Hazards_HazardSpawner'>Class HazardSpawner    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/hazards/HazardSpawner.cs#L8'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.Hazards.html'>Crawl.Hazards</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl.Hazards.dll</dd></dl>
+</div><p>Creates passage and hazard entities in a world from a level and its placements.</p>
+<pre><code class='lang-csharp'>public static class HazardSpawner</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.Hazards.HazardSpawner.html'>HazardSpawner</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone'>object.MemberwiseClone()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl.Hazards.HazardSpawner.Spawn(Crawl.World.WorldState,System.Collections.Generic.IEnumerable{Crawl.Hazards.HazardPlacement},System.Collections.Generic.IReadOnlyDictionary{System.Int32,Crawl.Entities.EntityId})' data-commentid='M:Crawl.Hazards.HazardSpawner.Spawn(Crawl.World.WorldState,System.Collections.Generic.IEnumerable{Crawl.Hazards.HazardPlacement},System.Collections.Generic.IReadOnlyDictionary{System.Int32,Crawl.Entities.EntityId})' id='Crawl_Hazards_HazardSpawner_Spawn_Crawl_World_WorldState_System_Collections_Generic_IEnumerable_Crawl_Hazards_HazardPlacement__System_Collections_Generic_IReadOnlyDictionary_System_Int32_Crawl_Entities_EntityId__'>Spawn(WorldState, IEnumerable&lt;HazardPlacement&gt;, IReadOnlyDictionary&lt;int, EntityId&gt;?)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/hazards/HazardSpawner.cs#L16'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Creates one entity per placement with a <span class="xref">Crawl.Hazards.Hazard</span> and a <span class="xref">Crawl.Entities.Position</span> at its cell's centre.</p>
+<pre><code class='lang-csharp'>public static IReadOnlyList&lt;EntityId&gt; Spawn(WorldState world, IEnumerable&lt;HazardPlacement&gt; placements, IReadOnlyDictionary&lt;int, EntityId&gt;? passages = null)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>world</code> <a href='Crawl.World.WorldState.html'>WorldState</a>  </dt>
+<dd>
+
+
+<p>The world to add to.</p>
+
+</dd><dt><code>placements</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1'>IEnumerable</a>&lt;<a href='Crawl.Hazards.HazardPlacement.html'>HazardPlacement</a>&gt;  </dt>
+<dd>
+
+
+<p>The placements from <code>HazardPlacer.Place</code>.</p>
+
+</dd><dt><code>passages</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>, <a href='Crawl.Entities.EntityId.html'>EntityId</a>&gt;?  </dt>
+<dd>
+
+
+<p>The passage entities by passage id, from <code>SpawnPassages</code>. Needed for passage hazards.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Entities.EntityId.html'>EntityId</a>&gt;  </dt>
+<dd>
+
+
+<p>The new hazard entity ids, in placement order.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.keynotfoundexception'>KeyNotFoundException</a>  </dt>
+<dd>
+
+
+<p>A passage hazard names a passage missing from <code class="paramref">passages</code>.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Hazards.HazardSpawner.SpawnPassages(Crawl.World.WorldState,Crawl.Dungeon.Dungeon)' data-commentid='M:Crawl.Hazards.HazardSpawner.SpawnPassages(Crawl.World.WorldState,Crawl.Dungeon.Dungeon)' id='Crawl_Hazards_HazardSpawner_SpawnPassages_Crawl_World_WorldState_Crawl_Dungeon_Dungeon_'>SpawnPassages(WorldState, Dungeon)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/hazards/HazardSpawner.cs#L42'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Creates one open <span class="xref">Crawl.Hazards.PassageLink</span> entity per corridor of a level built on one map.</p>
+<pre><code class='lang-csharp'>public static IReadOnlyDictionary&lt;int, EntityId&gt; SpawnPassages(WorldState world, Dungeon dungeon)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>world</code> <a href='Crawl.World.WorldState.html'>WorldState</a>  </dt>
+<dd>
+
+
+<p>The world to add to.</p>
+
+</dd><dt><code>dungeon</code> <a href='Crawl.Dungeon.Dungeon.html'>Dungeon</a>  </dt>
+<dd>
+
+
+<p>The level. Passage ids are corridor indexes.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>, <a href='Crawl.Entities.EntityId.html'>EntityId</a>&gt;  </dt>
+<dd>
+
+
+<p>The passage entities by passage id.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Hazards.HazardSpawner.SpawnPassages(Crawl.World.WorldState,Crawl.Dungeon.ArenaLevel)' data-commentid='M:Crawl.Hazards.HazardSpawner.SpawnPassages(Crawl.World.WorldState,Crawl.Dungeon.ArenaLevel)' id='Crawl_Hazards_HazardSpawner_SpawnPassages_Crawl_World_WorldState_Crawl_Dungeon_ArenaLevel_'>SpawnPassages(WorldState, ArenaLevel)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/hazards/HazardSpawner.cs#L55'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Creates one open <span class="xref">Crawl.Hazards.PassageLink</span> entity per passage of an arena level.</p>
+<pre><code class='lang-csharp'>public static IReadOnlyDictionary&lt;int, EntityId&gt; SpawnPassages(WorldState world, ArenaLevel level)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>world</code> <a href='Crawl.World.WorldState.html'>WorldState</a>  </dt>
+<dd>
+
+
+<p>The world to add to.</p>
+
+</dd><dt><code>level</code> <a href='Crawl.Dungeon.ArenaLevel.html'>ArenaLevel</a>  </dt>
+<dd>
+
+
+<p>The level.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>, <a href='Crawl.Entities.EntityId.html'>EntityId</a>&gt;  </dt>
+<dd>
+
+
+<p>The passage entities by passage id.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

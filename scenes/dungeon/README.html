@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Dungeon scenes | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Dungeon scenes | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="dungeon-scenes">Dungeon scenes</h1>
+
+<p>Use <code>LevelModule</code> to put one generated level into a Godot scene, or <code>RunModule</code> to connect several floors.
+The <a href="../../addons/crawl/runtime/levels/README.html">level look</a> provides the visuals and lighting for both.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LevelModule.cs</code></td>
+<td>Generates a level from a <code>DungeonSpec</code> and a seed, or takes a generated one, places its hazards, fills its rooms, and spawns the party, passages, hazards and residents into the world.</td>
+</tr>
+<tr>
+<td><code>RunModule.cs</code></td>
+<td>Generates a run of floors and their links, spawns the current floor, and gives each floor its own level manager.</td>
+</tr>
+<tr>
+<td><code>LevelManagerModule.cs</code></td>
+<td>Adds a <code>LevelManager</code> for the level module's level, which eases or intensifies combat rooms ahead of the party.</td>
+</tr>
+<tr>
+<td><code>HazardsModule.cs</code></td>
+<td>Adds the hazard catalog, the hazard rules for the scene's solver, and the damage, heal and stun handlers.</td>
+</tr>
+<tr>
+<td><code>LevelScenes.cs</code></td>
+<td>The lighting, visuals, party light, camera and enemy group query that <code>DungeonScene</code> and <code>ArenaScene</code> share.</td>
+</tr>
+<tr>
+<td><code>DungeonScene.tscn</code></td>
+<td>A run of floors, each a level on one map, showing the party's floor with <code>DungeonVisuals</code> and <code>DungeonLighting</code>.</td>
+</tr>
+<tr>
+<td><code>ArenaScene.tscn</code></td>
+<td>A level of separate arenas, shown one at a time, with a doorway, gate or broken edge at each exit by passage status.</td>
+</tr>
+<tr>
+<td><code>DungeonPreview.tscn</code></td>
+<td>A viewer for a generated level with an orbit camera, which can save a screenshot.</td>
+</tr>
+</tbody>
+</table>
+<p>The level and run modules register the group death reaction. Fighting a generated group uses world encounter membership until victory, defeat or withdrawal. <a href="../../src/population/README.html#run-a-generated-room-encounter">Framework setup</a></p>
+<h2 id="build-a-level-scene">Build a level scene</h2>
+<p>With clingo installed, create the <code>LevelModule</code> before calling <code>base._Ready()</code>. Return the level and a
+<code>HazardsModule</code> with the same catalog from <code>CreateModules</code>. The example below generates the arena layout for seed 5
+and prints its enemy group and hazard counts.</p>
+<pre><code class="lang-csharp">using Crawl.Dungeon;
+using Crawl3.Dungeon;
+using Crawl3.Framework;
+using Godot;
+
+public partial class MyLevelScene : BaseGameScene
+{
+  private LevelModule level = null!;
+
+  public override void _Ready()
+  {
+    level = new LevelModule(new DungeonSpec(), seed: 5, LevelLayout.Arenas);
+    AddChild(new Marker3D { Name = &quot;Party&quot; });
+    Actors = [new SceneActor { MarkerPath = &quot;Party&quot; }];
+    base._Ready();
+    GD.Print($&quot;{level.EnemyGroups.Count} enemy groups, {level.Hazards.Count} hazards&quot;);
+  }
+
+  protected override IEnumerable&lt;ISceneModule&gt; CreateModules() =&gt; [new HazardsModule(level.Catalog), level];
+}
+</code></pre>
+<pre><code class="lang-text">2 enemy groups, 4 hazards
+</code></pre>
+<p>The module's <code>Map</code> or <code>Arenas</code> holds the level, and <code>Graph</code>, <code>Rooms</code>, <code>Placements</code> and <code>Fill</code> hold what was generated.
+After the world starts, <code>Party</code>, <code>EnemyGroups</code>, <code>Hazards</code> and <code>PassageEntities</code> hold the spawned entities. The first
+actor is the party. It starts with 20 health, one point for each point of the pacing meter, and the tags <code>nimble</code>,
+<code>rope</code> and <code>torch</code>, which hazard approaches read.</p>
+<h2 id="play-the-level">Play the level</h2>
+<p>Submit the population and hazard actions against the module's entities. Each needs the services that
+<code>HazardsModule</code> adds.</p>
+<ul>
+<li><code>new StartEncounter(level.Party, level.EnemyGroups[0])</code> offers fight or talk, then emits <code>EncounterStarted</code> for combat.</li>
+<li><code>new Rest(level.Party, area)</code> rests at a camp or in a cleared room.</li>
+<li><code>new TakeContents(level.Party, chest)</code> opens a room-fill chest, a <code>Container</code> with a loot table, without an activation zone.</li>
+<li><code>new OfferHazardApproaches(level.Party, level.Hazards[0])</code> offers the ways past a hazard.</li>
+</ul>
+<p><a href="../../src/population/README.html">Population</a> and <a href="../../src/hazards/README.html">Hazards</a> describe each action.</p>
+<p><code>DungeonScene</code> also adds a <code>RandomModule</code> seeded from <code>Seed</code>, a <code>LootModule</code>, exposed as <code>scene.Loot</code>, that loads the
+items, entries and tables in <code>res://data/loot/</code>, and an <code>InteractablesModule</code>, exposed as <code>scene.Interactables</code>. The
+party carries an unbounded <code>Inventory</code>, and its marker carries a <code>CharacterBody3D</code>, <code>scene.PartyBody</code>, that the module
+knows as the party. Each room-fill chest on the current floor gets an <code>InteractableZone</code> in <code>scene.ChestZones</code>. When the
+party presses <code>interact</code> inside a zone, or code submits the same press, the chest opens and its lid swings up:</p>
+<pre><code class="lang-csharp">var (chest, zone) = scene.ChestZones.First();
+scene.Interactables.TrySubmit(scene.Party, chest, ActivationTrigger.Press);
+// Once the scene is idle again: zone.ShowsOpen is true and the party's pack holds the loot.
+</code></pre>
+<p>The chest's table rolls into the pack and <code>scene.Loot.MessageShown</code> raises one message such as <code>You take 1 iron sword.</code>
+The scene rebuilds the zones after a floor change or a level manager refill, once the scene is idle. Only the
+current floor's residents are active. The scene matches them with current fill slots by area, entry and cell.
+A rebuilt zone shows the restored container's open state rather than rolling its table again.
+A scene built on <code>LevelModule</code> alone has no loot module, so its chests open but roll nothing.
+<a href="../../src/loot/README.html#roll-loot-when-a-chest-opens">Loot</a></p>
+<h2 id="add-the-level-manager">Add the level manager</h2>
+<p>Create a <code>LevelManagerModule</code> from the level module after it, return it from <code>CreateModules</code> after the level module,
+and submit a <code>LevelManagerCheck</code> each time the party enters a room. Read the current fill from the level manager module,
+because the level module's <code>Fill</code> is the fill the level started with. The module requires a <code>SessionRandom</code>, so return a
+<code>RandomModule</code> first: the checks draw their preference ranks from that one stream.</p>
+<p>The dungeon scene supplies the room-lock policy. It protects open neighbours of the party's room, engaged or cleared
+groups, and opened chests. The monitor also protects rooms the party entered. <code>RunModule</code> uses the same policy with
+a separate monitor on every floor. A standalone host can <a href="../../src/level-manager/README.html#play-it-in-a-world">supply its own locks</a>.</p>
+<pre><code class="lang-csharp">levelManager = new LevelManagerModule(level);
+// in CreateModules: [new RandomModule { Name = &quot;Random&quot;, Seed = 5 }, new HazardsModule(level.Catalog), level, levelManager]
+Client.Submit(new LevelManagerCheck(level.Party, area));
+// after the step: levelManager.Adjustments lists each RoomRefilled, such as area 2 eased from threat 2 to 1
+</code></pre>
+<p><code>DungeonScene.EnterRoom(area)</code> and <code>ArenaScene.Enter(area)</code> submit the check when the scene is idle, and skip it
+otherwise. <code>DungeonScene</code> uses a <code>RunModule</code> instead, see <a href="#walk-a-run-of-floors">Walk a run of floors</a>. <code>LevelModule.EnemyGroups</code> lists the
+groups spawned at the start, so query <code>EnemyGroup</code> components for the current ones.
+<a href="../../src/level-manager/README.html">Level manager</a> describes the decision.</p>
+<h2 id="walk-a-run-of-floors">Walk a run of floors</h2>
+<p><code>DungeonScene</code> holds a run of <code>Floors</code> floors (3 by default) from its <code>Seed</code>, and the party starts at the stair up of
+floor <code>LevelIndex</code>. Its <code>RunModule</code> generates every floor and the links between them with <code>DungeonRun.Generate</code>, and
+spawns only the current floor into the world. See <a href="../../src/floors/README.html">Floors</a> for how each floor's state is
+stored while the party is away, and <a href="../../src/dungeon/README.html#runs-of-floors">runs of floors</a> for the link kinds.</p>
+<p>Call <code>scene.UseLink(id)</code> with a link id from <code>scene.LinksHere(area)</code> to take the party through it. On <code>FloorChanged</code>
+the scene rebuilds <code>DungeonVisuals</code> and <code>LevelLinkVisuals</code> for the new floor only, so other floors stay out of the scene
+tree, and moves the party marker to the arrival cell, where the <code>IsometricCamera</code> follows it. <code>EnterRoom(area)</code> submits
+<code>new LevelManagerCheck(party, area, floor)</code>, which uses that floor's level manager from the <code>FloorLevelManagers</code> service.</p>
+<pre><code class="lang-csharp">var scene = GD.Load&lt;PackedScene&gt;(&quot;res://scenes/dungeon/DungeonScene.tscn&quot;).Instantiate&lt;DungeonScene&gt;();
+scene.Seed = 4;
+AddChild(scene);
+var drop = scene.LinksHere().First(l =&gt; l.Kind == LinkKind.Drop);
+scene.UseLink(drop.Id);
+// after the step: scene.CurrentFloor is 1 and scene.CurrentArea is drop.To.Area
+</code></pre>
+<p>To build your own run scene, return <code>[new RandomModule { Name = &quot;Random&quot;, Seed = runSeed }, new HazardsModule(run.Catalog), run]</code>
+from <code>CreateModules</code> with a <code>RunModule</code> created before <code>base._Ready()</code>, and do not add a <code>LevelManagerModule</code>. The run
+module requires the <code>SessionRandom</code> that <code>RandomModule</code> adds.</p>
+<p><code>LevelLinkVisuals</code> draws a drop as a pit with rubble at its rim, a shortcut as wooden stairs at its foot and a grate
+over a shaft at its top (open once climbed), and a secret stair as wooden stairs sunk into the floor above, with a faint
+draft of dust and broken floor chips as a hint, and narrow stairs up from the bonus room. Pass <code>LevelLinkVisuals.Openings</code> and
+<code>LevelLinkVisuals.Cells</code> to <code>BuildMap</code>, so the floor gets a pit under each opening and no decor on any link end. A build
+without them has no openings, whatever an earlier build on the same node had.
+In the nature environment an opening is a cave mouth instead, as the stairs down are (see
+<a href="../../addons/crawl/runtime/levels/docs/level-visuals.html#organic-ground">Organic ground</a>), so the drop's rubble sits beside it. Set <code>LevelLinkVisuals.CaveMouths</code> to
+<code>DungeonVisuals.Entrances</code> after <code>BuildMap</code>, as <code>DungeonScene</code> and <code>DungeonPreview</code> do. A shortcut's top in a cave
+mouth is a wooden barred gate in the arch: shut (<code>mouth_gate</code> in <code>Shown</code>) until the party climbs up, then swung open
+into the room (<code>mouth_gate_open</code>). A secret stair's top in a cave mouth hides behind two bushes and a rock with the
+dust draft rising between them: covering the mouth while the link is closed (<code>mouth_brush</code>), parted to the sides while
+it is open (<code>mouth_brush_parted</code>). Secret stairs start open, so a new run shows the parted bushes.</p>
+<pre><code class="lang-csharp">visuals.BuildMap(level.Map!, level.Placements, level.Fill, LevelLinkVisuals.Openings(links, floor), LevelLinkVisuals.Cells(links, floor));
+linkVisuals.CaveMouths = visuals.Entrances;
+linkVisuals.Show(level.Map!, floor, links.Select(l =&gt; (l, l.StartsOpen)));
+// outdoors linkVisuals.Shown has (shortcut.To.Cell, &quot;mouth_gate&quot;) for a shut shortcut
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Shortcut gate, floor 0 of seed 4</th>
+<th>Secret stair, floor 0 of seed 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../../docs/procgen/visuals/afk8-nature-seed-4-shortcut-isometric.png" alt="A shut barred gate in a cave mouth outdoors"></td>
+<td><img src="../../docs/procgen/visuals/afk8-nature-seed-5-secret-isometric.png" alt="A cave mouth half hidden by bushes outdoors"></td>
+</tr>
+</tbody>
+</table>
+<p><img src="../../docs/procgen/visuals/run-seed-4-floor-1-shortcut-isometric.png" alt="A shortcut's wooden stairs on floor 1 of seed 4"></p>
+<h2 id="show-a-level-in-3d">Show a level in 3D</h2>
+<p><code>DungeonScene</code> and <code>ArenaScene</code> draw their level with <code>DungeonVisuals</code> and light it with <code>DungeonLighting</code> from the
+Crawl addon. YAML sheets in <code>data/presentation/</code> set the look. The <a href="../../addons/crawl/runtime/levels/docs/level-visuals.html">level visuals reference</a>
+describes what each part of a level is built from, and the <a href="../../addons/crawl/runtime/levels/docs/designer-guide.html">designer guide</a>
+how to change it. <code>DungeonPreview.tscn</code> shows a level with an orbit camera and can save a screenshot. Its arguments are
+in <a href="../../addons/crawl/runtime/levels/docs/level-visuals.html#preview-a-level">Preview a level</a>.</p>
+<h2 id="run-the-smokes">Run the smokes</h2>
+<pre><code class="lang-sh">GODOT=/Applications/Godot_mono.app/Contents/MacOS/Godot
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/DungeonSmoke.tscn
+# CRAWL3_DUNGEON_OK
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/ArenaSmoke.tscn
+# CRAWL3_ARENA_OK
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/DungeonVisualsSmoke.tscn
+# CRAWL3_DUNGEON_VISUALS_OK
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/RunSmoke.tscn
+# CRAWL3_RUN_OK
+</code></pre>
+<p>The dungeon and arena use the <code>exploration</code> shot from <code>data/presentation/camera.yaml</code>. See <a href="../../addons/crawl/runtime/levels/docs/camera.html">Track subjects and direct cutscenes</a> to tune it or trigger a reveal from scene code.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

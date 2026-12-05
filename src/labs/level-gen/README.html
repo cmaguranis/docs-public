@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Level generation library (Crawl.Labs.LevelGen) | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Level generation library (Crawl.Labs.LevelGen) | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="level-generation-library-crawllabslevelgen">Level generation library (<code>Crawl.Labs.LevelGen</code>)</h1>
+
+<p>Build deterministic, mission-first dungeon floor plans from semantic graphs using Brogue-style multi-room machines, phase-aware topology biasing, section theme partitioning, and drunkard's-walk spatial realization.</p>
+<h2 id="pipeline-overview">Pipeline overview</h2>
+<p>The generator separates narrative mission structure from physical tile geometry across five authoring layers and four C# transformation passes:</p>
+<pre><code class="lang-text">arcs -&gt; sequences -&gt; beats -&gt; route -&gt; machines -&gt; blueprints
+  -&gt; MachineCatalog.ExpandMachines        (claimed and added nodes, SiteFeatures, causal edges)
+  -&gt; SemanticGraph.WithPhaseTopologyBias  (cyclic Start+Encounter, branching Encounter+End)
+  -&gt; ThemePartitioner.Partition           (contiguous Architectural and Cavern zones)
+  -&gt; EnvelopeWalkRealizer.Realize         (drunkard envelope, prefabs, A* tunnels, widening)
+  -&gt; RealizationValidator + BrogueMachineAnalyzer
+</code></pre>
+<ul>
+<li><strong>Machines:</strong> Each route node draws its own machine from those whose anchor serves its beat. The machine claims existing route nodes for its other roles or adds new nodes, and nodes no machine claims are dressed. See <a href="docs/machines.html#how-machines-are-selected">How machines are selected</a>.</li>
+<li><strong>Catalogs (<code>src/labs/level-gen/data/</code>):</strong> Declarative YAML files for <a href="https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/data/arcs.yaml">arcs</a>, <a href="https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/data/sequences.yaml">sequences</a>, <a href="https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/data/beats.yaml">beats</a>, <a href="https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/data/machines.yaml">machines</a>, <a href="https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/data/blueprints.yaml">blueprints</a>, and <a href="https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/data/themes.yaml">themes</a>. Each blueprint declares its realization <code>role</code> and whether it is a <code>naturalFormation</code>, which <code>SemanticNode.Role</code> and <code>SemanticNode.IsNaturalFormation</code> read through <code>BlueprintCatalog</code>.</li>
+<li><strong>Prefabs (<code>src/labs/level-gen/prefabs/</code>):</strong> Structured YAML room templates (<code>*.yaml</code>, validated by <a href="https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/prefabs/prefab.schema.json">prefab.schema.json</a>) with declared port zones, roguelike ASCII slot markers, <code>SiteFeatures</code> bindings, bounded parametric controls, and ASP constraints, including cavern variants (<code>crossing-cavern.yaml</code>, <code>strongpoint-cavern.yaml</code>, <code>obstruction-cavern.yaml</code>).</li>
+<li><strong>Library (<code>src/labs/level-gen/Realization/</code>):</strong> Pure C# graph, machine, topology, theme, realization, validation, and metrics APIs with no Godot dependency.</li>
+</ul>
+<h2 id="quick-start-in-c">Quick start in C#</h2>
+<p>Build a <code>SemanticGraph</code>, apply phase topology bias and section theme partitioning, realize it with <code>EnvelopeWalkRealizer</code>, and validate both spatial and machine invariants.</p>
+<pre><code class="lang-csharp">using Crawl.Labs.LevelGen;
+
+SemanticNode[] nodes =
+[
+  new(&quot;n0&quot;, &quot;Entry&quot;, SemanticPhase.Start, &quot;&quot;),
+  new(&quot;n1&quot;, &quot;evidence&quot;, SemanticPhase.Start, &quot;trail&quot;),
+  new(&quot;n2&quot;, &quot;opposition&quot;, SemanticPhase.Encounter, &quot;strongpoint&quot;),
+  new(&quot;n3&quot;, &quot;transition&quot;, SemanticPhase.End, &quot;passage&quot;),
+  new(&quot;n4&quot;, &quot;Exit&quot;, SemanticPhase.End, &quot;&quot;)
+];
+
+SemanticEdge[] edges =
+[
+  new(&quot;n0&quot;, &quot;n1&quot;, Reversible: true),
+  new(&quot;n1&quot;, &quot;n2&quot;, Reversible: false),
+  new(&quot;n2&quot;, &quot;n3&quot;, Reversible: false),
+  new(&quot;n3&quot;, &quot;n4&quot;, Reversible: false)
+];
+
+var graph = SemanticGraph.WithDerivedSideLinks(nodes, edges);
+var themed = ThemePartitioner.Partition(
+  SemanticGraph.WithPhaseTopologyBias(graph, seed: 42),
+  seed: 42);
+
+var strategy = RealizationCatalog.Get(&quot;envelope-walk&quot;);
+var map = strategy.Realize(themed, seed: 42);
+RealizationValidator.Validate(themed, map);
+BrogueMachineAnalyzer.Validate(themed, map);
+
+Console.WriteLine(
+  $&quot;{map.PatternId}: {map.Rooms.Count} sites ({map.Metrics.CorridorNodeCount} corridor nodes, {map.Metrics.PrefabCount} prefab)&quot;);
+// envelope-walk: 5 sites (2 corridor nodes, 1 prefab)
+</code></pre>
+<h2 id="developer-guides-and-recipes">Developer guides and recipes</h2>
+<ul>
+<li><a href="docs/machines.html">Author and expand Brogue machines</a>: Define multi-room machines and their variants in <code>machines.yaml</code>, attach <code>SiteFeatures</code>, controls, links and causal edges, expand drawn machines with <code>MachineCatalog</code>, and validate cut-set solvability with <code>BrogueMachineAnalyzer</code>.</li>
+<li><a href="docs/topology-and-themes.html">Tune topology bias and section themes</a>: Configure <code>TopologyBiasOptions</code> for cyclic vs. branching spans, partition levels into <code>Architectural</code> and <code>Cavern</code> zones with <code>ThemePartitioner</code>, and author theme-matched prefabs.</li>
+<li><a href="../../level-gen-wfc/README.html">Fit constrained WFC modules to a realization</a>.</li>
+<li><a href="docs/realization-patterns.html">Realize semantic mission graphs</a>: Inspect the two-stage <code>EnvelopeWalkRealizer</code> pipeline and interact with realized maps in the Level Lab.</li>
+<li><a href="docs/recipes.html">Recipes for game integration</a>: Copy-paste C# recipes for end-to-end generation, reading <code>RealizedMap</code> tiles and gameplay features into a host, validating custom graphs, and running batch sweeps.</li>
+<li><a href="docs/drop-pacing.html">Check drop pacing</a>: Replay pinned fall seeds against the calibrated recovery bands, and recalibrate them.</li>
+<li><a href="docs/generation-baseline.html">Measure generation time</a>: Time every machine and variant and compare the p95 with the recorded baseline.</li>
+</ul>
+<h2 id="run-the-level-lab-workbench">Run the Level Lab workbench</h2>
+<p>Install <a href="../../clingo/README.html">Clingo</a> for encounter solving and <a href="https://graphviz.org/download/">Graphviz</a> for graph rendering. Start the preview host from the repository root:</p>
+<pre><code class="lang-sh">dotnet run --project src/tools/level-gen
+</code></pre>
+<p>Open one of the two tabs in your browser. The encounter list is the authored encounters in <code>sequences.yaml</code>. Each route node of an encounter draws a machine from the catalog (see <a href="docs/machines.html#how-machines-are-selected">How machines are selected</a>), so a seed can produce a flat map or a multi-floor one. Add <code>&amp;machine=&lt;machine id&gt;</code> to either URL to require that machine, and <code>&amp;variant=&lt;variant id&gt;</code> to require one of its variants, for example <a href="http://localhost:5088/realizations?encounter=environmental-puzzle&amp;seed=1&amp;machine=local-barrier&amp;variant=water-level">http://localhost:5088/realizations?encounter=environmental-puzzle&amp;seed=1&amp;machine=local-barrier&amp;variant=water-level</a>. An unknown machine or variant returns HTTP 400, and an encounter with no route node that can hold the machine shows an error page (HTTP 422).</p>
+<ul>
+<li><strong>Tab 1 (Level graph creation):</strong> <a href="http://localhost:5088/?encounter=dangerous-passage&amp;seed=42">http://localhost:5088/?encounter=dangerous-passage&amp;seed=42</a> steps through arc, sequence, beat, machine, blueprint, and route consolidation.</li>
+<li><strong>Tab 2 (Room realization):</strong> <a href="http://localhost:5088/realizations?encounter=dangerous-passage&amp;seed=42">http://localhost:5088/realizations?encounter=dangerous-passage&amp;seed=42</a> renders the <code>envelope-walk</code> floor plan with walkable player controls (<code>WASD</code> / arrows), drunkard walk envelope, causal trigger/hazard overlays, theme wall tinting, machine/feature status readouts, and per-span loop metrics.</li>
+</ul>
+<p>When a map has more than one floor, a button per floor in the toolbar changes which floor is drawn. The buttons do not move the player, who is tracked separately. Stepping onto a drop's from-cell (a <code>v</code> unstable floor, or an <code>x</code> floor seal once its control is open, as in a collapsed catwalk or a sprung trapdoor) drops the player to the drop's landing and the view follows. A drop cannot be climbed. Standing on a <code>Climb</code> link's from-cell and pressing <code>E</code> climbs it. Single-floor maps show no floor buttons. Maps with controls add a state bar, closed gates and links drawn closed until their control is at its open position, and control cells you use with <code>E</code>. See <a href="docs/machines.html#controls">Controls</a> and <a href="docs/machines.html#state-search">State search</a>. <a href="docs/machines.html#the-ambush-machine-and-its-fall-ambush">The ambush machine</a> explains how its fall variants build two floors. <a href="docs/machines.html#vertical-groups">Vertical groups</a> explains the <code>0</code> apertures, <code>x</code> floor seals and shaft columns of the <code>counterweight</code>, <code>ceiling-breach</code> and <code>light-well</code> variants of <code>remote-gate</code>. <a href="docs/machines.html#overlooks-overlook-and-sniper-gallery">Overlooks</a> are drawn as violet dotted sightlines with an eye at the viewer.</p>
+<p>You can also run the Clingo pipeline from the CLI to emit JSON for a single encounter and seed:</p>
+<pre><code class="lang-sh">dotnet run --project src/tools/level-gen -- --encounter dangerous-passage --seed 42
+</code></pre>
+<h2 id="verify-changes">Verify changes</h2>
+<p>Run unit tests and style checks from the repository root:</p>
+<pre><code class="lang-sh">dotnet test src/tests/labs.Tests/labs.Tests.csproj
+dotnet format style Crawl3.slnx --diagnostics IDE0011 --verify-no-changes --no-restore
+</code></pre>
+<p><code>DocExampleTests</code> keeps the examples in this README and in <code>docs/*.md</code> in step with the code. Each C# block must match a snippet in that test, which the build compiles and the test runs, and a snippet that ends in comment lines must print them. Each YAML block must be an excerpt of a data file (or load as a machine catalog), each shell command must name existing files and script options, and each relative link must resolve. When you change an example, change the guide and the snippet together.</p>
+<p>With the Level Lab running on port <code>5088</code>, run the live audits and metrics sweep:</p>
+<pre><code class="lang-sh">node src/tools/level-gen/check_realizations.mjs 3
+uv run src/tools/level-gen/audit_graphs.py --samples 6 --seed 42
+python3 src/tools/level-gen/realization_metrics.py --samples 10
+</code></pre>
+<p>Both scripts sample every encounter on its own and then every (encounter, machine, variant) triple the catalog allows, pinned through <code>machine</code> and <code>variant</code>, so the vertical variants are in the sample. <code>check_realizations.mjs</code> derives the triples from the anchor beats in <code>machines.yaml</code> and the encounters in <code>sequences.yaml</code>, and <code>node check_realizations.mjs --pairs</code> prints them for <code>realization_metrics.py</code>.</p>
+<p><code>check_realizations.mjs</code> runs the page's own script on every map and walks what the map holds, so it never asks which machine drew it. It takes every link from where it starts (a drop by stepping onto its from cells, any other link with <code>E</code>), checks where the player lands, that a one-way link cannot be taken back and that a two-way link can. It picks up each key and passes the gates it opens. It uses each control the way a player does and checks that the gates and links that follow it open and can be passed, and that they refuse while the control holds them closed. <code>realization_metrics.py</code> prints 2.5D and generator-health columns (<code>VSI</code>, <code>Overlap</code>, <code>RecovMed</code>, <code>RecovMax</code>, <code>Cands</code>, <code>Emerg%</code>, <code>Relaxed%</code>, <code>OutBand%</code>, <code>Fails</code>, <code>p95ms</code>) and skips JSON <code>null</code> metrics, counting them separately. It adds a <code>State search</code> line (required switches, visited tile-states, search time and allocated memory) and the vertical group alignment error to its <code>Links</code> line. It exits non-zero when the realizer cannot build a map. Pass <code>--base-url http://localhost:&lt;port&gt;</code> when <code>LEVEL_GEN_PORT</code> moves the host. To sample only maps that have a link of one kind, such as a drop, pin the seeds:</p>
+<pre><code class="lang-sh">python3 src/tools/level-gen/realization_metrics.py --samples 30 --require-link-kind Drop
+</code></pre>
+<p>This draws seeds per encounter until 30 maps have a <code>Drop</code> link and writes the encounter and seed pairs to <code>src/tools/level-gen/pinned-link-seeds.json</code>. Later runs replay the pinned seeds. Delete the file to pin again.</p>
+<p>Two more modes of <code>realization_metrics.py</code> guard what the unit tests cannot. <code>--drop-pacing check</code> replays pinned seeds of every fall variant against calibrated bands (see <a href="docs/drop-pacing.html">Check drop pacing</a>), and <code>--timing</code> prints the p95 generation time of every machine and variant (see <a href="docs/generation-baseline.html">Measure generation time</a>).</p>
+<p>Use the <a href="../../tools/level-gen-viewer/README.html">interactive WFC viewer</a> to orbit a full level or open the exact map shown in the Level Lab.</p>
+<p>To turn a realized map into curved and square 3D blocks, run the <a href="../../tools/level-gen-graybox/README.html">DeBroglie graybox exporter</a>. You can render the entire level or inspect one multi-floor machine.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

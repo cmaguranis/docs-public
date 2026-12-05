@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Review a Crawl subsystem | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Review a Crawl subsystem | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="review-a-crawl-subsystem">Review a Crawl subsystem</h1>
+
+<p>Use textual, structural, and semantic search to trace a behavior from its entry points to its callers,
+state, and dependencies. Start your session at the repository root.</p>
+<ul>
+<li>For a read-only inventory, ask Codex to use <code>$subsystem-inventory</code> or run
+<code>/subsystem-inventory Godot player-text boundary</code> in Claude Code.</li>
+<li>For a cleanup proposal, use <code>$hard-cut-refactor</code> in Codex or <code>/hard-cut-refactor</code> in Claude Code.</li>
+<li>To inventory, simplify, propose hard cuts, and verify behavior, use <code>$subsystem-refactor</code> in Codex or
+<code>/subsystem-refactor</code> in Claude Code with the subsystem name.</li>
+</ul>
+<h2 id="set-up-the-tools">Set up the tools</h2>
+<p>Use the <a href="../../README.html#get-started">.NET 10 SDK and restored solution</a>. If you need the search CLIs on
+macOS, install them with Homebrew. Run these commands from the repository root.</p>
+<pre><code class="lang-sh">brew install ripgrep ast-grep
+dotnet restore Crawl3.slnx
+dotnet tool restore
+</code></pre>
+<p>The <a href="https://github.com/cmaguranis/crawl/blob/main/dotnet-tools.json">.NET tool manifest</a> pins CodeLens. Both clients run it locally over stdio
+and expose the same read-only queries.</p>
+<ul>
+<li><strong>Codex</strong> uses <a href="https://github.com/cmaguranis/crawl/blob/main/.codex/config.toml">project config</a> in a fresh session with the checkout trusted.
+Run <code>codex mcp get roslyn-codelens</code> to check configuration.</li>
+<li><strong>Claude Code</strong> uses <a href="https://github.com/cmaguranis/crawl/blob/main/.mcp.json">the project MCP config</a>. Approve <code>roslyn-codelens</code> at the
+project's first-use prompt. Run <code>claude mcp get roslyn-codelens</code> to check discovery and connection status.
+<a href="https://code.claude.com/docs/en/mcp">Claude Code MCP setup</a></li>
+</ul>
+<p>Call <code>list_solutions</code> in the session to check the connection and workspace.
+Expect the current checkout's <code>Crawl3.slnx</code> to be active and ready with no skipped projects. Compare the count
+with <code>dotnet sln Crawl3.slnx list</code>. If the solution fails to load or skips projects, check restore and SDK
+resolution from the same checkout. Restart the session after fixing load or stale-workspace problems.</p>
+<h3 id="why-codelens">Why CodeLens</h3>
+<p>Both servers ran locally on Apple Silicon with .NET 10. The comparison used their released NuGet packages.</p>
+<ul>
+<li><strong>Roslyn CodeLens 2.20.3</strong> loaded all 50 projects, reported skipped-project status, and returned typed
+cross-project references, callers, a bounded graph in both directions, the project reference graph, and the
+Godot type hierarchy. Its stable releases have recent fixes for workspace loading and symbol identity.
+<a href="https://github.com/MarcelRoozekrans/roslyn-codelens-mcp/releases">CodeLens release history</a></li>
+<li><strong>MadQ RoslynMcp 0.8.1-beta</strong> resolved the same solution with an MSBuild workspace and returned references,
+callers and direct callees for the sample. Its project-info query summarized the client project. The
+tested release is a prerelease, with a recent package and command rename. <a href="https://github.com/MadQ/RoslynMcp/releases">MadQ release history</a></li>
+</ul>
+<h2 id="choose-a-query">Choose a query</h2>
+<ul>
+<li><strong>Ripgrep</strong> finds text across C#, config, docs, scenes, resources and data. Search for <code>res://</code> paths, UIDs,
+scene connection IDs, signal names, exported field values, groups, autoloads, serialized keys, and strings
+passed to Godot or reflection APIs. Include templates and tests when tracing consumers.</li>
+<li><strong>ast-grep</strong> finds C# syntax such as a repeated call or wrapper shape. Preview a structural rewrite by
+passing <code>--rewrite</code> to <code>ast-grep run</code>. Inspect the matches and use the reviewed scope before applying
+edits. C# patterns use <code>µ</code> for metavariables. <a href="https://ast-grep.github.io/guide/pattern-syntax.html">ast-grep pattern syntax</a></li>
+<li><strong>CodeLens</strong> resolves C# symbols and project boundaries. Use fully qualified symbols and check for
+truncated results, generated matches, and skipped projects. A call graph can stop at a declared
+interface or virtual member. Follow implementations separately. Godot scene bindings, callbacks,
+data-driven dispatch, and external consumers need source and resource inspection.</li>
+<li><strong>Build and verify</strong> using the <a href="../../README.html#verify">repository checks</a>. Run the relevant tests and
+analyzers, and exercise a headless scene when Godot supplies wiring or lifecycle behavior.</li>
+</ul>
+<h2 id="worked-review-of-the-godot-localization-boundary">Worked review of the Godot localization boundary</h2>
+<p>Start with the menu title and trace the dependency to the catalog. Use the following queries in CodeLens.</p>
+<ul>
+<li><code>find_callers</code> on <code>Crawl3.Presentation.LocalizedGameTitle.Refresh</code> shows <code>_Ready</code>, <code>_Notification</code>,
+and a generated Godot trampoline. <code>get_call_graph</code> with <code>direction: &quot;both&quot;</code> and <code>maxDepth: 2</code> follows
+the calls to <code>Text.Of</code>, the Godot label setter, <code>GameText.Format</code>, and <code>ILocalizer.Format</code>.</li>
+<li><code>find_references</code> on <code>Crawl.Localization.ILocalizer.Format</code> with <code>kinds: [&quot;invocation&quot;]</code> returns
+client, library and test calls. <code>find_implementations</code> on <code>Crawl.Localization.ILocalizer</code> finds
+<code>LinguiniLocalizer</code>. <code>get_project_dependencies</code> for <code>Crawl3</code> reports its direct reference to
+<code>localization</code>, which <a href="https://github.com/cmaguranis/crawl/blob/main/src/localization/localization.csproj">depends on text</a>.</li>
+</ul>
+<p>Run these searches for the syntax and the engine-managed edges.</p>
+<pre><code class="lang-sh">ast-grep run -l csharp -p 'GameText.Format(µTEXT)' scripts/text scripts/initiative scenes/pointcrawl
+rg -n 'LocalizationModule|LocalizedGameTitle\.cs|localization/default_locale|^ui-game-title\s*=' \
+  project.godot maaack data/text templates/crawl-game/project.godot \
+  -g '*.godot' -g '*.tscn' -g '*.ftl'
+</code></pre>
+<p>The <a href="https://github.com/cmaguranis/crawl/blob/main/maaack/scenes/menus/main_menu/main_menu.tscn">menu scene</a> binds the title script, and
+<a href="https://github.com/cmaguranis/crawl/blob/main/project.godot">project.godot</a> registers the localization autoload. The
+<a href="https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/text/LocalizationModule.cs">autoload</a> initializes the
+<a href="https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/text/GameText.cs">formatter state</a> in <code>_EnterTree</code>. Display code reads it and
+the active Godot locale. The smoke can replace and restore the localizer. The title refreshes on Godot's
+translation notification. The catalog is authored in Fluent and embedded by <a href="https://github.com/cmaguranis/crawl/blob/main/Crawl3.csproj">the client project</a>.
+The title key is in <a href="https://github.com/cmaguranis/crawl/blob/main/data/text/en/ui.ftl">ui.ftl</a>. The template registers the same autoload. The
+traced menu read uses embedded assets and project settings, with no save-file access on this path.</p>
+<p>The structural search also finds the Coast scene's <a href="https://github.com/cmaguranis/crawl/blob/main/scenes/pointcrawl/Coast.cs"><code>LabelFor</code></a>, which
+builds keys by prefixing <code>coast-</code>. The <a href="https://github.com/cmaguranis/crawl/blob/main/src/tests/localization.Tests/ShippedCatalogTests.cs">catalog test</a>
+treats the prefix as a full key and fails. A focused proposal is to have the test recognize only complete
+literal arguments and verify Coast's composed keys against <a href="https://github.com/cmaguranis/crawl/blob/main/data/text/en/coast.ftl">coast.ftl</a>.
+Check the keys from <a href="https://github.com/cmaguranis/crawl/blob/main/data/pointcrawl/coast.yaml">the coast data</a> as well as fixed UI keys.
+Simply skipping composed keys would leave those labels without catalog coverage.</p>
+<p>In the read-only trial, the game built and the <a href="https://github.com/cmaguranis/crawl/blob/main/Tests/LocalizationSmoke.tscn">localization smoke</a>
+printed <code>CRAWL3_LOCALIZATION_OK</code>. The localization test project passed 57 tests and failed the Coast
+key check above.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

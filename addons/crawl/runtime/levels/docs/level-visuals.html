@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Level visuals reference | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Level visuals reference | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../../index.html">
+            <img id="logo" class="svg" src="../../../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="level-visuals-reference">Level visuals reference</h1>
+
+<p>Use this reference to find the setting or build step behind a dungeon or town visual. <code>DungeonVisuals</code> builds the
+dungeon geometry, <code>DungeonLighting</code> applies its environment and lighting, and <code>TownVisuals</code> builds settlement fields.
+For an edit and preview walkthrough, start with the <a href="designer-guide.html">designer guide</a>.</p>
+<ul>
+<li><a href="#show-a-level-in-3d">Build or preview a dungeon</a> with <a href="#environments">environment sheets</a>, <a href="#room-themes">room themes</a>
+and <a href="#lighting">lighting</a>.</li>
+<li><a href="#organic-ground">Trace the ground geometry</a>, <a href="#water-and-caves">water and caves</a>, or the <a href="#isometric-camera-and-cutaway">camera and cutaway</a>.</li>
+<li><a href="#build-a-town">Build a town</a> from a generated settlement layout.</li>
+</ul>
+<h2 id="show-a-level-in-3d">Show a level in 3D</h2>
+<p>With clingo installed, generate the level and add <code>DungeonVisuals</code> to the scene tree before calling <code>BuildMap</code>.
+Pass the visual node to <code>DungeonLighting</code> so it can read the environment and focused room palette.</p>
+<pre><code class="lang-csharp">var level = new LevelModule(new DungeonSpec(), seed: 3);
+var visuals = new DungeonVisuals();
+AddChild(visuals);
+AddChild(new DungeonLighting { Visuals = visuals });
+visuals.BuildMap(level.Map!, level.Placements, level.Fill);
+GD.Print($&quot;{visuals.FloorTiles.Count} floor tiles, {visuals.Lights.Count} lights&quot;);
+</code></pre>
+<pre><code class="lang-text">941 floor tiles, 73 lights
+</code></pre>
+<p>To stand a party marker at the entry, take the entry's stair cell from <code>DungeonRun.StairCell</code>, which works for any
+level on one map, and convert it at <code>Cell.Size</code> (2 m) per cell:</p>
+<pre><code class="lang-csharp">var entry = DungeonRun.StairCell(level.Map!, down: false);
+var party = new Marker3D
+{
+  Name = &quot;Party&quot;,
+  Position = new Vector3((float)((entry.X + 0.5) * Cell.Size), 0, (float)((entry.Y + 0.5) * Cell.Size)),
+};
+AddChild(party);
+AddChild(new IsometricCamera { Target = party });
+visuals.Focus = party;
+</code></pre>
+<p>For an arena level, call <code>BuildArena(level.Arenas!, area, level.Placements, level.Fill, passage =&gt; status)</code>. It builds
+only that area's arena. Call <code>ShowFill(fill)</code> when the fill changes, as <code>DungeonScene</code> does on <code>RunModule.Adjusted</code>.
+Set <code>Focus</code> to the party marker, so the cutaway, the occlusion fade and the active rooms follow the party.</p>
+<h3 id="environments">Environments</h3>
+<p><code>DungeonVisuals.Environment</code> picks one of two looks for the same generated level. Set it before <code>BuildMap</code> or
+<code>BuildArena</code>. The cells, heights, stairs and fill do not change, only the presentation and the room theme pool.</p>
+<ul>
+<li><code>LevelEnvironment.Dungeon</code>, the default, is underground: built stone rooms and caves carved into a mass of dark
+stepped rock on a diorama slab against a dark slate background. There are no nature rooms, grass hills or forest. The sun is
+faint and the sky fill cool and dim, so torches, braziers, crystals and light shafts light the rooms.</li>
+<li><code>LevelEnvironment.Nature</code> is outdoors: every open cell, corridors included, is organic grass ground with no KayKit
+walls. The ground beside the level lies at the floor's height, so rooms are clearings and corridors are paths
+through grass and woods. The landscape has a forest of clump-canopy trees, gentle grass-capped terraces, ponds beside
+the rooms and a river in the low ground, and the level stands on a diorama slab against a pale sky. Rooms take the
+<code>nature</code> or the <code>flooded_ruins</code> theme. See <a href="#flooded-ruins">Flooded ruins</a>.</li>
+</ul>
+<p>Both environments are dioramas. The landscape fills a rectangle <code>slab.margin</code> cells (6) beyond the level's bounding
+box (<code>DungeonVisuals.Slab</code>) and ends in a straight cut side <code>slab.depth</code> metres (6) down. The ground shader paints the
+side with a grass or moss lip, a band of dark soil, then wavy layers of earth and rock that darken downwards. No tree
+stands on the rim, and no pond lies within 3 cells of it. Deep in the woods some trees are old ones on tall thick
+trunks (<code>ClumpCanopy.TallTrunk</code>).</p>
+<p>Each environment has a file in <code>data/presentation/environments/</code> (<code>LevelEnvironments.Of</code>, <code>DungeonVisuals.Look</code>):
+its theme pool, <code>outdoor</code>, <code>background</code> and <code>haze</code>, and the <code>slab</code>, <code>landscape</code>, <code>caves</code>, <code>water</code> and <code>forest</code> blocks.
+<a href="../../../../../data/presentation/environments/README.html">The folder's README</a> lists every key. The names in brackets
+below, such as <code>landscape.terrace_height</code>, are those keys.</p>
+<pre><code class="lang-csharp">var visuals = new DungeonVisuals { Environment = LevelEnvironment.Nature };
+AddChild(visuals);
+visuals.BuildMap(level.Map!, level.Placements, level.Fill);
+GD.Print($&quot;{visuals.Look.Themes.Length} theme, {visuals.LandscapeWater.Count} water cells&quot;);
+</code></pre>
+<p><code>DungeonPreview --env=nature</code> shows the nature environment.</p>
+<table>
+<thead>
+<tr>
+<th>Dungeon</th>
+<th>Nature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../../../../../docs/procgen/visuals/slab-seed-3-dungeon-diorama.png" alt="Seed 3 underground"></td>
+<td><img src="../../../../../docs/procgen/visuals/slab-seed-3-nature-diorama.png" alt="Seed 3 outdoors"></td>
+</tr>
+</tbody>
+</table>
+<p><code>--view=diorama</code> frames the whole slab from the isometric camera's direction, lower than the overview, so the cut
+sides show.</p>
+<p><code>--stack=3</code> shows three floors of the seed's run at once, from <code>--floor</code> (0 by default). Each floor stands 20 m
+(<code>DungeonPreview.StackDrop</code>) below the one above, moved so its stair up lies under the stair down above, and a spiral
+stair joins them. A <code>DungeonVisuals</code> node may stand away from the origin, because it moves its shader maps with it.</p>
+<pre><code class="lang-sh">&quot;$GODOT&quot; --path . --audio-driver Dummy --resolution 1600x900 res://scenes/dungeon/DungeonPreview.tscn -- \
+  --seed=2 --env=nature --stack=3 --view=diorama --shot=res://docs/procgen/visuals/stack-seed-2-nature-diorama.png
+</code></pre>
+<p><img src="../../../../../docs/procgen/visuals/stack-seed-2-nature-diorama.png" alt="Three floors of seed 2"></p>
+<h3 id="scale">Scale</h3>
+<p>One level cell is <code>Cell.Size</code> (2 m). KayKit floor tiles and walls are 4 units wide, measured from the
+imported models, so <code>DungeonModels.GridScale</code> (0.5) fits one tile to one cell. Heights and props use
+<code>DungeonModels.KayKitScale</code> (0.75), the scale of the KayKit adventurers in <code>data/presentation/characters.yaml</code>. The
+Knight is 2.54 units tall, or 1.9 m, next to 3 m walls and a doorway about 2 m high, the proportions the pack is drawn
+for. Walls are 0.5 m thick, with the inner face on the cell edge.</p>
+<h3 id="what-each-cell-gets">What each cell gets</h3>
+<p>The models are in <code>art/kaykit/dungeon/</code> with the pack's CC0 licence, and <code>SOURCES.txt</code> lists where each came from.
+The kit <code>data/presentation/kits/kaykit_dungeon.yaml</code> picks the floor, wall, doorway, gate, post, torch, stairs, bridge
+deck, barrier and hazard models below. See <code>data/presentation/kits/README.md</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Level content</th>
+<th>Models</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Floor cell</td>
+<td>The room's floor base: <code>floor_tile_large</code> (sometimes <code>floor_tile_large_rocks</code>), <code>floor_dirt_large</code>, <code>floor_wood_large</code> or <code>floor_wood_large_dark</code>, with the room theme's floor layers (<code>floor.gdshader</code>)</td>
+</tr>
+<tr>
+<td>Corridor cell</td>
+<td><code>floor_dirt_large</code>, sometimes <code>floor_dirt_large_rocky</code></td>
+</tr>
+<tr>
+<td>Edge to rock</td>
+<td><code>wall</code>, sometimes <code>wall_cracked</code>, and a narrow <code>wall</code> post where two walls meet</td>
+</tr>
+<tr>
+<td>Door, or an open arena exit</td>
+<td><code>wall_doorway</code> without its door</td>
+</tr>
+<tr>
+<td>Blocked arena exit</td>
+<td><code>wall_gated</code></td>
+</tr>
+<tr>
+<td>Broken arena exit, chasm cell, level link opening</td>
+<td>An open pit with the <code>pit.gdshader</code> fade to black, thin cold mist, rock chunks and a dark gradient on the floor at its rim, and a faint cold glow far down</td>
+</tr>
+<tr>
+<td><code>ShallowWater</code></td>
+<td>A floor tile sunk 0.16 m (<code>water.shallow_sink</code>) under clear teal water, with caustics on the tile. The water surface reaches over the dry cells beside it and fades out there</td>
+</tr>
+<tr>
+<td><code>DeepWater</code></td>
+<td>A dark teal basin under deep blue-green water, with no floor</td>
+</tr>
+<tr>
+<td><code>Bridge</code></td>
+<td>A basin under water with a plank deck (<code>floor_wood_large</code>) and two rails, running between the walkable neighbours</td>
+</tr>
+<tr>
+<td>Waterfall</td>
+<td>A falling sheet (<code>waterfall.gdshader</code>) on the wall it pours from, foam rings at its foot, spray, and a faint cool light</td>
+</tr>
+<tr>
+<td>Floor beside water</td>
+<td>A darker damp band (<code>damp.gdshader</code>)</td>
+</tr>
+<tr>
+<td>Cave room, tunnel or nature room cell</td>
+<td>Organic ground (<code>ground.gdshader</code>) instead of a floor tile, and stepped rock cliffs instead of walls, posts and doorways. See <a href="#organic-ground">Organic ground</a></td>
+</tr>
+<tr>
+<td><code>well</code> fill</td>
+<td>A stone ring around dark water, two posts, a winch with rope and bucket, and a small roof, built from primitives because the pack has no well</td>
+</tr>
+<tr>
+<td>Deep pool of a room whose room file switches <code>fountains</code> on, the <code>fountain-court</code></td>
+<td>A <code>pillar</code> with a jet of droplets</td>
+</tr>
+<tr>
+<td>Barrier cell</td>
+<td><code>rubble_half</code></td>
+</tr>
+<tr>
+<td><code>StairUp</code> or <code>StairDown</code> slot</td>
+<td><code>stairs_narrow</code>, rising to a wall or sunk into a pit. Outdoors a stair down is a cave mouth</td>
+</tr>
+<tr>
+<td>Middle of a room of 70 cells or more</td>
+<td>A standing brazier per 70 cells (<code>CellsPerBrazier</code>), off the door paths, tinted by the room theme</td>
+</tr>
+<tr>
+<td>Wall torch, about every 4 cells</td>
+<td><code>torch_mounted</code>, a <code>flame.gdshader</code> flame and a warm <code>OmniLight3D</code></td>
+</tr>
+<tr>
+<td>Trap, fire, gas, collapse hazard</td>
+<td><code>floor_tile_big_spikes</code>, <code>floor_tile_big_grate_open</code> with fire, <code>floor_tile_big_grate</code> with green glow, <code>floor_tile_large_rocks</code> with rubble</td>
+</tr>
+<tr>
+<td>Barrier hazard off a barrier cell</td>
+<td><code>barrier</code></td>
+</tr>
+<tr>
+<td>Enemies, guardians and NPCs</td>
+<td>The figure <code>look/figures/&lt;role&gt;.yaml</code> names for the fill's id, from the <code>characters</code> folder of <code>look/models.yaml</code>, idling: KayKit skeletons for enemies, guardians 1.35 to 1.5 times larger, and adventurers for NPCs</td>
+</tr>
+<tr>
+<td>Loot</td>
+<td>The pieces <code>look/props/loot.yaml</code> names for the fill's id: <code>chest</code> and <code>coin_stack_large</code>, <code>chest_gold</code> for the weapon shrine, <code>trunk_medium_A</code> for a hidden cache, <code>table_medium_decorated_A</code> for a lore tablet</td>
+</tr>
+<tr>
+<td>Rest spot</td>
+<td>A small <code>floor_tile_big_grate_open</code> fire pit with a flame and light, and <code>bed_floor</code> or <code>candle_triple</code></td>
+</tr>
+<tr>
+<td>Props</td>
+<td>The pieces <code>look/props/prop.yaml</code> names for the fill's id: <code>sword_shield</code>, <code>banner_red</code>, <code>banner_shield_red</code>, <code>barrier</code>, <code>crates_stacked</code>, <code>keg</code>, <code>bed_floor</code>, <code>barrel_large</code>, <code>barrel_small_stack</code>, <code>column</code>, <code>rubble_half</code>, extra wall torches</td>
+</tr>
+</tbody>
+</table>
+<p><code>DungeonVisuals.Models</code> counts the models placed, by name.</p>
+<h3 id="height-levels">Height levels</h3>
+<p>Each walkable cell has a height level from 0 to 3 (<code>Dungeon.HeightAt</code>), and one level rises <code>DungeonVisuals.LevelHeight</code>
+(1 m). <code>DungeonVisuals</code> raises the cell's floor tile, walls, decor, fill, water, lights and effects by its level. A raised
+cell of a built room or corridor stands on a plain stone block from level 0 up to its floor (<code>DungeonVisuals.Plinths</code>,
+one mesh), grown under the walls on its rock sides, so a ledge between two levels shows a solid stone side. Organic
+ground draws its ledges as rock cliffs instead. A cell with <code>Dungeon.StairAt</code> gets a
+<code>stairs_narrow</code> flight squeezed to one level's rise, climbing towards the higher cell. A pit in a raised cell stops at
+level 0. Arenas are drawn flat.</p>
+<p>Stand figures and markers you add yourself with <code>DungeonVisuals.FloorPosition</code>, which adds the cell's height:</p>
+<pre><code class="lang-csharp">party.Position = DungeonVisuals.FloorPosition(level, cell); // (25, 3, 93) for a cell at level 3
+</code></pre>
+<p><code>DungeonVisuals.CellCentre</code> stays at height 0. The occlusion fade measures knee height from the floor of the cell under
+each node, so raised floor tiles never fade.</p>
+<p><img src="../../../../../docs/procgen/visuals/heights-seed-3-isometric.png" alt="Seed 3 with raised rooms and stairs"></p>
+<h3 id="room-themes">Room themes</h3>
+<p>Each room gets a decoration theme from <code>data/presentation/themes/</code>, one file per theme: crypt, armory, storeroom, library,
+barracks, shrine, nature, flooded_ruins or cave. <code>DungeonThemes.Pick</code> chooses among the environment's themes (see
+<a href="#environments">Environments</a>) that suit the room's style and list its purpose, by a hash of the room's area and
+position, so a seed always looks the same. In the dungeon, cave rooms take <code>cave</code>. In the nature environment cave
+rooms take <code>nature</code>, and the other rooms pick between <code>nature</code> and <code>flooded_ruins</code> by the same hash. A theme sets:</p>
+<ul>
+<li><code>palette</code>: the room's colour key, required. See <a href="#palette">Palette</a>.</li>
+<li><code>torch</code>: the tint of the room's wall torch lights, such as cold blue in a crypt.</li>
+<li><code>floor_bases</code>, <code>floor_layers</code> and <code>floor_variation</code>: the floor model each room gets, the layers painted over it, and
+how much the floor's brightness drifts. See <a href="#room-floors">Room floors</a>.</li>
+<li><code>walls</code> and <code>wall_chance</code>: models that replace some plain walls, such as <code>wall_shelves</code>.</li>
+<li><code>decor</code> and <code>decor_density</code>: models set against free walls. <code>scale</code> multiplies the KayKit scale, <code>height</code> hangs a
+model on the wall, and <code>turn</code> turns a model drawn facing the wall. Decor can name a procedural plant instead of a
+model: <code>grass</code>, <code>fern</code> or <code>mushrooms</code>, with <code>scale</code> as its height in metres. A theme with plants also puts grass
+tufts on free open floor.</li>
+<li><code>moss</code> and <code>fireflies</code>: patchy green moss on the wall bases (<code>moss.gdshader</code>) and glowing fireflies.</li>
+<li><code>styles</code>: the room styles the theme suits, <code>built</code>, <code>cave</code> or both. The default is <code>built</code>.</li>
+<li><code>drips</code>: water dripping from the rock above the room.</li>
+<li><code>nature</code>: KayKit forest trees, bushes, boulders, grass and pebbles scattered in the room. See
+<a href="#nature-scatter">Nature scatter</a>.</li>
+<li><code>flood</code>: outdoors only, shallow water over part of the room's grass with broken ruins in it. See
+<a href="#flooded-ruins">Flooded ruins</a>.</li>
+</ul>
+<p>Decor can also name a cave prop, <code>stalagmite</code> or <code>crystals</code>, with <code>scale</code> as its height in metres. Crystals glow, and
+the first crystal cluster in a room carries the room's one crystal light. Open cave floor away from water gets an
+occasional small stalagmite.</p>
+<p>Built rooms read as old ruins: in the KayKit kit one wall in eight is <code>wall_broken</code>, with a pile of fallen blocks at
+its foot, and about one in seven of the rest is <code>wall_cracked</code>. Plain and cracked walls stand 82 to 100% of their
+height, so wall tops step unevenly. The
+crypt, armory and shrine have moss along the wall bases and ivy hanging from the tops. Built palettes keep shade
+warm-neutral, with only a slight cool.</p>
+<p>The <code>nature</code> theme, the nature environment's first theme, is the lush one: trees, bushes, boulders and grass from the KayKit
+Forest Nature Pack, with a dirt or stone floor under soft dirt and moss, broken walls and green-tinted torches. Mossy
+rooms get wider moss on the floor and dark moss-green ivy hanging on about half their wall faces. Torch halos take the room's torch
+tint. The procedural <code>grass</code>, <code>fern</code> and <code>mushrooms</code> decor plants still work, but no theme names them now.</p>
+<p>Decor only goes on floor cells beside rock that hold no fill, hazard, stairs or torch, and that lie off every
+shortest path between the room's entrances (<code>DungeonThemes.PathCells</code>). When the level manager moves fill onto a decor
+cell, the decor hides. <code>DungeonVisuals.RoomThemes</code> and <code>DungeonVisuals.Decor</code> list what was chosen. To add a theme,
+add a file. A decor <code>model</code> is a file name in the <code>dungeon</code> folder of <code>look/models.yaml</code>, a <code>res://</code>
+path to any model, a plant or cave prop, or a builder registered with <code>PieceBuilders.Register</code>. A theme file fails to load when a
+decor names none of these. Copy any new KayKit model into <code>art/kaykit/dungeon/</code> and list it in <code>SOURCES.txt</code>.</p>
+<h3 id="nature-scatter">Nature scatter</h3>
+<p><code>DungeonVisuals</code> scatters KayKit Forest Nature Pack models from <code>art/kaykit/forest</code> in every room whose theme has a
+<code>nature</code> block. It runs after the braziers and before the wall decor. A random generator and a noise field seeded from
+the level seed and the room's area ID place everything, so a seed always grows the same plants.</p>
+<ul>
+<li>Trees stand on the room's edge cells, beside rock or at the top of a ledge down to a lower level, at least 2.2 m
+apart. Rooms of more than 60 cells also get trees one cell further in, two cells from any path.</li>
+<li>Boulders stand within a cell of the edge, each with a squashed <code>Bush_1_C</code> on top as a moss cap. Bushes stand within
+two cells of the edge and gather around trees.</li>
+<li>Grass tufts, in clumps of 3, and pebbles, in pairs, go on any free cell, thickest in corners and along the edges.</li>
+<li>With <code>water_plants</code>, rows of reeds (<code>Grass_2</code> in yellow-green) grow on dry cells beside water, and lily pads float
+on the water cells.</li>
+</ul>
+<p>A noise field scales every chance, so plants gather in clumps with bare ground between. Nothing grows on the paths
+between doorways or beside a doorway (<code>DungeonThemes.PathCells</code>), or on slots, fill, hazards, stairs, torch cells,
+the kept-clear cells or link openings passed to <code>BuildMap</code>. Only plain floor cells get plants, except lily pads on water and reeds in
+<a href="#flooded-ruins">flooded ruins</a> water. Every spot keeps a margin from
+the walls: 0.15 to 0.55 m in built rooms and 0.7 to 1 m in caves, where the rock reaches into the cell. Wall decor
+skips the cells that trees, bushes and boulders take.</p>
+<p>Trees and boulders are nodes named <code>Tree</code> and <code>Boulder</code> under the structure node, so the occlusion fade dithers them
+out when they stand between the camera and the party, as trees on the camera side of a room often do. A tree on a cell
+the level manager later fills hides, like wall decor. Bushes, grass, pebbles, reeds and lily pads are batched into one
+<code>MultiMeshInstance3D</code> named <code>Nature</code> for each room and model. Bushes cast sun shadows, and the smaller plants do not.
+<code>DungeonVisuals.Scattered</code> lists every item with its cell, kind and model.</p>
+<p><code>ClumpCanopy</code> replaces the imported crown with broad, overlapping shapes. Leaf colour runs from light on top to shade
+underneath. Each model grows four variants: round with three lower lobes, tall and tapered, broad and low, and broad
+on a tall trunk. The layout comes from the model name and variant, and <code>DungeonModels.ForestMeshes</code> caches each combination.
+Forest leaves sway slowly in the vertex
+shader (<code>DungeonModels.ForestSway</code>, the painted shader's <code>sway</code> uniform).</p>
+<p>Every forest model reads one atlas in three bands: leaves and grass at the top, trunks, then stone.
+<code>DungeonModels.ForestMeshes(model, colours)</code> paints a model with <code>painted.gdshader</code> on a 4 by 256 texel atlas built
+from a <code>ForestColours</code>, so forest models share the painted look and each theme recolours them. Meshes load once for
+each model and colour set.</p>
+<p>A theme's <code>nature</code> block takes these keys. Models are file names in <code>art/kaykit/forest</code> without <code>_Color1.gltf</code>, and
+colours are <code>[light, dark]</code> pairs of RGB triples from 0 to 2:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>amount</code></td>
+<td>How lush the room is, from 0 to 1. Defaults to 1. It scales every chance and count.</td>
+</tr>
+<tr>
+<td><code>trees</code></td>
+<td>Tree models, such as <code>Tree_1_A</code> or <code>Tree_3_B</code>.</td>
+</tr>
+<tr>
+<td><code>bushes</code></td>
+<td>Bush models, such as <code>Bush_1_C</code>.</td>
+</tr>
+<tr>
+<td><code>boulders</code></td>
+<td>Rock models for boulders, such as <code>Rock_1_D</code>.</td>
+</tr>
+<tr>
+<td><code>pebbles</code></td>
+<td>Rock models drawn at half the KayKit scale, such as <code>Rock_2_A</code>.</td>
+</tr>
+<tr>
+<td><code>grass</code></td>
+<td>Grass models, such as <code>Grass_1_A</code>.</td>
+</tr>
+<tr>
+<td><code>water_plants</code></td>
+<td>Whether reeds and lily pads grow at the room's water. Defaults to false.</td>
+</tr>
+<tr>
+<td><code>canopies</code></td>
+<td>Leaf gradients. Each tree picks one, so repeat a gradient to make it more common.</td>
+</tr>
+<tr>
+<td><code>trunk</code></td>
+<td>The trunk gradient. Defaults to the pack's brown.</td>
+</tr>
+<tr>
+<td><code>stone</code></td>
+<td>The gradient of boulders and pebbles. Defaults to the pack's grey.</td>
+</tr>
+<tr>
+<td><code>turf</code></td>
+<td>The leaf gradient of bushes and grass. Defaults to the pack's green.</td>
+</tr>
+<tr>
+<td><code>moss</code></td>
+<td>The leaf gradient of boulder caps. Defaults to <code>turf</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>For example, this shortened block grows green and autumn trees with birch-white trunks:</p>
+<pre><code class="lang-yaml">nature:
+  amount: 1
+  trees: [Tree_1_A, Tree_1_B, Tree_3_A, Tree_3_B]
+  bushes: [Bush_1_C, Bush_1_E, Bush_3_B]
+  grass: [Grass_1_A, Grass_1_B]
+  canopies:
+    - [[0.46, 0.74, 0.26], [0.04, 0.3, 0.16]]
+    - [[0.98, 0.58, 0.2], [0.6, 0.2, 0.1]]
+  trunk: [[0.96, 0.94, 0.88], [0.6, 0.58, 0.56]]
+</code></pre>
+<p><code>DungeonThemes.All</code> throws <code>InvalidOperationException</code> when a block names a model that is not imported, or has an
+amount or colour out of range. <code>Tree_4</code> and the 24-vertex bushes (<code>Bush_2_A</code>, <code>Bush_4_A</code>, <code>Bush_4_B</code>) have boxy
+canopies that read as cubes from the camera, so the themes leave them out. Built themes have a small <code>amount</code> and only
+grass and pebbles, so a few tufts gather in their corners.</p>
+<p>On floor 2 of seed 4 in the isometric view, the scatter adds 15 draw calls (234 to 249) and about 0.2 to 0.8 ms a
+frame on an Apple M4 Max.</p>
+<p><img src="../../../../../docs/procgen/visuals/nature-after-seed-3-quiet-wide-isometric.png" alt="Trees, bushes and grass in the seed 3 nature room"></p>
+<p><img src="../../../../../docs/procgen/visuals/nature-after-seed-2-cave-pool-isometric.png" alt="Reeds, lily pads, bushes and grass in a seed 2 cave"></p>
+<h3 id="flooded-ruins">Flooded ruins</h3>
+<p>In the nature environment, built rooms that take the <code>flooded_ruins</code> theme read as old ruins sunk in a flooded
+meadow (<code>DungeonVisuals.Flood.cs</code>). The theme's <code>flood</code> block lays still, shallow water over part of the grass and
+stands broken KayKit dungeon pieces in and around it:</p>
+<pre><code class="lang-yaml"># themes/flooded_ruins.yaml
+flood:
+  coverage: 0.9
+  ruins: [wall_broken, wall_cracked, pillar, column, wall_doorway, rubble_large, rubble_half]
+  ruin_density: 0.09
+  monolith: wall_broken
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>coverage</code></td>
+<td>The share of the free floor cells that floods, from 0 to 1. Defaults to 0.5.</td>
+</tr>
+<tr>
+<td><code>ruins</code></td>
+<td>KayKit models from <code>art/kaykit/dungeon</code> that stand in the water and on its shore.</td>
+</tr>
+<tr>
+<td><code>ruin_density</code></td>
+<td>Ruin pieces per flooded or shore cell, from 0 to 1. Defaults to 0.1.</td>
+</tr>
+<tr>
+<td><code>monolith</code></td>
+<td>The model of the room's one large leaning slab, or none when left out.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The water is presentation only.</strong> The gameplay tiles stay plain floor. <code>FloodCells</code> lists the flooded cells. A
+cell floods only when it is a plain floor cell at least one cell from the paths between doorways, the line from each
+doorway to the room's middle, fill, hazards, and the kept-clear cells and link openings passed to <code>BuildMap</code>, so paths stay dry and readable. Every room
+slot, stairs included, and the four cells beside it stay dry too, because fill figures stand on slots and the level
+manager can move fill onto any free wall, corner or centre slot, so no figure stands in the water. A
+slow noise field ranks the free cells, and the top <code>coverage</code> share floods, so the water gathers in broad sheets.
+Cave rooms and the dungeon environment never flood.</li>
+<li><strong>The ground sinks under it like a pond.</strong> Flooded cells join the water field, so the ground sinks a shallow bed
+with a round, wobbling shore, and the painted dirt paths route around the water. Grass runs up to the flood water's
+edge with a darker damp rim, where ponds and gameplay water keep a sandy shore.</li>
+<li><strong>Flood water is still and clear, and blends into ponds.</strong> All water shares one <code>water.gdshader</code> material. Its
+<code>clear_map</code>, a layer beside the water map, says how much each point is flood water: calm ripples, little foam, a
+green-grey tint and about half the grass showing through. The value is the flood cells' share of the water nearby,
+faded to 0 from four cells out to one cell from the nearest gameplay water or landscape pond cell, so a sheet that
+touches a pond turns teal over a few cells with no seam. <code>ground.gdshader</code> reads the same map as <code>flood_map</code>.</li>
+<li><strong>Reeds and lily pads grow in it.</strong> Lily pads float on flooded cells, clumps of reeds stand in the shallows, and
+rows of reeds line the shore.</li>
+<li><strong>Ruins stand in and beside the water.</strong> Each piece is turned, tilted up to 0.3 radians, sunk 0.15 to 0.45 m, and
+carries a squashed moss cap. Wall models are squeezed to fragments about a cell wide. At most one <code>monolith</code>
+stands at the room's north or west edge, away from the isometric camera and two cells from any path: the model
+stretched to a slab about 5 m high, tilted 0.2 to 0.32 radians and sunk 0.7 m. <code>Ruins</code> lists the nodes, each a
+direct child of the structure node, so the occlusion fade dithers it when it hides the party. <code>Scattered</code> lists
+them with the kind <code>ruin</code> or <code>monolith</code>.</li>
+<li><strong>The palette is cool and misty.</strong> The theme's sun is paler, its shadows bluer and its <code>haze</code> 0.55, so the view
+takes a soft pale-blue mist while the party stands in the room.</li>
+</ul>
+<p><code>DungeonPreview --env=nature --theme=flooded_ruins</code> stands the party on a dry cell of the largest flooded ruins room:</p>
+<pre><code class="lang-sh">&quot;$GODOT&quot; --path . --audio-driver Dummy --resolution 1600x900 res://scenes/dungeon/DungeonPreview.tscn -- \
+  --seed=3 --env=nature --theme=flooded_ruins --view=iso --shot=res://docs/procgen/visuals/afk10-nature-seed-3-flooded-isometric.png
+# Seed 3: the party stands in the combat room, themed flooded_ruins
+</code></pre>
+<p>The wide shot adds <code>--zoom=0.55</code>, and the seed 6 shot is <code>afk10-nature-seed-6-flooded-isometric.png</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Near</th>
+<th>Wide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../../../../../docs/procgen/visuals/afk10-nature-seed-3-flooded-isometric.png" alt="Still flood water with grass to its edge and reeds in the seed 3 flooded ruins room"></td>
+<td><img src="../../../../../docs/procgen/visuals/afk10-nature-seed-3-flooded-wide-isometric.png" alt="The same room from further out, with a leaning slab beside the next flooded room"></td>
+</tr>
+</tbody>
+</table>
+<p>On floor 2 of seed 4 in the isometric view of the entry room, the nature environment draws 303 calls. Standing in that
+floor's flooded ruins room it draws 393, as each ruin piece is its own node.</p>
+<h3 id="room-floors">Room floors</h3>
+<p>Each room has one floor base across all its plain floor cells, and <code>floor.gdshader</code> paints the room theme's layers over
+it in soft, low-contrast patches that cross cell borders. A slow drift in brightness and warmth keeps repeated tiles from
+looking identical. Hazard tiles, corridors and tunnels keep their own look.</p>
+<p>The <code>stone</code> base paints small irregular warm-grey flagstones over the tile, about 0.65 m across, from a neutral grey
+<code>stone_colour</code> that keeps only a trace of the atlas's warm hue: each stone its own value from dark to mid, with a slightly paler rim, darker chips at some edges, dark grout between them and grass growing
+in the cracks in patches. Stone rooms always use <code>floor_tile_large</code>, without the KayKit rocks variant.</p>
+<p>A theme lists its bases in <code>floor_bases</code>, and <code>DungeonVisuals</code> picks one per room from the room's area and the level
+seed. The bases are in <code>DungeonFloors.Bases</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Base</th>
+<th>Model</th>
+<th>Look</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stone</code></td>
+<td><code>floor_tile_large</code>, sometimes <code>floor_tile_large_rocks</code></td>
+<td>The KayKit stone hex tiles. The default</td>
+</tr>
+<tr>
+<td><code>dirt</code></td>
+<td><code>floor_dirt_large</code></td>
+<td>Packed earth with pebbles. Cave rooms always use it (<code>DungeonFloors.CaveBase</code>)</td>
+</tr>
+<tr>
+<td><code>wood</code></td>
+<td><code>floor_wood_large</code></td>
+<td>Planks at 12% of the atlas saturation with a slightly cool <code>Tint</code>, so torch light warms them to honey and grey-brown, not orange</td>
+</tr>
+<tr>
+<td><code>dark_wood</code></td>
+<td><code>floor_wood_large_dark</code></td>
+<td>Darker planks at 14% saturation with the same tint</td>
+</tr>
+</tbody>
+</table>
+<p>Wood tiles all face the same way, and each board gets its own slight tone and grain. A stone door or pool cell in a wood
+room keeps the stone base.</p>
+<p>A theme lists up to three layers (<code>DungeonFloors.MaxLayers</code>) in <code>floor_layers</code>, bottom first:</p>
+<pre><code class="lang-yaml"># themes/library.yaml
+floor_bases: [wood]
+floor_layers:
+  - {layer: dirt, coverage: 0.25, scale: 3, softness: 0.1, opacity: 0.5, tint: [0.3, 0.26, 0.22]}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>layer</code></td>
+<td><code>dirt</code>, <code>gravel</code> or <code>moss</code> (<code>DungeonFloors.Layers</code>)</td>
+<td>required</td>
+</tr>
+<tr>
+<td><code>coverage</code></td>
+<td>The share of the floor the layer covers, 0 to 1</td>
+<td>required</td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td>The patch size in metres</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>softness</code></td>
+<td>The width of the patch edge. Larger values feather it wider</td>
+<td>0.04</td>
+</tr>
+<tr>
+<td><code>opacity</code></td>
+<td>How strongly the layer covers the base, 0 to 1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>tint</code></td>
+<td>The layer's RGB colour</td>
+<td><code>DungeonFloors.DefaultTint</code> of the layer</td>
+</tr>
+<tr>
+<td><code>floor_variation</code></td>
+<td>How far the theme's floor brightness drifts from 1, 0 to 0.5</td>
+<td>0.12</td>
+</tr>
+<tr>
+<td><code>floor_bases</code></td>
+<td>The bases a room of the theme picks from</td>
+<td><code>[stone]</code></td>
+</tr>
+</tbody>
+</table>
+<p>Keep layers close to the base colour, with an opacity below 1 and a softness of 0.08 or more, unless you want the crisp
+stains of the crypt. Layers cover only the flat floor, not the rocks and pebbles some tile models carry. The level seed
+offsets the noise, so the same seed always gets the same patches. <code>DungeonFloors.Material</code> builds one material for each
+theme and base, and an unknown base, an unknown layer or more than three layers throws. The shader costs about 0.3 ms a
+frame on floor 2 of seed 4 in the isometric view (4.5 ms before, 4.8 ms after, at 824 x 464 on an Apple M4 Max).</p>
+<table>
+<thead>
+<tr>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../../../../../docs/procgen/visuals/floor-before-seed-3-camp-isometric.png" alt="Seed 3 camp room with orange wood tiles"></td>
+<td><img src="../../../../../docs/procgen/visuals/floor-after-seed-3-camp-isometric.png" alt="Seed 3 camp room on a brown plank floor"></td>
+</tr>
+<tr>
+<td><img src="../../../../../docs/procgen/visuals/floor-before-seed-3-nature-isometric.png" alt="Seed 3 nature room with dirt and rock tiles"></td>
+<td><img src="../../../../../docs/procgen/visuals/floor-after-seed-3-nature-isometric.png" alt="Seed 3 nature room on one dirt base with soft dirt and moss"></td>
+</tr>
+<tr>
+<td><img src="../../../../../docs/procgen/visuals/floor-before-seed-2-cave-pool-isometric.png" alt="Seed 2 cave pool with square water edges"></td>
+<td><img src="../../../../../docs/procgen/visuals/floor-after-seed-2-cave-pool-isometric.png" alt="Seed 2 cave pool with a soft shore"></td>
+</tr>
+<tr>
+<td><img src="../../../../../docs/procgen/visuals/floor-before-seed-2-goal-isometric.png" alt="Seed 2 goal room with swapped dirt tiles"></td>
+<td><img src="../../../../../docs/procgen/visuals/floor-after-seed-2-goal-isometric.png" alt="Seed 2 goal room with blended dirt and gravel"></td>
+</tr>
+</tbody>
+</table>
+<h3 id="lighting">Lighting</h3>
+<p><code>DungeonLighting</code> lights the dungeon in the woodland style from <a href="../../../../../docs/procgen/art-direction.html">the art direction</a>.
+A warm sun (<code>SunEnergy</code>, 1.45, <code>energy</code> in <code>look/sun.yaml</code>) shines down at 58 degrees from the south-south-west (<code>SunDirection</code>), so the south faces
+the camera sees are lit and shadows fall to the right of what casts them. A cool sky fill (<code>AmbientEnergy</code>, 0.4) keeps
+shade readable. Light haze (<code>FogDensity</code>, 0.012) fades distant rooms towards a deep forest blue-green
+(<code>BackgroundColour</code>), the colour the landscape's edge fades into. The screen pass applies the woodland swatches after filmic tonemapping.</p>
+<p>Underground, when <code>Visuals.Look</code> is not outdoor (<code>DungeonLighting.Underground</code>), the sun drops to
+<code>UndergroundSunEnergy</code> (0.28) and the sky fill to <code>UndergroundAmbientShare</code> (80%) of <code>AmbientEnergy</code>, leaning halfway to
+the cool <code>UndergroundFill</code>. Torches, braziers, crystals and light shafts then carry the rooms as warm pools against
+cooler stone, and the fill keeps the shade readable.</p>
+<p>The sun (<code>DungeonLighting.Sun</code>) casts one orthogonal shadow map out to 60 m with a wide blur (2.5), the cheapest
+shadow the Compatibility renderer has. Walls and rock do not cast their own shadows. <code>DungeonVisuals.SunShadows</code> holds
+one shadow-only mesh with a box for each wall, post and rock slab, and underground a roof over every cave cell and the
+rock around it. Wall boxes are thinner than the walls (0.2 m), so a wall's own sunward face stays lit. Cutting away or fading a
+wall never moves a shadow, and caves stay in cool shade, lit by the sky fill, their torches and crystals, and shafts of
+sunlight (<code>DungeonVisuals.LightShafts</code>): an additive beam slanting from the roof along <code>SunDirection</code> and a soft pool
+of faint warm light where it lands, on about 4.5% of open cave cells (<code>caves.shafts_per_thousand</code>), at least 6 cells apart. They add no
+light. Outdoors a cave room is a grotto open to the sky: no roof and no shafts, a floor of packed earth and moss with a
+little grass (<code>caves.grotto_grass</code>, 0.35), and its high rock rim keeps grass caps, so it stays distinct from a
+plain clearing.</p>
+<p>Torches, braziers and fires are warm pools. Their lights are a pale warm amber, such as <code>[1.0, 0.76, 0.56]</code> in the
+armory, so lit stone reads warm grey with warm highlights rather than orange, and built themes tint grey surfaces only
+slightly warm (<code>tint: [0.8, 0.76, 0.71]</code>). Flames keep their deeper orange. A wall torch peaks at <code>TorchEnergy</code> (1.2) and reaches <code>TorchRange</code> (9.5 m).
+Torches cast no shadows. They flicker from one <code>_Process</code> loop in <code>DungeonVisuals</code> and fade out beyond
+<code>LightFadeBegin</code> (30 m). <code>DungeonLighting.AddPartyLight</code> adds a small warm light without shadows above the party. The
+project uses the Compatibility renderer, which draws up to 8 lights per mesh, so each tile is its own mesh.</p>
+<h4 id="painted-materials">Painted materials</h4>
+<p>Every placed KayKit model, figure and primitive prop uses <code>painted.gdshader</code>. <code>DungeonModels.Painted(material, tint)</code>
+builds it from a KayKit material's albedo texture and colour, and <code>DungeonModels.Painted(colour)</code> from a flat colour.
+Use <code>DungeonModels.BuildFigure(preset)</code> for a new painted character, as <code>DungeonVisuals</code> does for room figures. Call <code>DungeonModels.MakePainted(figure, outlinePixels: 1)</code> for an existing rig with its original materials.
+The figure pass compares linear scene depth one palette pixel away in four directions. It inks the foreground side of silhouettes and overlapping limbs.
+Room floors (<code>floor.gdshader</code>) and cave rock (<code>rock.gdshader</code>) include the same lighting from <code>painted.gdshaderinc</code>:</p>
+<ul>
+<li>two sun tones for lit and shaded planes, with geometric face normals on models</li>
+<li>a fixed pixel grid that averages coverage before palette mapping, three screen pixels per block at 800p</li>
+<li>a shadow side that takes the palette's cool <code>shadow</code> colour (<code>ShadowStrength</code>, 0.38)</li>
+<li>grey surfaces such as stone leaning towards the palette's <code>tint</code> (<code>TintStrength</code>, 0.6), while colourful ones such as
+banners keep their base hue ahead of the screen pass</li>
+</ul>
+<p>Torch, brazier and crystal light uses a wrapped falloff, so its pools have soft edges.</p>
+<h4 id="screen-pass">Screen pass</h4>
+<p><code>post.gdshader</code> applies the room's grade and saturation, then blends each pixel block 32% toward the closest swatch from
+<a href="https://github.com/cmaguranis/crawl/blob/main/data/presentation/look/palette.yaml"><code>look/palette.yaml</code></a>. The same swatches cover scenery and figures
+in generated levels, towns and initiative scenes. The interface draws above the pass. Set <code>DungeonLighting.Post = false</code>
+before <code>_Ready</code> to bypass the pass on a level.</p>
+<h4 id="palette">Palette</h4>
+<p>Each theme file has a <code>palette</code> block, and <code>DungeonLighting</code> lights the view with
+the palette of the room the party stands in. Set <code>DungeonLighting.Visuals</code> to the level's <code>DungeonVisuals</code>, whose
+<code>FocusTheme</code> is the theme of the focus's room (it keeps the last room's theme in a corridor). The lighting snaps to the
+first room's palette and eases to each new one at <code>PaletteSpeed</code> (2.5 per second). Without visuals it keeps
+<code>DungeonLighting.DefaultPalette</code>.</p>
+<pre><code class="lang-yaml"># themes/crypt.yaml
+palette: {key: [0.98, 0.9, 0.8], shadow: [0.34, 0.42, 0.82], fill: [0.5, 0.6, 0.84], tint: [0.56, 0.66, 0.8], grade: [0.98, 1.0, 1.04], saturation: 1.1}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>key</code></td>
+<td>The sun's colour</td>
+</tr>
+<tr>
+<td><code>shadow</code></td>
+<td>The cool colour the shadow side of painted surfaces takes, the <code>paint_shadow</code> global shader uniform</td>
+</tr>
+<tr>
+<td><code>fill</code></td>
+<td>The sky fill, the environment's ambient colour</td>
+</tr>
+<tr>
+<td><code>tint</code></td>
+<td>The hue grey surfaces lean towards, the <code>paint_tint</code> global shader uniform</td>
+</tr>
+<tr>
+<td><code>grade</code></td>
+<td>The screen pass's colour multiply</td>
+</tr>
+<tr>
+<td><code>saturation</code></td>
+<td>The screen pass's saturation, 0 to 2. Defaults to 1.1</td>
+</tr>
+<tr>
+<td><code>haze</code></td>
+<td>How misty the view is, 0 to 1. The haze grows to <code>1 + 2 * haze</code> times <code>FogDensity</code> and turns from the environment's background towards the <code>fill</code> colour. Defaults to 0</td>
+</tr>
+</tbody>
+</table>
+<p>Colours are three numbers from 0 to 2. A theme without a palette, a colour of the wrong length or out of range, or an
+unknown key such as the removed <code>mist</code> throws when the sheet loads. <code>project.godot</code> declares <code>paint_shadow</code> and
+<code>paint_tint</code> under <code>[shader_globals]</code>, so the painted shaders compile in the editor too.</p>
+<pre><code class="lang-csharp">AddChild(lighting);
+AddChild(visuals);
+lighting.Visuals = visuals;
+// After the party stands in the crypt: the sun takes the crypt's key colour.
+GD.Print(lighting.Palette == DungeonThemes.All[&quot;crypt&quot;].Palette);
+</code></pre>
+<pre><code class="lang-text">True
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../../../../../docs/procgen/visuals/afk-before-seed-2-goal.png" alt="Seed 2 goal room in daylight"></td>
+<td><img src="../../../../../docs/procgen/visuals/afk-after-seed-2-goal.png" alt="Seed 2 goal room in the painted look"></td>
+</tr>
+<tr>
+<td><img src="../../../../../docs/procgen/visuals/afk-before-seed-3-nature.png" alt="Seed 3 nature room in daylight"></td>
+<td><img src="../../../../../docs/procgen/visuals/afk-after-seed-3-nature.png" alt="Seed 3 nature room in the painted look"></td>
+</tr>
+<tr>
+<td><img src="../../../../../docs/procgen/visuals/afk-before-seed-2-cave-pool.png" alt="Seed 2 cave pool in daylight"></td>
+<td><img src="../../../../../docs/procgen/visuals/afk-after-seed-2-cave-pool.png" alt="Seed 2 cave pool with light shafts"></td>
+</tr>
+<tr>
+<td><img src="../../../../../docs/procgen/visuals/afk-before-seed-3-camp.png" alt="Seed 3 camp room in daylight"></td>
+<td><img src="../../../../../docs/procgen/visuals/afk-after-seed-3-camp.png" alt="Seed 3 camp room in the painted look"></td>
+</tr>
+<tr>
+<td><img src="../../../../../docs/procgen/visuals/afk-before-seed-3-heights.png" alt="Seed 3 height levels in daylight"></td>
+<td><img src="../../../../../docs/procgen/visuals/afk-after-seed-3-heights.png" alt="Seed 3 height levels in the painted look"></td>
+</tr>
+</tbody>
+</table>
+<p>Screen-space ambient occlusion and volumetric fog only run with Forward+. <code>DungeonVisuals</code> and <code>DungeonAtmosphere</code>
+add cheap stand-ins that add no lights:</p>
+<table>
+<thead>
+<tr>
+<th>Effect</th>
+<th>Compatibility (the project's renderer)</th>
+<th>Forward+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ambient occlusion</td>
+<td><code>ContactShadows</code>: one multiply-blended mesh that shades the floor along each wall, twice in inside corners, and each wall base, towards a dimmed palette <code>shadow</code> colour (<code>contact_shadow.gdshader</code>, strength 0.3)</td>
+<td>SSAO. <code>FakeAmbientOcclusion</code> defaults to off</td>
+</tr>
+<tr>
+<td>Shadows under figures and props</td>
+<td><code>DungeonAtmosphere.AddBlobShadow</code> (<code>blob_shadow.gdshader</code>), a soft dark patch that grounds a figure inside the sun's shadow</td>
+<td>The same</td>
+</tr>
+<tr>
+<td>Light in the air</td>
+<td>A faint, saturated additive halo on each flame (<code>halo.gdshader</code>), lit dust motes in each room (<code>CPUParticles3D</code>), and light shafts in caves</td>
+<td>The same, with volumetric fog</td>
+</tr>
+<tr>
+<td>Gas vents</td>
+<td>Green ground mist (<code>mist.gdshader</code>)</td>
+<td>A <code>FogVolume</code></td>
+</tr>
+<tr>
+<td>Pits and chasms</td>
+<td>Cold ground mist (<code>mist.gdshader</code>)</td>
+<td>The same</td>
+</tr>
+</tbody>
+</table>
+<p>Set <code>FakeAmbientOcclusion</code> before building to force the contact shadows on or off. Rooms no longer get a ground mist:
+grey mist washed out the painted colours.</p>
+<h3 id="organic-ground">Organic ground</h3>
+<p>Cave rooms, tunnels, rooms of a theme in <code>DungeonVisuals.OrganicThemes</code> (<code>nature</code>) and every open cell of an
+outdoor environment get one continuous ground mesh
+instead of KayKit floor tiles, walls, posts, doorways and plinths. <code>WildCells</code> lists those cells, <code>GroundCells</code> the
+ones the mesh covers (hazards, pits and stairs down keep their own models), and <code>GroundMeshes</code> the meshes, one per
+block of 8 x 8 cells.</p>
+<p>Outdoors, a stair down and each link opening (the <code>openings</code> argument of <code>BuildMap</code>) is a cave mouth instead of a pit, and <code>Entrances</code> lists
+those cells. Grass covers the cell. A round hollow darkens from an earth rim to near black, three mossy forest rocks
+ring its back with a dark round arch at the foot of the tallest, and two flat stones step in from the room's side. The
+rocks stand on the side of the cell away from the room, so the mouth opens towards the party. A shortcut's mouth
+adds a barred gate and a secret stair's mouth hides behind bushes (see <a href="../../../../../scenes/dungeon/README.html#walk-a-run-of-floors">Walk a run of floors</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Seed 1</th>
+<th>Seed 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../../../../../docs/procgen/visuals/afk7-nature-seed-1-stairs-isometric.png" alt="The goal room's stair down in seed 1 outdoors: a round dark hollow before a mossy rock mound"></td>
+<td><img src="../../../../../docs/procgen/visuals/afk7-nature-seed-3-stairs-isometric.png" alt="The same in seed 3"></td>
+</tr>
+</tbody>
+</table>
+<p>The mesh is a height field with 8 samples along each side of a cell (<code>GroundSamples</code>), each nudged a little off the
+grid. A cell that is higher than its neighbour spills over the shared edge into the lower cell as a stepped cliff:</p>
+<ul>
+<li>Rock beside the ground rises as a plateau <code>caves.rock_rise</code> (2.6 m) above a cave and <code>landscape.cliff_rise</code> (1.7 m) above a nature
+room, plus up to 0.6 m per cell. It spills about <code>landscape.rock_spread</code> (0.62 m) into the ground in <code>CliffLayers</code> (3) steps.
+<code>RockTops</code> holds each rock cell's top. Outdoors, rock beside the level that is not next to a cave is open ground
+instead: at the floor's height, one <code>landscape.terrace_height</code> up as a grass bank where a slow noise field is high, and a rock
+outcrop of <code>landscape.cliff_rise</code> on <code>landscape.outcrop_share</code> (2%) of cells. Cliffs then show only at outcrops and where the level's
+heights step.</li>
+<li>A ledge between two height levels spills about <code>landscape.ledge_spread</code> (0.42 m) in two steps. A stair cell keeps its flight
+clear.</li>
+<li>Water sinks to a pond bed (<code>water.shallow_sink</code> under shallow water, <code>water.pond_depth</code> 1.1 m under deep water) that follows a smooth
+water field instead of the cells: each water cell adds a soft bump about half a cell wide, and neighbouring bumps
+merge, so ponds have round, irregular outlines. A pool two or more cells thick spreads its bumps wider, up to 0.9 of a
+cell, and steepens the sum back to the same shore width, so a rectangle of water cells reads as a rounded pond, and
+noise bends the outline: a slow octave up to about half a cell bows long edges into bays and points, and a quicker
+one roughens them. A stream or one-cell pool keeps the narrow bumps. Deep water deepens
+towards the middle of its deep area like a bowl. The water map (<code>WaterMapDetail</code>, 4 texels per cell) holds the same
+field, so the water surface's edge, pale shore band and deep colour match the bed. Organic water gets no square
+caustics or damp patches. Water cells under built floors keep the narrow bumps.</li>
+</ul>
+<p>Noise varies the spill and each step, two higher cells near each other round off the corner between them, and noise
+moves each edge up to <code>landscape.edge_warp</code> (0.35 m) off the cell lines, so outlines curve and wander.</p>
+<p>A corridor through organic ground follows a curve instead of its cells' right angles. <code>CorridorCurves</code> holds each
+curve: from one doorway through the corridor's cells to the other, with each bend replaced by an arc of up to 3 m
+radius and the whole line moved up to <code>landscape.meander</code> (0.9 m) by slow noise that fades out at the doorways. The
+ground carves an open band <code>landscape.corridor_width</code> (2.1 m) wide along the curve, cutting into the rock at the
+outside of bends and filling the inside, and the corridor's cliffs start at the band's edge. The cells stay as they
+are for play, so a figure on a corridor cell still stands on open ground. Set <code>corridor_width: 0</code> to keep corridors to
+their cells. <code>ground.gdshader</code> paints flat parts as soft-edged colour fields and steep parts as faceted rock:</p>
+<ul>
+<li>Nature rooms: broad greens, a sand trail with a narrow verge and a pale shore band. A shade map
+(<code>shade_map</code>, 4 texels per cell) darkens the ground around trees and bushes. Grass caps broad rock strata.</li>
+<li>Underground landscape: dark rock in stepped layers with lighter caps and sparse moss. The rock darkens into the
+void away from the level.</li>
+<li>Caves: packed earth in two tones with moss patches and a paler trodden path. Rock is warm grey-brown with a moss cap.</li>
+</ul>
+<p>The paths follow the walk through each room: a tree of lines from one doorway to the others and to the room's stairs
+(or to its middle when it has one doorway), with bends rounded into wide arcs and the line wound by the same meander,
+plus each corridor's curve.
+<code>landscape.path_width</code> (0.6 m) is half a path's width.</p>
+<p>The ground casts no shadow itself. Each rock cell casts from a box just under its cap in <code>SunShadows</code>, so the cutaway
+never moves a shadow. While <code>Cutaway</code> or <code>FadeOccluders</code> is on, the shader drops rock within <code>CutawayRadius</code> on the
+camera's side of <code>Focus</code> to <code>CutHeight</code> of its rise (<code>GroundCut</code> tells whether it does):</p>
+<pre><code class="lang-csharp">var level = new LevelModule(new DungeonSpec(), 3);
+visuals.Environment = LevelEnvironment.Nature;
+visuals.BuildMap(level.Map!, level.Placements, level.Fill);
+GD.Print($&quot;{visuals.GroundCells.Count} ground cells, {visuals.RockTops.Count} rock cells, &quot; +
+  $&quot;{visuals.LandscapeTops.Count} landscape cells, {visuals.GroundMeshes.Count} meshes, {visuals.LandscapeTrees} trees, &quot; +
+  $&quot;{visuals.LandscapeWater.Count} water cells&quot;);
+// 1013 ground cells, 532 rock cells, 2759 landscape cells, 93 meshes, 674 trees, 198 water cells
+</code></pre>
+<h4 id="landscape">Landscape</h4>
+<p>The rock around the level is landscape, so the level sits in one painted world instead of a void
+(<code>DungeonVisuals.Landscape.cs</code>). Every rock cell within <code>landscape.margin</code> (10) cells of an open cell, by breadth-first
+distance with a noisy outer edge, becomes part of the ground mesh at 4 samples per side. <code>LandscapeTops</code> holds each
+cell's height, from the environment's <code>near_rise</code> and <code>far_rise</code>:</p>
+<ul>
+<li>Underground, next to the level the rock stands 1.6 to 2.8 m above the nearest floor, at least two terraces, so built
+rooms and corridors read as carved into it, and only their wall tops show from outside. Outdoors it stands 0 to
+1 m up, so the countryside rolls on from the clearings.</li>
+<li>From 2 to 6 cells out it blends into noise: gentle rises and dips outdoors (-1 to 2.8 m), a higher rock mass
+underground (1.4 to 4.2 m).</li>
+<li>Heights are whole terraces of <code>landscape.terrace_height</code> (0.7 m), so neighbouring cells meet as the same stepped cliffs and
+caps as organic rooms. The rock beside organic rooms keeps its own cliff.</li>
+<li>The outer 4 cells fade into the environment's <code>background</code>, which is also the haze. The lit colour goes first, and
+the skirt at the outer edge is all background, so no lit band rims the level.</li>
+</ul>
+<p>Underground, the landscape is painted as dark rock mass (see <a href="#organic-ground">Organic ground</a>) and nothing grows on it.</p>
+<p>Outdoors, a forest grows on flat landscape ground and on the open ground beside the level: KayKit trees from the <code>nature</code> theme's <code>trees</code> and green
+<code>canopies</code>, with an autumn canopy on <code>autumn_share</code> of them (5%), random turns, a slight lean and 0.95 to 1.6 times
+scale, and a bush at the foot of most. Woods are thickest near the level and on high ground, and open in the valleys.
+No trees grow within 3 cells of the level on the camera's side (south-east), so they never hide a room, but low bushes
+do. <code>LandscapeTrees</code>
+counts them. They are one <code>MultiMeshInstance3D</code> named <code>Forest</code> per 8 x 8 chunk and mesh, and only trees within 3 cells
+of the level cast shadows. In the cutaway, trees between the camera and the party shrink away with the ground under
+them: their material copies <code>painted.gdshader</code> with <code>cut_on</code>, <code>cut_focus</code> and <code>cut_view</code> set. Ground the cutaway lowers
+ignores the sun shadow of the rock that stood there.</p>
+<p>Outdoors, water lies in the low ground (<code>LandscapeWater</code>): a winding river where a noise band crosses ground at least a
+terrace below the level, and round ponds at the ground's own height, with no stepped hollow whose banks would follow
+the cells. Water cells need three water
+neighbours, so there are no single-cell holes. They join the organic water field, so the ground sinks a round bed and
+paints a sand shore, and one <code>LandWater</code> mesh with its own water map lays the <code>water.gdshader</code> surface over the water
+cells and the dry landscape or organic level cells beside them at the same height, so a pond beside a room or path
+never ends in a straight cut. No trees grow
+beside them.</p>
+<p>So water shows near the play area, each room with no water within <code>water.near_pond_reach</code> (4) cells gets a pond whose middle
+lies at most that far from the room: a disc 5 cells across, or 3 x 3 where that does not fit, on landscape or open
+ground at the floor's height or a terrace above, close to the room's doorways and on the camera's side where it can.
+The pond lies at the floor's height and the water field sinks its round bed. Ponds keep <code>water.near_pond_spacing</code> (9) cells
+apart. A seed whose rooms are packed close has no room for some of them.</p>
+<table>
+<thead>
+<tr>
+<th>Nature room</th>
+<th>Nature room, wider</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../../../../../docs/procgen/visuals/organic-after-seed-3-nature.png" alt="The quiet nature room of seed 3"></td>
+<td><img src="../../../../../docs/procgen/visuals/organic-after-seed-3-heights.png" alt="The same room further out"></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Cave pool</th>
+<th>Built goal room, unchanged</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../../../../../docs/procgen/visuals/organic-after-seed-2-cave-pool.png" alt="A cave pool on seed 2 with 80% caves"></td>
+<td><img src="../../../../../docs/procgen/visuals/organic-after-seed-2-goal.png" alt="The goal room of seed 2"></td>
+</tr>
+</tbody>
+</table>
+<p>With the landscape, round ponds and the warmer palettes:</p>
+<table>
+<thead>
+<tr>
+<th>Nature room</th>
+<th>Level overview</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../../../../../docs/procgen/visuals/afk2-seed-3-quiet-wide-isometric.png" alt="The quiet room of seed 3 among grassy hills"></td>
+<td><img src="../../../../../docs/procgen/visuals/afk2-seed-3-overview.png" alt="Seed 3 in a forest island"></td>
+</tr>
+<tr>
+<td><img src="../../../../../docs/procgen/visuals/afk2-seed-2-cave-pool-isometric.png" alt="A round cave pool on seed 2"></td>
+<td><img src="../../../../../docs/procgen/visuals/afk2-seed-3-camp-isometric.png" alt="The camp room of seed 3 with forest beyond its walls"></td>
+</tr>
+</tbody>
+</table>
+<p>With the two environments, ruined walls, flagstones, clump canopies and ponds:</p>
+<table>
+<thead>
+<tr>
+<th>Dungeon goal room</th>
+<th>Dungeon camp room</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../../../../../docs/procgen/visuals/afk3-dungeon-seed-2-goal-isometric.png" alt="The goal room of seed 2 with ruined walls and flagstones"></td>
+<td><img src="../../../../../docs/procgen/visuals/afk3-dungeon-seed-3-camp-isometric.png" alt="The camp room of seed 3 carved into rock"></td>
+</tr>
+<tr>
+<td><img src="../../../../../docs/procgen/visuals/afk3-dungeon-seed-2-cave-pool-isometric.png" alt="A cave pool on seed 2"></td>
+<td><img src="../../../../../docs/procgen/visuals/afk3-nature-seed-3-quiet-wide-isometric.png" alt="Seed 3 outdoors, wider"></td>
+</tr>
+</tbody>
+</table>
+<p>On floor 2 of seed 4 in the isometric view the organic ground draws 248 calls in about 6.5 ms a frame, against 234
+calls in about 6.1 ms with tiles and rock slabs, and the level has 1860 mesh nodes instead of 3038. The landscape and
+forest raise the same view from 249 calls in 4.26 ms to 371 calls in 4.57 ms a frame (default preview window, Apple M4 Max). With the
+environments split, the dungeon view draws 282 calls in 4.74 ms and the nature view 268 calls in 5.0 ms. With open
+ground, near ponds and bushes beside the level, the dungeon view draws 282 calls in 5.0 ms and the nature view 301
+calls in 5.0 ms. With tree variants and rounded water, the dungeon view draws 282 calls in 4.26 ms and the nature view
+311 calls in 4.62 ms. With one-mass tall crowns, honey wood, open grottoes and wobblier shores, the dungeon view draws
+282 calls in 4.5 ms and the nature view 311 calls in 4.62 ms.</p>
+<p>With open countryside outdoors and torch-lit rooms underground:</p>
+<table>
+<thead>
+<tr>
+<th>Nature room</th>
+<th>Nature room, wider</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../../../../../docs/procgen/visuals/afk4-nature-seed-3-quiet-isometric.png" alt="The quiet room of seed 3 in open grass and woods"></td>
+<td><img src="../../../../../docs/procgen/visuals/afk4-nature-seed-3-quiet-wide-isometric.png" alt="The same room further out, with a pond"></td>
+</tr>
+<tr>
+<td><img src="../../../../../docs/procgen/visuals/afk4-dungeon-seed-2-goal-isometric.png" alt="The torch-lit goal room of seed 2 with small flagstones"></td>
+<td><img src="../../../../../docs/procgen/visuals/afk4-dungeon-seed-3-camp-isometric.png" alt="The camp room of seed 3 in faceted rock"></td>
+</tr>
+</tbody>
+</table>
+<p>With round ponds, a deepening cave pool, warm-grey stone and varied trees:</p>
+<table>
+<thead>
+<tr>
+<th>Nature room</th>
+<th>Nature room, wider</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../../../../../docs/procgen/visuals/afk5-nature-seed-3-quiet-isometric.png" alt="The quiet room of seed 3 with varied trees"></td>
+<td><img src="../../../../../docs/procgen/visuals/afk5-nature-seed-3-quiet-wide-isometric.png" alt="The same room further out, with round ponds"></td>
+</tr>
+<tr>
+<td><img src="../../../../../docs/procgen/visuals/afk5-dungeon-seed-2-goal-isometric.png" alt="The goal room of seed 2 with warm-grey flagstones"></td>
+<td><img src="../../../../../docs/procgen/visuals/afk5-dungeon-seed-2-cave-pool-isometric.png" alt="A cave pool on seed 2 deepening to its middle"></td>
+</tr>
+</tbody>
+</table>
+<p>With one-mass tall crowns, honey wood floors, grottoes open to the sky and wobblier pond shores:</p>
+<table>
+<thead>
+<tr>
+<th>Nature pond room</th>
+<th>Nature grotto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../../../../../docs/procgen/visuals/afk6-nature-seed-6-pool-isometric.png" alt="Two round ponds in a seed 6 nature room"></td>
+<td><img src="../../../../../docs/procgen/visuals/afk6-nature-seed-2-cave-isometric.png" alt="A seed 2 cave room outdoors, open to the sky"></td>
+</tr>
+<tr>
+<td><img src="../../../../../docs/procgen/visuals/afk6-dungeon-seed-3-camp-isometric.png" alt="The seed 3 camp room on grey-brown planks"></td>
+<td><img src="../../../../../docs/procgen/visuals/afk6-nature-seed-3-quiet-wide-isometric.png" alt="The quiet room of seed 3 further out, with tall rounded trees"></td>
+</tr>
+</tbody>
+</table>
+<p>With cave mouths for the stairs down outdoors, and trees behind a figure no longer fading:</p>
+<table>
+<thead>
+<tr>
+<th>Nature grotto</th>
+<th>Nature overview</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../../../../../docs/procgen/visuals/afk7-nature-seed-2-cave-isometric.png" alt="The seed 2 grotto with the tree behind the skeleton solid"></td>
+<td><img src="../../../../../docs/procgen/visuals/afk7-nature-seed-3-overview.png" alt="Seed 3 outdoors from above"></td>
+</tr>
+</tbody>
+</table>
+<h3 id="isometric-camera-and-cutaway">Isometric camera and cutaway</h3>
+<p>The game views the dungeon from <code>IsometricCamera</code>: a high three-quarter view, as in AFK Journey, with a 34 degree
+field of view (<code>DefaultFov</code>), 52 degrees above the floor (<code>DefaultPitch</code>), 28 m away (<code>DefaultDistance</code>), from the
+south-east, following its <code>Target</code>. <code>DungeonPreview --view=iso</code> uses the same defaults. <code>DungeonScene</code> and <code>ArenaScene</code> use it with the party as target. Set
+<code>DungeonVisuals.Cutaway</code> so walls within <code>CutawayRadius</code> (11 m) of <code>Focus</code> whose outer face points towards the camera
+drop to a stub (<code>CutHeight</code>, 12% of their height). Everything mounted on a cut wall hides with it: torches, hanging
+decor, ivy, and wall-mounted fill such as torch sconces, weapon racks and banners (<code>DungeonVisuals.WallMounted</code>). At that distance
+the scenes use <code>DungeonLighting.IsometricFogDensity</code> (0.004) and <code>IsometricAmbientEnergy</code> (0.4).</p>
+<pre><code class="lang-csharp">AddChild(new IsometricCamera { Target = party });
+visuals.Focus = party;
+visuals.Cutaway = true;
+</code></pre>
+<h3 id="keep-the-party-in-view">Keep the party in view</h3>
+<p>Walls beyond the cutaway, posts, rock, pillars, braziers, tall decor, plants, ivy and waterfalls can fade when they
+block the camera's view of the party. <code>DungeonVisuals</code> checks each frame.</p>
+<ol>
+<li>Cast lines from the camera to the feet, body and head of <code>Focus</code>, the nodes in <code>SightTargets</code>, and enemy figures
+within <code>EnemySightRadius</code> (8 m) of the focus.</li>
+<li>Check which lines cross occluder bounds. If a line ends inside those bounds, require a triangle crossing too.
+A tree behind a figure stays solid even when its crown's bounds overlap the figure.</li>
+<li>Fade the occluder to <code>FadedOpacity</code> (0.25) at <code>FadeSpeed</code>. Fade it back only after <code>FadeHold</code> (0.4 s) clear to
+avoid flicker. These settings come from <code>look/occlusion.yaml</code>.</li>
+</ol>
+<p>Ordered dither discards pixels while keeping the remaining pixels opaque in the depth buffer. It needs no sorting
+and works on the Compatibility renderer.</p>
+<ul>
+<li>Shaders with a <code>fade</code> uniform, such as the painted KayKit surfaces (<code>painted.gdshader</code>), <code>rock.gdshader</code>,
+<code>foliage.gdshader</code> and <code>waterfall.gdshader</code>, get a copy with <code>fade</code> set.</li>
+<li>Other meshes hide below half opacity.</li>
+</ul>
+<p><code>FadeOccluders</code> turns the fade off. <code>Crossing(from, to)</code> lists the occluders on a line and <code>OpacityOf(node)</code> how faded
+one is, as the smoke checks.</p>
+<p><img src="../../../../../docs/procgen/visuals/occlusion-seed-3-combat-isometric.png" alt="The wall in front of the party dithered out, with the cutaway off"></p>
+<h3 id="culling">Culling</h3>
+<p><code>DungeonVisuals</code> skips what the camera cannot use:</p>
+<ul>
+<li>Each solid wall carries a box <code>OccluderInstance3D</code> while <code>WallOccluders</code> is on (the default), and the node turns on
+the viewport's occlusion culling, which the Compatibility renderer supports. A wall that is cut away or faded stops
+occluding, so it never culls the party.</li>
+<li>Decor, fill props, particles and other small meshes stop drawing beyond <code>DetailRange</code> (55 m) from the camera.</li>
+<li>Rooms beyond <code>ActiveRadius</code> (26 m) of the focus stop their dust, fireflies, drips and spray, and their fire lights
+stop flickering. Set both to 0 for an overview camera.</li>
+</ul>
+<p>Measured with <code>--perf</code> on floor 2 of seed 4 at 824 x 464 on an Apple M4 Max, averaged over 300 frames, before
+(<code>--baseline</code>) and after culling and the fade:</p>
+<table>
+<thead>
+<tr>
+<th>View</th>
+<th>Draw calls before</th>
+<th>Draw calls after</th>
+<th>Frame time before</th>
+<th>Frame time after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Isometric</td>
+<td>397</td>
+<td>354</td>
+<td>4.4 ms</td>
+<td>4.7 ms</td>
+</tr>
+<tr>
+<td>Eye level</td>
+<td>4252</td>
+<td>623</td>
+<td>15.6 ms</td>
+<td>5.5 ms</td>
+</tr>
+<tr>
+<td>Overview (culling off)</td>
+<td>5023</td>
+<td>5023</td>
+<td>17.6 ms</td>
+<td>19.7 ms</td>
+</tr>
+</tbody>
+</table>
+<p>The isometric view looks down at a small area, so frustum culling already skips most of the level there, and the fade
+costs about 0.2 ms. Eye-level views, which look along corridors, gain the most from the wall occluders. The sun's one
+shadow map costs less than the shadows of the two torches nearest the party, which the earlier torchlit setup drew:
+the isometric frame took 6.2 ms with them.</p>
+<p>Those numbers predate the painted look. With it and the 52 degree camera, the isometric view of the same floor draws
+234 calls in 6.9 ms a frame, against 269 calls in 4.75 ms for the daylight look at the old camera. The screen pass
+costs most of the difference: without it the frame takes 4.2 ms.</p>
+<h3 id="preview-a-level">Preview a level</h3>
+<p>Open <code>DungeonPreview.tscn</code> and press <strong>F6</strong>. Drag with the right mouse button to orbit, scroll to zoom, and move with
+WASD. <strong>Tab</strong> cycles the isometric (the default), overview, diorama, room, eye-level and corner views, and <strong>N</strong> shows the next seed. To save one frame, run
+the scene in a window with a renderer:</p>
+<pre><code class="lang-sh">&quot;$GODOT&quot; --path . --audio-driver Dummy --resolution 1600x900 res://scenes/dungeon/DungeonPreview.tscn -- \
+  --seed=3 --room=goal --view=eye --shot=res://docs/procgen/visuals/map-seed-3-goal-eye-level.png
+</code></pre>
+<p><code>--arenas</code> shows an arena level, and <code>--room</code> picks the first room with that purpose. <code>--theme=flooded_ruins</code> picks
+the largest room with that theme. <code>--floor=1</code> shows floor 1 of a
+run of the seed, and <code>Page Down</code> and <code>Page Up</code> then change floor. In a run, <code>--room=drop</code>, <code>--room=shortcut</code> or
+<code>--room=secret</code> stands the party beside that kind of link:</p>
+<pre><code class="lang-sh">&quot;$GODOT&quot; --path . --audio-driver Dummy res://scenes/dungeon/DungeonPreview.tscn -- \
+  --seed=2 --floor=0 --room=drop --view=iso --shot=res://docs/procgen/visuals/run-seed-2-floor-0-drop-isometric.png
+</code></pre>
+<p><code>--room=cave</code>, <code>pool</code>, <code>cavepool</code>, <code>stream</code>, <code>waterfall</code>, <code>well</code> or <code>stairs</code> (a stair down) stands the party a few
+cells south-east of the first such feature, and <code>--caves=80</code> makes 80% of a level's rooms caves. <code>--nocut</code> turns the cutaway off and stands the party
+against a south wall, to show the occlusion fade. <code>--zoom=1.8</code> brings the camera closer. <code>--perf</code> prints the average
+draw calls, objects drawn and frame time over 300 frames and quits, and <code>--baseline</code> turns the culling and the fade off
+for comparison.</p>
+<pre><code class="lang-sh">&quot;$GODOT&quot; --path . --audio-driver Dummy res://scenes/dungeon/DungeonPreview.tscn -- --seed=4 --floor=2 --view=eye --perf
+# Perf over 300 frames: 623 draw calls, 623 objects, frame 5.53 ms, 4262 meshes
+</code></pre>
+<p><code>--view=corner</code> looks into a
+room corner to check the contact shadows. Screenshots of seeds 1 to 5
+are in <a href="https://github.com/cmaguranis/crawl/tree/main/docs/procgen/visuals">docs/procgen/visuals</a>, including isometric views of a nature room, a crypt, an
+armory and a barracks, and eye-level views of an armory, a storeroom and a barracks. The water and cave views are
+below. The preview prints the theme of the party's room.</p>
+<h3 id="water-and-caves">Water and caves</h3>
+<p><code>DungeonVisuals.WaterTiles</code> lists each water cell with its surface mesh, <code>WaterSurfaces</code> the meshes, <code>Waterfalls</code> and
+<code>Wells</code> the nodes, and <code>CaveCells</code> the cave cells, whose ground and rock come from <a href="#organic-ground">organic ground</a>. One small texture with a texel per
+cell holds each cell's depth and flow, so the water shader blends depth, shoreline foam and flow smoothly across cells.</p>
+<ul>
+<li><code>water.gdshader</code>: a gradual depth tint, translucent shallows, crossing ripples and directional stream strokes. It reads
+depth and flow from a smoothed, slightly bent water map. The surface fades into dry ground at the shore.</li>
+<li><code>caustics.gdshader</code>: faint moving light lines on the floor under shallow water.</li>
+<li><code>waterfall.gdshader</code> and <code>splash.gdshader</code>: a falling sheet whose streaks speed up as they fall, and foam rings at
+its foot.</li>
+<li><code>rock.gdshader</code>: two stone tones with broad strata in world space, darker and wetter near water and at the foot,
+for stalagmites and pit rim stones.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Built pool</th>
+<th>Cistern with a bridge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../../../../../docs/procgen/visuals/water-seed-6-flooded-hall-isometric.png" alt="The flooded hall of seed 6"></td>
+<td><img src="../../../../../docs/procgen/visuals/water-seed-12-cistern-bridge-isometric.png" alt="The cistern bridge of seed 12"></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Cave pool</th>
+<th>Stream and waterfall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../../../../../docs/procgen/visuals/cave-seed-2-pool-isometric.png" alt="A cave pool on seed 2 with 80% caves"></td>
+<td><img src="../../../../../docs/procgen/visuals/cave-seed-1-stream-waterfall-isometric.png" alt="A stream, bridge and waterfall on seed 1 with 80% caves"></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Well</th>
+<th>Drop pit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../../../../../docs/procgen/visuals/well-seed-2-isometric.png" alt="The well of seed 2"></td>
+<td><img src="../../../../../docs/procgen/visuals/run-seed-2-floor-0-drop-isometric.png" alt="A drop pit on floor 0 of seed 2"></td>
+</tr>
+</tbody>
+</table>
+<p><img src="../../../../../docs/procgen/visuals/cave-floor-seed-5-floor-2-overview.png" alt="Floor 2 of seed 5, a cave floor, from above"></p>
+<h2 id="build-a-town">Build a town</h2>
+<p><code>TownVisuals.Build</code> draws a <code>TownLayout</code>:</p>
+<pre><code class="lang-csharp">var town = new TownGenerator(SettlementCatalog.Default()).Generate(new TownSpec(&quot;village&quot;, &quot;meadow&quot;, 2), seed: 1);
+var visuals = new TownVisuals();
+AddChild(visuals);
+visuals.Build(town, seed: 1);
+GD.Print($&quot;{visuals.BuildingNodes.Count} buildings&quot;);
+// 8 buildings
+</code></pre>
+<p>It builds:</p>
+<ul>
+<li><strong>Ground.</strong> Grass, roads, the paved square and water beds as flat painted cells on a slab whose cut sides show a
+grass lip, soil and stone.</li>
+<li><strong>Water.</strong> River and sea cells sit 0.6 m down with sandy banks. Bridges and docks are plank decks.</li>
+<li><strong>Walls.</strong> Stone walls with crenels on wall cells, and a gate of two towers and a lintel at each gate. An open
+field's road ends at a signpost.</li>
+<li><strong>Buildings.</strong> Built from primitives in the layout's style (a file in <code>data/presentation/towns/styles/</code>), unless the
+style's <code>builder</code> or <code>kinds</code>, a file in <code>towns/models/</code>, or a builder registered as <code>building.&lt;kind&gt;</code> replaces it. A timber house is a stone plinth
+and two or three storeys, each jettied out past the one below, with a dark frame of beams, posts and braces, small
+windows, a door, a steep gable roof facing the street and a chimney. Inns and taverns have three storeys with lit
+upper windows, and a temple has a bell tower with a spire. Tents, stalls and watchtowers have their own shapes.
+Stone and log styles have no frame, plaster has flat roofs with a parapet, and stilt houses stand on posts.</li>
+<li><strong>Landmarks.</strong> A well, fountain, market stall, campfire, banner or harbour crane on its cell.</li>
+<li><strong>Trees.</strong> Nature theme trees and bushes on open ground a cell from anything else, thickest towards the edge.</li>
+</ul>
+<h3 id="editing-the-surface-textures">Editing the surface textures</h3>
+<p>Open a graph in <code>art/materials/</code> with Material Maker. To rebake one graph, run this from the repository root:</p>
+<pre><code class="lang-sh">&quot;/Applications/Material Maker.app/Contents/MacOS/Material Maker&quot; --export-material --target Blender \
+  -o &quot;$PWD/art/materials&quot; &quot;$PWD/art/materials/ashlar.ptex&quot;
+</code></pre>
+<p>Commit the graph and its exported <code>_albedo.png</code> together. Godot imports the maps at 512 pixels with mipmaps.</p>
+<table>
+<thead>
+<tr>
+<th>Graph</th>
+<th>Where you see it</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ashlar, ruined_masonry</td>
+<td>Cut blocks and deeply worn joints on dungeon walls, ashlar on town foundations</td>
+<td>Material Maker’s stone_wall example</td>
+</tr>
+<tr>
+<td>cobbles, shingles</td>
+<td>Uneven town paving and staggered rows on pitched roofs</td>
+<td>floor2 example and the Uneven Bricks node</td>
+</tr>
+<tr>
+<td>meadow</td>
+<td>Meadow ground and town grass</td>
+<td>grass_with_flowers example</td>
+</tr>
+<tr>
+<td>earth</td>
+<td>Cave floors, worn trails and village lanes</td>
+<td>dry_earth example</td>
+</tr>
+<tr>
+<td>ripples</td>
+<td>Moving highlights on streams, ponds and town water</td>
+<td>Crawl graph</td>
+</tr>
+<tr>
+<td>limestone, oak</td>
+<td>Flagstone grain, plaster texture and wooden planks</td>
+<td>Crawl graphs</td>
+</tr>
+</tbody>
+</table>
+<p>The wall marker chooses intact, cracked or broken geometry. The material varies the masonry finish and
+texture offset by wall position. Cracked walls favour worn stone and broken walls always use it.
+Town paving, shingles, timber and foundation blocks pick up dirt in patches keyed to the settlement seed.
+The adapted examples ship with <a href="https://github.com/RodZill4/material-maker">Material Maker</a>.
+Their <a href="https://github.com/cmaguranis/crawl/blob/main/art/materials/LICENSE-Material-Maker.txt">license</a> accompanies the graphs.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

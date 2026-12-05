@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Change presentation delivery | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Change presentation delivery | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="change-presentation-delivery">Change presentation delivery</h1>
+
+<p>Before changing delivery, trace committed events into scene playback and verify the queue invariants. The types here
+are in <code>Crawl.Scene</code> (<a href="../README.html">README</a>). The Godot playback that consumes them is in <code>scripts/</code>.</p>
+<h2 id="follow-a-cue-through-the-client">Follow a cue through the client</h2>
+<ol>
+<li>The action calls <code>Emit</code> with a <code>CueTriggered</code> payload. The machine numbers the committed events in
+emission order. <code>SceneSession.Step</code> returns each committed payload in a <code>SequencedEvent</code>
+with its sequence, action ID, and optional move ID.</li>
+<li><code>SceneClient.Update</code> owns the presentation queue. It delivers the current event to each
+handler in registration order. <code>CueRouter.Handle</code> picks the target, the source if no target
+is supplied, or the world if both addresses are absent. An unmapped address or cue completes
+immediately. The router makes one delivery attempt.</li>
+<li>The recipient owns playback and any task it registers through <code>PresentationContext.WaitFor</code>.
+All handlers receive the current event before the client checks its waits. The client waits
+for all registered tasks to finish before delivering the next event. Task completion signals
+readiness, and a scene-thread update resumes dispatch. An update that starts with pending
+presentation only services that presentation.</li>
+<li>The client's pending queue, waits, and scene readiness check gate new steps and input. A
+delayed choice can already exist in <code>Session.PendingChoice</code> while <code>Client.AvailableChoice</code>
+still returns null. Session reads during presentation include the mutations of the whole
+committed step.</li>
+</ol>
+<p><a href="https://github.com/cmaguranis/crawl/blob/main/src/world/Actions/ActionContext.cs">Action emitter</a> · <a href="https://github.com/cmaguranis/crawl/blob/main/src/scene/SceneSession.cs">Scene session</a> · <a href="https://github.com/cmaguranis/crawl/blob/main/src/scene/SceneClient.cs">Scene client</a> · <a href="https://github.com/cmaguranis/crawl/blob/main/src/scene/CueRouter.cs">Cue router</a> · <a href="../../../scripts/docs/present-a-cue.html">Present a cue in Godot</a></p>
+<h2 id="follow-a-go-to-from-commit-to-arrival">Follow a go-to from commit to arrival</h2>
+<p><code>GoTo</code> commits the final path point once and emits <code>PathFollowed</code> with the complete accepted path. The position handler that <code>FiguresModule</code> installs resolves the actor's visual from the entity ID and consumes the emitted path. The <code>PathPoint.ArrivesViaLink</code> flag selects hop playback for that leg. Other legs use linear movement along the accepted segment, including ramps. It registers a wait during delivery of <code>PathFollowed</code> and resolves it at visual arrival. Other handlers still receive <code>PathFollowed</code> in that update. A later active update delivers any following same-step events. A subsequent action update can then run the next step. An entity with no visual adds no wait.</p>
+<p>The position handler pauses playback with the scene tree. If a moving visual leaves while the session stays active, the handler settles the wait so the queued events can continue. On scene exit the client drops pending delivery before <code>NavMeshRoutesModule</code> disposes the pathfinder. The <a href="https://github.com/cmaguranis/crawl/blob/main/Tests/NavigationSmoke.cs">navigation smoke</a> checks delivery order through all three cases. <a href="https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/presentation/PositionHandler.cs">Position handler</a> · <a href="../../navigation/docs/go-to-a-destination.html">Navigation walkthrough</a></p>
+<h2 id="follow-a-wait-through-pause-exit-or-failure">Follow a wait through pause, exit, or failure</h2>
+<p>Pausing stops event delivery and action steps. The recipient controls its playback clock.
+A wait that completes during pause allows delivery to resume on the next update after resume.
+On exit, the scene stops driving the client and abandons queued delivery. A host that is not <code>BaseGameScene</code> calls
+<code>SceneClient.StopPresentation()</code> for the same effect. A scene module releases its playback in <code>ISceneModule.Release()</code>,
+which the base scene calls in reverse module order after the client stops and before it disposes the session. A late
+task completion cannot resume delivery.</p>
+<p>A throwing recipient or a faulted or canceled registered task stops that client and drops its
+queued delivery. The failure surfaces on the scene thread with the event sequence and, for a
+cue, its ID. The session retains committed state. Recreate the scene to start a new client.</p>
+<p><a href="https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/framework/BaseGameScene.cs">Base scene</a> · <a href="scene-session-lifecycle.html">Session lifecycle</a></p>
+<h2 id="exercise-the-wait-boundary">Exercise the wait boundary</h2>
+<p>Run the focused tests from the repository root.</p>
+<pre><code class="lang-bash">dotnet test src/tests/scene.Tests/scene.Tests.csproj \
+  --filter 'FullyQualifiedName~CueRouterTests|FullyQualifiedName~SceneClientTests|FullyQualifiedName~SceneSessionTests'
+</code></pre>
+<p>In <code>SceneClientTests.Waits_for_each_event_before_delivering_the_next</code>, two handlers receive the
+first event before the first event's waits complete. Temporarily bypass the wait check before
+dequeueing the next event by removing <code>FinishCompletedWait() &amp;&amp;</code> from the loop in
+<code>SceneClient.Present</code> (<a href="https://github.com/cmaguranis/crawl/blob/main/src/scene/SceneClient.cs">source</a>). Re-run the test and observe the second event arrive before completion. Restore the check and verify the test passes.</p>
+<ul>
+<li><code>CueRouterTests.Routes_cues_to_one_address_in_target_source_world_order</code> checks target
+precedence and single delivery. <code>Missing_recipients_and_unmapped_cues_allow_delivery_to_continue</code>
+checks that a missing mapping introduces no delay. <a href="https://github.com/cmaguranis/crawl/blob/main/src/tests/scene.Tests/CueRouterTests.cs">Routing tests</a></li>
+<li><code>SceneSessionTests.Cue_emitted_by_move_child_keeps_frame_and_move_correlation</code> checks the
+child frame ID, enclosing move ID, and sequence. <a href="https://github.com/cmaguranis/crawl/blob/main/src/tests/scene.Tests/SceneSessionTests.cs">Session tests</a></li>
+<li><code>SceneClientTests.Pending_cue_withholds_committed_offer_until_presented</code> checks the boundary
+between a committed offer and one you can select. The pause, disposal, and failed-wait tests
+check where delivery resumes or stops. <a href="https://github.com/cmaguranis/crawl/blob/main/src/tests/scene.Tests/SceneClientTests.cs">Client tests</a></li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

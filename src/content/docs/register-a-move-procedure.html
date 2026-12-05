@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Register a move procedure | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Register a move procedure | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="register-a-move-procedure">Register a move procedure</h1>
+
+<p>Add a YAML row to reuse an existing move procedure. Register a typed C# procedure when you need new runtime behavior.
+The counter fixture demonstrates both changes.</p>
+<h2 id="add-a-definition-with-the-existing-procedure">Add a definition with the existing procedure</h2>
+<ol>
+<li><p>Add this entry to the fixture’s <code>moves</code> sequence. <a href="https://github.com/cmaguranis/crawl/blob/main/scripts/debug/counter-moves.yaml">Fixture YAML</a></p>
+<pre><code class="lang-yaml">- id: confirm-counter-40
+  procedure: confirm-counter-value
+  args:
+    value: 40
+</code></pre>
+</li>
+<li><p>In <code>RunChecks</code>, set <code>firstMove</code> to <code>&quot;confirm-counter-40&quot;</code> and <code>expectedFirstMoveValue</code> to <code>40</code>.
+The plain action still sets the first counter to <code>12</code>. <a href="https://github.com/cmaguranis/crawl/blob/main/Tests/SceneCompositionSmoke.cs">Smoke controller</a></p>
+</li>
+<li><p>Build and run the composition smoke. Confirming the new entry sets the first counter to <code>40</code>.
+The same C# procedure handles the original and new definitions. <a href="../README.html#run-both-branches">Smoke commands</a></p>
+</li>
+</ol>
+<h2 id="register-a-typed-procedure">Register a typed procedure</h2>
+<p>Prefer <code>Add&lt;TArgs&gt;</code> for a new procedure. You declare the arguments as a record, and the binder rejects unknown fields,
+missing fields and values of the wrong type before your compiler runs. The counter fixture's own
+<code>confirm-counter-value</code> still uses the raw <code>Add(id, compile)</code> overload, which hands the compiler a <code>YamlMappingNode</code>.
+Both can share one <code>ProcedureRegistry</code> object.</p>
+<p>This procedure takes no arguments. Its record has no parameters. In <code>CounterDemo</code>, add the record and
+the new <code>Add&lt;ResetArgs&gt;</code> line to the <code>ProcedureRegistry</code> object that <code>LoadMoves</code> builds. The existing raw compiler stays,
+and the new procedure creates the existing confirmation move with a constant counter value of <code>1</code>. <a href="https://github.com/cmaguranis/crawl/blob/main/scripts/debug/CounterDemo.cs">Counter demo</a></p>
+<pre><code class="lang-csharp">internal sealed record ResetArgs;
+
+// In LoadMoves, extend the ProcedureRegistry object:
+var procedures = new ProcedureRegistry&lt;EntityId&gt;()
+  .Add(&quot;confirm-counter-value&quot;, CompileCounterValue)
+  .Add&lt;ResetArgs&gt;(&quot;confirm-reset&quot;, (id, _) =&gt; entity =&gt; new ConfirmCounter(id, entity, 1));
+return MoveCatalog&lt;EntityId&gt;.Compile([new ContentSource(MovesPath, file.GetAsText())], procedures);
+</code></pre>
+<p>Add a separate entry with the new procedure ID.</p>
+<pre><code class="lang-yaml">- id: reset-counter
+  procedure: confirm-reset
+  args: {}
+</code></pre>
+<p>Run the smoke with <code>firstMove</code> set to <code>&quot;reset-counter&quot;</code> and <code>expectedFirstMoveValue</code> set to <code>1</code>.
+Confirming sets the counter to <code>1</code> and returns the machine to idle after completion. Change the entry to
+<code>args: { value: 1 }</code> and retry startup. The binder rejects the sheet before your compiler runs.</p>
+<pre><code class="lang-text">res://scripts/debug/counter-moves.yaml, line 12, moves entry 3 ('reset-counter'), procedure 'confirm-reset', field 'value': unknown field. Expected fields: none
+</code></pre>
+<p>Restore the example files after trying the changes. <a href="../README.html#run-both-branches">Smoke commands</a></p>
+<p>To take a value instead, add a parameter to the record, such as <code>ResetArgs(int Value = 1)</code>. A parameter with a default
+value is optional in YAML. One without a default is required. Put range checks in the record, as <code>CounterArgs</code> does in
+the <a href="../README.html#typed-and-raw-procedures">README</a>, so the error names the field.</p>
+<h2 id="write-a-raw-compiler-instead">Write a raw compiler instead</h2>
+<p>Use the raw overload when you must read <code>args</code> yourself, for example to accept a shape the binder does not read. The
+compiler requires an empty argument mapping and throws <code>FormatException</code> for anything else.</p>
+<pre><code class="lang-csharp">private static Func&lt;EntityId, GameAction&gt; CompileReset(string moveId, YamlMappingNode args)
+{
+  if (args.Children.Count != 0)
+  {
+    throw new FormatException(&quot;confirm-reset takes no arguments.&quot;);
+  }
+
+  return entityId =&gt; new ConfirmCounter(moveId, entityId, 1);
+}
+</code></pre>
+<p>Register it with <code>.Add(&quot;confirm-reset&quot;, CompileReset)</code> in place of the typed line above. With <code>args: { value: 1 }</code>, startup
+fails and the message names the entry and the procedure but no field.</p>
+<pre><code class="lang-text">res://scripts/debug/counter-moves.yaml, line 10, moves entry 3 ('reset-counter'), procedure 'confirm-reset': confirm-reset takes no arguments.
+</code></pre>
+<p>A raw compiler records no cue or Fluent key usages, so <code>catalog.Cues</code> and <code>catalog.TextKeys</code> do not list what it reads.</p>
+<h2 id="check-the-sheet-and-the-live-state-separately">Check the sheet and the live state separately</h2>
+<p>Treat authored argument checking and live state checking as separate steps. The binder and your compiler validate the
+sheet and capture the parsed values. Its factory builds a fresh action from those values and the supplied runtime ID. In
+your selected action's <code>Execute</code>, resolve the target by ID and check the components or other prerequisites you need
+before changing state. If eligibility can change while the offer is pending, this is where your system handles the stale
+target. <a href="../../world/docs/compose-a-move.html">Compose a move</a></p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

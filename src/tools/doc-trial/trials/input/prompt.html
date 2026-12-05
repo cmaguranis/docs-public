@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title> | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content=" | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../../index.html">
+            <img id="logo" class="svg" src="../../../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+
+<p>This directory holds a Godot client: the Godot project (<code>project.godot</code>, <code>Crawl3.csproj</code>) with its <code>scripts/</code>,
+<code>scenes/</code> and <code>addons/</code> folders. Godot is at <code>/Applications/Godot_mono.app/Contents/MacOS/Godot</code>.</p>
+<p><code>scenes/crouch/</code> is your folder. Learn the client from the documentation in <code>docs/</code>.</p>
+<h2 id="task">Task</h2>
+<p>Add a crouch control to the game.</p>
+<ol>
+<li><p>Add a gameplay input action named <code>crouch</code>. Bind it by default to the <strong>C</strong> key and the gamepad <strong>left stick
+press</strong>. Players must be able to remap it in the game's existing controls menu, and their remap must be the one
+that takes effect.</p>
+</li>
+<li><p>Create <code>scenes/crouch/CrouchAction.cs</code> with exactly this action:</p>
+<pre><code class="lang-csharp">using Crawl.World;
+
+namespace CrouchTrial;
+
+public sealed record Crouch : GameAction
+{
+  public static int Count { get; set; }
+
+  public override StepResult Execute(ActionContext context)
+  {
+    Count++;
+    return StepResult.Done;
+  }
+}
+</code></pre>
+</li>
+<li><p>Create the scene <code>scenes/crouch/CrouchStage.tscn</code>. Its root runs a Crawl session with no actors, using the
+framework's scene root script. While the scene runs, pressing <code>crouch</code> submits a <code>Crouch</code> action to the
+session. A press made while the session is still busy with an earlier action must not be lost or throw: it is
+submitted when the session can take it.</p>
+</li>
+</ol>
+<p>Put any other C# you write under <code>scenes/crouch/</code>.</p>
+<h2 id="success-criteria">Success criteria</h2>
+<ul>
+<li><code>dotnet build Crawl3.csproj</code> succeeds.</li>
+<li>Running <code>CrouchStage.tscn</code> headless and pressing <strong>C</strong> or the left stick on a gamepad makes <code>Crouch.Count</code> go up by
+one per press.</li>
+<li>After code changes the <code>crouch</code> action's events in the InputMap, the new binding submits <code>Crouch</code> and the old one
+does not.</li>
+<li>The game's controls menu lists the crouch action.</li>
+</ul>
+<p>Show that it works by writing your own headless check: a smoke scene in <code>scenes/crouch/</code> that presses <strong>C</strong> and
+checks <code>Crouch.Count</code>. Import the project once with
+<code>/Applications/Godot_mono.app/Contents/MacOS/Godot --path . --headless --audio-driver Dummy --import</code>, then run your
+scene with <code>/Applications/Godot_mono.app/Contents/MacOS/Godot --path . --headless --audio-driver Dummy res://scenes/crouch/&lt;your scene&gt;.tscn</code>.
+Never play sound: always pass <code>--audio-driver Dummy</code>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Render a generated level as a 3D graybox | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Render a generated level as a 3D graybox | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="render-a-generated-level-as-a-3d-graybox">Render a generated level as a 3D graybox</h1>
+
+<p>You can generate a level through the Level Lab pipeline, fit curved and square wall modules to its realized cells, and export an isometric PNG and a GLB model. Run these commands from the repository root with .NET 10, native Clingo and Blender with <code>ruamel.yaml</code> installed in its Python environment.</p>
+<pre><code class="lang-sh">dotnet run --project src/tools/level-gen-graybox -- lock-and-key 1 /tmp/vault.json 7 guarded-treasure-vault three-tier
+blender -b -P src/tools/level-gen-graybox/render.py -- /tmp/vault.json /tmp/vault
+</code></pre>
+<p>The three-tier vault includes a stair from elevation 0 to the balcony at elevation 2. The <a href="../../level-gen-wfc/README.html">level-gen adapter</a> feeds this map to the <a href="../../wfc-realization/README.html">WFC realization engine</a>. You can also display the resulting plan with the <a href="../../wfc-realization-godot/README.html">Godot renderer</a>. Open <code>/tmp/vault.png</code> for the whole level or import <code>/tmp/vault.glb</code> into a 3D viewer. Add a room ID or machine instance ID to the Blender command to crop the same model to its plan bounds across all elevations.</p>
+<pre><code class="lang-sh">blender -b -P src/tools/level-gen-graybox/render.py -- /tmp/vault.json /tmp/balcony approach:exploration:1
+</code></pre>
+<p>The first seed selects the generated level. The second seed selects wall profiles and defaults to the level seed. The optional machine and variant use the same IDs as the workbench. For a water puzzle, use <code>environmental-puzzle 1 /tmp/water.json 7 local-barrier water-level</code>.</p>
+<p>Level-gen owns the room stamps, widened corridors, gates and directed links. The exporter validates the realization, pins DeBroglie's four horizontal sockets at every cell and checks the result against its source neighbors. Adjacent blocks along a continuous wall share a square or curved profile. The JSON includes the source room glyphs, graph, controls and link endpoints. The model depicts the traversable footprint with gates open and water drainable. It marks interaction sites and link ends, and draws aligned stair links as spiral steps. Gate operation, directional traversal, collision and character-scale stair dimensions belong to the playable host.</p>
+<p>Cavern room stamps and cave trails use broad cubic curves. Routed connections between stamps use straight wall segments with angled, mitered bends. The renderer fits both outlines across cells and carries the boundary displacement into the floor mesh and site marker positions. Floors and wall coves follow the same curve. Bridge decks, gates, fixtures and aligned stair openings keep their tile geometry. Apertures and chasms expose the slab edge and the rock face across the gap. This affects the exported mesh only. To trace a repeated shape, inspect the room's <code>prefabId</code>, <code>flow</code> and <code>tiles</code> in the generated JSON.</p>
+<p>To try multi-cell WFC on a cavern, generate seed 2, which has a cavern at <code>resolution:spoils:0</code>.</p>
+<pre><code class="lang-sh">dotnet run --project src/tools/level-gen-graybox -- lock-and-key 2 /tmp/caverns.json 7 guarded-treasure-vault three-tier
+dotnet run --project src/tools/level-gen-graybox -- cave-modules /tmp/caverns.json resolution:spoils:0 7 /tmp/cave.json
+blender -b -P src/tools/level-gen-graybox/render.py -- /tmp/cave.json /tmp/cave resolution:spoils:0
+</code></pre>
+<p>DeBroglie fits 2×2 and 3×3 corner modules and rotatable, reversible 3×2, 4×2 and 5×2 bank modules over matching floor and rock cells. A bank rises one cell across its length in plan view. Walls stack three 0.57-unit courses above the floor, with a slightly darker middle course. Each module owns its whole footprint and supplies an arc or an angled wall. Unmatched cells use the original single-cell pieces. The selected room bypasses the broad curve fit. Change the final seed in the solve command to compare silhouettes on the same room. The experiment changes exported geometry only.</p>
+<h3 id="three-story-atrium-study">Three-story atrium study</h3>
+<p>Use the three-tier vault export above to explore a small third-story balcony around the existing stair. The study takes the lower room footprint, landmark, open middle slice and stair endpoints from the export. It substitutes a narrow wall-connected balcony for the upper shrine to compare room shapes in isolation. DeBroglie chooses a depth of one to three cells for each strip of balcony while preserving the stair opening and the clear space above the landmark.</p>
+<pre><code class="lang-sh">dotnet run --project src/tools/level-gen-graybox -- atrium /tmp/vault.json encounter:0 7 /tmp/atrium.json
+blender -b -P src/tools/level-gen-graybox/render_atrium.py -- /tmp/atrium.json /tmp/atrium
+</code></pre>
+<p>Open <code>/tmp/atrium.png</code> or orbit the cutaway in <code>/tmp/atrium.glb</code>. Each story is 2.6 units high. The ground-floor landmark and two-turn spiral stair are procedural graybox geometry.</p>
+<h3 id="yaml-input-and-output">YAML input and output</h3>
+<p>Choose <code>.yaml</code> or <code>.yml</code> on any CLI input or output to use YAML. You can chain solves across either format. For example, this writes a full level and then adds a cave to it.</p>
+<pre><code class="lang-sh">dotnet run --project src/tools/level-gen-graybox -- lock-and-key 2 /tmp/vault.yaml 7 guarded-treasure-vault three-tier
+dotnet run --project src/tools/level-gen-graybox -- cave-modules /tmp/vault.yaml resolution:spoils:0 7 /tmp/cave.yaml
+</code></pre>
+<p>Both Blender previews load the shared graybox style and their <a href="https://github.com/cmaguranis/crawl/blob/main/src/tools/level-gen-graybox/preview.yaml">preview palettes</a> from YAML. Install <code>ruamel.yaml</code> in Blender's Python environment, or expose a Python environment containing it with Blender's <code>--python-use-system-env</code> option and <code>PYTHONPATH</code>. To exchange a plan with a JSON-only consumer, use <code>dotnet run --project src/tools/level-gen-graybox -- convert /tmp/cave.yaml /tmp/cave.json</code>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Combat acceptance checks | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Combat acceptance checks | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="combat-acceptance-checks">Combat acceptance checks</h1>
+
+<p>Build the solution, then run the Godot smoke scene for the combat behavior you changed. The checks use the trial's
+field, command menus and battle controller.</p>
+<p>From the repository root, run the field check with Godot .NET.</p>
+<pre><code class="lang-sh">dotnet build Crawl3.slnx
+godot --path . --headless --fixed-fps 60 res://Tests/InitiativeFieldSmoke.tscn
+# CRAWL3_INITIATIVE_FIELD_OK
+</code></pre>
+<p>The field scene prints <code>CRAWL3_INITIATIVE_FIELD_OK</code> after its assertions pass. The other scenes below use the same command and report their own success markers. Their C# runners live beside the scenes under <code>Tests/</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Behavior</th>
+<th>What the runtime checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contact and opening</td>
+<td><code>InitiativeFieldSmoke</code> enters from the field, checks the three opening messages, red alert, chase, escape from pursuit and contact with Warden. <code>CheckSurpriseAttack</code> lands a hit before either enemy commits. <code>CheckRearAmbush</code> lets the pursuing leader catch Scout from behind and checks damage before the first party command.</td>
+</tr>
+<tr>
+<td>IP and Look</td>
+<td><code>InitiativeTrialSmoke</code> checks all four named portraits in the lower-right gauge. <code>InitiativeTimingSmoke</code> checks COM arrival order, preparation through ACT, and the marker setback on interruption. <code>InitiativeTacticsSmoke</code> inspects allies and enemies, reads HP and current action, switches the highlighted IP target and returns to the same command.</td>
+</tr>
+<tr>
+<td>Combo and Critical</td>
+<td><code>CompareBasicAttacks</code> in <code>InitiativeTimingSmoke</code> measures two Flurry hits for 18 total damage and one slower Break for 11 at equal ratings. Timing and delivery checks cover interruption, counter damage, a third hit with the Combo Ring, and pursuing a surviving target after a kill with the remaining travel allowance.</td>
+</tr>
+<tr>
+<td>Moves, magic and items</td>
+<td>Trial, timing, delivery and tactics smokes commit orders through their menus, check the resource spent and resolve effects at impact. Move Block and Magic Block disable their respective orders. Break cancels a pending offensive order. An emberpot leaves its owner’s pack on commitment. Dressings heal living recipients and Remedy can revive. Weapons and the Combo Ring are equipped on the field.</td>
+</tr>
+<tr>
+<td>Escape and rewards</td>
+<td><code>InitiativeTacticsSmoke</code> tests party Move against escape odds, success, failure and a forbidden escape. Escaping after a kill gives zero battle XP, gold or loot and retains Blade practice. <code>InitiativeTrialSmoke</code> escapes after training Spark and checks the skill and MP capacity in the next encounter. <code>InitiativeFieldSmoke</code> reaches an elite patrol through victory and verifies its escape restriction and poison attack.</td>
+</tr>
+<tr>
+<td>Endure and Evasion</td>
+<td><code>InitiativeEvasionSmoke</code> exercises Brace against magic and Relocate against a committed swing, including floor and controller destination selection. Tactics checks a braced Spark for 4 damage instead of 12 and checks rolls on both sides of its reduced status threshold.</td>
+</tr>
+<tr>
+<td>Manual, Play Fair and Withdraw</td>
+<td><code>InitiativeTacticsSmoke</code> assigns an individual or the whole party, returns to manual control, observes Play Fair’s weapon attacks, and checks Withdraw’s Brace and Relocate decisions against melee, spells and area attacks.</td>
+</tr>
+<tr>
+<td>Power Up and Safety</td>
+<td><code>CheckHealthyPartyBoosts</code> verifies separate recipients and an attack once both are enhanced. <code>CheckSupportWithoutItems</code> verifies Power Up’s Bolster and Enchant, and Safety’s Mend and First Aid. Separate checks exercise healing items, automatic revival and the poison Cure spell.</td>
+</tr>
+<tr>
+<td>Go Wild and Meanie</td>
+<td>Tactics checks Go Wild’s SP attack and ranged magic choices, including cover. Meanie interrupts a committed attack, attempts Feint against an enemy with a teammate, and uses an emberpot or Miasma against a lone opponent. The last two cases run through impact and check Magic Block and Plague.</td>
+</tr>
+<tr>
+<td>Five temporary attributes</td>
+<td>Look displays Attack, Defense, Agility, Move and maximum HP. <code>CheckTonicAttributes</code> checks effective ratings, stacks each item enhancement with magic to the +7 cap, then escapes and checks all ratings against baseline. <code>CheckPersistentDisorder</code> exercises all five reductions and the −7 lower bound on weakening. <code>CheckAgilityDodge</code> compares the same weapon attack and roll with and without an Agility step.</td>
+</tr>
+<tr>
+<td>Poison, Plague and Fallen</td>
+<td>Tactics checks periodic poison damage, death, Remedy, and Cure with its MP and Magic Block gates. Scripted Plague pulse rolls produce attribute loss, confusion, sleep and paralysis. A fallen Warden returns at 1 HP with Remedy or full HP after rest.</td>
+</tr>
+<tr>
+<td>Move Block, Magic Block, Sleep, Paralysis and Confusion</td>
+<td><code>InitiativeDeliverySmoke</code> checks which commands remain available under each block. <code>CheckIncapacitation</code> checks frozen initiative, waking on damage and paralysis expiry. <code>CheckConfusion</code> exercises random attacks on either side and spending a dressing on an enemy.</td>
+</tr>
+</tbody>
+</table>
+<p>For complete fights, run <code>InitiativeBalanceSample.tscn</code> with <code>-- --companion-tactics --layout OffsetWalls</code> and again with <code>-- --party-tactics --layout OffsetWalls</code>. Each command runs eight seeds per automatic tactic. Both suites include Crawl’s additional Each Own tactic. Each seed starts the battle's one random stream, which decisions and effect rolls draw from. Physics paths and fight outcomes can still vary.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

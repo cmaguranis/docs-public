@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class Brain | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class Brain | Crawl3 ">
+      
+      <meta name="description" content="A finite-state machine that picks one NPC&#39;s actions.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.AI.Brain' data-commentid='T:Crawl.AI.Brain' id='Crawl_AI_Brain'>Class Brain    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Brain.cs#L19'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.AI.html'>Crawl.AI</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl.AI.dll</dd></dl>
+</div><p>A finite-state machine that picks one NPC's actions.</p>
+<pre><code class='lang-csharp'>public sealed class Brain</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.AI.Brain.html'>Brain</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Remarks</h2><p>
+The first state is the initial state. Each think performs the current state's actions and checks its
+transitions in order. The first transition that names a state wins. Moving to the current state does nothing,
+so the time in state keeps counting.
+</p>
+<p>
+<span class="xref">Crawl.AI.Brain.Tick(Crawl.AI.BrainContext,System.TimeSpan)</span> serves real-time play: it performs actions, then checks transitions, each at most once per
+interval. <span class="xref">Crawl.AI.Brain.Think(Crawl.AI.BrainContext)</span> serves turns: it checks transitions first, then performs the resulting state's
+actions, so the NPC never spends a turn in a state it should already have left.
+</p>
+<h2 class='section'>Constructors</h2><h3 class='section api' data-uid='Crawl.AI.Brain.#ctor(Crawl.Entities.EntityId,System.Collections.Generic.IReadOnlyList{Crawl.AI.BrainState},System.String)' data-commentid='M:Crawl.AI.Brain.#ctor(Crawl.Entities.EntityId,System.Collections.Generic.IReadOnlyList{Crawl.AI.BrainState},System.String)' id='Crawl_AI_Brain__ctor_Crawl_Entities_EntityId_System_Collections_Generic_IReadOnlyList_Crawl_AI_BrainState__System_String_'>Brain(EntityId, IReadOnlyList&lt;BrainState&gt;, string?)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Brain.cs#L36'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Creates a brain for one NPC.</p>
+<pre><code class='lang-csharp'>public Brain(EntityId owner, IReadOnlyList&lt;BrainState&gt; states, string? definitionId = null)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>owner</code> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+<p>The NPC the brain controls.</p>
+
+</dd><dt><code>states</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.AI.BrainState.html'>BrainState</a>&gt;  </dt>
+<dd>
+
+
+<p>The states. The first is the initial state. Names must be unique.</p>
+
+</dd><dt><code>definitionId</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>?  </dt>
+<dd>
+
+
+<p>The authored brain ID, when the brain comes from a catalog.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentnullexception'>ArgumentNullException</a>  </dt>
+<dd>
+
+
+<p><code class="paramref">states</code> is null.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentexception'>ArgumentException</a>  </dt>
+<dd>
+
+
+<p>There are no states, a name is empty or repeated, or a transition names a state that does not exist.</p>
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl.AI.Brain.ActionsInterval' data-commentid='P:Crawl.AI.Brain.ActionsInterval' id='Crawl_AI_Brain_ActionsInterval'>ActionsInterval    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Brain.cs#L104'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The minimum real time between action passes in <span class="xref">Crawl.AI.Brain.Tick(Crawl.AI.BrainContext,System.TimeSpan)</span>. Zero runs every tick.</p>
+<pre><code class='lang-csharp'>public TimeSpan ActionsInterval { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.timespan'>TimeSpan</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.AI.Brain.Active' data-commentid='P:Crawl.AI.Brain.Active' id='Crawl_AI_Brain_Active'>Active    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Brain.cs#L82'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether the brain thinks. A paused or stopped brain ignores thinks and ticks.</p>
+<pre><code class='lang-csharp'>public bool Active { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.AI.Brain.CurrentState' data-commentid='P:Crawl.AI.Brain.CurrentState' id='Crawl_AI_Brain_CurrentState'>CurrentState    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Brain.cs#L79'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The current state, or null before the first think.</p>
+<pre><code class='lang-csharp'>public BrainState? CurrentState { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.AI.BrainState.html'>BrainState</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.AI.Brain.DecisionsInterval' data-commentid='P:Crawl.AI.Brain.DecisionsInterval' id='Crawl_AI_Brain_DecisionsInterval'>DecisionsInterval    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Brain.cs#L107'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The minimum real time between transition checks in <span class="xref">Crawl.AI.Brain.Tick(Crawl.AI.BrainContext,System.TimeSpan)</span>. Zero checks every tick.</p>
+<pre><code class='lang-csharp'>public TimeSpan DecisionsInterval { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.timespan'>TimeSpan</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.AI.Brain.DefinitionId' data-commentid='P:Crawl.AI.Brain.DefinitionId' id='Crawl_AI_Brain_DefinitionId'>DefinitionId    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Brain.cs#L73'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The authored brain ID, or null for a brain built in code.</p>
+<pre><code class='lang-csharp'>public string? DefinitionId { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.AI.Brain.LastKnownTargetPosition' data-commentid='P:Crawl.AI.Brain.LastKnownTargetPosition' id='Crawl_AI_Brain_LastKnownTargetPosition'>LastKnownTargetPosition    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Brain.cs#L98'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Where the target was when the brain last read its position.</p>
+<pre><code class='lang-csharp'>public Position? LastKnownTargetPosition { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Entities.Position.html'>Position</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.AI.Brain.LastStimulus' data-commentid='P:Crawl.AI.Brain.LastStimulus' id='Crawl_AI_Brain_LastStimulus'>LastStimulus    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Brain.cs#L101'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The last event selected by a stimulus decision, including its observed position.</p>
+<pre><code class='lang-csharp'>public SensoryStimulus? LastStimulus { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Capabilities.SensoryStimulus.html'>SensoryStimulus</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.AI.Brain.LastThinkDuration' data-commentid='P:Crawl.AI.Brain.LastThinkDuration' id='Crawl_AI_Brain_LastThinkDuration'>LastThinkDuration    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Brain.cs#L110'><i class='bi bi-code-slash'></i></a></h3>
+ <p>How long the most recent think or tick took to run, for performance monitors.</p>
+<pre><code class='lang-csharp'>public TimeSpan LastThinkDuration { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.timespan'>TimeSpan</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.AI.Brain.Mode' data-commentid='P:Crawl.AI.Brain.Mode' id='Crawl_AI_Brain_Mode'>Mode    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Brain.cs#L85'><i class='bi bi-code-slash'></i></a></h3>
+ <p>How the brain was last driven.</p>
+<pre><code class='lang-csharp'>public BrainMode Mode { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.AI.BrainMode.html'>BrainMode</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.AI.Brain.Owner' data-commentid='P:Crawl.AI.Brain.Owner' id='Crawl_AI_Brain_Owner'>Owner    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Brain.cs#L70'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The NPC the brain controls.</p>
+<pre><code class='lang-csharp'>public EntityId Owner { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.AI.Brain.States' data-commentid='P:Crawl.AI.Brain.States' id='Crawl_AI_Brain_States'>States    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Brain.cs#L76'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The states, with the initial state first.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;BrainState&gt; States { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.AI.BrainState.html'>BrainState</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.AI.Brain.Target' data-commentid='P:Crawl.AI.Brain.Target' id='Crawl_AI_Brain_Target'>Target    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Brain.cs#L95'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The entity the brain is interested in, usually set by a detect decision.</p>
+<pre><code class='lang-csharp'>public EntityId? Target { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Entities.EntityId.html'>EntityId</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.AI.Brain.ThinksInState' data-commentid='P:Crawl.AI.Brain.ThinksInState' id='Crawl_AI_Brain_ThinksInState'>ThinksInState    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Brain.cs#L92'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The thinks and ticks completed in the current state.</p>
+<pre><code class='lang-csharp'>public int ThinksInState { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.AI.Brain.TimeInState' data-commentid='P:Crawl.AI.Brain.TimeInState' id='Crawl_AI_Brain_TimeInState'>TimeInState    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Brain.cs#L89'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The game time spent in the current state: the elapsed time of each tick since the brain entered it.</p>
+<pre><code class='lang-csharp'>public TimeSpan TimeInState { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.timespan'>TimeSpan</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h4 class='section'>Remarks</h4><p>Only ticks advance it. The tick whose think enters a state does not count toward that state.</p>
+<h3 class='section api' data-uid='Crawl.AI.Brain.Trace' data-commentid='P:Crawl.AI.Brain.Trace' id='Crawl_AI_Brain_Trace'>Trace    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Brain.cs#L113'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The most recent thinks, for debugging.</p>
+<pre><code class='lang-csharp'>public BrainTrace Trace { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.AI.BrainTrace.html'>BrainTrace</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl.AI.Brain.Capture' data-commentid='M:Crawl.AI.Brain.Capture' id='Crawl_AI_Brain_Capture'>Capture()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Brain.cs#L161'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Copies the brain's current state for debugging tools.</p>
+<pre><code class='lang-csharp'>public BrainView Capture()</code></pre><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.AI.BrainView.html'>BrainView</a>  </dt>
+<dd>
+
+
+<p>A detached view that does not change when the brain does.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.AI.Brain.RequestTransition(System.String)' data-commentid='M:Crawl.AI.Brain.RequestTransition(System.String)' id='Crawl_AI_Brain_RequestTransition_System_String_'>RequestTransition(string)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Brain.cs#L129'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Moves the brain to a named state at the start of its next think, for debugging tools.</p>
+<pre><code class='lang-csharp'>public void RequestTransition(string stateName)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>stateName</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The state to move to.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentexception'>ArgumentException</a>  </dt>
+<dd>
+
+
+<p>The brain has no state with this name.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.AI.Brain.Reset' data-commentid='M:Crawl.AI.Brain.Reset' id='Crawl_AI_Brain_Reset'>Reset()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Brain.cs#L116'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Restarts the brain in its initial state on the next think, initializing every block again.</p>
+<pre><code class='lang-csharp'>public void Reset()</code></pre><h3 class='section api' data-uid='Crawl.AI.Brain.Stop' data-commentid='M:Crawl.AI.Brain.Stop' id='Crawl_AI_Brain_Stop'>Stop()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Brain.cs#L124'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Stops the brain. It ignores thinks until <span class="xref">Crawl.AI.Brain.Reset</span> or setting <span class="xref">Crawl.AI.Brain.Active</span>.</p>
+<pre><code class='lang-csharp'>public void Stop()</code></pre><h3 class='section api' data-uid='Crawl.AI.Brain.Think(Crawl.AI.BrainContext)' data-commentid='M:Crawl.AI.Brain.Think(Crawl.AI.BrainContext)' id='Crawl_AI_Brain_Think_Crawl_AI_BrainContext_'>Think(BrainContext)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Brain.cs#L147'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Thinks once for a turn: checks transitions, then performs the resulting state's actions.</p>
+<pre><code class='lang-csharp'>public void Think(BrainContext context)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>context</code> <a href='Crawl.AI.BrainContext.html'>BrainContext</a>  </dt>
+<dd>
+
+
+<p>The current think.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.AI.Brain.Tick(Crawl.AI.BrainContext,System.TimeSpan)' data-commentid='M:Crawl.AI.Brain.Tick(Crawl.AI.BrainContext,System.TimeSpan)' id='Crawl_AI_Brain_Tick_Crawl_AI_BrainContext_System_TimeSpan_'>Tick(BrainContext, TimeSpan)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Brain.cs#L153'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Advances real time: performs actions, then checks transitions, each when its interval has passed.</p>
+<pre><code class='lang-csharp'>public void Tick(BrainContext context, TimeSpan elapsed)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>context</code> <a href='Crawl.AI.BrainContext.html'>BrainContext</a>  </dt>
+<dd>
+
+
+<p>The current think.</p>
+
+</dd><dt><code>elapsed</code> <a href='https://learn.microsoft.com/dotnet/api/system.timespan'>TimeSpan</a>  </dt>
+<dd>
+
+
+<p>The real time since the previous tick.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception'>ArgumentOutOfRangeException</a>  </dt>
+<dd>
+
+
+<p><code class="paramref">elapsed</code> is negative.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.AI.Brain.TryGetState(System.String,Crawl.AI.BrainState@)' data-commentid='M:Crawl.AI.Brain.TryGetState(System.String,Crawl.AI.BrainState@)' id='Crawl_AI_Brain_TryGetState_System_String_Crawl_AI_BrainState__'>TryGetState(string, out BrainState)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/ai/Brain.cs#L143'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Finds a state by name.</p>
+<pre><code class='lang-csharp'>public bool TryGetState(string name, out BrainState state)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>name</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The state name.</p>
+
+</dd><dt><code>state</code> <a href='Crawl.AI.BrainState.html'>BrainState</a>  </dt>
+<dd>
+
+
+<p>The state when found.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>Whether the brain has the state.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

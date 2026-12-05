@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class RealizationMetrics | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class RealizationMetrics | Crawl3 ">
+      
+      <meta name="description" content="Dungeon quality, corridor-width, and drunkard-walk spill-out metrics for a realized map.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics' data-commentid='T:Crawl.Labs.LevelGen.RealizationMetrics' id='Crawl_Labs_LevelGen_RealizationMetrics'>Class RealizationMetrics    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L241'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.Labs.LevelGen.html'>Crawl.Labs.LevelGen</a></dd></dl><dl><dt>Assembly</dt><dd>labs.dll</dd></dl>
+</div><p>Dungeon quality, corridor-width, and drunkard-walk spill-out metrics for a realized map.</p>
+<pre><code class='lang-csharp'>public sealed record RealizationMetrics : IEquatable&lt;RealizationMetrics&gt;</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.Labs.LevelGen.RealizationMetrics.html'>RealizationMetrics</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.iequatable-1'>IEquatable&lt;RealizationMetrics&gt;</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Constructors</h2><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.#ctor(System.Int32,System.Int32,System.Double,System.Double,System.Collections.Generic.IReadOnlyList{Crawl.Dungeon.Cell},System.Nullable{System.Int32},System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Double,System.Int32,System.Int32,System.Double,System.Nullable{System.Int32},System.Nullable{System.Double},System.Double,System.Int32,System.Double,System.Double,System.Double,System.Int32,System.Int32,System.Double,System.Double,System.Int32,System.Collections.Generic.IReadOnlyDictionary{System.Int32,System.Double},System.Double,System.Collections.Generic.IReadOnlyDictionary{System.Int32,System.Double},System.Int32,System.Collections.Generic.IReadOnlyDictionary{System.Int32,System.Int32},System.Double,System.Double,System.Nullable{System.Double},System.Int32,System.Int32,System.Int32,System.Nullable{System.Double},System.Nullable{System.Int32},System.Int32,System.Nullable{System.Double},System.Nullable{System.Double},System.Nullable{System.Int32},System.Nullable{System.Int32},System.Nullable{System.Int32},System.Nullable{System.Double},System.Nullable{System.Int32},System.Nullable{System.Int64},System.Nullable{System.Int64})' data-commentid='M:Crawl.Labs.LevelGen.RealizationMetrics.#ctor(System.Int32,System.Int32,System.Double,System.Double,System.Collections.Generic.IReadOnlyList{Crawl.Dungeon.Cell},System.Nullable{System.Int32},System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Double,System.Int32,System.Int32,System.Double,System.Nullable{System.Int32},System.Nullable{System.Double},System.Double,System.Int32,System.Double,System.Double,System.Double,System.Int32,System.Int32,System.Double,System.Double,System.Int32,System.Collections.Generic.IReadOnlyDictionary{System.Int32,System.Double},System.Double,System.Collections.Generic.IReadOnlyDictionary{System.Int32,System.Double},System.Int32,System.Collections.Generic.IReadOnlyDictionary{System.Int32,System.Int32},System.Double,System.Double,System.Nullable{System.Double},System.Int32,System.Int32,System.Int32,System.Nullable{System.Double},System.Nullable{System.Int32},System.Int32,System.Nullable{System.Double},System.Nullable{System.Double},System.Nullable{System.Int32},System.Nullable{System.Int32},System.Nullable{System.Int32},System.Nullable{System.Double},System.Nullable{System.Int32},System.Nullable{System.Int64},System.Nullable{System.Int64})' id='Crawl_Labs_LevelGen_RealizationMetrics__ctor_System_Int32_System_Int32_System_Double_System_Double_System_Collections_Generic_IReadOnlyList_Crawl_Dungeon_Cell__System_Nullable_System_Int32__System_Int32_System_Int32_System_Int32_System_Int32_System_Int32_System_Double_System_Int32_System_Int32_System_Double_System_Nullable_System_Int32__System_Nullable_System_Double__System_Double_System_Int32_System_Double_System_Double_System_Double_System_Int32_System_Int32_System_Double_System_Double_System_Int32_System_Collections_Generic_IReadOnlyDictionary_System_Int32_System_Double__System_Double_System_Collections_Generic_IReadOnlyDictionary_System_Int32_System_Double__System_Int32_System_Collections_Generic_IReadOnlyDictionary_System_Int32_System_Int32__System_Double_System_Double_System_Nullable_System_Double__System_Int32_System_Int32_System_Int32_System_Nullable_System_Double__System_Nullable_System_Int32__System_Int32_System_Nullable_System_Double__System_Nullable_System_Double__System_Nullable_System_Int32__System_Nullable_System_Int32__System_Nullable_System_Int32__System_Nullable_System_Double__System_Nullable_System_Int32__System_Nullable_System_Int64__System_Nullable_System_Int64__'>RealizationMetrics(int, int, double, double, IReadOnlyList&lt;Cell&gt;, int?, int, int, int, int, int, double, int, int, double, int?, double?, double, int, double, double, double, int, int, double, double, int, IReadOnlyDictionary&lt;int, double&gt;?, double, IReadOnlyDictionary&lt;int, double&gt;?, int, IReadOnlyDictionary&lt;int, int&gt;?, double, double, double?, int, int, int, double?, int?, int, double?, double?, int?, int?, int?, double?, int?, long?, long?)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L241'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Dungeon quality, corridor-width, and drunkard-walk spill-out metrics for a realized map.</p>
+<pre><code class='lang-csharp'>public RealizationMetrics(int Width, int Height, double OpenFloorPercent, double SingleFilePercent, IReadOnlyList&lt;Cell&gt; LongestSingleFileRun, int? ExitHops, int ReachableSites, int CorridorNodeCount, int PrefabCount, int DirectDoorCount, int OpenedPockets, double SpillOutPercent, int Overpasses, int LoopCount = 0, double DeadEndPercent = 0, int? CriticalPathTiles = null, double? DetourRatio = 1, double RoomFloorPercent = 0, int ChokepointCount = 0, double MeanSightline = 0, double Linearity = 1, double AspectRatio = 1, int StartEncounterLoopCount = 0, int EncounterEndLoopCount = 0, double StartEncounterCycleEdgeRatio = 0, double EncounterEndCycleEdgeRatio = 0, int EndBranchCount = 0, IReadOnlyDictionary&lt;int, double&gt;? PerFloorOpenFloorPercent = null, double WorstFloorSpillOutPercent = 0, IReadOnlyDictionary&lt;int, double&gt;? PerFloorMeanSightline = null, int ActiveFloorCount = 1, IReadOnlyDictionary&lt;int, int&gt;? PerFloorReachableTiles = null, double VerticalStratificationIndex = 0, double VerticalOverlapRatio = 0, double? VerticalFlowAsymmetry = null, int OneWayLinkCount = 0, int TraversableVerticalLinkCount = 0, int PlayableVerticalLoopCount = 0, double? RecoveryMedianTiles = null, int? RecoveryMaxTiles = null, int RecoveryUnreachableCount = 0, double? FallExtraTravel = null, double? RecoveryToCrossingRatio = null, int? VerticalGroupAlignmentError = null, int? ForeshadowingLeadHops = null, int? RequiredStateSwitches = null, double? StateSpaceExpansion = null, int? VisitedTileStates = null, long? StateSearchMs = null, long? StateSearchAllocatedBytes = null)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>Width</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Total map width in tiles.</p>
+
+</dd><dt><code>Height</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Total map height in tiles.</p>
+
+</dd><dt><code>OpenFloorPercent</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>Percentage of walkable <code>(x, y, floor)</code> tiles after gates open, out of <code>Width * Height * ActiveFloorCount</code>.</p>
+
+</dd><dt><code>SingleFilePercent</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>Percentage of exterior connector centerline tiles lacking an adjacent widening.</p>
+
+</dd><dt><code>LongestSingleFileRun</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>&gt;  </dt>
+<dd>
+
+
+<p>Cells of the longest uninterrupted 1-tile-wide connector stretch.</p>
+
+</dd><dt><code>ExitHops</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>?  </dt>
+<dd>
+
+
+<p>Shortest site-graph hop count from Entry to Exit, or null when unreachable.</p>
+
+</dd><dt><code>ReachableSites</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Count of semantic sites reachable from Entry.</p>
+
+</dd><dt><code>CorridorNodeCount</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Count of graph nodes realized directly as corridors or junctions.</p>
+
+</dd><dt><code>PrefabCount</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Count of graph nodes realized using hand-authored prefabs.</p>
+
+</dd><dt><code>DirectDoorCount</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Count of graph links joined directly across shared doorways with at most 2 exterior tiles.</p>
+
+</dd><dt><code>OpenedPockets</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Count of enclosed rock pockets opened into adjoining tunnels.</p>
+
+</dd><dt><code>SpillOutPercent</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>Percentage of placed site footprint tiles that spilled outside the initial drunkard-walk space, weighted by shell tiles across every floor that has a walk territory.</p>
+
+</dd><dt><code>Overpasses</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Count of perpendicular corridor-over-corridor bridge crossings.</p>
+
+</dd><dt><code>LoopCount</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Undirected cyclomatic complexity (<code>E - V + C</code>) over corridors, measuring tactical flanking loops. Vertical links are not counted; see <code class="paramref">PlayableVerticalLoopCount</code>.</p>
+
+</dd><dt><code>DeadEndPercent</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>Percentage of non-terminal sites with undirected degree 1 (such as vaults or key spurs).</p>
+
+</dd><dt><code>CriticalPathTiles</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>?  </dt>
+<dd>
+
+
+<p>Shortest legal directed tile distance from Entry center to Exit center, counting each vertical link as <span class="xref">Crawl.Labs.LevelGen.RealizationMetrics.VerticalStepCost</span>, or null when unreachable.</p>
+
+</dd><dt><code>DetourRatio</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>?  </dt>
+<dd>
+
+
+<p>Ratio of <code class="paramref">CriticalPathTiles</code> to straight-line Entry-to-Exit Euclidean distance, or null when the exit is unreachable.</p>
+
+</dd><dt><code>RoomFloorPercent</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>Percentage of walkable <code>(x, y, floor)</code> tiles belonging to rooms, prefabs, and junctions versus exterior tunnels.</p>
+
+</dd><dt><code>ChokepointCount</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Count of 1-tile-wide narrow pinch tiles flanked by opposite walls or void.</p>
+
+</dd><dt><code>MeanSightline</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>Average unobstructed 8-direction sightline reach in tiles across walkable floor, pooled over floors by sampled origins. Rays never leave their floor.</p>
+
+</dd><dt><code>Linearity</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>Fraction of reachable sites on the shortest Entry-to-Exit path (<code>1.0</code> is purely linear; lower is more branching).</p>
+
+</dd><dt><code>AspectRatio</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>Bounding-box aspect ratio (<code>max(Width/Height, Height/Width)</code>).</p>
+
+</dd><dt><code>StartEncounterLoopCount</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Cyclomatic complexity (<code>E - V + C</code>) on the induced <code>Start + Encounter</code> subgraph excluding <span class="xref">Crawl.Labs.LevelGen.EdgeKind.MachineSpur</span> edges.</p>
+
+</dd><dt><code>EncounterEndLoopCount</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Cyclomatic complexity (<code>E - V + C</code>) on the induced <code>Encounter + End</code> subgraph excluding <span class="xref">Crawl.Labs.LevelGen.EdgeKind.MachineSpur</span> edges.</p>
+
+</dd><dt><code>StartEncounterCycleEdgeRatio</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>Fraction of non-spur edges in <code>Start + Encounter</code> belonging to at least one cycle (non-bridge edges).</p>
+
+</dd><dt><code>EncounterEndCycleEdgeRatio</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>Fraction of non-spur edges in <code>Encounter + End</code> belonging to at least one cycle (non-bridge edges).</p>
+
+</dd><dt><code>EndBranchCount</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Count of distinct <code>Exit</code> sites and diverging <code>End</code> leaf branches.</p>
+
+</dd><dt><code>PerFloorOpenFloorPercent</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>, <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>&gt;?  </dt>
+<dd>
+
+
+<p>Walkable tile percentage of each active floor's <code>Width * Height</code>, by elevation, so a sparse floor cannot hide. Always set by <span class="xref">Crawl.Labs.LevelGen.RealizationMetrics.Compute(System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.RealizedRoom},System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.RealizedCorridor},System.Int32,System.Int32,System.Collections.Generic.IReadOnlyCollection{Crawl.Dungeon.Cell},System.Int32,Crawl.Labs.LevelGen.SemanticGraph,System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.RealizedLink},System.Collections.Generic.IReadOnlyDictionary{System.Int32,System.Collections.Generic.IReadOnlyList{Crawl.Dungeon.Cell}})</span>.</p>
+
+</dd><dt><code>WorstFloorSpillOutPercent</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>The highest per-floor spill-out percentage among floors with a walk territory.</p>
+
+</dd><dt><code>PerFloorMeanSightline</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>, <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>&gt;?  </dt>
+<dd>
+
+
+<p>Mean sightline reach of each active floor, by elevation. Always set by <span class="xref">Crawl.Labs.LevelGen.RealizationMetrics.Compute(System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.RealizedRoom},System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.RealizedCorridor},System.Int32,System.Int32,System.Collections.Generic.IReadOnlyCollection{Crawl.Dungeon.Cell},System.Int32,Crawl.Labs.LevelGen.SemanticGraph,System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.RealizedLink},System.Collections.Generic.IReadOnlyDictionary{System.Int32,System.Collections.Generic.IReadOnlyList{Crawl.Dungeon.Cell}})</span>.</p>
+
+</dd><dt><code>ActiveFloorCount</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Count of distinct floors that hold a room or corridor.</p>
+
+</dd><dt><code>PerFloorReachableTiles</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>, <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>&gt;?  </dt>
+<dd>
+
+
+<p>Walkable tiles reachable from Entry by legal directed moves on each active floor, by elevation. Always set by <span class="xref">Crawl.Labs.LevelGen.RealizationMetrics.Compute(System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.RealizedRoom},System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.RealizedCorridor},System.Int32,System.Int32,System.Collections.Generic.IReadOnlyCollection{Crawl.Dungeon.Cell},System.Int32,Crawl.Labs.LevelGen.SemanticGraph,System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.RealizedLink},System.Collections.Generic.IReadOnlyDictionary{System.Int32,System.Collections.Generic.IReadOnlyList{Crawl.Dungeon.Cell}})</span>.</p>
+
+</dd><dt><code>VerticalStratificationIndex</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>Normalized Shannon entropy of walkable tiles across active floors: <code>0</code> on one floor, <code>1</code> when tiles split evenly.</p>
+
+</dd><dt><code>VerticalOverlapRatio</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>Fraction of walkable <code>(x, y)</code> columns that are walkable on two or more floors.</p>
+
+</dd><dt><code>VerticalFlowAsymmetry</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>?  </dt>
+<dd>
+
+
+<p><code class="paramref">OneWayLinkCount</code> divided by <code class="paramref">TraversableVerticalLinkCount</code>, or null when there are no links between floors.</p>
+
+</dd><dt><code>OneWayLinkCount</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Count of one-way links (<span class="xref">Crawl.Dungeon.LevelLinkPlan.OneWay</span>: drops and climbs), the numerator of <code class="paramref">VerticalFlowAsymmetry</code>.</p>
+
+</dd><dt><code>TraversableVerticalLinkCount</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Count of links between floors, the denominator of <code class="paramref">VerticalFlowAsymmetry</code>.</p>
+
+</dd><dt><code>PlayableVerticalLoopCount</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Count of one-way descending links whose destination room can legally return to the source room.</p>
+
+</dd><dt><code>RecoveryMedianTiles</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>?  </dt>
+<dd>
+
+
+<p>Median tiles from the landing of each one-way drop back to the near side of the drop's source room (<span class="xref">Crawl.Labs.LevelGen.NodeStamper.SideCells(System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.LocalDoorPort},Crawl.Labs.LevelGen.DoorSideConstraint)</span>), or null without a one-way drop.</p>
+
+</dd><dt><code>RecoveryMaxTiles</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>?  </dt>
+<dd>
+
+
+<p>Longest of those recovery distances, or null without a reachable landing.</p>
+
+</dd><dt><code>RecoveryUnreachableCount</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Count of drop landings that cannot reach their source room's near side. Expected to be 0 on a validated map: <span class="xref">Crawl.Labs.LevelGen.BrogueMachineAnalyzer</span> rejects a drop that cannot recover, on a stricter walk model.</p>
+
+</dd><dt><code>FallExtraTravel</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>?  </dt>
+<dd>
+
+
+<p>Median extra tiles of dropping and recovering versus walking from the same near-side cell to the same far-side cell, or null without a recoverable drop.</p>
+
+</dd><dt><code>RecoveryToCrossingRatio</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>?  </dt>
+<dd>
+
+
+<p>The median recovery distance divided by the median walk on from the near-side cell it returns to, to the nearest far-side cell, or null without a recoverable drop.</p>
+
+</dd><dt><code>VerticalGroupAlignmentError</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>?  </dt>
+<dd>
+
+
+<p>Largest Manhattan distance between the world shaft cell (<span class="xref">Crawl.Labs.LevelGen.RealizedRoom.ShaftCell</span>) of a vertical group member (<span class="xref">Crawl.Labs.LevelGen.SemanticNode.VerticalGroup</span>) and the shaft cell of its group's first member, or null when no group has two shaft cells. Platform pairs are ignored. It is 0 on a validated map.</p>
+
+</dd><dt><code>ForeshadowingLeadHops</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>?  </dt>
+<dd>
+
+
+<p>Fewest room hops by which Entry reaches an overlook's viewer before its target, over eligible overlooks, or null when none is eligible.</p>
+
+</dd><dt><code>RequiredStateSwitches</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>?  </dt>
+<dd>
+
+
+<p>Fewest uses of held switches and selectors on any winning path from the spawn to the exit, or null when the exact state search passed a limit or the spawn cannot reach the exit.</p>
+
+</dd><dt><code>StateSpaceExpansion</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>?  </dt>
+<dd>
+
+
+<p>VisitedTileStates divided by the distinct walkable tiles the state search counted, rounded to 3 decimals, or null when the state search did not run. A diagnostic, not a gate.</p>
+
+</dd><dt><code>VisitedTileStates</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>?  </dt>
+<dd>
+
+
+<p>Distinct (cell, facts, machine state) states the forward state search visited, or null when the state search did not run.</p>
+
+</dd><dt><code>StateSearchMs</code> <a href='https://learn.microsoft.com/dotnet/api/system.int64'>long</a>?  </dt>
+<dd>
+
+
+<p>Milliseconds the state search took, or null when it did not run.</p>
+
+</dd><dt><code>StateSearchAllocatedBytes</code> <a href='https://learn.microsoft.com/dotnet/api/system.int64'>long</a>?  </dt>
+<dd>
+
+
+<p>Bytes the state search allocated on its thread, or null when it did not run.</p>
+
+</dd></dl><h2 class='section'>Fields</h2><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.VerticalStepCost' data-commentid='F:Crawl.Labs.LevelGen.RealizationMetrics.VerticalStepCost' id='Crawl_Labs_LevelGen_RealizationMetrics_VerticalStepCost'>VerticalStepCost    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L294'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The path cost of taking one vertical link, in tiles. A stair, drop, or return costs the same as one ordinary step.</p>
+<pre><code class='lang-csharp'>public const int VerticalStepCost = 1</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.ActiveFloorCount' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.ActiveFloorCount' id='Crawl_Labs_LevelGen_RealizationMetrics_ActiveFloorCount'>ActiveFloorCount    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L272'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Count of distinct floors that hold a room or corridor.</p>
+<pre><code class='lang-csharp'>public int ActiveFloorCount { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.AspectRatio' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.AspectRatio' id='Crawl_Labs_LevelGen_RealizationMetrics_AspectRatio'>AspectRatio    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L263'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Bounding-box aspect ratio (<code>max(Width/Height, Height/Width)</code>).</p>
+<pre><code class='lang-csharp'>public double AspectRatio { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.ChokepointCount' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.ChokepointCount' id='Crawl_Labs_LevelGen_RealizationMetrics_ChokepointCount'>ChokepointCount    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L260'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Count of 1-tile-wide narrow pinch tiles flanked by opposite walls or void.</p>
+<pre><code class='lang-csharp'>public int ChokepointCount { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.CorridorNodeCount' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.CorridorNodeCount' id='Crawl_Labs_LevelGen_RealizationMetrics_CorridorNodeCount'>CorridorNodeCount    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L249'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Count of graph nodes realized directly as corridors or junctions.</p>
+<pre><code class='lang-csharp'>public int CorridorNodeCount { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.CriticalPathTiles' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.CriticalPathTiles' id='Crawl_Labs_LevelGen_RealizationMetrics_CriticalPathTiles'>CriticalPathTiles    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L257'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Shortest legal directed tile distance from Entry center to Exit center, counting each vertical link as <span class="xref">Crawl.Labs.LevelGen.RealizationMetrics.VerticalStepCost</span>, or null when unreachable.</p>
+<pre><code class='lang-csharp'>public int? CriticalPathTiles { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.DeadEndPercent' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.DeadEndPercent' id='Crawl_Labs_LevelGen_RealizationMetrics_DeadEndPercent'>DeadEndPercent    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L256'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Percentage of non-terminal sites with undirected degree 1 (such as vaults or key spurs).</p>
+<pre><code class='lang-csharp'>public double DeadEndPercent { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.DetourRatio' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.DetourRatio' id='Crawl_Labs_LevelGen_RealizationMetrics_DetourRatio'>DetourRatio    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L258'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Ratio of <code class="paramref">CriticalPathTiles</code> to straight-line Entry-to-Exit Euclidean distance, or null when the exit is unreachable.</p>
+<pre><code class='lang-csharp'>public double? DetourRatio { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.DirectDoorCount' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.DirectDoorCount' id='Crawl_Labs_LevelGen_RealizationMetrics_DirectDoorCount'>DirectDoorCount    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L251'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Count of graph links joined directly across shared doorways with at most 2 exterior tiles.</p>
+<pre><code class='lang-csharp'>public int DirectDoorCount { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.EncounterEndCycleEdgeRatio' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.EncounterEndCycleEdgeRatio' id='Crawl_Labs_LevelGen_RealizationMetrics_EncounterEndCycleEdgeRatio'>EncounterEndCycleEdgeRatio    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L267'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Fraction of non-spur edges in <code>Encounter + End</code> belonging to at least one cycle (non-bridge edges).</p>
+<pre><code class='lang-csharp'>public double EncounterEndCycleEdgeRatio { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.EncounterEndLoopCount' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.EncounterEndLoopCount' id='Crawl_Labs_LevelGen_RealizationMetrics_EncounterEndLoopCount'>EncounterEndLoopCount    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L265'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Cyclomatic complexity (<code>E - V + C</code>) on the induced <code>Encounter + End</code> subgraph excluding <span class="xref">Crawl.Labs.LevelGen.EdgeKind.MachineSpur</span> edges.</p>
+<pre><code class='lang-csharp'>public int EncounterEndLoopCount { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.EndBranchCount' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.EndBranchCount' id='Crawl_Labs_LevelGen_RealizationMetrics_EndBranchCount'>EndBranchCount    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L268'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Count of distinct <code>Exit</code> sites and diverging <code>End</code> leaf branches.</p>
+<pre><code class='lang-csharp'>public int EndBranchCount { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.ExitHops' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.ExitHops' id='Crawl_Labs_LevelGen_RealizationMetrics_ExitHops'>ExitHops    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L247'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Shortest site-graph hop count from Entry to Exit, or null when unreachable.</p>
+<pre><code class='lang-csharp'>public int? ExitHops { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.FallExtraTravel' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.FallExtraTravel' id='Crawl_Labs_LevelGen_RealizationMetrics_FallExtraTravel'>FallExtraTravel    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L283'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Median extra tiles of dropping and recovering versus walking from the same near-side cell to the same far-side cell, or null without a recoverable drop.</p>
+<pre><code class='lang-csharp'>public double? FallExtraTravel { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.ForeshadowingLeadHops' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.ForeshadowingLeadHops' id='Crawl_Labs_LevelGen_RealizationMetrics_ForeshadowingLeadHops'>ForeshadowingLeadHops    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L286'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Fewest room hops by which Entry reaches an overlook's viewer before its target, over eligible overlooks, or null when none is eligible.</p>
+<pre><code class='lang-csharp'>public int? ForeshadowingLeadHops { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.Height' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.Height' id='Crawl_Labs_LevelGen_RealizationMetrics_Height'>Height    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L243'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Total map height in tiles.</p>
+<pre><code class='lang-csharp'>public int Height { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.Linearity' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.Linearity' id='Crawl_Labs_LevelGen_RealizationMetrics_Linearity'>Linearity    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L262'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Fraction of reachable sites on the shortest Entry-to-Exit path (<code>1.0</code> is purely linear; lower is more branching).</p>
+<pre><code class='lang-csharp'>public double Linearity { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.LongestSingleFileRun' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.LongestSingleFileRun' id='Crawl_Labs_LevelGen_RealizationMetrics_LongestSingleFileRun'>LongestSingleFileRun    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L246'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Cells of the longest uninterrupted 1-tile-wide connector stretch.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;Cell&gt; LongestSingleFileRun { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.LoopCount' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.LoopCount' id='Crawl_Labs_LevelGen_RealizationMetrics_LoopCount'>LoopCount    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L255'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Undirected cyclomatic complexity (<code>E - V + C</code>) over corridors, measuring tactical flanking loops. Vertical links are not counted; see <code class="paramref">PlayableVerticalLoopCount</code>.</p>
+<pre><code class='lang-csharp'>public int LoopCount { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.MeanSightline' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.MeanSightline' id='Crawl_Labs_LevelGen_RealizationMetrics_MeanSightline'>MeanSightline    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L261'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Average unobstructed 8-direction sightline reach in tiles across walkable floor, pooled over floors by sampled origins. Rays never leave their floor.</p>
+<pre><code class='lang-csharp'>public double MeanSightline { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.OneWayLinkCount' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.OneWayLinkCount' id='Crawl_Labs_LevelGen_RealizationMetrics_OneWayLinkCount'>OneWayLinkCount    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L277'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Count of one-way links (<span class="xref">Crawl.Dungeon.LevelLinkPlan.OneWay</span>: drops and climbs), the numerator of <code class="paramref">VerticalFlowAsymmetry</code>.</p>
+<pre><code class='lang-csharp'>public int OneWayLinkCount { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.OpenFloorPercent' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.OpenFloorPercent' id='Crawl_Labs_LevelGen_RealizationMetrics_OpenFloorPercent'>OpenFloorPercent    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L244'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Percentage of walkable <code>(x, y, floor)</code> tiles after gates open, out of <code>Width * Height * ActiveFloorCount</code>.</p>
+<pre><code class='lang-csharp'>public double OpenFloorPercent { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.OpenedPockets' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.OpenedPockets' id='Crawl_Labs_LevelGen_RealizationMetrics_OpenedPockets'>OpenedPockets    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L252'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Count of enclosed rock pockets opened into adjoining tunnels.</p>
+<pre><code class='lang-csharp'>public int OpenedPockets { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.Overpasses' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.Overpasses' id='Crawl_Labs_LevelGen_RealizationMetrics_Overpasses'>Overpasses    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L254'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Count of perpendicular corridor-over-corridor bridge crossings.</p>
+<pre><code class='lang-csharp'>public int Overpasses { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.PerFloorMeanSightline' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.PerFloorMeanSightline' id='Crawl_Labs_LevelGen_RealizationMetrics_PerFloorMeanSightline'>PerFloorMeanSightline    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L271'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Mean sightline reach of each active floor, by elevation. Always set by <span class="xref">Crawl.Labs.LevelGen.RealizationMetrics.Compute(System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.RealizedRoom},System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.RealizedCorridor},System.Int32,System.Int32,System.Collections.Generic.IReadOnlyCollection{Crawl.Dungeon.Cell},System.Int32,Crawl.Labs.LevelGen.SemanticGraph,System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.RealizedLink},System.Collections.Generic.IReadOnlyDictionary{System.Int32,System.Collections.Generic.IReadOnlyList{Crawl.Dungeon.Cell}})</span>.</p>
+<pre><code class='lang-csharp'>public IReadOnlyDictionary&lt;int, double&gt;? PerFloorMeanSightline { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>, <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>&gt;?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.PerFloorOpenFloorPercent' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.PerFloorOpenFloorPercent' id='Crawl_Labs_LevelGen_RealizationMetrics_PerFloorOpenFloorPercent'>PerFloorOpenFloorPercent    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L269'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Walkable tile percentage of each active floor's <code>Width * Height</code>, by elevation, so a sparse floor cannot hide. Always set by <span class="xref">Crawl.Labs.LevelGen.RealizationMetrics.Compute(System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.RealizedRoom},System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.RealizedCorridor},System.Int32,System.Int32,System.Collections.Generic.IReadOnlyCollection{Crawl.Dungeon.Cell},System.Int32,Crawl.Labs.LevelGen.SemanticGraph,System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.RealizedLink},System.Collections.Generic.IReadOnlyDictionary{System.Int32,System.Collections.Generic.IReadOnlyList{Crawl.Dungeon.Cell}})</span>.</p>
+<pre><code class='lang-csharp'>public IReadOnlyDictionary&lt;int, double&gt;? PerFloorOpenFloorPercent { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>, <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>&gt;?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.PerFloorReachableTiles' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.PerFloorReachableTiles' id='Crawl_Labs_LevelGen_RealizationMetrics_PerFloorReachableTiles'>PerFloorReachableTiles    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L273'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Walkable tiles reachable from Entry by legal directed moves on each active floor, by elevation. Always set by <span class="xref">Crawl.Labs.LevelGen.RealizationMetrics.Compute(System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.RealizedRoom},System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.RealizedCorridor},System.Int32,System.Int32,System.Collections.Generic.IReadOnlyCollection{Crawl.Dungeon.Cell},System.Int32,Crawl.Labs.LevelGen.SemanticGraph,System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.RealizedLink},System.Collections.Generic.IReadOnlyDictionary{System.Int32,System.Collections.Generic.IReadOnlyList{Crawl.Dungeon.Cell}})</span>.</p>
+<pre><code class='lang-csharp'>public IReadOnlyDictionary&lt;int, int&gt;? PerFloorReachableTiles { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>, <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>&gt;?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.PlayableVerticalLoopCount' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.PlayableVerticalLoopCount' id='Crawl_Labs_LevelGen_RealizationMetrics_PlayableVerticalLoopCount'>PlayableVerticalLoopCount    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L279'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Count of one-way descending links whose destination room can legally return to the source room.</p>
+<pre><code class='lang-csharp'>public int PlayableVerticalLoopCount { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.PrefabCount' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.PrefabCount' id='Crawl_Labs_LevelGen_RealizationMetrics_PrefabCount'>PrefabCount    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L250'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Count of graph nodes realized using hand-authored prefabs.</p>
+<pre><code class='lang-csharp'>public int PrefabCount { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.ReachableSites' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.ReachableSites' id='Crawl_Labs_LevelGen_RealizationMetrics_ReachableSites'>ReachableSites    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L248'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Count of semantic sites reachable from Entry.</p>
+<pre><code class='lang-csharp'>public int ReachableSites { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.RecoveryMaxTiles' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.RecoveryMaxTiles' id='Crawl_Labs_LevelGen_RealizationMetrics_RecoveryMaxTiles'>RecoveryMaxTiles    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L281'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Longest of those recovery distances, or null without a reachable landing.</p>
+<pre><code class='lang-csharp'>public int? RecoveryMaxTiles { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.RecoveryMedianTiles' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.RecoveryMedianTiles' id='Crawl_Labs_LevelGen_RealizationMetrics_RecoveryMedianTiles'>RecoveryMedianTiles    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L280'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Median tiles from the landing of each one-way drop back to the near side of the drop's source room (<span class="xref">Crawl.Labs.LevelGen.NodeStamper.SideCells(System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.LocalDoorPort},Crawl.Labs.LevelGen.DoorSideConstraint)</span>), or null without a one-way drop.</p>
+<pre><code class='lang-csharp'>public double? RecoveryMedianTiles { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.RecoveryToCrossingRatio' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.RecoveryToCrossingRatio' id='Crawl_Labs_LevelGen_RealizationMetrics_RecoveryToCrossingRatio'>RecoveryToCrossingRatio    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L284'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The median recovery distance divided by the median walk on from the near-side cell it returns to, to the nearest far-side cell, or null without a recoverable drop.</p>
+<pre><code class='lang-csharp'>public double? RecoveryToCrossingRatio { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.RecoveryUnreachableCount' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.RecoveryUnreachableCount' id='Crawl_Labs_LevelGen_RealizationMetrics_RecoveryUnreachableCount'>RecoveryUnreachableCount    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L282'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Count of drop landings that cannot reach their source room's near side. Expected to be 0 on a validated map: <span class="xref">Crawl.Labs.LevelGen.BrogueMachineAnalyzer</span> rejects a drop that cannot recover, on a stricter walk model.</p>
+<pre><code class='lang-csharp'>public int RecoveryUnreachableCount { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.RequiredStateSwitches' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.RequiredStateSwitches' id='Crawl_Labs_LevelGen_RealizationMetrics_RequiredStateSwitches'>RequiredStateSwitches    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L287'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Fewest uses of held switches and selectors on any winning path from the spawn to the exit, or null when the exact state search passed a limit or the spawn cannot reach the exit.</p>
+<pre><code class='lang-csharp'>public int? RequiredStateSwitches { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.RoomFloorPercent' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.RoomFloorPercent' id='Crawl_Labs_LevelGen_RealizationMetrics_RoomFloorPercent'>RoomFloorPercent    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L259'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Percentage of walkable <code>(x, y, floor)</code> tiles belonging to rooms, prefabs, and junctions versus exterior tunnels.</p>
+<pre><code class='lang-csharp'>public double RoomFloorPercent { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.SingleFilePercent' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.SingleFilePercent' id='Crawl_Labs_LevelGen_RealizationMetrics_SingleFilePercent'>SingleFilePercent    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L245'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Percentage of exterior connector centerline tiles lacking an adjacent widening.</p>
+<pre><code class='lang-csharp'>public double SingleFilePercent { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.SpillOutPercent' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.SpillOutPercent' id='Crawl_Labs_LevelGen_RealizationMetrics_SpillOutPercent'>SpillOutPercent    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L253'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Percentage of placed site footprint tiles that spilled outside the initial drunkard-walk space, weighted by shell tiles across every floor that has a walk territory.</p>
+<pre><code class='lang-csharp'>public double SpillOutPercent { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.StartEncounterCycleEdgeRatio' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.StartEncounterCycleEdgeRatio' id='Crawl_Labs_LevelGen_RealizationMetrics_StartEncounterCycleEdgeRatio'>StartEncounterCycleEdgeRatio    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L266'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Fraction of non-spur edges in <code>Start + Encounter</code> belonging to at least one cycle (non-bridge edges).</p>
+<pre><code class='lang-csharp'>public double StartEncounterCycleEdgeRatio { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.StartEncounterLoopCount' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.StartEncounterLoopCount' id='Crawl_Labs_LevelGen_RealizationMetrics_StartEncounterLoopCount'>StartEncounterLoopCount    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L264'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Cyclomatic complexity (<code>E - V + C</code>) on the induced <code>Start + Encounter</code> subgraph excluding <span class="xref">Crawl.Labs.LevelGen.EdgeKind.MachineSpur</span> edges.</p>
+<pre><code class='lang-csharp'>public int StartEncounterLoopCount { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.StateSearchAllocatedBytes' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.StateSearchAllocatedBytes' id='Crawl_Labs_LevelGen_RealizationMetrics_StateSearchAllocatedBytes'>StateSearchAllocatedBytes    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L291'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Bytes the state search allocated on its thread, or null when it did not run.</p>
+<pre><code class='lang-csharp'>public long? StateSearchAllocatedBytes { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int64'>long</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.StateSearchMs' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.StateSearchMs' id='Crawl_Labs_LevelGen_RealizationMetrics_StateSearchMs'>StateSearchMs    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L290'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Milliseconds the state search took, or null when it did not run.</p>
+<pre><code class='lang-csharp'>public long? StateSearchMs { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int64'>long</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.StateSpaceExpansion' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.StateSpaceExpansion' id='Crawl_Labs_LevelGen_RealizationMetrics_StateSpaceExpansion'>StateSpaceExpansion    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L288'><i class='bi bi-code-slash'></i></a></h3>
+ <p>VisitedTileStates divided by the distinct walkable tiles the state search counted, rounded to 3 decimals, or null when the state search did not run. A diagnostic, not a gate.</p>
+<pre><code class='lang-csharp'>public double? StateSpaceExpansion { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.TraversableVerticalLinkCount' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.TraversableVerticalLinkCount' id='Crawl_Labs_LevelGen_RealizationMetrics_TraversableVerticalLinkCount'>TraversableVerticalLinkCount    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L278'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Count of links between floors, the denominator of <code class="paramref">VerticalFlowAsymmetry</code>.</p>
+<pre><code class='lang-csharp'>public int TraversableVerticalLinkCount { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.VerticalFlowAsymmetry' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.VerticalFlowAsymmetry' id='Crawl_Labs_LevelGen_RealizationMetrics_VerticalFlowAsymmetry'>VerticalFlowAsymmetry    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L276'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code class="paramref">OneWayLinkCount</code> divided by <code class="paramref">TraversableVerticalLinkCount</code>, or null when there are no links between floors.</p>
+<pre><code class='lang-csharp'>public double? VerticalFlowAsymmetry { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.VerticalGroupAlignmentError' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.VerticalGroupAlignmentError' id='Crawl_Labs_LevelGen_RealizationMetrics_VerticalGroupAlignmentError'>VerticalGroupAlignmentError    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L285'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Largest Manhattan distance between the world shaft cell (<span class="xref">Crawl.Labs.LevelGen.RealizedRoom.ShaftCell</span>) of a vertical group member (<span class="xref">Crawl.Labs.LevelGen.SemanticNode.VerticalGroup</span>) and the shaft cell of its group's first member, or null when no group has two shaft cells. Platform pairs are ignored. It is 0 on a validated map.</p>
+<pre><code class='lang-csharp'>public int? VerticalGroupAlignmentError { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.VerticalOverlapRatio' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.VerticalOverlapRatio' id='Crawl_Labs_LevelGen_RealizationMetrics_VerticalOverlapRatio'>VerticalOverlapRatio    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L275'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Fraction of walkable <code>(x, y)</code> columns that are walkable on two or more floors.</p>
+<pre><code class='lang-csharp'>public double VerticalOverlapRatio { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.VerticalStratificationIndex' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.VerticalStratificationIndex' id='Crawl_Labs_LevelGen_RealizationMetrics_VerticalStratificationIndex'>VerticalStratificationIndex    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L274'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Normalized Shannon entropy of walkable tiles across active floors: <code>0</code> on one floor, <code>1</code> when tiles split evenly.</p>
+<pre><code class='lang-csharp'>public double VerticalStratificationIndex { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.VisitedTileStates' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.VisitedTileStates' id='Crawl_Labs_LevelGen_RealizationMetrics_VisitedTileStates'>VisitedTileStates    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L289'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Distinct (cell, facts, machine state) states the forward state search visited, or null when the state search did not run.</p>
+<pre><code class='lang-csharp'>public int? VisitedTileStates { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.Width' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.Width' id='Crawl_Labs_LevelGen_RealizationMetrics_Width'>Width    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L242'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Total map width in tiles.</p>
+<pre><code class='lang-csharp'>public int Width { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.WorstFloorSpillOutPercent' data-commentid='P:Crawl.Labs.LevelGen.RealizationMetrics.WorstFloorSpillOutPercent' id='Crawl_Labs_LevelGen_RealizationMetrics_WorstFloorSpillOutPercent'>WorstFloorSpillOutPercent    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L270'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The highest per-floor spill-out percentage among floors with a walk territory.</p>
+<pre><code class='lang-csharp'>public double WorstFloorSpillOutPercent { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl.Labs.LevelGen.RealizationMetrics.Compute(System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.RealizedRoom},System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.RealizedCorridor},System.Int32,System.Int32,System.Collections.Generic.IReadOnlyCollection{Crawl.Dungeon.Cell},System.Int32,Crawl.Labs.LevelGen.SemanticGraph,System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.RealizedLink},System.Collections.Generic.IReadOnlyDictionary{System.Int32,System.Collections.Generic.IReadOnlyList{Crawl.Dungeon.Cell}})' data-commentid='M:Crawl.Labs.LevelGen.RealizationMetrics.Compute(System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.RealizedRoom},System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.RealizedCorridor},System.Int32,System.Int32,System.Collections.Generic.IReadOnlyCollection{Crawl.Dungeon.Cell},System.Int32,Crawl.Labs.LevelGen.SemanticGraph,System.Collections.Generic.IReadOnlyList{Crawl.Labs.LevelGen.RealizedLink},System.Collections.Generic.IReadOnlyDictionary{System.Int32,System.Collections.Generic.IReadOnlyList{Crawl.Dungeon.Cell}})' id='Crawl_Labs_LevelGen_RealizationMetrics_Compute_System_Collections_Generic_IReadOnlyList_Crawl_Labs_LevelGen_RealizedRoom__System_Collections_Generic_IReadOnlyList_Crawl_Labs_LevelGen_RealizedCorridor__System_Int32_System_Int32_System_Collections_Generic_IReadOnlyCollection_Crawl_Dungeon_Cell__System_Int32_Crawl_Labs_LevelGen_SemanticGraph_System_Collections_Generic_IReadOnlyList_Crawl_Labs_LevelGen_RealizedLink__System_Collections_Generic_IReadOnlyDictionary_System_Int32_System_Collections_Generic_IReadOnlyList_Crawl_Dungeon_Cell___'>Compute(IReadOnlyList&lt;RealizedRoom&gt;, IReadOnlyList&lt;RealizedCorridor&gt;, int, int, IReadOnlyCollection&lt;Cell&gt;?, int, SemanticGraph?, IReadOnlyList&lt;RealizedLink&gt;?, IReadOnlyDictionary&lt;int, IReadOnlyList&lt;Cell&gt;&gt;?)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/RealizedMap.cs#L311'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Computes dungeon and realization metrics for <code class="paramref">rooms</code> and <code class="paramref">corridors</code>.</p>
+<pre><code class='lang-csharp'>public static RealizationMetrics Compute(IReadOnlyList&lt;RealizedRoom&gt; rooms, IReadOnlyList&lt;RealizedCorridor&gt; corridors, int width, int height, IReadOnlyCollection&lt;Cell&gt;? walkTerritory = null, int openedPockets = 0, SemanticGraph? graph = null, IReadOnlyList&lt;RealizedLink&gt;? links = null, IReadOnlyDictionary&lt;int, IReadOnlyList&lt;Cell&gt;&gt;? walkTerritoryByFloor = null)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>rooms</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Labs.LevelGen.RealizedRoom.html'>RealizedRoom</a>&gt;  </dt>
+<dd>
+
+
+<p>Positioned rooms, prefabs, and corridor-nodes.</p>
+
+</dd><dt><code>corridors</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Labs.LevelGen.RealizedCorridor.html'>RealizedCorridor</a>&gt;  </dt>
+<dd>
+
+
+<p>Stage-2 tunneled corridors and direct doorway thresholds.</p>
+
+</dd><dt><code>width</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Map width in tiles.</p>
+
+</dd><dt><code>height</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Map height in tiles.</p>
+
+</dd><dt><code>walkTerritory</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1'>IReadOnlyCollection</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>&gt;?  </dt>
+<dd>
+
+
+<p>Drunkard's-walk rough space cells of floor 0 from Stage 1. Ignored when <code class="paramref">walkTerritoryByFloor</code> is set.</p>
+
+</dd><dt><code>openedPockets</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Number of enclosed pockets opened during tunnel shaping.</p>
+
+</dd><dt><code>graph</code> <a href='Crawl.Labs.LevelGen.SemanticGraph.html'>SemanticGraph</a>?  </dt>
+<dd>
+
+
+<p>Optional source semantic graph used to identify <span class="xref">Crawl.Labs.LevelGen.EdgeKind.MachineSpur</span> edges, vertical groups and overlooks.</p>
+
+</dd><dt><code>links</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Labs.LevelGen.RealizedLink.html'>RealizedLink</a>&gt;?  </dt>
+<dd>
+
+
+<p>Optional links between floors, whose ends index <code class="paramref">rooms</code>. Without them every floor is isolated.</p>
+
+</dd><dt><code>walkTerritoryByFloor</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>, <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Dungeon.Cell.html'>Cell</a>&gt;&gt;?  </dt>
+<dd>
+
+
+<p>Optional walk territory of each floor by elevation.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.Labs.LevelGen.RealizationMetrics.html'>RealizationMetrics</a>  </dt>
+<dd>
+
+
+<p>The computed <span class="xref">Crawl.Labs.LevelGen.RealizationMetrics</span>.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

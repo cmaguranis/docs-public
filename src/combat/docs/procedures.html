@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Combat procedure recipes | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Combat procedure recipes | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="combat-procedure-recipes">Combat procedure recipes</h1>
+
+<p>Advance waiting fighters to COM, prepare their selected moves to ACT, and run each move through your combat session.</p>
+<h2 id="drive-a-complete-tick">Drive a complete tick</h2>
+<p>This loop uses the Signal catalog and session from the <a href="../README.html">startup example</a>. Each fighter acts once. An ongoing encounter re-enters WAIT at its recovery gauge after executing a move.</p>
+<pre><code class="lang-csharp">var clock = new InitiativeClock&lt;string&gt;(0.6f);
+var fighters = new[] { &quot;scout&quot;, &quot;warden&quot; };
+var gauge = fighters.ToDictionary(id =&gt; id, _ =&gt; 0f);
+var waiting = fighters.ToHashSet();
+var preparing = new List&lt;string&gt;();
+var history = new List&lt;SequencedEvent&gt;();
+const float tick = 0.1f;
+while (waiting.Count &gt; 0 || preparing.Count &gt; 0)
+{
+  // Only fighters already preparing at the start of this tick spend it preparing.
+  foreach (var id in preparing.ToArray())
+  {
+    gauge[id] = clock.Prepare(gauge[id], 0.5f, tick);
+    if (gauge[id] &gt;= 1f)
+    {
+      history.AddRange(battle.Execute(&quot;Signal&quot;, id));
+      preparing.Remove(id);
+    }
+  }
+  foreach (var id in fighters.Where(waiting.Contains))
+  {
+    gauge[id] = clock.Wait(id, gauge[id], id == &quot;scout&quot; ? 0.4f : 0.2f, tick);
+  }
+  while (clock.TryTakeReady(out var id))
+  {
+    waiting.Remove(id);
+    preparing.Add(id);
+  }
+}
+</code></pre>
+<p>Scout signals first. The history contains both Flared events in sequence order. This host starts preparation on the tick after COM. If two preparations finish together, it executes them in the order they entered the preparing list. The host chooses the ACT tie order. At COM, arrival time is the remaining distance divided by the waiting rate,
+with a floor of zero. <code>Wait</code> discards any surplus time at COM. Pass the same total windup to each <code>Prepare</code> call
+(0.5 seconds here) along with the time elapsed this tick. If selection requires player input, keep the pending
+arrivals on the clock and resume draining after the player answers.</p>
+<h2 id="apply-effects-in-order">Apply effects in order</h2>
+<p>Register a typed argument record with <code>ProcedureRegistry&lt;TInput&gt;.Add&lt;TArgs&gt;</code>. Reject an invalid quantity by throwing <code>FormatException</code> inside the compiler, before returning the input factory. For example, reject a nonpositive healing amount in the compiler so the diagnostic names the move, even when the same argument type serves several procedures. The catalog adds the source, location and move ID. Use the supplied authored ID as the root's <code>IMoveAction.Move</code>. Multiple rows can name one procedure with different arguments.</p>
+<p>Inside <code>Execute(ActionContext context)</code>, push work in the order it must run. For example, a healing root can call:</p>
+<pre><code class="lang-csharp">context.Push(new ApplyEffects(actor, new EffectTarget.Actor(target), [new Heal(amount)]));
+return StepResult.Done;
+</code></pre>
+<p>Import <code>Crawl.Content</code>, <code>Crawl.World</code> and <code>Crawl.Capabilities</code>. Install <code>new EffectResolver(new HealHandler())</code> in the machine's <code>ActionServices</code>, and give the target a <code>Health</code> component. To report actual restored HP, push a second action after the effect. It observes the capped result. Alternatively return <code>StepResult.Continue(next)</code> to resume the root after its children finish. See <a href="../../world/README.html">world actions</a>.</p>
+<h2 id="offer-input-during-a-move">Offer input during a move</h2>
+<p>Push a <code>ChoiceAction</code> with one <code>Choice</code> per answer. When <code>CombatSession.Execute</code> returns, read <code>PendingChoice</code>. Show its options, keep the clock paused, and call <code>Select(offer.ChoiceId, zeroBasedIndex)</code>. The returned events include the chosen branch and any resumed parent. A batch can finish at another offer. Preserve the same session and machine throughout the encounter.</p>
+<h2 id="run-the-playable-game">Run the playable game</h2>
+<p>The field supplies the opening and formation. The battle loads its roster, abilities and procedure sheets. At COM the battle records the ability, equipment modifiers, resource cost and target. At ACT it rechecks blocking, sets recovery IP, and calls the compiled action. The action can complete immediately or put a fighter into motion. The physics host advances navigation, animation and projectiles over subsequent ticks. Impact applies damage and interruption on the same world as the command.</p>
+<p>To tune Warden's starting HP, edit the Warden row in <code>data/initiative/fighters.yaml</code>. To add a stronger healing spell, add a row to <code>data/initiative/procedures.yaml</code> such as:</p>
+<pre><code class="lang-yaml">  - { id: GreaterHeal, procedure: heal, args: { amount: 32 } }
+</code></pre>
+<p>Create <code>data/initiative/abilities/GreaterHeal.yaml</code> with <code>procedure: dress</code>, <code>action: GreaterHeal</code>, a Fluent
+label, a windup, a cue, and an MP cost and level. Provide the label and its <code>-help</code> message in the locale
+catalog. The procedure family supplies targeting, resource and UI rules. The <code>action</code> field selects the
+move to run at ACT. When omitted, the loader derives the move ID from the family name in PascalCase.
+<a href="../../../scenes/initiative/README.html">Initiative ability guide</a></p>
+<h2 id="class-responsibilities">Class responsibilities</h2>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Owns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>InitiativeClock</td>
+<td>Orders arrivals within a tick and clamps WAIT and preparation. A fighter's gauge stays with its host.</td>
+</tr>
+<tr>
+<td>ProcedureRegistry and MoveCatalog</td>
+<td>Bind YAML args to registered compiler functions, reject malformed content and build a move by ID.</td>
+</tr>
+<tr>
+<td>CombatSession</td>
+<td>Starts or resumes the action machine, collects numbered events and stops at idle or input.</td>
+</tr>
+<tr>
+<td>ActionStackMachine</td>
+<td>Allocates execution IDs, runs children and continuations, dispatches reactions and holds pending input. An exception discards pending work. Changes already applied to the world remain.</td>
+</tr>
+<tr>
+<td>InitiativeActions</td>
+<td>Adapts the playable game's menu and ability selection to one session.</td>
+</tr>
+<tr>
+<td>InitiativeBattle.Procedures</td>
+<td>Registers trial behaviors. Healing pushes the health effect and result message in sequence. Support procedures share target revalidation. Approach and relocation hand movement to physics.</td>
+</tr>
+<tr>
+<td>InitiativeFighter and InitiativeBattle</td>
+<td>Own game-specific stats, combat phases, tactics, spatial targeting, progression and presentation.</td>
+</tr>
+</tbody>
+</table>
+<p>The trial AI reads healing and fortification priority lists and both opportunity probabilities from the <code>tactics</code> mapping in <code>data/initiative/abilities.yaml</code>. C# checks target eligibility, terrain and resources before committing a choice.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

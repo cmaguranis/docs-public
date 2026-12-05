@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class Fact | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class Fact | Crawl3 ">
+      
+      <meta name="description" content="A validated relation with immutable clingo symbol arguments.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.Grounding.Fact' data-commentid='T:Crawl.Grounding.Fact' id='Crawl_Grounding_Fact'>Class Fact    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/grounding/Fact.cs#L15'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.Grounding.html'>Crawl.Grounding</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl.Grounding.dll</dd></dl>
+</div><p>A validated relation with immutable clingo symbol arguments.</p>
+<pre><code class='lang-csharp'>public sealed class Fact : IEquatable&lt;Fact&gt;</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.Grounding.Fact.html'>Fact</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.iequatable-1'>IEquatable&lt;Fact&gt;</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Examples</h2><pre><code class="lang-csharp">var fact = Fact.Of(Relations.InEncounter, entityId, encounterId);
+var member = fact.Entity(0);</code></pre>
+<h2 class='section'>Constructors</h2><h3 class='section api' data-uid='Crawl.Grounding.Fact.#ctor(Crawl.Grounding.Relation,Crawl.Clingo.Symbol[])' data-commentid='M:Crawl.Grounding.Fact.#ctor(Crawl.Grounding.Relation,Crawl.Clingo.Symbol[])' id='Crawl_Grounding_Fact__ctor_Crawl_Grounding_Relation_Crawl_Clingo_Symbol___'>Fact(Relation, params Symbol[])    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/grounding/Fact.cs#L22'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Creates a fact after validating its arity and argument values.</p>
+<pre><code class='lang-csharp'>public Fact(Relation relation, params Symbol[] values)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>relation</code> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+<p>The predicate declaration.</p>
+
+</dd><dt><code>values</code> <a href='Crawl.Clingo.Symbol.html'>Symbol</a>[]  </dt>
+<dd>
+
+
+<p>The argument symbols in order.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentnullexception'>ArgumentNullException</a>  </dt>
+<dd>
+
+
+<p>The relation or symbol array is null.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentexception'>ArgumentException</a>  </dt>
+<dd>
+
+
+<p>The arity or a symbol does not meet the relation's declaration.</p>
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl.Grounding.Fact.Atom' data-commentid='P:Crawl.Grounding.Fact.Atom' id='Crawl_Grounding_Fact_Atom'>Atom    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/grounding/Fact.cs#L58'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The fact as a clingo atom.</p>
+<pre><code class='lang-csharp'>public SymbolFunction Atom { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Clingo.SymbolFunction.html'>SymbolFunction</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Grounding.Fact.Relation' data-commentid='P:Crawl.Grounding.Fact.Relation' id='Crawl_Grounding_Fact_Relation'>Relation    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/grounding/Fact.cs#L52'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The predicate declaration.</p>
+<pre><code class='lang-csharp'>public Relation Relation { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Grounding.Fact.Text' data-commentid='P:Crawl.Grounding.Fact.Text' id='Crawl_Grounding_Fact_Text'>Text    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/grounding/Fact.cs#L61'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The atom in clingo syntax without the trailing period, such as <code>entity(e(&quot;...&quot;))</code>.</p>
+<pre><code class='lang-csharp'>public string Text { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Grounding.Fact.Values' data-commentid='P:Crawl.Grounding.Fact.Values' id='Crawl_Grounding_Fact_Values'>Values    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/grounding/Fact.cs#L55'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The ordered argument symbols after validation.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;Symbol&gt; Values { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Clingo.Symbol.html'>Symbol</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl.Grounding.Fact.Constant(System.Int32)' data-commentid='M:Crawl.Grounding.Fact.Constant(System.Int32)' id='Crawl_Grounding_Fact_Constant_System_Int32_'>Constant(int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/grounding/Fact.cs#L117'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Reads a constant argument.</p>
+<pre><code class='lang-csharp'>public string Constant(int index)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>index</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The zero-based argument position.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The constant's name.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception'>ArgumentOutOfRangeException</a>  </dt>
+<dd>
+
+
+<p>The index is outside the arguments.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.formatexception'>FormatException</a>  </dt>
+<dd>
+
+
+<p>The argument is not a constant.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Grounding.Fact.Encounter(System.Int32)' data-commentid='M:Crawl.Grounding.Fact.Encounter(System.Int32)' id='Crawl_Grounding_Fact_Encounter_System_Int32_'>Encounter(int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/grounding/Fact.cs#L103'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Reads an encounter argument.</p>
+<pre><code class='lang-csharp'>public EncounterId Encounter(int index)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>index</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The zero-based argument position.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.World.EncounterId.html'>EncounterId</a>  </dt>
+<dd>
+
+
+<p>The encounter ID.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception'>ArgumentOutOfRangeException</a>  </dt>
+<dd>
+
+
+<p>The index is outside the arguments.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.formatexception'>FormatException</a>  </dt>
+<dd>
+
+
+<p>The argument is not an encounter symbol.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Grounding.Fact.Entities(System.Int32)' data-commentid='M:Crawl.Grounding.Fact.Entities(System.Int32)' id='Crawl_Grounding_Fact_Entities_System_Int32_'>Entities(int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/grounding/Fact.cs#L96'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Reads an entity tuple argument, such as the bindings of <span class="xref">Crawl.Grounding.Relations.Candidate</span>.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;EntityId&gt; Entities(int index)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>index</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The zero-based argument position.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Entities.EntityId.html'>EntityId</a>&gt;  </dt>
+<dd>
+
+
+<p>The entity IDs in tuple order.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception'>ArgumentOutOfRangeException</a>  </dt>
+<dd>
+
+
+<p>The index is outside the arguments.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.formatexception'>FormatException</a>  </dt>
+<dd>
+
+
+<p>The argument is not a tuple of entity symbols.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Grounding.Fact.Entity(System.Int32)' data-commentid='M:Crawl.Grounding.Fact.Entity(System.Int32)' id='Crawl_Grounding_Fact_Entity_System_Int32_'>Entity(int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/grounding/Fact.cs#L89'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Reads an entity argument.</p>
+<pre><code class='lang-csharp'>public EntityId Entity(int index)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>index</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The zero-based argument position.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+<p>The entity ID.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception'>ArgumentOutOfRangeException</a>  </dt>
+<dd>
+
+
+<p>The index is outside the arguments.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.formatexception'>FormatException</a>  </dt>
+<dd>
+
+
+<p>The argument is not an entity symbol.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Grounding.Fact.Equals(Crawl.Grounding.Fact)' data-commentid='M:Crawl.Grounding.Fact.Equals(Crawl.Grounding.Fact)' id='Crawl_Grounding_Fact_Equals_Crawl_Grounding_Fact_'>Equals(Fact?)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/grounding/Fact.cs#L122'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Compares the atom text using ordinal equality.</p>
+<pre><code class='lang-csharp'>public bool Equals(Fact? other)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>other</code> <a href='Crawl.Grounding.Fact.html'>Fact</a>?  </dt>
+<dd>
+
+
+<p>The other fact.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>Whether both facts have the same text.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Grounding.Fact.Equals(System.Object)' data-commentid='M:Crawl.Grounding.Fact.Equals(System.Object)' id='Crawl_Grounding_Fact_Equals_System_Object_'>Equals(object?)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/grounding/Fact.cs#L127'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Compares a value to this fact.</p>
+<pre><code class='lang-csharp'>public override bool Equals(object? obj)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>obj</code> <a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>?  </dt>
+<dd>
+
+
+<p>The value to compare.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>Whether the value is a fact with the same text.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Grounding.Fact.GetHashCode' data-commentid='M:Crawl.Grounding.Fact.GetHashCode' id='Crawl_Grounding_Fact_GetHashCode'>GetHashCode()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/grounding/Fact.cs#L131'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Computes the ordinal hash of the atom text.</p>
+<pre><code class='lang-csharp'>public override int GetHashCode()</code></pre><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The text's hash code.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Grounding.Fact.Number(System.Int32)' data-commentid='M:Crawl.Grounding.Fact.Number(System.Int32)' id='Crawl_Grounding_Fact_Number_System_Int32_'>Number(int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/grounding/Fact.cs#L110'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Reads a number argument.</p>
+<pre><code class='lang-csharp'>public int Number(int index)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>index</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The zero-based argument position.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The integer value.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception'>ArgumentOutOfRangeException</a>  </dt>
+<dd>
+
+
+<p>The index is outside the arguments.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.formatexception'>FormatException</a>  </dt>
+<dd>
+
+
+<p>The argument is not a number.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Grounding.Fact.Of(Crawl.Grounding.Relation,System.Object[])' data-commentid='M:Crawl.Grounding.Fact.Of(Crawl.Grounding.Relation,System.Object[])' id='Crawl_Grounding_Fact_Of_Crawl_Grounding_Relation_System_Object___'>Of(Relation, params object[])    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/grounding/Fact.cs#L70'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Creates a fact from .NET values.</p>
+<pre><code class='lang-csharp'>public static Fact Of(Relation relation, params object[] values)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>relation</code> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+<p>The predicate declaration.</p>
+
+</dd><dt><code>values</code> <a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>[]  </dt>
+<dd>
+
+
+<p>An <span class="xref">Crawl.Entities.EntityId</span>, <span class="xref">Crawl.World.EncounterId</span>, <span class="xref">System.Int32</span>, <span class="xref">System.String</span> (a quoted string for an <span class="xref">Crawl.Grounding.Arg.String</span> argument, otherwise a constant name)
+or, for an entity tuple, an <span class="xref">System.Collections.Generic.IEnumerable`1</span> of <span class="xref">Crawl.Entities.EntityId</span> for each argument.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Fact.html'>Fact</a>  </dt>
+<dd>
+
+
+<p>The validated fact.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentnullexception'>ArgumentNullException</a>  </dt>
+<dd>
+
+
+<p>The relation or value array is null.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentexception'>ArgumentException</a>  </dt>
+<dd>
+
+
+<p>A value has another type, or the arity or a value does not meet the relation's declaration.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Grounding.Fact.String(System.Int32)' data-commentid='M:Crawl.Grounding.Fact.String(System.Int32)' id='Crawl_Grounding_Fact_String_System_Int32_'>String(int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/grounding/Fact.cs#L82'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Reads a string argument.</p>
+<pre><code class='lang-csharp'>public string String(int index)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>index</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The zero-based argument position.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The string's value.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception'>ArgumentOutOfRangeException</a>  </dt>
+<dd>
+
+
+<p>The index is outside the arguments.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.formatexception'>FormatException</a>  </dt>
+<dd>
+
+
+<p>The argument is not a string symbol.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Grounding.Fact.ToString' data-commentid='M:Crawl.Grounding.Fact.ToString' id='Crawl_Grounding_Fact_ToString'>ToString()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/grounding/Fact.cs#L135'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Formats this fact as clingo atom text.</p>
+<pre><code class='lang-csharp'>public override string ToString()</code></pre><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The atom text without a period.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

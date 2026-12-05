@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class PrefabCatalog | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class PrefabCatalog | Crawl3 ">
+      
+      <meta name="description" content="Loads, validates, queries, and exports structured YAML room prefabs from prefabs/*.yaml.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.Labs.LevelGen.PrefabCatalog' data-commentid='T:Crawl.Labs.LevelGen.PrefabCatalog' id='Crawl_Labs_LevelGen_PrefabCatalog'>Class PrefabCatalog    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/PrefabCatalog.cs#L10'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.Labs.LevelGen.html'>Crawl.Labs.LevelGen</a></dd></dl><dl><dt>Assembly</dt><dd>labs.dll</dd></dl>
+</div><p>Loads, validates, queries, and exports structured YAML room prefabs from <code>prefabs/*.yaml</code>.</p>
+<pre><code class='lang-csharp'>public sealed class PrefabCatalog</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.Labs.LevelGen.PrefabCatalog.html'>PrefabCatalog</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl.Labs.LevelGen.PrefabCatalog.ById' data-commentid='P:Crawl.Labs.LevelGen.PrefabCatalog.ById' id='Crawl_Labs_LevelGen_PrefabCatalog_ById'>ById    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/PrefabCatalog.cs#L45'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets loaded prefab definitions indexed by ID.</p>
+<pre><code class='lang-csharp'>public IReadOnlyDictionary&lt;string, PrefabDefinition&gt; ById { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>, <a href='Crawl.Labs.LevelGen.PrefabDefinition.html'>PrefabDefinition</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.PrefabCatalog.Default' data-commentid='P:Crawl.Labs.LevelGen.PrefabCatalog.Default' id='Crawl_Labs_LevelGen_PrefabCatalog_Default'>Default    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/PrefabCatalog.cs#L39'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets the default prefab catalog loaded from the bundled <code>prefabs/*.yaml</code> files.</p>
+<pre><code class='lang-csharp'>public static PrefabCatalog Default { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Labs.LevelGen.PrefabCatalog.html'>PrefabCatalog</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.PrefabCatalog.Prefabs' data-commentid='P:Crawl.Labs.LevelGen.PrefabCatalog.Prefabs' id='Crawl_Labs_LevelGen_PrefabCatalog_Prefabs'>Prefabs    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/PrefabCatalog.cs#L42'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets all loaded prefab definitions in deterministic ID order.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;PrefabDefinition&gt; Prefabs { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Labs.LevelGen.PrefabDefinition.html'>PrefabDefinition</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl.Labs.LevelGen.PrefabCatalog.Get(System.String)' data-commentid='M:Crawl.Labs.LevelGen.PrefabCatalog.Get(System.String)' id='Crawl_Labs_LevelGen_PrefabCatalog_Get_System_String_'>Get(string)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/PrefabCatalog.cs#L111'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns the prefab definition for <code class="paramref">prefabId</code>.</p>
+<pre><code class='lang-csharp'>public PrefabDefinition Get(string prefabId)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>prefabId</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The prefab identifier.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.Labs.LevelGen.PrefabDefinition.html'>PrefabDefinition</a>  </dt>
+<dd>
+
+
+<p>The matching <span class="xref">Crawl.Labs.LevelGen.PrefabDefinition</span>.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.keynotfoundexception'>KeyNotFoundException</a>  </dt>
+<dd>
+
+
+<p><code class="paramref">prefabId</code> is not registered in this catalog.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.PrefabCatalog.HasPrefab(System.String)' data-commentid='M:Crawl.Labs.LevelGen.PrefabCatalog.HasPrefab(System.String)' id='Crawl_Labs_LevelGen_PrefabCatalog_HasPrefab_System_String_'>HasPrefab(string)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/PrefabCatalog.cs#L135'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns whether at least one prefab in this catalog can realize <code class="paramref">pattern</code>.</p>
+<pre><code class='lang-csharp'>public bool HasPrefab(string pattern)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>pattern</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The blueprint pattern identifier.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p><code>true</code> when a prefab supports <code class="paramref">pattern</code>; otherwise <code>false</code>.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.PrefabCatalog.Load(System.String)' data-commentid='M:Crawl.Labs.LevelGen.PrefabCatalog.Load(System.String)' id='Crawl_Labs_LevelGen_PrefabCatalog_Load_System_String_'>Load(string)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/PrefabCatalog.cs#L53'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Loads and validates all <code>*.yaml</code> prefab files in <code class="paramref">prefabsDirectory</code>.</p>
+<pre><code class='lang-csharp'>public static PrefabCatalog Load(string prefabsDirectory)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>prefabsDirectory</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>Directory containing structured YAML prefab files.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.Labs.LevelGen.PrefabCatalog.html'>PrefabCatalog</a>  </dt>
+<dd>
+
+
+<p>The validated <span class="xref">Crawl.Labs.LevelGen.PrefabCatalog</span>.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentexception'>ArgumentException</a>  </dt>
+<dd>
+
+
+<p><code class="paramref">prefabsDirectory</code> is null or whitespace.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.io.directorynotfoundexception'>DirectoryNotFoundException</a>  </dt>
+<dd>
+
+
+<p><code class="paramref">prefabsDirectory</code> does not exist.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.io.invaliddataexception'>InvalidDataException</a>  </dt>
+<dd>
+
+
+<p>No prefabs were found or a prefab fails schema/topological validation.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.PrefabCatalog.LoadFile(System.String)' data-commentid='M:Crawl.Labs.LevelGen.PrefabCatalog.LoadFile(System.String)' id='Crawl_Labs_LevelGen_PrefabCatalog_LoadFile_System_String_'>LoadFile(string)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/PrefabCatalog.cs#L95'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Loads and validates a single YAML prefab file from <code class="paramref">path</code>.</p>
+<pre><code class='lang-csharp'>public static PrefabDefinition LoadFile(string path)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>path</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>Path to the YAML prefab file.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.Labs.LevelGen.PrefabDefinition.html'>PrefabDefinition</a>  </dt>
+<dd>
+
+
+<p>The validated <span class="xref">Crawl.Labs.LevelGen.PrefabDefinition</span>.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.io.filenotfoundexception'>FileNotFoundException</a>  </dt>
+<dd>
+
+
+<p><code class="paramref">path</code> does not exist.</p>
+
+</dd><dt> <a href='https://learn.microsoft.com/dotnet/api/system.io.invaliddataexception'>InvalidDataException</a>  </dt>
+<dd>
+
+
+<p>The prefab fails schema or topological validation.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.PrefabCatalog.MatchCandidates(Crawl.Labs.LevelGen.SemanticNode,System.Int32)' data-commentid='M:Crawl.Labs.LevelGen.PrefabCatalog.MatchCandidates(Crawl.Labs.LevelGen.SemanticNode,System.Int32)' id='Crawl_Labs_LevelGen_PrefabCatalog_MatchCandidates_Crawl_Labs_LevelGen_SemanticNode_System_Int32_'>MatchCandidates(SemanticNode, int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/PrefabCatalog.cs#L148'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns all prefabs eligible to realize <code class="paramref">node</code> at <code class="paramref">portDegree</code>.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;PrefabDefinition&gt; MatchCandidates(SemanticNode node, int portDegree = 2)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>node</code> <a href='Crawl.Labs.LevelGen.SemanticNode.html'>SemanticNode</a>  </dt>
+<dd>
+
+
+<p>The semantic node to match.</p>
+
+</dd><dt><code>portDegree</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Incident traversable edge count for <code class="paramref">node</code>.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Labs.LevelGen.PrefabDefinition.html'>PrefabDefinition</a>&gt;  </dt>
+<dd>
+
+
+<p>Ordered matching <span class="xref">Crawl.Labs.LevelGen.PrefabDefinition</span> candidates after applying theme specificity. A prefab with water
+cells matches only a node whose machine role holds a water control that can drain it (one with a
+<span class="xref">Crawl.Labs.LevelGen.WaterLevels.Drained</span> position), and such a node takes only prefabs with water
+cells when its blueprint has one. Gates follow the same rule: a prefab that stamps a gate tile matches only a node that
+declares a gate part, which names what opens it, and such a node takes only gate prefabs when its blueprint has one.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.PrefabCatalog.RequiresPrefab(Crawl.Labs.LevelGen.SemanticNode,System.Int32)' data-commentid='M:Crawl.Labs.LevelGen.PrefabCatalog.RequiresPrefab(Crawl.Labs.LevelGen.SemanticNode,System.Int32)' id='Crawl_Labs_LevelGen_PrefabCatalog_RequiresPrefab_Crawl_Labs_LevelGen_SemanticNode_System_Int32_'>RequiresPrefab(SemanticNode, int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/PrefabCatalog.cs#L327'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns whether <code class="paramref">node</code> requires a prefab even when procedural room stamping is requested directly.</p>
+<pre><code class='lang-csharp'>public bool RequiresPrefab(SemanticNode node, int portDegree = 2)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>node</code> <a href='Crawl.Labs.LevelGen.SemanticNode.html'>SemanticNode</a>  </dt>
+<dd>
+
+
+<p>The semantic node to inspect.</p>
+
+</dd><dt><code>portDegree</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Incident traversable edge count for <code class="paramref">node</code>.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p><code>true</code> if at least one matching candidate has <span class="xref">Crawl.Labs.LevelGen.PrefabSelectionPolicy.Required</span>.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.PrefabCatalog.Resolve(Crawl.Labs.LevelGen.SemanticNode,System.Random,System.Int32)' data-commentid='M:Crawl.Labs.LevelGen.PrefabCatalog.Resolve(Crawl.Labs.LevelGen.SemanticNode,System.Random,System.Int32)' id='Crawl_Labs_LevelGen_PrefabCatalog_Resolve_Crawl_Labs_LevelGen_SemanticNode_System_Random_System_Int32_'>Resolve(SemanticNode, Random, int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/PrefabCatalog.cs#L241'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Selects a single matching prefab for <code class="paramref">node</code> using seeded weighted selection.</p>
+<pre><code class='lang-csharp'>public PrefabDefinition Resolve(SemanticNode node, Random random, int portDegree = 2)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>node</code> <a href='Crawl.Labs.LevelGen.SemanticNode.html'>SemanticNode</a>  </dt>
+<dd>
+
+
+<p>The semantic node to realize.</p>
+
+</dd><dt><code>random</code> <a href='https://learn.microsoft.com/dotnet/api/system.random'>Random</a>  </dt>
+<dd>
+
+
+<p>Seeded random generator.</p>
+
+</dd><dt><code>portDegree</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Incident traversable edge count for <code class="paramref">node</code>.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.Labs.LevelGen.PrefabDefinition.html'>PrefabDefinition</a>  </dt>
+<dd>
+
+
+<p>The chosen <span class="xref">Crawl.Labs.LevelGen.PrefabDefinition</span>.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentexception'>ArgumentException</a>  </dt>
+<dd>
+
+
+<p>No prefab in this catalog matches <code class="paramref">node</code>.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.PrefabCatalog.ShouldStampPrefab(Crawl.Labs.LevelGen.SemanticNode,System.Random,System.Int32)' data-commentid='M:Crawl.Labs.LevelGen.PrefabCatalog.ShouldStampPrefab(Crawl.Labs.LevelGen.SemanticNode,System.Random,System.Int32)' id='Crawl_Labs_LevelGen_PrefabCatalog_ShouldStampPrefab_Crawl_Labs_LevelGen_SemanticNode_System_Random_System_Int32_'>ShouldStampPrefab(SemanticNode, Random, int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/PrefabCatalog.cs#L298'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Determines whether the realizer should stamp a prefab for <code class="paramref">node</code> rather than carving procedurally.</p>
+<pre><code class='lang-csharp'>public bool ShouldStampPrefab(SemanticNode node, Random random, int portDegree = 2)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>node</code> <a href='Crawl.Labs.LevelGen.SemanticNode.html'>SemanticNode</a>  </dt>
+<dd>
+
+
+<p>The semantic node to inspect.</p>
+
+</dd><dt><code>random</code> <a href='https://learn.microsoft.com/dotnet/api/system.random'>Random</a>  </dt>
+<dd>
+
+
+<p>Seeded random generator used for <span class="xref">Crawl.Labs.LevelGen.PrefabSelectionPolicy.Optional</span> prefabs.</p>
+
+</dd><dt><code>portDegree</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Incident traversable edge count for <code class="paramref">node</code>.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p><code>true</code> if a prefab should be stamped; otherwise <code>false</code>.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.PrefabCatalog.TryGet(System.String,Crawl.Labs.LevelGen.PrefabDefinition@)' data-commentid='M:Crawl.Labs.LevelGen.PrefabCatalog.TryGet(System.String,Crawl.Labs.LevelGen.PrefabDefinition@)' id='Crawl_Labs_LevelGen_PrefabCatalog_TryGet_System_String_Crawl_Labs_LevelGen_PrefabDefinition__'>TryGet(string, out PrefabDefinition)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/PrefabCatalog.cs#L126'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Attempts to retrieve the prefab definition for <code class="paramref">prefabId</code>.</p>
+<pre><code class='lang-csharp'>public bool TryGet(string prefabId, out PrefabDefinition prefab)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>prefabId</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The prefab identifier.</p>
+
+</dd><dt><code>prefab</code> <a href='Crawl.Labs.LevelGen.PrefabDefinition.html'>PrefabDefinition</a>  </dt>
+<dd>
+
+
+<p>The matching definition when found.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p><code>true</code> when <code class="paramref">prefabId</code> exists in this catalog; otherwise <code>false</code>.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Labs.LevelGen.PrefabCatalog.TryResolveForRealization(Crawl.Labs.LevelGen.SemanticNode,System.Random,System.Int32,Crawl.Labs.LevelGen.PrefabDefinition@)' data-commentid='M:Crawl.Labs.LevelGen.PrefabCatalog.TryResolveForRealization(Crawl.Labs.LevelGen.SemanticNode,System.Random,System.Int32,Crawl.Labs.LevelGen.PrefabDefinition@)' id='Crawl_Labs_LevelGen_PrefabCatalog_TryResolveForRealization_Crawl_Labs_LevelGen_SemanticNode_System_Random_System_Int32_Crawl_Labs_LevelGen_PrefabDefinition__'>TryResolveForRealization(SemanticNode, Random, int, out PrefabDefinition)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/labs/level-gen/Realization/PrefabCatalog.cs#L263'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Resolves a prefab for realization in a single pass, respecting <span class="xref">Crawl.Labs.LevelGen.PrefabSelectionPolicy</span> and weighted selection.</p>
+<pre><code class='lang-csharp'>public bool TryResolveForRealization(SemanticNode node, Random random, int portDegree, out PrefabDefinition prefab)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>node</code> <a href='Crawl.Labs.LevelGen.SemanticNode.html'>SemanticNode</a>  </dt>
+<dd>
+
+
+<p>The semantic node to realize.</p>
+
+</dd><dt><code>random</code> <a href='https://learn.microsoft.com/dotnet/api/system.random'>Random</a>  </dt>
+<dd>
+
+
+<p>Seeded random generator for optional policy rolls and weighted candidate selection.</p>
+
+</dd><dt><code>portDegree</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Incident traversable edge count for <code class="paramref">node</code>.</p>
+
+</dd><dt><code>prefab</code> <a href='Crawl.Labs.LevelGen.PrefabDefinition.html'>PrefabDefinition</a>  </dt>
+<dd>
+
+
+<p>The selected <span class="xref">Crawl.Labs.LevelGen.PrefabDefinition</span> when this method returns <code>true</code>.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p><code>true</code> if a prefab should be stamped for <code class="paramref">node</code>; otherwise <code>false</code>.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

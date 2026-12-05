@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class HazardKind | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class HazardKind | Crawl3 ">
+      
+      <meta name="description" content="One authored hazard kind from Data/hazards.yaml.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.Hazards.HazardKind' data-commentid='T:Crawl.Hazards.HazardKind' id='Crawl_Hazards_HazardKind'>Class HazardKind    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/hazards/HazardCatalog.cs#L17'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.Hazards.html'>Crawl.Hazards</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl.Hazards.dll</dd></dl>
+</div><p>One authored hazard kind from <code>Data/hazards.yaml</code>.</p>
+<pre><code class='lang-csharp'>public sealed record HazardKind : IEquatable&lt;HazardKind&gt;</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.Hazards.HazardKind.html'>HazardKind</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.iequatable-1'>IEquatable&lt;HazardKind&gt;</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Constructors</h2><h3 class='section api' data-uid='Crawl.Hazards.HazardKind.#ctor(System.String,System.String,System.String,System.String,System.Boolean,System.Int32,System.Int32,System.Int32,System.Collections.Generic.IReadOnlyList{System.String})' data-commentid='M:Crawl.Hazards.HazardKind.#ctor(System.String,System.String,System.String,System.String,System.Boolean,System.Int32,System.Int32,System.Int32,System.Collections.Generic.IReadOnlyList{System.String})' id='Crawl_Hazards_HazardKind__ctor_System_String_System_String_System_String_System_String_System_Boolean_System_Int32_System_Int32_System_Int32_System_Collections_Generic_IReadOnlyList_System_String__'>HazardKind(string, string, string, string, bool, int, int, int, IReadOnlyList&lt;string&gt;)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/hazards/HazardCatalog.cs#L17'><i class='bi bi-code-slash'></i></a></h3>
+ <p>One authored hazard kind from <code>Data/hazards.yaml</code>.</p>
+<pre><code class='lang-csharp'>public HazardKind(string Id, string Family, string Slot, string Trigger, bool Blocking, int Damage, int Stun, int MinDifficulty, IReadOnlyList&lt;string&gt; Elements)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>Id</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The authored key, such as <code>brazier</code>.</p>
+
+</dd><dt><code>Family</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The family the rules group it by, such as <code>fire</code>.</p>
+
+</dd><dt><code>Slot</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>Where it is placed: <code>wall</code>, <code>corner</code>, <code>centre</code>, <code>chasm</code>, <code>barrier</code>, <code>water</code> (a room's shallow water), or <code>passage</code> for a hazard on the way between two rooms.</p>
+
+</dd><dt><code>Trigger</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>When it fires: <code>enter</code> or <code>step</code>.</p>
+
+</dd><dt><code>Blocking</code> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>Whether it can make its room impassable.</p>
+
+</dd><dt><code>Damage</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Hit points it removes when it fires.</p>
+
+</dd><dt><code>Stun</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>Turns it stuns for when it fires, 0 for none.</p>
+
+</dd><dt><code>MinDifficulty</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The lowest area difficulty it appears at.</p>
+
+</dd><dt><code>Elements</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>&gt;  </dt>
+<dd>
+
+
+<p>Properties the rules read, such as <code>flammable</code>.</p>
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl.Hazards.HazardKind.Blocking' data-commentid='P:Crawl.Hazards.HazardKind.Blocking' id='Crawl_Hazards_HazardKind_Blocking'>Blocking    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/hazards/HazardCatalog.cs#L18'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether it can make its room impassable.</p>
+<pre><code class='lang-csharp'>public bool Blocking { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Hazards.HazardKind.Damage' data-commentid='P:Crawl.Hazards.HazardKind.Damage' id='Crawl_Hazards_HazardKind_Damage'>Damage    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/hazards/HazardCatalog.cs#L18'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Hit points it removes when it fires.</p>
+<pre><code class='lang-csharp'>public int Damage { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Hazards.HazardKind.Elements' data-commentid='P:Crawl.Hazards.HazardKind.Elements' id='Crawl_Hazards_HazardKind_Elements'>Elements    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/hazards/HazardCatalog.cs#L19'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Properties the rules read, such as <code>flammable</code>.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;string&gt; Elements { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Hazards.HazardKind.Family' data-commentid='P:Crawl.Hazards.HazardKind.Family' id='Crawl_Hazards_HazardKind_Family'>Family    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/hazards/HazardCatalog.cs#L18'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The family the rules group it by, such as <code>fire</code>.</p>
+<pre><code class='lang-csharp'>public string Family { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Hazards.HazardKind.Id' data-commentid='P:Crawl.Hazards.HazardKind.Id' id='Crawl_Hazards_HazardKind_Id'>Id    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/hazards/HazardCatalog.cs#L18'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The authored key, such as <code>brazier</code>.</p>
+<pre><code class='lang-csharp'>public string Id { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Hazards.HazardKind.MinDifficulty' data-commentid='P:Crawl.Hazards.HazardKind.MinDifficulty' id='Crawl_Hazards_HazardKind_MinDifficulty'>MinDifficulty    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/hazards/HazardCatalog.cs#L18'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The lowest area difficulty it appears at.</p>
+<pre><code class='lang-csharp'>public int MinDifficulty { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Hazards.HazardKind.Slot' data-commentid='P:Crawl.Hazards.HazardKind.Slot' id='Crawl_Hazards_HazardKind_Slot'>Slot    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/hazards/HazardCatalog.cs#L18'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Where it is placed: <code>wall</code>, <code>corner</code>, <code>centre</code>, <code>chasm</code>, <code>barrier</code>, <code>water</code> (a room's shallow water), or <code>passage</code> for a hazard on the way between two rooms.</p>
+<pre><code class='lang-csharp'>public string Slot { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Hazards.HazardKind.Stun' data-commentid='P:Crawl.Hazards.HazardKind.Stun' id='Crawl_Hazards_HazardKind_Stun'>Stun    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/hazards/HazardCatalog.cs#L18'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Turns it stuns for when it fires, 0 for none.</p>
+<pre><code class='lang-csharp'>public int Stun { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Hazards.HazardKind.Trigger' data-commentid='P:Crawl.Hazards.HazardKind.Trigger' id='Crawl_Hazards_HazardKind_Trigger'>Trigger    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/hazards/HazardCatalog.cs#L18'><i class='bi bi-code-slash'></i></a></h3>
+ <p>When it fires: <code>enter</code> or <code>step</code>.</p>
+<pre><code class='lang-csharp'>public string Trigger { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

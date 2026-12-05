@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Level look | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Level look | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../index.html">
+            <img id="logo" class="svg" src="../../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="level-look">Level look</h1>
+
+<p>Edit the YAML sheets in <a href="https://github.com/cmaguranis/crawl/tree/main/data/presentation">data/presentation</a> to change how generated dungeons and towns
+look. Use the <a href="docs/designer-guide.html#the-edit-and-preview-loop">preview loop</a> to see each change.</p>
+<p><a href="docs/painted-scenes.html">Apply the painted palette, figure outlines and stepped poses to a scene</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../../../data/presentation/look/README.html">look/</a></td>
+<td>One file each for model pack folders, model tints, torches, the sun, the shared screen swatches and the occlusion fade, one file per role in <code>figures/</code> for the figures that stand in rooms, and one per role in <code>props/</code> for loot and props</td>
+</tr>
+<tr>
+<td><a href="../../../../data/presentation/kits/README.html">kits/</a></td>
+<td>One file per kit: the models for each level marker, such as walls, floors, doorways, torches and stairs</td>
+</tr>
+<tr>
+<td><a href="../../../../data/presentation/environments/README.html">environments/</a></td>
+<td>One file per environment, <code>dungeon.yaml</code> and <code>nature.yaml</code>: theme pool, background, haze, and the <code>slab</code>, <code>landscape</code>, <code>caves</code>, <code>water</code> and <code>forest</code> blocks</td>
+</tr>
+<tr>
+<td><a href="../../../../data/presentation/rooms/README.html">rooms/</a></td>
+<td>One file per room template: its theme, kit, marker candidates, slot props and theme keys, wherever the template is placed</td>
+</tr>
+<tr>
+<td><a href="../../../../data/presentation/themes/README.html">themes/</a></td>
+<td>One file per room theme: palette, torches, floors, wall decor, nature scatter and flooded ruins</td>
+</tr>
+<tr>
+<td><a href="../../../../data/presentation/towns/README.html">towns/</a></td>
+<td><code>town.yaml</code> for ground colours, slab and storeys, one file per building style in <code>styles/</code>, and one per replaced building or landmark in <code>models/</code></td>
+</tr>
+<tr>
+<td><code>art/</code></td>
+<td>Any <code>.glb</code>, <code>.gltf</code> or <code>.tscn</code> a file names</td>
+</tr>
+</tbody>
+</table>
+<p>The framework reads the sheets from <code>res://data/presentation</code>. Set <code>crawl/levels/look_folder</code> in
+<code>project.godot</code> to point to a different directory. See <a href="docs/internals.html">the framework internals</a> for
+the C# extension points.</p>
+<h2 id="example">Example</h2>
+<p>Build a level and light it. The look comes from the files.</p>
+<pre><code class="lang-csharp">using Crawl.Dungeon;
+using Crawl3.Dungeon;
+using Crawl3.Levels;
+using Godot;
+
+public partial class MyLevel : Node3D
+{
+  public override void _Ready()
+  {
+    var level = new LevelModule(new DungeonSpec(), seed: 3);
+    var visuals = new DungeonVisuals { Environment = LevelEnvironment.Nature };
+    AddChild(visuals);
+    AddChild(new DungeonLighting { Visuals = visuals });
+    visuals.BuildMap(level.Map!, level.Placements, level.Fill);
+    GD.Print($&quot;{visuals.RoomThemes.Count} rooms themed, {visuals.Lights.Count} lights&quot;);
+  }
+}
+</code></pre>
+<p><code>LevelModule</code> is the game's level scene module in <code>scenes/dungeon/</code>. It generates the level. A town works the same way
+with <code>TownVisuals.Build(townLayout, seed)</code>.</p>
+<p>Change a colour in a file, then run the preview to see it:</p>
+<pre><code class="lang-sh">GODOT=/Applications/Godot_mono.app/Contents/MacOS/Godot
+&quot;$GODOT&quot; --path . --audio-driver Dummy --resolution 1600x900 res://scenes/dungeon/DungeonPreview.tscn -- \
+  --seed=3 --env=nature --view=diorama --shot=res://out.png
+</code></pre>
+<h2 id="open-a-loot-props-lid">Open a loot prop's lid</h2>
+<p>After <code>BuildMap</code> or <code>ShowFill</code>, <code>visuals.Lids.TryGetValue(cell, out var lid)</code> finds the imported lid mesh for
+that filled cell. A <code>chest_gold</code> has a lid; a lore tablet has none. Use the returned lid as the
+<code>InteractableZone.Moving</code> node and set <code>OpenRotationDegrees</code> to <code>(-70, 0, 0)</code> for the KayKit chest.
+Look it up again after a refill or floor change because the visuals replace the old lid with the rest of the fill.</p>
+<h2 id="what-it-holds">What it holds</h2>
+<table>
+<thead>
+<tr>
+<th>Files</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LookSheets.cs</code>, <code>LevelLook.cs</code>, <code>LevelEnvironments.cs</code>, <code>DungeonThemes.cs</code>, <code>TownStyles.cs</code></td>
+<td>The loaders. Each record documents its keys, and checks them when it loads.</td>
+</tr>
+<tr>
+<td><code>LevelPasses.cs</code></td>
+<td>The ordered build passes, <code>LevelBuild</code> that each pass gets, and the registry to add or replace passes.</td>
+</tr>
+<tr>
+<td><code>RoomLooks.cs</code></td>
+<td>Room template look files and hooks for one placed room, merged over the theme.</td>
+</tr>
+<tr>
+<td><code>LevelMarkers.cs</code>, <code>LevelKit.cs</code></td>
+<td>The markers a level emits, and the kits and rules that turn them into models.</td>
+</tr>
+<tr>
+<td><code>PieceBuilders.cs</code></td>
+<td>The piece builder registry: <code>PieceBuilder</code>, <code>PieceRequest</code> and the built-in <code>model</code> and <code>primitive</code> builders that theme decor, kit candidates and town styles name.</td>
+</tr>
+<tr>
+<td><code>DungeonVisuals*.cs</code></td>
+<td>Builds a level: markers placed with the kit (<code>DungeonVisuals.Markers.cs</code>), floors, walls, heights, ground, landscape, water, caves, nature, flooded ruins, cave mouths, fill, decor, cutaway and occlusion fade.</td>
+</tr>
+<tr>
+<td><code>TownVisuals.cs</code></td>
+<td>Builds a town field from a <code>TownLayout</code>.</td>
+</tr>
+<tr>
+<td><code>DungeonLighting.cs</code>, <code>DungeonAtmosphere.cs</code></td>
+<td>The sun, sky fill, haze, screen pass and room palettes, and dust, fireflies, mist, plants, drips and blob shadows.</td>
+</tr>
+<tr>
+<td><code>DungeonModels.cs</code>, <code>DungeonFloors.cs</code>, <code>ClumpCanopy.cs</code>, <code>ForestColours.cs</code></td>
+<td>Model loading and the painted material, blended room floors, tree canopies, and forest atlas colours.</td>
+</tr>
+<tr>
+<td><code>IsometricCamera.cs</code>, <code>LevelLinkVisuals.cs</code></td>
+<td>The game camera, and drop holes, shortcuts and secret stairs between floors.</td>
+</tr>
+<tr>
+<td><code>shaders/</code></td>
+<td>The painted, ground, floor, water, rock and effect shaders, and the screen pass.</td>
+</tr>
+</tbody>
+</table>
+<p>The C# namespace is <code>Crawl3.Levels</code>. The code needs the <code>Crawl.Dungeon</code>, <code>Crawl.Hazards</code> and <code>Crawl.Fields</code> libraries.
+The <a href="../../README.html#install">Crawl addon README</a> lists the project references.</p>
+<h2 id="guides">Guides</h2>
+<ul>
+<li><a href="docs/designer-guide.html">Change the level look</a>: the folders, the preview loop and what each file controls.</li>
+<li><a href="docs/recipes.html">Level look recipes</a>: step-by-step changes, such as swapping a model pack, recolouring a town style,
+using your own model as decor, or adding a prop in code.</li>
+<li><a href="docs/level-visuals.html">Level visuals reference</a>: what each part of a level and town is built from, with screenshots.</li>
+<li><a href="docs/internals.html">How the level look works</a>: for framework developers. The build order, where each file is read,
+the caches and shaders, and how to add a key.</li>
+</ul>
+<p>For gameplay tracking, zoom, orbit and timed shot sequences, see <a href="docs/camera.html">Track subjects and direct cutscenes</a>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

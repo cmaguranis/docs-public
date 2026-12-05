@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class DungeonFloors | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class DungeonFloors | Crawl3 ">
+      
+      <meta name="description" content="Builds the blended room floor material: floor.gdshader over a KayKit floor tile&#39;s atlas colour, with a room
+theme&#39;s  painted in soft world-space noise patches that cross cell borders.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl3.Levels.DungeonFloors' data-commentid='T:Crawl3.Levels.DungeonFloors' id='Crawl3_Levels_DungeonFloors'>Class DungeonFloors    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonFloors.cs#L54'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl3.Levels.html'>Crawl3.Levels</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl3.dll</dd></dl>
+</div><p>Builds the blended room floor material: <code>floor.gdshader</code> over a KayKit floor tile's atlas colour, with a room
+theme's <span class="xref">Crawl3.Levels.DungeonTheme.FloorLayers</span> painted in soft world-space noise patches that cross cell borders.</p>
+<pre><code class='lang-csharp'>public static class DungeonFloors</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl3.Levels.DungeonFloors.html'>DungeonFloors</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone'>object.MemberwiseClone()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Examples</h2><pre><code class="lang-csharp">var stone = (ShaderMaterial)DungeonModels.Meshes("floor_tile_large")[0].Mesh.SurfaceGetMaterial(0);
+var material = DungeonFloors.Material(DungeonThemes.All["crypt"], DungeonFloors.Bases["stone"], stone, levelSeed: 2);
+GD.Print(material.GetShaderParameter("layer0_kind"));
+// 1, the crypt's first layer is dirt</code></pre>
+<h2 class='section'>Fields</h2><h3 class='section api' data-uid='Crawl3.Levels.DungeonFloors.Bases' data-commentid='F:Crawl3.Levels.DungeonFloors.Bases' id='Crawl3_Levels_DungeonFloors_Bases'>Bases    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonFloors.cs#L73'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The floor bases a theme can name, by name. Wood keeps about a tenth of its atlas saturation and leans
+slightly cool, so under torch light it reads as honey and grey-brown planks, not orange.</p>
+<pre><code class='lang-csharp'>public static readonly IReadOnlyDictionary&lt;string, FloorBase&gt; Bases</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>, <a href='Crawl3.Levels.FloorBase.html'>FloorBase</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonFloors.CaveBase' data-commentid='F:Crawl3.Levels.DungeonFloors.CaveBase' id='Crawl3_Levels_DungeonFloors_CaveBase'>CaveBase    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonFloors.cs#L63'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The base of cave room floors, whatever their theme: the dirt model, as on cave tunnels.</p>
+<pre><code class='lang-csharp'>public const string CaveBase = &quot;dirt&quot;</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonFloors.Layers' data-commentid='F:Crawl3.Levels.DungeonFloors.Layers' id='Crawl3_Levels_DungeonFloors_Layers'>Layers    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonFloors.cs#L66'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The layer names a theme can use, in the order of their kind number in the shader, starting at 1.</p>
+<pre><code class='lang-csharp'>public static readonly IReadOnlyList&lt;string&gt; Layers</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonFloors.MaxLayers' data-commentid='F:Crawl3.Levels.DungeonFloors.MaxLayers' id='Crawl3_Levels_DungeonFloors_MaxLayers'>MaxLayers    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonFloors.cs#L60'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The most layers a theme can name, one per layer slot in the shader.</p>
+<pre><code class='lang-csharp'>public const int MaxLayers = 3</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonFloors.ShaderPath' data-commentid='F:Crawl3.Levels.DungeonFloors.ShaderPath' id='Crawl3_Levels_DungeonFloors_ShaderPath'>ShaderPath    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonFloors.cs#L57'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The floor shader's resource path.</p>
+<pre><code class='lang-csharp'>public const string ShaderPath = &quot;res://addons/crawl/runtime/levels/shaders/floor.gdshader&quot;</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl3.Levels.DungeonFloors.Base(System.String)' data-commentid='M:Crawl3.Levels.DungeonFloors.Base(System.String)' id='Crawl3_Levels_DungeonFloors_Base_System_String_'>Base(string)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonFloors.cs#L88'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets a floor base by name.</p>
+<pre><code class='lang-csharp'>public static FloorBase Base(string name)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>name</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The base name, one of the keys of <span class="xref">Crawl3.Levels.DungeonFloors.Bases</span>.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl3.Levels.FloorBase.html'>FloorBase</a>  </dt>
+<dd>
+
+
+<p>The base.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.invalidoperationexception'>InvalidOperationException</a>  </dt>
+<dd>
+
+
+<p>The name is not a key of <span class="xref">Crawl3.Levels.DungeonFloors.Bases</span>.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonFloors.DefaultTint(System.String)' data-commentid='M:Crawl3.Levels.DungeonFloors.DefaultTint(System.String)' id='Crawl3_Levels_DungeonFloors_DefaultTint_System_String_'>DefaultTint(string)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonFloors.cs#L96'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Gets a layer's default colour, used when the theme gives no <span class="xref">Crawl3.Levels.FloorLayer.Tint</span>.</p>
+<pre><code class='lang-csharp'>public static Color DefaultTint(string layer)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>layer</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The layer name.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> Color  </dt>
+<dd>
+
+
+<p>The default colour. Moss is a muted olive.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.invalidoperationexception'>InvalidOperationException</a>  </dt>
+<dd>
+
+
+<p>The layer is not one of <span class="xref">Crawl3.Levels.DungeonFloors.Layers</span>.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Levels.DungeonFloors.Material(Crawl3.Levels.DungeonTheme,Crawl3.Levels.FloorBase,Godot.ShaderMaterial,System.Int32)' data-commentid='M:Crawl3.Levels.DungeonFloors.Material(Crawl3.Levels.DungeonTheme,Crawl3.Levels.FloorBase,Godot.ShaderMaterial,System.Int32)' id='Crawl3_Levels_DungeonFloors_Material_Crawl3_Levels_DungeonTheme_Crawl3_Levels_FloorBase_Godot_ShaderMaterial_System_Int32_'>Material(DungeonTheme, FloorBase, ShaderMaterial, int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/levels/DungeonFloors.cs#L115'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Builds the floor material for a theme over a tile model's material.</p>
+<pre><code class='lang-csharp'>public static ShaderMaterial Material(DungeonTheme theme, FloorBase floorBase, ShaderMaterial tile, int levelSeed)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>theme</code> <a href='Crawl3.Levels.DungeonTheme.html'>DungeonTheme</a>  </dt>
+<dd>
+
+
+<p>The room theme, whose <span class="xref">Crawl3.Levels.DungeonTheme.FloorLayers</span> and
+<span class="xref">Crawl3.Levels.DungeonTheme.FloorVariation</span> fill the shader.</p>
+
+</dd><dt><code>floorBase</code> <a href='Crawl3.Levels.FloorBase.html'>FloorBase</a>  </dt>
+<dd>
+
+
+<p>The room's floor base, which sets the saturation, brightness and board variation.</p>
+
+</dd><dt><code>tile</code> ShaderMaterial  </dt>
+<dd>
+
+
+<p>The tile model's painted material from <span class="xref">Crawl3.Levels.DungeonModels.Painted(Godot.Material,System.Nullable{Godot.Color})</span>, whose
+albedo texture and colour make the base.</p>
+
+</dd><dt><code>levelSeed</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The level's seed. It offsets the noise, so each seed gets its own patches and the same
+seed always gets the same ones.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> ShaderMaterial  </dt>
+<dd>
+
+
+<p>A new material.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.invalidoperationexception'>InvalidOperationException</a>  </dt>
+<dd>
+
+
+<p>The theme names more than <span class="xref">Crawl3.Levels.DungeonFloors.MaxLayers</span> layers, an unknown
+layer, or a tint that is not three numbers.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

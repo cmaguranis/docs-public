@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Kits | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Kits | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="kits">Kits</h1>
+
+<p>Use a kit to choose models for each marker the level places. <code>DungeonVisuals</code> turns a level into markers, such as
+a <code>wall</code> on the north edge of a cell, and the kit picks the models for each one. <code>look/models.yaml</code> names the kit in
+<code>kit</code> (default <code>kaykit_dungeon</code>). One file here is one kit.</p>
+<pre><code class="lang-yaml"># kits/kaykit_dungeon.yaml
+wall:
+  - {model: wall_broken, weight: 0.125, shape: broken, then: [wall_rubble]}
+  - {model: wall_cracked, weight: 0.16, worn: true}
+  - {model: wall, worn: true, themed: true}
+</code></pre>
+<p>For each marker, the kit walks the list for its kind in order. A candidate attaches when every rule in <code>when</code> holds
+and a roll from 0 to 1 is below its <code>weight</code>. The walk stops at the first candidate that attaches, unless that
+candidate sets <code>stop: false</code>. Above, one wall in eight is broken, about one in seven of the rest is cracked, and the
+others are plain. A kind with no list, or a list where nothing attaches, places no model.</p>
+<h2 id="candidate-keys">Candidate keys</h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>model</code></td>
+<td></td>
+<td>A file name in the <code>dungeon</code> folder of <code>look/models.yaml</code> without <code>.gltf</code>, or a <code>res://</code> path to a <code>.glb</code>, <code>.gltf</code> or <code>.tscn</code>. Set <code>model</code> or <code>builder</code>.</td>
+</tr>
+<tr>
+<td><code>builder</code></td>
+<td></td>
+<td>A piece builder registered in code with <code>PieceBuilders.Register</code>, or the built-in <code>model</code>, that builds the piece instead of a model. It gets the marker kind as its name, <code>scale</code>, and <code>settings</code>. <code>stretch</code>, <code>worn</code>, <code>blend</code> and <code>casts_shadow</code> do not apply, and it cannot be <code>themed</code>.</td>
+</tr>
+<tr>
+<td><code>settings</code></td>
+<td><code>{}</code></td>
+<td>Keys passed to <code>builder</code>, such as <code>path</code> for the <code>model</code> builder.</td>
+</tr>
+<tr>
+<td><code>weight</code></td>
+<td><code>1</code></td>
+<td>The chance from 0 to 1 that the candidate attaches when the kit reaches it.</td>
+</tr>
+<tr>
+<td><code>when</code></td>
+<td><code>[]</code></td>
+<td>Rule names that must all hold. See <a href="#rules">Rules</a>.</td>
+</tr>
+<tr>
+<td><code>stop</code></td>
+<td><code>true</code></td>
+<td>Set <code>false</code> to attach the next candidates too.</td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td><code>1</code></td>
+<td>A factor on the marker kind's size.</td>
+</tr>
+<tr>
+<td><code>stretch</code></td>
+<td><code>[1, 1, 1]</code></td>
+<td>Factors along X, Y and Z after <code>scale</code>.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td><code>[0, 0, 0]</code></td>
+<td>Metres in the marker's frame: X along the piece, Y up, Z into the room.</td>
+</tr>
+<tr>
+<td><code>turn</code></td>
+<td><code>0</code></td>
+<td>Degrees about the vertical axis, or <code>random</code> for a random quarter turn.</td>
+</tr>
+<tr>
+<td><code>shape</code></td>
+<td><code>solid</code></td>
+<td>For wall pieces: <code>solid</code> casts a full shadow and hides what is behind it, <code>opening</code> casts the shadow of a doorway's jambs and lintel, <code>broken</code> casts from its lower half and hides nothing.</td>
+</tr>
+<tr>
+<td><code>worn</code></td>
+<td><code>false</code></td>
+<td>A wall piece stands 82 to 100% of its height, so the wall line steps like worn ruins.</td>
+</tr>
+<tr>
+<td><code>themed</code></td>
+<td><code>false</code></td>
+<td>The room theme's <code>walls</code> may replace this model, at the theme's <code>wall_chance</code>.</td>
+</tr>
+<tr>
+<td><code>blend</code></td>
+<td><code>stone</code></td>
+<td>For floor tiles: the floor base whose blended room material the tile takes: <code>stone</code>, <code>dirt</code>, <code>wood</code> or <code>dark_wood</code>.</td>
+</tr>
+<tr>
+<td><code>casts_shadow</code></td>
+<td><code>false</code></td>
+<td>For floor tiles: the tile casts a sun shadow, as spikes do.</td>
+</tr>
+<tr>
+<td><code>then</code></td>
+<td><code>[]</code></td>
+<td>Marker kinds to place on the same cell and side when the candidate attaches.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="marker-kinds">Marker kinds</h2>
+<p>Use these marker names as keys in a kit or room override.</p>
+<p>Each kind has an anchor in code: where its models stand, which way they face, and their base size. <code>scale</code> and
+<code>stretch</code> multiply the base size. Grid size is 0.5 across the floor and 0.75 upwards, so a 4-unit KayKit tile fills
+one 2 m cell.</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Where</th>
+<th>Base size</th>
+<th>Code also adds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>floor</code></td>
+<td>A room floor or door cell</td>
+<td>0.5</td>
+<td>The room's blended floor, and a sunk tile under shallow water</td>
+</tr>
+<tr>
+<td><code>corridor_floor</code></td>
+<td>A corridor cell</td>
+<td>0.5</td>
+<td></td>
+</tr>
+<tr>
+<td><code>cave_floor</code></td>
+<td>A cave room or tunnel cell with no hazard</td>
+<td>0.5</td>
+<td></td>
+</tr>
+<tr>
+<td><code>passage_floor</code></td>
+<td>Past an arena's open exit</td>
+<td>0.5</td>
+<td></td>
+</tr>
+<tr>
+<td><code>wall</code></td>
+<td>The edge between an open cell and rock</td>
+<td>0.5 along, 0.75 up, 0.5 thick</td>
+<td>Shadow, occluder, cutaway</td>
+</tr>
+<tr>
+<td><code>doorway</code>, <code>gate</code></td>
+<td>A doorway between areas, a blocked arena exit</td>
+<td>As <code>wall</code></td>
+<td>As <code>wall</code></td>
+</tr>
+<tr>
+<td><code>post</code></td>
+<td>The corner where two walls meet</td>
+<td>0.125 along, 0.75 up, 0.5 thick</td>
+<td>Shadow, cutaway</td>
+</tr>
+<tr>
+<td><code>wall_rubble</code></td>
+<td>The foot of a wall, from <code>then</code></td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td><code>torch</code></td>
+<td>1.9 m up a wall, facing the room</td>
+<td>0.75</td>
+<td>Flame and light</td>
+</tr>
+<tr>
+<td><code>stairs_up</code>, <code>stairs_down</code></td>
+<td>A room's stairs, rising to a wall or sunk into a pit</td>
+<td>0.5</td>
+<td>The pit under stairs down</td>
+</tr>
+<tr>
+<td><code>level_stairs</code></td>
+<td>A flight between height levels</td>
+<td>0.5, squeezed to one level's rise</td>
+<td></td>
+</tr>
+<tr>
+<td><code>bridge</code></td>
+<td>A plank bridge over deep water, along Z</td>
+<td>0.5</td>
+<td>The basin and rails</td>
+</tr>
+<tr>
+<td><code>barrier</code></td>
+<td>A barrier tile</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td><code>hazard.&lt;family&gt;</code></td>
+<td>A hazard cell, such as <code>hazard.collapse</code></td>
+<td>1</td>
+<td>Fire and gas flames and lights</td>
+</tr>
+<tr>
+<td><code>pit</code>, <code>basin</code>, <code>cave_mouth</code></td>
+<td>A pit, deep water, an outdoor cave mouth</td>
+<td>1</td>
+<td>The whole procedural piece</td>
+</tr>
+<tr>
+<td><code>decor</code></td>
+<td>A free wall cell the room theme's <code>decor_density</code> picks, a little out from the wall, facing the room. Without a <code>decor</code> list the theme's own <code>decor</code> dresses it</td>
+<td>0.75</td>
+<td></td>
+</tr>
+<tr>
+<td><code>slot.wall</code>, <code>slot.corner</code>, <code>slot.centre</code></td>
+<td>A room slot the fill leaves empty, on the floor, its back to the wall beside it</td>
+<td>0.75</td>
+<td>Gives way to fill moved onto it, as decor does</td>
+</tr>
+</tbody>
+</table>
+<p>A room template file in <code>rooms/</code> can put its own candidates ahead of the kit's for one room template, in <code>markers</code>
+and <code>slots</code>. See <code>rooms/README.md</code>.</p>
+<h2 id="rules">Rules</h2>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Holds for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>in_room</code></td>
+<td>A cell of a room, or of an arena.</td>
+</tr>
+<tr>
+<td><code>cave</code></td>
+<td>A cave room or tunnel cell.</td>
+</tr>
+<tr>
+<td><code>wild</code></td>
+<td>Organic ground, which meets rock as a cliff.</td>
+</tr>
+<tr>
+<td><code>outdoor</code></td>
+<td>Any cell of an outdoor level.</td>
+</tr>
+<tr>
+<td><code>corridor</code></td>
+<td>A corridor tile.</td>
+</tr>
+<tr>
+<td><code>plain_floor</code></td>
+<td>A cell with a floor tile and no hazard.</td>
+</tr>
+<tr>
+<td><code>base_&lt;name&gt;</code></td>
+<td>A room floor or door cell with that floor base and no hazard, such as <code>base_wood</code>.</td>
+</tr>
+<tr>
+<td><code>hazard_&lt;family&gt;</code></td>
+<td>A cell with that hazard, such as <code>hazard_trap</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Game code adds rules with <code>KitRules.Register(name, marker =&gt; ...)</code> before the first level builds. A kit is checked when
+it loads: an unknown kind, rule or model, a weight outside 0 to 1, or a bad <code>shape</code>, <code>turn</code> or <code>blend</code> stops the build
+with the file and the marker kind.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

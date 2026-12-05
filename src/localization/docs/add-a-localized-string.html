@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Add a localized string | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Add a localized string | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="add-a-localized-string">Add a localized string</h1>
+
+<p>Add a Fluent message, pass its key and arguments as <code>Text</code>, and format it at the Godot display boundary.</p>
+<h2 id="add-the-message">Add the message</h2>
+<ol>
+<li><p>Pick the Fluent file under <code>data/text/en/</code> that matches the message's area, or add a new file with a <code>##</code> header
+comment. Use the same file names in every locale. Keys are global across all files of a locale, so the file name does not affect lookup.</p>
+</li>
+<li><p>Add the message. Use a Fluent variable for each runtime value.</p>
+<pre><code class="lang-ftl">guard-result = Guard fell from { $before } to { $after }.
+</code></pre>
+</li>
+<li><p>Rebuild. The game project embeds <code>data/text/**/*.ftl</code>, so a running game sees changes only after a build.</p>
+</li>
+</ol>
+<h2 id="carry-and-display-it">Carry and display it</h2>
+<p>Create the message in game code with its arguments. Actions, events, and choice options hold the <code>Text</code> value.</p>
+<pre><code class="lang-csharp">var result = Text.Of(&quot;guard-result&quot;, (&quot;before&quot;, guard.Before), (&quot;after&quot;, guard.After));
+</code></pre>
+<p>Format it where a Godot control displays it.</p>
+<pre><code class="lang-csharp">label.Text = GameText.Format(result);
+// Guard fell from 5 to 3.
+</code></pre>
+<p><code>GameText.Format</code> uses the localizer the <code>LocalizationModule</code> autoload configured, in the locale from
+<code>TranslationServer.GetLocale()</code>. Calling it before <code>GameText.Configure</code> throws an <code>InvalidOperationException</code>. To refresh a control when the locale changes, handle
+<code>NotificationTranslationChanged</code> as <a href="https://github.com/cmaguranis/crawl/blob/main/scripts/text/LocalizedGameTitle.cs">LocalizedGameTitle</a> does.</p>
+<h2 id="use-numbers-and-nested-messages">Use numbers and nested messages</h2>
+<p>Numbers stay numeric, so Fluent selectors pick the plural category.</p>
+<pre><code class="lang-ftl">guard-left = { $count -&gt;
+    [one] One guard point left.
+   *[other] { $count } guard points left.
+}
+</code></pre>
+<p><code>Text.Of(&quot;guard-left&quot;, (&quot;count&quot;, 1))</code> formats as <code>One guard point left.</code> and a count of <code>3</code> as <code>3 guard points left.</code>
+Pass a <code>Text</code> as an argument to insert another message formatted in the same locale.</p>
+<h2 id="add-a-translation">Add a translation</h2>
+<p>Create <code>data/text/fr/</code> with the same file names and translate the keys you have. For example, add
+<code>data/text/fr/ui.ftl</code>.</p>
+<pre><code class="lang-ftl">ui-game-title = Crawl3
+</code></pre>
+<p>Rebuild, then call <code>TranslationServer.SetLocale(&quot;fr&quot;)</code>. Lookup tries the exact locale, such as <code>fr-CA</code>, then its
+language, <code>fr</code>, then the default locale. A key missing from a translation falls back to the default locale without a
+report. A key missing from the default locale is an error. The <code>LocalizationModule</code> autoload is strict in debug builds,
+and strict mode throws only for a key that the default locale lacks, never for a missing translation. In a release
+build the autoload logs a warning instead and shows the key.</p>
+<p><code>GameText.Format</code> reads <code>TranslationServer.GetLocale()</code> on every call, but a control that formats its text once, such as a
+button label set in <code>Started</code>, keeps the text it got. Set the locale before the scene loads, or format again when the control
+receives <code>NotificationTranslationChanged</code>.</p>
+<h2 id="boot-the-localizer-in-another-host">Boot the localizer in another host</h2>
+<p>The game project embeds the files and passes its assembly to <code>EmbeddedFtl.Load</code>. Use any type from that assembly, such as <code>GameContent</code> in a template game. The default locale is yours to
+choose, and it ends every fallback chain.</p>
+<pre><code class="lang-csharp">GameText.Configure(new LinguiniLocalizer(new Catalog(EmbeddedFtl.Load(typeof(GameContent).Assembly)), &quot;en&quot;));
+</code></pre>
+<p>In Godot, the <code>LocalizationModule</code> autoload does this before the main menu and throws if a Fluent file has errors.
+Set the <code>crawl/localization/default_locale</code> project setting to change the default locale, which is <code>en</code> when the
+setting is missing. In <code>project.godot</code>, add <code>localization/default_locale=&quot;fr&quot;</code> under a <code>[crawl]</code> section. <code>Configure</code> replaces any earlier localizer, so a test can swap
+in its own.</p>
+<h2 id="check-the-catalog-in-a-test">Check the catalog in a test</h2>
+<p>Embed the same files in the test project and run <code>CatalogChecks</code> with representative texts and the reference locale.
+See <code>src/tests/localization.Tests</code> for a working project.</p>
+<pre><code class="lang-csharp">var catalog = new Catalog(EmbeddedFtl.Load(typeof(CatalogTests).Assembly));
+Assert.Empty(catalog.Errors);
+Assert.Empty(CatalogChecks.Check(catalog, [Text.Of(&quot;guard-result&quot;, (&quot;before&quot;, 5), (&quot;after&quot;, 3))], &quot;en&quot;));
+</code></pre>
+<p><code>CatalogChecks.Check</code> does not require a translation to be complete. To require that <code>fr</code> has every key that <code>en</code> has,
+add one more line.</p>
+<pre><code class="lang-csharp">Assert.Empty(catalog.MessageIds(&quot;en&quot;).Except(catalog.MessageIds(&quot;fr&quot;)));
+</code></pre>
+<p><code>CatalogChecks.Check</code> reports parse errors, keys in a translation that the reference locale lacks, representative keys
+missing from the reference locale, and texts that fail to format in a locale that has them. A strict
+<code>LinguiniLocalizer</code> throws <code>LocalizationException</code> on the first problem. The test project must reference
+<code>src/localization/localization.csproj</code>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

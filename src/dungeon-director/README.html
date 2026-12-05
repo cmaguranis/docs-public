@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Dungeon director | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Dungeon director | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="dungeon-director">Dungeon director</h1>
+
+<p>Use <code>SpawnDirector</code> to pace enemy groups, reinforcements, and relief as the party moves through a dungeon.
+It uses the <a href="../director/README.html">director core</a> to score options. Use the <a href="../level-manager/README.html">level manager</a>
+to adjust the planned contents of future combat rooms.</p>
+<h2 id="example">Example</h2>
+<p>With clingo installed, generate a corridor map and give <code>Decide</code> a one-second observation at the entry and the scene's
+random stream.</p>
+<pre><code class="lang-csharp">using Crawl.Dungeon;
+using Crawl.DungeonDirector;
+using Crawl.World;
+
+var level = new DungeonGenerator(RoomLibrary.Default()).Generate(new DungeonSpec(), seed: 3);
+var director = new SpawnDirector(level, FillCatalog.Default(), floor: 0);
+var observation = new SpawnObservation(Area: level.Graph.Entry, Cell: new Cell(0, 0), Elapsed: 1, Meter: 1, Damage: 0,
+  Seen: new HashSet&lt;int&gt; { level.Graph.Entry }, Groups: [], Occupied: new HashSet&lt;Cell&gt;());
+var decision = director.Decide(observation, SessionRandom.Seeded(3).Random);
+Console.WriteLine($&quot;{decision.Phase}, intensity {decision.Intensity:F2}, picked {decision.Choice}&quot;);
+foreach (var score in decision.Scores)
+{
+  Console.WriteLine($&quot;  {score.Option}: {score.Score:F2}&quot;);
+}
+
+foreach (var spawn in decision.Spawns)
+{
+  Console.WriteLine($&quot;spawn {spawn.Fill[0].Entry.Id} x{spawn.Fill.Count} in area {spawn.Area}&quot;);
+}
+</code></pre>
+<pre><code class="lang-text">BuildUp, intensity 0.00, picked SpawnWanderers
+  wait: 0.20
+  spawn_wanderers: 0.85
+  reinforce: 0.00
+  spawn_relief: 0.00
+  despawn: 0.00
+  spawn_encounter: 0.70
+spawn bandit-ambush x2 in area 9
+</code></pre>
+<p><code>Decide</code> advances the director's clock, intensity, phase and cooldowns and returns a plan with every option's score.
+Use <code>ApplySpawnDecision</code> on an action stack to apply the plan to the world.</p>
+<h2 id="profiles">Profiles</h2>
+<p><a href="https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/Data/director-profiles.yaml"><code>Data/director-profiles.yaml</code></a> holds three profiles, and <code>SpawnDirector.Profiles()</code>
+compiles them. Pass one to the constructor as <code>profile</code>, or leave it out for <code>SpawnDirector.Defaults</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Profile</th>
+<th>Tuning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>default</code></td>
+<td>The code defaults, spelled out. A test checks that they match <code>SpawnDirector.Defaults</code>.</td>
+</tr>
+<tr>
+<td><code>gentle</code></td>
+<td>A lower peak, a threat budget of 2, at most 2 groups, slower wanderers, longer rests and sooner relief.</td>
+</tr>
+<tr>
+<td><code>harsh</code></td>
+<td>A higher and longer peak, a threat budget of 5 plus 2 per floor, up to 5 groups, faster wanderers that also spawn in sustain, and rare relief.</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="../director/README.html#tune-with-yaml-profiles">director core README</a> describes the profile format. The numbers
+below are the defaults.</p>
+<h2 id="how-a-decision-is-made">How a decision is made</h2>
+<p>Pass the elapsed seconds since the previous <code>Decide</code> call in <code>SpawnObservation.Elapsed</code>. That value drives
+phase transitions, cooldowns, and group movement.</p>
+<ol>
+<li><strong>Intensity.</strong> A value from 0 to 1. It rises by <code>DamageIntensity</code> (1.5) times the meter lost, and by <code>NearIntensity</code>
+(0.02) per second for each live enemy group within <code>NearSteps</code> (1) or engaged. After <code>DecayDelay</code> (3) seconds with
+neither, it drops by <code>DecayRate</code> (0.05) per second.</li>
+<li><strong>Phase.</strong> Build up turns into sustain when intensity reaches <code>PeakAt</code> (0.8). Sustain lasts <code>SustainTime</code> (5)
+seconds and turns into fade. Fade turns into relax when intensity drops below <code>RelaxAt</code> (0.3). Relax lasts
+<code>RelaxTime</code> (30) seconds and turns back into build up.</li>
+<li><strong>Sites.</strong> <a href="https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/Rules/sites.lp"><code>Rules/sites.lp</code></a> finds where things may happen. Seen areas come from the observation.
+<ul>
+<li><code>spawn_site(A)</code>: unseen, not the goal, and <code>MinSteps</code> (2) to <code>MaxSteps</code> (5) connection steps from the party.</li>
+<li><code>reinforce_from(G, A)</code>: an unseen area next to engaged group <code>G</code>.</li>
+<li><code>relief_site(A)</code>: unseen, ahead of the party on the main path, with no live group.</li>
+<li><code>despawn(G)</code>: a director enemy group that is unseen, not engaged, not approaching, and behind the party or beyond
+<code>MaxSteps</code>.</li>
+</ul>
+</li>
+<li><strong>Utility.</strong> The core scores each option from its profile settings. A gate such as the phase, a cooldown or the
+threat budget sets a score to 0. The highest score wins, and the random stream <code>Decide</code> receives breaks ties.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Runs when</th>
+<th>Inputs</th>
+<th>Spawns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wait</code></td>
+<td>Always. Weight 0.2.</td>
+<td>None</td>
+<td>Nothing.</td>
+</tr>
+<tr>
+<td><code>spawn_wanderers</code></td>
+<td>Build up, at most <code>MaxGroups</code> (3) live director groups, cooldown 10 s.</td>
+<td><code>intensity_to_peak</code>, <code>since_spawn</code>, <code>headroom</code></td>
+<td>Any <code>enemies</code> entry within the budget, at a random spawn site. It approaches the party.</td>
+</tr>
+<tr>
+<td><code>reinforce</code></td>
+<td>Build up or sustain, an engaged group with a site, cooldown 15 s.</td>
+<td><code>intensity</code>, <code>headroom</code></td>
+<td><code>ReinforceMembers</code> (2) members of the group's entry, adding <code>ReinforceThreat</code> (1).</td>
+</tr>
+<tr>
+<td><code>spawn_relief</code></td>
+<td>Relax, cooldown 45 s.</td>
+<td><code>hurt</code>, <code>phase_time</code></td>
+<td>A <code>well</code>, <code>rest</code> or <code>loot</code> entry at a relief site.</td>
+</tr>
+<tr>
+<td><code>despawn</code></td>
+<td>Despawn candidates, cooldown 2 s.</td>
+<td><code>calm_phase</code>, <code>despawn_pressure</code></td>
+<td>Removes every candidate.</td>
+</tr>
+<tr>
+<td><code>spawn_encounter</code></td>
+<td>Build up or relax, <code>EncounterQuiet</code> (30 s) since any spawn, cooldown 60 s.</td>
+<td><code>since_spawn</code></td>
+<td>An <code>enemies</code> or <code>npc</code> entry at the nearest spawn site. Only <code>npc</code> in relax. It approaches the party.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Utility input</th>
+<th>Raw value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>intensity_to_peak</code></td>
+<td>Intensity divided by <code>PeakAt</code>.</td>
+</tr>
+<tr>
+<td><code>since_spawn</code></td>
+<td>Seconds since the last spawn or reinforcement.</td>
+</tr>
+<tr>
+<td><code>headroom</code></td>
+<td>Unspent share of the threat budget.</td>
+</tr>
+<tr>
+<td><code>hurt</code></td>
+<td>1 minus the party meter.</td>
+</tr>
+<tr>
+<td><code>phase_time</code></td>
+<td>Seconds in the current phase.</td>
+</tr>
+<tr>
+<td><code>calm_phase</code></td>
+<td>1 in fade or relax, otherwise 0.</td>
+</tr>
+<tr>
+<td><code>despawn_pressure</code></td>
+<td>Share of <code>MaxGroups</code> waiting to despawn, at least 0.5.</td>
+</tr>
+</tbody>
+</table>
+<p>The threat budget is <code>ThreatBudget</code> (3) plus <code>ThreatPerFloor</code> (1) for each floor of depth. The live director groups and
+reinforcements count against it. The director never spawns a unique entry.</p>
+<p>Approaching groups move one area toward the party every <code>MoveInterval</code> (4) seconds, along the shortest route in
+<code>Dungeon.Graph</code>, whatever option the tick picks.</p>
+<p>The same random stream and the same ticks always give the same decisions.</p>
+<h2 id="sight">Sight</h2>
+<p><code>SightMap.Cast(dungeon, cell, range)</code> casts a Bresenham ray from the party's cell to every cell within <code>range</code>. Rock
+and barrier tiles block a ray. Water, chasms, bridges and doors do not. A blocking cell at the end of a ray is visible,
+so the party sees its room's walls. An area counts as seen when any of its cells is visible.</p>
+<p>Heights block sight too. A cell between the two ends of a ray blocks it when its <a href="../dungeon/README.html#height-levels">height level</a>
+is above both ends. From a platform the party sees down into a pit, and from the floor it sees the platform's edge,
+but a raised part hides the low floor beyond it. The grid overload takes an optional <code>heightAt</code> function, and without
+it the grid is flat.</p>
+<h2 id="play-it-in-a-world">Play it in a world</h2>
+<p><code>SpawnDirector</code> is an <code>IDirector</code>, so it runs in a <a href="../director/README.html#run-directors-beside-the-game"><code>DirectorRunner</code></a>
+on the directors' own action stack, beside the game's. Set <code>Party</code> to the party entity, which needs a <code>Health</code> and a
+<code>Position</code>. Each tick, <code>Observe</code> builds the observation: the party's <code>Health</code>, every <code>EnemyGroup</code>, the director's NPCs,
+the occupied cells, and the areas a <code>SightMap</code> sees from the party's cell within <code>SightRange</code> (12). Then <code>Decide</code> runs,
+and the director pushes <code>ApplySpawnDecision</code> on its own stack:</p>
+<ul>
+<li>It moves approaching groups by updating <code>EnemyGroup.Area</code>, each <code>Resident.Area</code> and each member's <code>Position</code>, and
+emits <code>GroupMoved</code>.</li>
+<li>It spawns with <code>PopulationSpawner.Spawn</code>, marks the spawned group, NPC or relief with a <code>DirectorOwned</code> component,
+and emits <code>DirectorSpawned</code> with the members that <code>Spawn</code> returned.</li>
+<li>It creates reinforcements with <code>PopulationSpawner.SpawnMembers</code>, adds them to the engaged group's <code>Members</code> and
+emits <code>DirectorReinforced</code>. No group entity is created or destroyed, so the event stream has no <code>EntityDestroyed</code>
+for reinforcements.</li>
+<li>It pushes a <code>Destroy</code> for each despawned group and its members and emits <code>DirectorDespawned</code>.</li>
+</ul>
+<p>A group that reaches the party's area stops approaching and emits <code>GroupMoved</code> with <code>Arrived</code> set. Starting the
+encounter is a player system, so the scene submits <code>StartEncounter</code> to the game machine when it sees that event. Tick
+the runner once a second and after each party step, while the game machine is idle. This example continues the one
+above, with <code>using</code> directives for <code>Crawl.Capabilities</code>, <code>Crawl.Director</code>, <code>Crawl.Entities</code>, <code>Crawl.Identity</code>,
+<code>Crawl.Population</code> and <code>Crawl.World</code> added.</p>
+<pre><code class="lang-csharp">var allocator = new UidAllocator();
+var world = new WorldState(allocator);
+var party = world.Entities.Create().Id;
+var cell = level.Rooms.First(r =&gt; r.Area.Id == level.Graph.Entry).Cells().First(c =&gt; level.TileAt(c) == Tile.Floor);
+world.Entities.Set(party, new Health(20, 20, 0));
+world.Entities.Set(party, cell.Centre());
+var game = new ActionStackMachine(world, allocator);
+var runner = new DirectorRunner(game, allocator, ActionServices.Empty.With(SessionRandom.Seeded(3)));
+runner.Roster.Set(&quot;spawns&quot;, new SpawnDirector(level, FillCatalog.Default(), floor: 0) { Party = party });
+for (int second = 1; second &lt;= 12; second++)
+{
+  foreach (var e in runner.Tick(elapsed: 1).Select(s =&gt; s.Event))
+  {
+    switch (e)
+    {
+      case DirectorSpawned s:
+        Console.WriteLine($&quot;{second}s: {s.Option} {s.Entry} in area {s.Area}&quot;);
+        break;
+      case GroupMoved m:
+        Console.WriteLine($&quot;{second}s: moved {m.From} -&gt; {m.To}{(m.Arrived ? &quot;, arrived&quot; : &quot;&quot;)}&quot;);
+        if (m.Arrived)
+        {
+          game.Run(new StartEncounter(party, m.Group));
+        }
+
+        break;
+    }
+  }
+
+  while (game.Status != MachineStatus.Idle)
+  {
+    if (game.Status == MachineStatus.Suspended)
+    {
+      game.Select(game.PendingChoice!.ChoiceId, 0);
+      continue;
+    }
+
+    foreach (var e in game.Step().Select(s =&gt; s.Event).OfType&lt;EncounterStarted&gt;())
+    {
+      Console.WriteLine($&quot;{second}s: encounter started&quot;);
+    }
+  }
+}
+</code></pre>
+<pre><code class="lang-text">1s: SpawnWanderers bandit-ambush in area 9
+4s: moved 9 -&gt; 1
+8s: moved 1 -&gt; 0, arrived
+8s: encounter started
+</code></pre>
+<p>A group that can talk offers a fight or talk choice on the game machine, which waits until you call <code>Select</code>. Keep one
+runner and one spawn director for the level, because the director remembers the party's last meter and area.</p>
+<h2 id="rules-and-relations">Rules and relations</h2>
+<table>
+<thead>
+<tr>
+<th>Program</th>
+<th>Rule set</th>
+<th>Input facts</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/cmaguranis/crawl/blob/main/src/dungeon-director/Rules/sites.lp"><code>Rules/sites.lp</code></a></td>
+<td><code>SpawnDirector.Rules</code></td>
+<td>relations in <code>SpawnDirector.Reads</code></td>
+<td>relations in <code>SpawnDirector.Shows</code></td>
+</tr>
+</tbody>
+</table>
+<p>Areas and steps range over 0 to <code>LevelRelations.MaxArea</code> (255). Group numbers are indexes into
+<code>SpawnObservation.Groups</code> and range over 0 to <code>SpawnDirector.MaxGroupIndex</code> (999). <code>SpawnDirector.Sites</code> runs the program on
+its own, for tests and debugging.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

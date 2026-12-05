@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Check the move catalog | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Check the move catalog | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="check-the-move-catalog">Check the move catalog</h1>
+
+<p>Run the composition smoke's <code>--check-move-catalog</code> mode from the repository root to validate the counter fixture's
+YAML against its registered C# procedures.</p>
+<pre><code class="lang-sh">GODOT=/Applications/Godot_mono.app/Contents/MacOS/Godot
+dotnet build Crawl3.slnx
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/SceneCompositionSmoke.tscn -- --check-move-catalog
+</code></pre>
+<p>A valid sheet prints <code>CRAWL3_MOVE_CATALOG_OK</code> and exits with code 0. A compilation failure exits with code 1
+and reports its source, line and entry, along with the field for field-level validation errors. Try changing <code>value: 24</code> to <code>value: 0</code> to see the diagnostic.
+Restore the value after checking. <a href="https://github.com/cmaguranis/crawl/blob/main/scripts/debug/counter-moves.yaml">Fixture YAML</a></p>
+<p>To check another sheet, compile it in a test with the same registrations the game uses. <code>ExchangeContentTests</code>
+compiles the exchange fixture with its <code>ContentContext</code> and verifies cue mappings and Fluent keys. <a href="https://github.com/cmaguranis/crawl/blob/main/src/tests/scene.Tests/ExchangeContentTests.cs">Exchange content tests</a></p>
+<p>The check stops after startup compilation. To verify what a move does, remove the
+<code>-- --check-move-catalog</code> arguments and run the full smoke. Update the expected value in the fixture
+if you intentionally changed the result. <a href="../README.html#run-both-branches">Run both branches</a></p>
+<h2 id="change-the-validation-rules">Change the validation rules</h2>
+<p>Three pieces check a sheet, and each reports the file, line and entry.</p>
+<ul>
+<li><code>MoveCatalog.Compile</code> checks the YAML structure, unique IDs across all sources and registration of each procedure.</li>
+<li><code>YamlBinder</code> checks each typed <code>args</code> mapping, including effect rows, event keys and the field names. A new field type
+goes in <a href="https://github.com/cmaguranis/crawl/blob/main/src/content/YamlBinder.cs">YamlBinder.cs</a> and a new effect row rule in <a href="https://github.com/cmaguranis/crawl/blob/main/src/content/YamlBinder.Effects.cs">YamlBinder.Effects.cs</a>.</li>
+<li>Your procedure's compiler checks what the types cannot and throws <code>FormatException</code>. The catalog adds the source,
+entry and procedure to the message and returns only after every entry compiles.</li>
+</ul>
+<p><a href="https://github.com/cmaguranis/crawl/blob/main/src/content/MoveCatalog.cs">Catalog implementation</a> · <a href="register-a-move-procedure.html">Register a move procedure</a></p>
+<p>When you change those rules, add a test using a valid first row followed by an invalid row. This
+checks that errors in later rows reject the whole sheet, as <code>Typed_arguments_reject_the_second_row_with_file_line_entry_procedure_and_field</code>
+does. Add effect row cases to <code>EffectKindYamlTests</code> and field type cases to <code>YamlBinderTests</code>.
+<a href="https://github.com/cmaguranis/crawl/blob/main/src/tests/content.Tests/ContentCatalogTests.cs">Move catalog tests</a></p>
+<pre><code class="lang-sh">dotnet test src/tests/content.Tests/content.Tests.csproj --filter &quot;FullyQualifiedName~ContentCatalogTests|FullyQualifiedName~YamlBinderTests|FullyQualifiedName~EffectKindYamlTests&quot;
+</code></pre>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

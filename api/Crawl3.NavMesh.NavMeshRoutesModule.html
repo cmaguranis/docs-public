@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class NavMeshRoutesModule | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class NavMeshRoutesModule | Crawl3 ">
+      
+      <meta name="description" content="Bakes the scene&#39;s authored geometry into  and provides it as the .">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl3.NavMesh.NavMeshRoutesModule' data-commentid='T:Crawl3.NavMesh.NavMeshRoutesModule' id='Crawl3_NavMesh_NavMeshRoutesModule'>Class NavMeshRoutesModule    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/navigation/NavMeshRoutesModule.cs#L9'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl3.NavMesh.html'>Crawl3.NavMesh</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl3.dll</dd></dl>
+</div><p>Bakes the scene's authored geometry into <span class="xref">Crawl3.NavMesh.NavMeshRoutes</span> and provides it as the <span class="xref">Crawl.Navigation.IPathfinder</span>.</p>
+<pre><code class='lang-csharp'>[ScriptPath(&quot;res://addons/crawl/runtime/navigation/NavMeshRoutesModule.cs&quot;)]
+public class NavMeshRoutesModule : Node, IDisposable, ISceneModule</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+GodotObject
+</div>
+<div>
+Node
+</div>
+<div>
+<a href='Crawl3.NavMesh.NavMeshRoutesModule.html'>NavMeshRoutesModule</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.idisposable'>IDisposable</a>
+</div>
+<div>
+<a href='Crawl3.Framework.ISceneModule.html'>ISceneModule</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+Node.NotificationEnterTree
+</div>
+<div>
+Node.NotificationExitTree
+</div>
+<div>
+Node.NotificationMovedInParent
+</div>
+<div>
+Node.NotificationReady
+</div>
+<div>
+Node.NotificationPaused
+</div>
+<div>
+Node.NotificationUnpaused
+</div>
+<div>
+Node.NotificationPhysicsProcess
+</div>
+<div>
+Node.NotificationProcess
+</div>
+<div>
+Node.NotificationParented
+</div>
+<div>
+Node.NotificationUnparented
+</div>
+<div>
+Node.NotificationSceneInstantiated
+</div>
+<div>
+Node.NotificationDragBegin
+</div>
+<div>
+Node.NotificationDragEnd
+</div>
+<div>
+Node.NotificationPathRenamed
+</div>
+<div>
+Node.NotificationChildOrderChanged
+</div>
+<div>
+Node.NotificationInternalProcess
+</div>
+<div>
+Node.NotificationInternalPhysicsProcess
+</div>
+<div>
+Node.NotificationPostEnterTree
+</div>
+<div>
+Node.NotificationDisabled
+</div>
+<div>
+Node.NotificationEnabled
+</div>
+<div>
+Node.NotificationResetPhysicsInterpolation
+</div>
+<div>
+Node.NotificationEditorPreSave
+</div>
+<div>
+Node.NotificationEditorPostSave
+</div>
+<div>
+Node.NotificationWMMouseEnter
+</div>
+<div>
+Node.NotificationWMMouseExit
+</div>
+<div>
+Node.NotificationWMWindowFocusIn
+</div>
+<div>
+Node.NotificationWMWindowFocusOut
+</div>
+<div>
+Node.NotificationWMCloseRequest
+</div>
+<div>
+Node.NotificationWMGoBackRequest
+</div>
+<div>
+Node.NotificationWMSizeChanged
+</div>
+<div>
+Node.NotificationWMDpiChange
+</div>
+<div>
+Node.NotificationVpMouseEnter
+</div>
+<div>
+Node.NotificationVpMouseExit
+</div>
+<div>
+Node.NotificationWMPositionChanged
+</div>
+<div>
+Node.NotificationWMOutputMaxLinearValueChanged
+</div>
+<div>
+Node.NotificationOsMemoryWarning
+</div>
+<div>
+Node.NotificationTranslationChanged
+</div>
+<div>
+Node.NotificationWMAbout
+</div>
+<div>
+Node.NotificationCrash
+</div>
+<div>
+Node.NotificationOsImeUpdate
+</div>
+<div>
+Node.NotificationApplicationResumed
+</div>
+<div>
+Node.NotificationApplicationPaused
+</div>
+<div>
+Node.NotificationApplicationFocusIn
+</div>
+<div>
+Node.NotificationApplicationFocusOut
+</div>
+<div>
+Node.NotificationTextServerChanged
+</div>
+<div>
+Node.NotificationApplicationPipModeEntered
+</div>
+<div>
+Node.NotificationApplicationPipModeExited
+</div>
+<div>
+Node.NotificationAccessibilityUpdate
+</div>
+<div>
+Node.NotificationAccessibilityInvalidate
+</div>
+<div>
+Node.GetNode&lt;T&gt;(NodePath)
+</div>
+<div>
+Node.GetNodeOrNull&lt;T&gt;(NodePath)
+</div>
+<div>
+Node.GetChild&lt;T&gt;(int, bool)
+</div>
+<div>
+Node.GetChildOrNull&lt;T&gt;(int, bool)
+</div>
+<div>
+Node.GetOwner&lt;T&gt;()
+</div>
+<div>
+Node.GetOwnerOrNull&lt;T&gt;()
+</div>
+<div>
+Node.GetParent&lt;T&gt;()
+</div>
+<div>
+Node.GetParentOrNull&lt;T&gt;()
+</div>
+<div>
+Node._EnterTree()
+</div>
+<div>
+Node._ExitTree()
+</div>
+<div>
+Node._GetAccessibilityConfigurationWarnings()
+</div>
+<div>
+Node._GetConfigurationWarnings()
+</div>
+<div>
+Node._GetFocusedAccessibilityElement()
+</div>
+<div>
+Node._Input(InputEvent)
+</div>
+<div>
+Node._PhysicsProcess(double)
+</div>
+<div>
+Node._Process(double)
+</div>
+<div>
+Node._Ready()
+</div>
+<div>
+Node._ShortcutInput(InputEvent)
+</div>
+<div>
+Node._UnhandledInput(InputEvent)
+</div>
+<div>
+Node._UnhandledKeyInput(InputEvent)
+</div>
+<div>
+Node.PrintOrphanNodes()
+</div>
+<div>
+Node.GetOrphanNodeIds()
+</div>
+<div>
+Node.AddSibling(Node, bool)
+</div>
+<div>
+Node.AddChild(Node, bool, Node.InternalMode)
+</div>
+<div>
+Node.RemoveChild(Node)
+</div>
+<div>
+Node.Reparent(Node, bool)
+</div>
+<div>
+Node.GetChildCount(bool)
+</div>
+<div>
+Node.GetChildren(bool)
+</div>
+<div>
+Node.GetChild(int, bool)
+</div>
+<div>
+Node.HasNode(NodePath)
+</div>
+<div>
+Node.GetNode(NodePath)
+</div>
+<div>
+Node.GetNodeOrNull(NodePath)
+</div>
+<div>
+Node.GetParent()
+</div>
+<div>
+Node.FindChild(string, bool, bool)
+</div>
+<div>
+Node.FindChildren(string, string, bool, bool)
+</div>
+<div>
+Node.FindParent(string)
+</div>
+<div>
+Node.HasNodeAndResource(NodePath)
+</div>
+<div>
+Node.GetNodeAndResource(NodePath)
+</div>
+<div>
+Node.IsInsideTree()
+</div>
+<div>
+Node.IsPartOfEditedScene()
+</div>
+<div>
+Node.IsAncestorOf(Node)
+</div>
+<div>
+Node.IsGreaterThan(Node)
+</div>
+<div>
+Node.GetPath()
+</div>
+<div>
+Node.GetPathTo(Node, bool)
+</div>
+<div>
+Node.AddToGroup(StringName, bool)
+</div>
+<div>
+Node.RemoveFromGroup(StringName)
+</div>
+<div>
+Node.IsInGroup(StringName)
+</div>
+<div>
+Node.MoveChild(Node, int)
+</div>
+<div>
+Node.GetGroups()
+</div>
+<div>
+Node.GetIndex(bool)
+</div>
+<div>
+Node.PrintTree()
+</div>
+<div>
+Node.PrintTreePretty()
+</div>
+<div>
+Node.GetTreeString()
+</div>
+<div>
+Node.GetTreeStringPretty()
+</div>
+<div>
+Node.PropagateNotification(int)
+</div>
+<div>
+Node.PropagateCall(StringName, Array, bool)
+</div>
+<div>
+Node.SetPhysicsProcess(bool)
+</div>
+<div>
+Node.GetPhysicsProcessDeltaTime()
+</div>
+<div>
+Node.IsPhysicsProcessing()
+</div>
+<div>
+Node.GetProcessDeltaTime()
+</div>
+<div>
+Node.SetProcess(bool)
+</div>
+<div>
+Node.IsProcessing()
+</div>
+<div>
+Node.SetProcessInput(bool)
+</div>
+<div>
+Node.IsProcessingInput()
+</div>
+<div>
+Node.SetProcessShortcutInput(bool)
+</div>
+<div>
+Node.IsProcessingShortcutInput()
+</div>
+<div>
+Node.SetProcessUnhandledInput(bool)
+</div>
+<div>
+Node.IsProcessingUnhandledInput()
+</div>
+<div>
+Node.SetProcessUnhandledKeyInput(bool)
+</div>
+<div>
+Node.IsProcessingUnhandledKeyInput()
+</div>
+<div>
+Node.CanProcess()
+</div>
+<div>
+Node.QueueAccessibilityUpdate()
+</div>
+<div>
+Node.GetAccessibilityElement()
+</div>
+<div>
+Node.SetDisplayFolded(bool)
+</div>
+<div>
+Node.IsDisplayedFolded()
+</div>
+<div>
+Node.SetProcessInternal(bool)
+</div>
+<div>
+Node.IsProcessingInternal()
+</div>
+<div>
+Node.SetPhysicsProcessInternal(bool)
+</div>
+<div>
+Node.IsPhysicsProcessingInternal()
+</div>
+<div>
+Node.IsPhysicsInterpolated()
+</div>
+<div>
+Node.IsPhysicsInterpolatedAndEnabled()
+</div>
+<div>
+Node.ResetPhysicsInterpolation()
+</div>
+<div>
+Node.CanAutoTranslate()
+</div>
+<div>
+Node.SetTranslationDomainInherited()
+</div>
+<div>
+Node.GetWindow()
+</div>
+<div>
+Node.GetLastExclusiveWindow()
+</div>
+<div>
+Node.GetTree()
+</div>
+<div>
+Node.CreateTween()
+</div>
+<div>
+Node.Duplicate(int)
+</div>
+<div>
+Node.ReplaceBy(Node, bool)
+</div>
+<div>
+Node.SetSceneInstanceLoadPlaceholder(bool)
+</div>
+<div>
+Node.GetSceneInstanceLoadPlaceholder()
+</div>
+<div>
+Node.SetEditableInstance(Node, bool)
+</div>
+<div>
+Node.IsEditableInstance(Node)
+</div>
+<div>
+Node.GetViewport()
+</div>
+<div>
+Node.QueueFree()
+</div>
+<div>
+Node.RequestReady()
+</div>
+<div>
+Node.IsNodeReady()
+</div>
+<div>
+Node.SetMultiplayerAuthority(int, bool)
+</div>
+<div>
+Node.GetMultiplayerAuthority()
+</div>
+<div>
+Node.IsMultiplayerAuthority()
+</div>
+<div>
+Node.RpcConfig(StringName, Variant)
+</div>
+<div>
+Node.GetNodeRpcConfig()
+</div>
+<div>
+Node.Atr(string, StringName)
+</div>
+<div>
+Node.AtrN(string, StringName, int, StringName)
+</div>
+<div>
+Node.Rpc(StringName, params Variant[])
+</div>
+<div>
+Node.Rpc(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+Node.RpcId(long, StringName, params Variant[])
+</div>
+<div>
+Node.RpcId(long, StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+Node.UpdateConfigurationWarnings()
+</div>
+<div>
+Node.CallDeferredThreadGroup(StringName, params Variant[])
+</div>
+<div>
+Node.CallDeferredThreadGroup(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+Node.SetDeferredThreadGroup(StringName, Variant)
+</div>
+<div>
+Node.NotifyDeferredThreadGroup(int)
+</div>
+<div>
+Node.CallThreadSafe(StringName, params Variant[])
+</div>
+<div>
+Node.CallThreadSafe(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+Node.SetThreadSafe(StringName, Variant)
+</div>
+<div>
+Node.NotifyThreadSafe(int)
+</div>
+<div>
+Node.EmitSignalReady()
+</div>
+<div>
+Node.EmitSignalRenamed()
+</div>
+<div>
+Node.EmitSignalTreeEntered()
+</div>
+<div>
+Node.EmitSignalTreeExiting()
+</div>
+<div>
+Node.EmitSignalTreeExited()
+</div>
+<div>
+Node.EmitSignalChildEnteredTree(Node)
+</div>
+<div>
+Node.EmitSignalChildExitingTree(Node)
+</div>
+<div>
+Node.EmitSignalChildOrderChanged()
+</div>
+<div>
+Node.EmitSignalReplacingBy(Node)
+</div>
+<div>
+Node.EmitSignalEditorDescriptionChanged(Node)
+</div>
+<div>
+Node.EmitSignalEditorStateChanged()
+</div>
+<div>
+Node.InvokeGodotClassMethod(in godot_string_name, NativeVariantPtrArgs, out godot_variant)
+</div>
+<div>
+Node.HasGodotClassMethod(in godot_string_name)
+</div>
+<div>
+Node.HasGodotClassSignal(in godot_string_name)
+</div>
+<div>
+Node.Name
+</div>
+<div>
+Node.UniqueNameInOwner
+</div>
+<div>
+Node.SceneFilePath
+</div>
+<div>
+Node.Owner
+</div>
+<div>
+Node.Multiplayer
+</div>
+<div>
+Node.ProcessMode
+</div>
+<div>
+Node.ProcessPriority
+</div>
+<div>
+Node.ProcessPhysicsPriority
+</div>
+<div>
+Node.ProcessThreadGroup
+</div>
+<div>
+Node.ProcessThreadGroupOrder
+</div>
+<div>
+Node.ProcessThreadMessages
+</div>
+<div>
+Node.PhysicsInterpolationMode
+</div>
+<div>
+Node.AutoTranslateMode
+</div>
+<div>
+Node.EditorDescription
+</div>
+<div>
+Node.Ready
+</div>
+<div>
+Node.Renamed
+</div>
+<div>
+Node.TreeEntered
+</div>
+<div>
+Node.TreeExiting
+</div>
+<div>
+Node.TreeExited
+</div>
+<div>
+Node.ChildEnteredTree
+</div>
+<div>
+Node.ChildExitingTree
+</div>
+<div>
+Node.ChildOrderChanged
+</div>
+<div>
+Node.ReplacingBy
+</div>
+<div>
+Node.EditorDescriptionChanged
+</div>
+<div>
+Node.EditorStateChanged
+</div>
+<div>
+GodotObject.NotificationPostinitialize
+</div>
+<div>
+GodotObject.NotificationPredelete
+</div>
+<div>
+GodotObject.NotificationExtensionReloaded
+</div>
+<div>
+GodotObject.InstanceFromId(ulong)
+</div>
+<div>
+GodotObject.IsInstanceIdValid(ulong)
+</div>
+<div>
+GodotObject.IsInstanceValid(GodotObject?)
+</div>
+<div>
+GodotObject.WeakRef(GodotObject?)
+</div>
+<div>
+GodotObject.Dispose()
+</div>
+<div>
+GodotObject.Dispose(bool)
+</div>
+<div>
+GodotObject.ToString()
+</div>
+<div>
+GodotObject.ToSignal(GodotObject, StringName)
+</div>
+<div>
+GodotObject._Get(StringName)
+</div>
+<div>
+GodotObject._GetPropertyList()
+</div>
+<div>
+GodotObject._IterGet(Variant)
+</div>
+<div>
+GodotObject._IterInit(Array)
+</div>
+<div>
+GodotObject._IterNext(Array)
+</div>
+<div>
+GodotObject._Notification(int)
+</div>
+<div>
+GodotObject._PropertyCanRevert(StringName)
+</div>
+<div>
+GodotObject._PropertyGetRevert(StringName)
+</div>
+<div>
+GodotObject._Set(StringName, Variant)
+</div>
+<div>
+GodotObject._ValidateProperty(Dictionary)
+</div>
+<div>
+GodotObject.Free()
+</div>
+<div>
+GodotObject.GetClass()
+</div>
+<div>
+GodotObject.IsClass(StringName)
+</div>
+<div>
+GodotObject.Set(StringName, Variant)
+</div>
+<div>
+GodotObject.Get(StringName)
+</div>
+<div>
+GodotObject.SetIndexed(NodePath, Variant)
+</div>
+<div>
+GodotObject.GetIndexed(NodePath)
+</div>
+<div>
+GodotObject.GetPropertyList()
+</div>
+<div>
+GodotObject.GetMethodList()
+</div>
+<div>
+GodotObject.PropertyCanRevert(StringName)
+</div>
+<div>
+GodotObject.PropertyGetRevert(StringName)
+</div>
+<div>
+GodotObject.Notification(int, bool)
+</div>
+<div>
+GodotObject.GetInstanceId()
+</div>
+<div>
+GodotObject.SetScript(Variant)
+</div>
+<div>
+GodotObject.GetScript()
+</div>
+<div>
+GodotObject.SetMeta(StringName, Variant)
+</div>
+<div>
+GodotObject.RemoveMeta(StringName)
+</div>
+<div>
+GodotObject.GetMeta(StringName, Variant)
+</div>
+<div>
+GodotObject.HasMeta(StringName)
+</div>
+<div>
+GodotObject.GetMetaList()
+</div>
+<div>
+GodotObject.AddUserSignal(string, Array)
+</div>
+<div>
+GodotObject.HasUserSignal(StringName)
+</div>
+<div>
+GodotObject.RemoveUserSignal(StringName)
+</div>
+<div>
+GodotObject.EmitSignal(StringName, params Variant[])
+</div>
+<div>
+GodotObject.EmitSignal(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+GodotObject.Call(StringName, params Variant[])
+</div>
+<div>
+GodotObject.Call(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+GodotObject.CallDeferred(StringName, params Variant[])
+</div>
+<div>
+GodotObject.CallDeferred(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+GodotObject.SetDeferred(StringName, Variant)
+</div>
+<div>
+GodotObject.Callv(StringName, Array)
+</div>
+<div>
+GodotObject.HasMethod(StringName)
+</div>
+<div>
+GodotObject.GetMethodArgumentCount(StringName)
+</div>
+<div>
+GodotObject.HasSignal(StringName)
+</div>
+<div>
+GodotObject.GetSignalList()
+</div>
+<div>
+GodotObject.GetSignalConnectionList(StringName)
+</div>
+<div>
+GodotObject.GetIncomingConnections()
+</div>
+<div>
+GodotObject.Connect(StringName, Callable, uint)
+</div>
+<div>
+GodotObject.Disconnect(StringName, Callable)
+</div>
+<div>
+GodotObject.IsConnected(StringName, Callable)
+</div>
+<div>
+GodotObject.HasConnections(StringName)
+</div>
+<div>
+GodotObject.SetBlockSignals(bool)
+</div>
+<div>
+GodotObject.IsBlockingSignals()
+</div>
+<div>
+GodotObject.NotifyPropertyListChanged()
+</div>
+<div>
+GodotObject.SetMessageTranslation(bool)
+</div>
+<div>
+GodotObject.CanTranslateMessages()
+</div>
+<div>
+GodotObject.Tr(StringName, StringName)
+</div>
+<div>
+GodotObject.TrN(StringName, StringName, int, StringName)
+</div>
+<div>
+GodotObject.GetTranslationDomain()
+</div>
+<div>
+GodotObject.SetTranslationDomain(StringName)
+</div>
+<div>
+GodotObject.IsQueuedForDeletion()
+</div>
+<div>
+GodotObject.CancelFree()
+</div>
+<div>
+GodotObject.EmitSignalScriptChanged()
+</div>
+<div>
+GodotObject.EmitSignalPropertyListChanged()
+</div>
+<div>
+GodotObject.InvokeGodotClassMethod(in godot_string_name, NativeVariantPtrArgs, out godot_variant)
+</div>
+<div>
+GodotObject.HasGodotClassMethod(in godot_string_name)
+</div>
+<div>
+GodotObject.HasGodotClassSignal(in godot_string_name)
+</div>
+<div>
+GodotObject.NativeInstance
+</div>
+<div>
+GodotObject.ScriptChanged
+</div>
+<div>
+GodotObject.PropertyListChanged
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone'>object.MemberwiseClone()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl3.NavMesh.NavMeshRoutesModule.Geometry' data-commentid='P:Crawl3.NavMesh.NavMeshRoutesModule.Geometry' id='Crawl3_NavMesh_NavMeshRoutesModule_Geometry'>Geometry    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/navigation/NavMeshRoutesModule.cs#L15'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Mesh instances that contribute geometry to the bake, as paths from this node.</p>
+<pre><code class='lang-csharp'>[Export(PropertyHint.None, &quot;&quot;)]
+public Array&lt;NodePath&gt; Geometry { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> Array&lt;NodePath&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.NavMesh.NavMeshRoutesModule.Links' data-commentid='P:Crawl3.NavMesh.NavMeshRoutesModule.Links' id='Crawl3_NavMesh_NavMeshRoutesModule_Links'>Links    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/navigation/NavMeshRoutesModule.cs#L19'><i class='bi bi-code-slash'></i></a></h3>
+ <p><span class="xref">Crawl3.NavMesh.NavMeshLink</span> nodes that connect otherwise separate surfaces, as paths from this node.</p>
+<pre><code class='lang-csharp'>[Export(PropertyHint.None, &quot;&quot;)]
+public Array&lt;NodePath&gt; Links { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> Array&lt;NodePath&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl3.NavMesh.NavMeshRoutesModule.InitializeWorld(Crawl3.Framework.BaseGameScene,Crawl.World.WorldState,System.Collections.Generic.IReadOnlyList{Crawl3.Framework.SpawnedActor})' data-commentid='M:Crawl3.NavMesh.NavMeshRoutesModule.InitializeWorld(Crawl3.Framework.BaseGameScene,Crawl.World.WorldState,System.Collections.Generic.IReadOnlyList{Crawl3.Framework.SpawnedActor})' id='Crawl3_NavMesh_NavMeshRoutesModule_InitializeWorld_Crawl3_Framework_BaseGameScene_Crawl_World_WorldState_System_Collections_Generic_IReadOnlyList_Crawl3_Framework_SpawnedActor__'>InitializeWorld(BaseGameScene, WorldState, IReadOnlyList&lt;SpawnedActor&gt;)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/navigation/NavMeshRoutesModule.cs#L26'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Keeps the scene root, which defines the bake's local frame.</p>
+<pre><code class='lang-csharp'>public void InitializeWorld(BaseGameScene scene, WorldState world, IReadOnlyList&lt;SpawnedActor&gt; actors)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>scene</code> <a href='Crawl3.Framework.BaseGameScene.html'>BaseGameScene</a>  </dt>
+<dd>
+
+
+<p>The scene root.</p>
+
+</dd><dt><code>world</code> <a href='Crawl.World.WorldState.html'>WorldState</a>  </dt>
+<dd>
+
+
+<p>The new world, which this module does not change.</p>
+
+</dd><dt><code>actors</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl3.Framework.SpawnedActor.html'>SpawnedActor</a>&gt;  </dt>
+<dd>
+
+
+<p>The created actors.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.NavMesh.NavMeshRoutesModule.Rebuild(System.Collections.Generic.IEnumerable{Godot.MeshInstance3D},System.Collections.Generic.IEnumerable{Crawl3.NavMesh.NavMeshLink})' data-commentid='M:Crawl3.NavMesh.NavMeshRoutesModule.Rebuild(System.Collections.Generic.IEnumerable{Godot.MeshInstance3D},System.Collections.Generic.IEnumerable{Crawl3.NavMesh.NavMeshLink})' id='Crawl3_NavMesh_NavMeshRoutesModule_Rebuild_System_Collections_Generic_IEnumerable_Godot_MeshInstance3D__System_Collections_Generic_IEnumerable_Crawl3_NavMesh_NavMeshLink__'>Rebuild(IEnumerable&lt;MeshInstance3D&gt;, IEnumerable&lt;NavMeshLink&gt;)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/navigation/NavMeshRoutesModule.cs#L46'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Rebakes routes from a generated layout while keeping the scene's pathfinder service.</p>
+<pre><code class='lang-csharp'>public void Rebuild(IEnumerable&lt;MeshInstance3D&gt; geometry, IEnumerable&lt;NavMeshLink&gt; links)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>geometry</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1'>IEnumerable</a>&lt;MeshInstance3D&gt;  </dt>
+<dd>
+
+
+<p>The complete set of floor and obstacle meshes in the replacement layout.</p>
+
+</dd><dt><code>links</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1'>IEnumerable</a>&lt;<a href='Crawl3.NavMesh.NavMeshLink.html'>NavMeshLink</a>&gt;  </dt>
+<dd>
+
+
+<p>The complete set of navigation links in the replacement layout.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.invalidoperationexception'>InvalidOperationException</a>  </dt>
+<dd>
+
+
+<p>The module is inactive or a link cannot connect the intended surfaces.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.NavMesh.NavMeshRoutesModule.RegisterServices(Crawl3.Framework.SceneRegistration,Crawl.World.WorldState)' data-commentid='M:Crawl3.NavMesh.NavMeshRoutesModule.RegisterServices(Crawl3.Framework.SceneRegistration,Crawl.World.WorldState)' id='Crawl3_NavMesh_NavMeshRoutesModule_RegisterServices_Crawl3_Framework_SceneRegistration_Crawl_World_WorldState_'>RegisterServices(SceneRegistration, WorldState)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/navigation/NavMeshRoutesModule.cs#L33'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Bakes the routes and registers the scene pathfinder.</p>
+<pre><code class='lang-csharp'>public void RegisterServices(SceneRegistration services, WorldState world)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>services</code> <a href='Crawl3.Framework.SceneRegistration.html'>SceneRegistration</a>  </dt>
+<dd>
+
+
+<p>The scene registration.</p>
+
+</dd><dt><code>world</code> <a href='Crawl.World.WorldState.html'>WorldState</a>  </dt>
+<dd>
+
+
+<p>The initialized world.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.invalidoperationexception'>InvalidOperationException</a>  </dt>
+<dd>
+
+
+<p>A link cannot connect the surfaces it names.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.NavMesh.NavMeshRoutesModule.Release' data-commentid='M:Crawl3.NavMesh.NavMeshRoutesModule.Release' id='Crawl3_NavMesh_NavMeshRoutesModule_Release'>Release()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/navigation/NavMeshRoutesModule.cs#L57'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Frees the baked map, region and links.</p>
+<pre><code class='lang-csharp'>public void Release()</code></pre>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
