@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>AI | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="AI | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="ai">AI</h1>
+
+<p>Compile a YAML brain, create an instance for each NPC, and let it propose actions to the same stack as the player.
+Choose the evaluation mode for the activity your NPC is in.</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>When</th>
+<th>Evaluation order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Real time, <code>Brain.Tick</code></td>
+<td>While the NPC explores</td>
+<td>Perform the current state's actions, then check its transitions.</td>
+</tr>
+<tr>
+<td>On demand, <code>Brain.Think</code></td>
+<td>Once per encounter turn</td>
+<td>Check transitions, then perform the resulting state's actions.</td>
+</tr>
+</tbody>
+</table>
+<p>Use <code>Crawl.AI.Utility.Temperament</code> to store bounded personality values such as boldness and sociability on an entity. The game that generates or encounters the NPC supplies the component and decides which choices read it.</p>
+<p>Use <code>Crawl.AI.Social.SocialState</code> for directed relationships and the actor's current stance toward a counterpart.
+<code>IpcBaseline</code> holds stable agency and communion, <code>ActorEmotion</code> adds a decaying shift, and
+<code>RelationshipState</code> holds warmth, trust, and whether the pair are strangers. A missing relationship starts neutral.
+Pass the scene time to <code>TryReadStance</code>, because the social state does not own a clock.</p>
+<pre><code class="lang-csharp">var npc = world.Create().Id;
+var player = world.Create().Id;
+world.Set(npc, new IpcBaseline(.2, .1));
+SocialState.SetRelationship(world, npc, player, new RelationshipState(.4, .5, false));
+SocialState.TryReadStance(world, npc, player, 0, out var stance); // agency .2, communion .5
+</code></pre>
+<p>Use <code>ChooseNpcInteraction</code> when an NPC should choose a solver-backed interaction without showing the player a
+choice. The action keeps candidates that bind the requested counterpart role, asks the host whether each binding is
+ready, and keeps the highest positive finite score. The host's score reads live stance, temperament, and scene time
+when it combines a response's basis with its current preference. Before execution, the action queries again and
+requires the same interaction ID and complete ordered entity tuple. A stale binding runs the supplied fallback.</p>
+<pre><code class="lang-csharp">var action = new ChooseNpcInteraction(
+  npc,
+  traveler,
+  &quot;opponent&quot;,
+  catalog,
+  IsReady,
+  Score,
+  Otherwise: fallback);
+</code></pre>
+<p>A brain stores decisions such as its current target. To change the world, it proposes root actions such as <code>GoTo</code>,
+which the action stack runs after the think. The state and block model follows Topdown Engine's <code>AIBrain</code>.
+<a href="docs/authoring-brains.html#coming-from-topdown-engine">Topdown Engine mapping</a></p>
+<p>Use <a href="docs/blocks.html#stimulus-decisions">stimulus decisions</a> to investigate sounds and flashes at the position where
+the NPC detected them.</p>
+<p>Use <a href="docs/approach-slots.html">approach slots</a> when several NPCs need exclusive positions around a target.</p>
+<h2 id="example">Example</h2>
+<p>This sentry patrols two points, chases a player within 5 m, and returns to patrol when the target is farther than 8 m.
+The game fixture adds line of sight and a utility-scored fight state. Sentry fixture (<code>Tests/fixtures/ai/sentry.yaml</code>)</p>
+<pre><code class="lang-yaml">brains:
+  - id: sentry
+    states:
+      - name: patrol
+        actions:
+          - { block: patrol, args: { points: [[-4, 0, 4], [4, 0, 4]], step: 1.5 } }
+        transitions:
+          - decision: { block: detect_target_radius, args: { filter: player, radius: 5 } }
+            when_true: chase
+      - name: chase
+        actions:
+          - { block: move_towards_target, args: { minimum_distance: 1.5 } }
+        transitions:
+          - decision: { block: distance_to_target, args: { compare: strictly_greater_than, distance: 8 } }
+            when_true: patrol
+</code></pre>
+<pre><code class="lang-mermaid">stateDiagram-v2
+  [*] --&gt; Patrol
+  Patrol --&gt; Chase: Detect player within 5 m
+  Chase --&gt; Patrol: Target farther than 8 m
+</code></pre>
+<p>Save the sheet as <code>sentry.yaml</code>. For this first tick, put the sentry at the first waypoint and the player beyond
+the detection radius. Use the <code>StraightLine</code> pathfinder from the <a href="../capabilities/README.html">navigation example</a>.</p>
+<pre><code class="lang-csharp">using Crawl.AI;
+using Crawl.AI.Blocks;
+using Crawl.AI.Catalog;
+using Crawl.Entities;
+using Crawl.Core;
+using Crawl.Capabilities;
+using Crawl.State;
+
+var ids = new UidAllocator();
+var world = new WorldState(ids);
+var sentry = world.Entities.Create().Id;
+var player = world.Entities.Create().Id;
+world.Entities.Set(sentry, new Position(-4, 0, 4));
+world.Entities.Set(player, new Position(10, 0, 4));
+
+var blocks = StandardBlocks.Register(new BrainBlocks())
+  .Filter(&quot;player&quot;, (context, candidate) =&gt; candidate == player);
+var catalog = BrainCatalog.Compile(&quot;sentry.yaml&quot;, File.ReadAllText(&quot;sentry.yaml&quot;), blocks);
+
+var roster = new BrainRoster();
+roster.Set(catalog.Get(&quot;sentry&quot;).Create(sentry));
+var services = ActionServices.Empty.With(roster).With&lt;IPathfinder&gt;(new StraightLine()).With(SessionRandom.Seeded(1));
+var machine = new ActionStackMachine(world, ids, services);
+
+machine.Run(new Think(sentry, BrainMode.RealTime, TimeSpan.FromSeconds(0.1)));
+machine.Step(); // The think proposes GoTo to (-2.5, 0, 4), 1.5 m down the route.
+machine.Step(); // GoTo commits the trip and emits PathFollowed.
+Console.WriteLine(roster.TryGet(sentry, out var brain) ? brain.CurrentState?.Name : null); // patrol
+</code></pre>
+<h2 id="use-brains-in-a-godot-scene">Use brains in a Godot scene</h2>
+<p>Select a <code>SceneActor</code> in the root's <strong>Actors</strong> array, add a new <code>ActorBrain</code> to its <strong>Extensions</strong> array and set its
+<strong>Brain Sheet</strong> and <strong>Brain Id</strong>. Then add a <code>BrainsModule</code> node (<code>addons/crawl_ai/runtime/</code>) as a child of the scene
+root. The module builds the roster from those actors and provides it with a physics <code>ILineOfSight</code>. On each
+<a href="../state/README.html#advance-the-world-clock">world clock</a> tick, <code>BrainsModule.Tick</code> passes the tick's game time to its
+<code>BrainDriver</code>, which keeps no timer of its own. Every NPC outside an encounter whose time reached
+<code>Driver.ThinkInterval</code> (0.1 seconds by default, so once per default tick) thinks in that tick, in the same submission
+as the tick's <code>AdvanceClock</code>. The driver switches an NPC to on-demand thinks when it joins an encounter. Add a
+<code>WorldClockModule</code> to the scene, because brains think only while something ticks the clock. Call <code>Driver.TryThink(npc)</code> on the module on the NPC's turn. Movement blocks also need an <code>IPathfinder</code>,
+such as <code>NavMeshRoutesModule</code>. Random blocks draw from the scene's <code>SessionRandom</code>, so add a
+<code>RandomModule</code> (<code>addons/crawl/runtime/framework/</code>) to the scene too.</p>
+<p>In the scene file, the brain fields are on an <code>ActorBrain</code> sub-resource in the actor's <code>Extensions</code>:</p>
+<pre><code class="lang-text">[ext_resource type=&quot;Script&quot; path=&quot;res://scenes/GuardRoom.cs&quot; id=&quot;1_room&quot;]
+[ext_resource type=&quot;Script&quot; path=&quot;res://addons/crawl/runtime/framework/SceneActor.cs&quot; id=&quot;2_actor&quot;]
+[ext_resource type=&quot;Script&quot; path=&quot;res://addons/crawl_ai/runtime/ActorBrain.cs&quot; id=&quot;3_brain&quot;]
+[ext_resource type=&quot;Script&quot; path=&quot;res://addons/crawl_ai/runtime/BrainsModule.cs&quot; id=&quot;4_brains&quot;]
+
+[sub_resource type=&quot;Resource&quot; id=&quot;brain_guard&quot;]
+script = ExtResource(&quot;3_brain&quot;)
+BrainSheet = &quot;res://data/ai/guard.yaml&quot;
+BrainId = &quot;guard&quot;
+
+[sub_resource type=&quot;Resource&quot; id=&quot;actor_guard&quot;]
+script = ExtResource(&quot;2_actor&quot;)
+MarkerPath = NodePath(&quot;Guard&quot;)
+Extensions = [SubResource(&quot;brain_guard&quot;)]
+
+[node name=&quot;GuardRoom&quot; type=&quot;Node3D&quot;]
+script = ExtResource(&quot;1_room&quot;)
+Actors = [SubResource(&quot;actor_guard&quot;)]
+
+[node name=&quot;Brains&quot; type=&quot;Node&quot; parent=&quot;.&quot;]
+script = ExtResource(&quot;4_brains&quot;)
+</code></pre>
+<p><code>GuardRoom.cs</code> is your <code>BaseGameScene</code> subclass, and the <code>Guard</code> marker node is left out here.</p>
+<p>In C#, write <code>new SceneActor { MarkerPath = &quot;Guard&quot;, Extensions = [new ActorBrain { BrainSheet = &quot;res://data/ai/guard.yaml&quot;, BrainId = &quot;guard&quot; }] }</code>.</p>
+<p>The <code>player</code> and <code>hostile</code> filters read the <code>Faction</code> component, so the scene has to give its actors one. A small scene
+module can set it when the world is created:</p>
+<pre><code class="lang-csharp">public partial class Factions : Node, ISceneModule
+{
+  public void InitializeWorld(BaseGameScene scene, WorldState world, IReadOnlyList&lt;SpawnedActor&gt; actors)
+  {
+    foreach (var actor in actors)
+    {
+      world.Entities.Set(actor.Entity, new Faction(actor.Definition.Extension&lt;ActorBrain&gt;() is null ? &quot;player&quot; : &quot;guards&quot;));
+    }
+  }
+}
+</code></pre>
+<p>An object definition can set it instead, if <code>Faction</code> is registered with the scene's <code>ComponentRegistry</code>. See
+<a href="../../../addons/crawl/docs/write-a-scene-module.html">Write a scene module</a>.</p>
+<p>To find an NPC from a smoke or another script, read <code>Driver.Roster.Npcs</code> on the module. <code>Driver</code> is null until the scene
+has started. <code>Session.ReadPositions()</code> on the scene root lists every positioned entity. To know which entity a particular actor became, keep <code>SpawnedActor.Entity</code> from a module's <code>InitializeWorld</code>, as the
+<code>Factions</code> example above reads <code>actor.Definition</code> and <code>actor.Entity</code>.</p>
+<p>Run <code>Tests/NpcBrainSmoke.tscn</code> with <strong>F6</strong> to watch a sentry, or headless to check it:</p>
+<pre><code class="lang-sh">&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/NpcBrainSmoke.tscn
+</code></pre>
+<p>The run prints <code>CRAWL3_NPC_BRAIN_OK</code> and exits with code <code>0</code>.</p>
+<h2 id="guides">Guides</h2>
+<ul>
+<li><a href="docs/authoring-brains.html">Author a brain in YAML</a>, including the TDE mapping.</li>
+<li><a href="docs/utility.html">Score choices with utility</a>.</li>
+<li><a href="docs/blocks.html">Standard blocks</a>: every action, decision and input, with arguments and defaults.</li>
+<li><a href="docs/recipes.html">Topdown Engine recipes</a> rebuilt as Crawl brains, each with a test.</li>
+<li><a href="docs/authoring-brains.html#write-a-block">Write a C# block</a>.</li>
+<li><a href="../../../addons/crawl_ai/README.html">Debug brains in the editor</a>.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

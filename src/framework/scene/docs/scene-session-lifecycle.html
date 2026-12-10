@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Work with a scene session | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Work with a scene session | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../index.html">
+            <img id="logo" class="svg" src="../../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="work-with-a-scene-session">Work with a scene session</h1>
+
+<p>Follow a scene's commands and events through its client, session, and action machine. The session and client
+live in <code>Crawl.Scene</code> (<a href="../README.html">README</a>) and need no Godot.</p>
+<h2 id="ownership">Ownership</h2>
+<ul>
+<li><strong>Base scene</strong> (<code>BaseGameScene</code>, in <code>Crawl3.Framework</code>) is the Godot node that collects the scene's modules
+(<code>ISceneModule</code>), which set up world state, services, and visuals. It creates the session and client, forwards Godot
+pause and resume to the session, releases the modules in reverse order, and disposes the session on exit. A console
+program or test does these jobs itself. <a href="../../../../addons/crawl/docs/write-a-scene-module.html">Write a scene module</a></li>
+<li><strong>Scene client</strong> (<code>SceneClient</code>) coordinates commands, queues committed events, and owns
+delivery order and waits between events. Presentation readiness means the scene is ready to advance or accept
+input. Godot normally drives the client on process frames. The debug arena drives the same
+client from the workbench debugger.</li>
+<li><strong>Scene session</strong> (<code>SceneSession</code>) owns the live world, pause state, and action
+machine for one scene. It exposes read-only views. <code>ReadWorld()</code> captures entities, encounters,
+and ongoing effects. <code>ReadPositions()</code> captures each positioned entity's ID and scene-local <code>Position</code>.
+<code>TryRead&lt;T&gt;()</code> reads one immutable component. Captures stay readable after disposal.
+<code>Step()</code> returns the step's numbered events and <code>Status</code> reads the machine status.</li>
+<li><strong>Action machine</strong> owns frames and pending options. An action is executable C# work. A frame
+is a scheduled action with an <code>ActionId</code> and optional enclosing <code>MoveId</code>. A step executes
+the top frame once. A continuation keeps its frame ID. A child runs in a new frame. After a step, the machine calls
+the session's <a href="../../state/docs/ongoing-effects.html#when-reactions-run">reactions</a> for each event, and the actions
+they push run next.</li>
+</ul>
+<p>Base scene (<code>addons/crawl/runtime/framework/BaseGameScene.cs</code>) · Client (<code>src/framework/scene/SceneClient.cs</code>) · Session (<code>src/framework/scene/SceneSession.cs</code>) · <a href="../../state/docs/change-action-execution.html">Action execution</a></p>
+<h2 id="trace-a-move-from-the-terminal">Trace a move from the terminal</h2>
+<ol>
+<li><code>crawl_submit move:confirm-counter</code> asks the fixture catalog to build a root action. The authored
+key <code>confirm-counter</code> identifies a catalog entry whose procedure reads and validates the YAML arguments
+at startup and supplies an action factory. <code>Client.Submit</code> asks the session to queue that root.
+The machine allocates its runtime frame ID and move ID.</li>
+<li><code>crawl_step</code> calls <code>Client.Update</code>. The client checks readiness, then calls <code>Session.Step</code>
+while the machine is running. The action calls <code>Emit</code> to record an event payload. The machine
+attaches the emitting frame and move IDs, then numbers the committed events after the step
+succeeds. <code>Step</code> returns those <code>SequencedEvent</code>s. The client calls each handler for the current
+event and waits for any registered tasks before delivering the next one. The terminal prints the
+committed events. An update that only resumes pending presentation returns no events. Read the
+status from <code>Session.Status</code>.</li>
+<li>The root pushes a choice action, which executes on a subsequent step. A choice suspends execution
+and publishes an offer, the display data and ordered options of a pending choice. The session
+exposes it as <code>PendingChoice</code>. The client exposes it as <code>AvailableChoice</code> after delivery and
+when ready. The machine retains the executable answer for each option.</li>
+<li><code>crawl_choose &lt;choice-id-prefix&gt; 0</code> checks the prefix against the available offer's ID, then calls
+<code>Client.Select</code> with that offer's ID and the zero-based index. The session validates both and
+queues the answer in a new frame ahead of the root's continuation. An invalid selection leaves
+the offer intact.</li>
+</ol>
+<p>From a fresh arena, run the plain action first, then confirm the move. These symbolic IDs stand
+for distinct GUIDs printed by the terminal.</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Sequence</th>
+<th>Action ID</th>
+<th>Move ID</th>
+<th>Choice ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Set the counter to 12</td>
+<td>1</td>
+<td>A</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Start <code>confirm-counter</code></td>
+<td>2</td>
+<td>B</td>
+<td>M</td>
+<td></td>
+</tr>
+<tr>
+<td>Offer Confirm and Decline</td>
+<td>3</td>
+<td>C</td>
+<td>M</td>
+<td>Q</td>
+</tr>
+<tr>
+<td>Confirm sets the counter to 24</td>
+<td>4</td>
+<td>D</td>
+<td>M</td>
+<td></td>
+</tr>
+<tr>
+<td>Continue the root and report completion</td>
+<td>5</td>
+<td>B</td>
+<td>M</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The sequence tracks emission order within the session. The action ID identifies a frame, the move
+ID joins events from one move execution, and the choice ID identifies the offer you can answer.
+To find an entity, encounter, or effect ID by prefix, call <code>TryResolveIdPrefix(prefix, out var id)</code> in the issuing session.
+Action, move, and choice IDs are transient, so they have no prefix lookup.
+<a href="../../../../scripts/docs/drive-a-scene-from-the-terminal.html">Terminal walkthrough</a> · <a href="../../content/README.html">Move catalog</a> · <a href="../../core/README.html">Runtime IDs</a></p>
+<h2 id="track-a-moving-actor">Track a moving actor</h2>
+<p>When a go-to step commits, <code>TryRead&lt;Position&gt;()</code> and <code>ReadPositions()</code> report the destination immediately. The figure
+follows the event's path points under a presentation wait, so the displayed position can still be in transit. While
+the scene tree is paused, the playback clock and client updates both hold. Resume continues the same trip.</p>
+<p>On scene exit, the base scene stops client delivery, releases position playback and character visuals, then disposes the session. The arena also releases its private navigation map. If the figure alone leaves, the session stays active and the position handler releases the wait. <a href="../../capabilities/Pathfinding/docs/go-to-a-destination.html">Navigation walkthrough</a> · Pause, figure removal, and exit assertions (<code>Tests/NavigationSmoke.cs</code>)</p>
+<h2 id="check-pause-failure-and-disposal">Check pause, failure, and disposal</h2>
+<p>Check <code>Session.IsPaused</code> separately from machine status. Use the client for live scene commands. A test or standalone
+tool that owns the session can call it directly.</p>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>What happens</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paused session</td>
+<td>Queued work and pending choices stay in place. Commands that advance them are rejected.</td>
+<td>Resume the same session.</td>
+</tr>
+<tr>
+<td>Action exception</td>
+<td>The machine clears pending work and discards uncommitted events. World changes already made remain.</td>
+<td>Check the action and its world changes before submitting further work.</td>
+</tr>
+<tr>
+<td>Handler fails or presentation wait faults</td>
+<td>The step has committed. The client surfaces the failure, abandons pending delivery and stops driving.</td>
+<td>Recreate the scene to restart delivery.</td>
+</tr>
+<tr>
+<td>Disposed session</td>
+<td>Commands and live reads throw <code>ObjectDisposedException</code>.</td>
+<td>Read a previously captured snapshot if you need the final state.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="change-presentation-delivery.html">Change presentation delivery</a> · <a href="../../state/docs/change-step-event-delivery.html">Change step event delivery</a> · Session tests (<code>src/tests/scene.Tests/SceneSessionTests.cs</code>) · Client tests (<code>src/tests/scene.Tests/SceneClientTests.cs</code>)</p>
+<h2 id="inspect-an-active-scene">Inspect an active scene</h2>
+<p>The optional <a href="../README.html"><code>Crawl.Scene.Inspection</code> library</a> has no Godot dependency. <code>SceneInspection.Capture(session.ReadWorld(), solves, events, nodePath)</code>
+returns an <code>InspectionReport</code>. It holds one <code>InspectedEntity</code> for each entity (the <code>CaptureEntity</code> text and the facts
+that entity contributed to the latest solve), the <code>CaptureResources</code> text, one <code>InspectedSolve</code> for each kept solve
+attempt (newest first, up to the 20 that <code>SolveInspection</code> keeps), and the lines of an <code>EventLog</code>. The report is
+detached, so later steps do not change it. <code>nodePath</code> returns an entity's scene node path, or null when it has none.</p>
+<p>The host decides when to capture. It fills an <code>EventLog</code> from the events <code>Step</code> returns, then calls <code>Capture</code> after a
+step and sends or prints the result. A headless driver and an editor inspector read the same report. The Godot editor
+tab that shows it is documented in <a href="../../../../scripts/docs/inspect-a-running-scene.html">Inspect a running scene</a>.</p>
+<p>The report formats an event with <code>IDescribedEvent.Describe()</code> when the event implements it, and otherwise as the type
+name followed by the event's JSON. <code>DescribeEvent(entry)</code> returns that line with the <code>Crawl event #N action=.. move=..</code>
+prefix. <code>CaptureEntityFacts(attempt, id)</code> reads <code>attempt.InputAtoms</code>, the atoms the solver received, and lists the atoms
+whose origins name the entity. <code>SummarizeSolve(attempt)</code> gives the one-line <code>#3 action=&lt;N&gt; satisfiable models=2</code> form.</p>
+<p><code>SceneSession.DebugOutput</code> is a public <code>Action&lt;string&gt;?</code> that the host sets. The session calls it with one line for
+each action started, choice selected, and event committed, and <code>Dispose</code> clears it. It is null by default. It leaves
+out a step that runs <code>AdvanceClock</code>, both the action line and its <code>ClockAdvanced</code> line, unless you set
+<code>DebugOutputShowsClockSteps</code> to true. An action that a reaction pushes in answer to the clock runs on a later step and
+is logged.</p>
+<p>In the output, match action IDs across step and event records. Use the move ID to follow child actions in a single move.
+An accepted choice line carries the offer's choice ID and selected action ID. Event sequence numbers start at one for
+each session and record emission order. A <code>PathFollowed</code> event reports the committed destination. Presentation reaches
+that position through the client's wait before the next action advances.</p>
+<p>Inspection reads the active session on the scene thread. World and solve data are detached when read. The
+<code>InspectorModule</code> clears <code>DebugOutput</code> in its <code>Release()</code> before the session is disposed. Release builds of the Godot
+client omit the inspection wiring.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Chemistry (Crawl.Chemistry) | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Chemistry (Crawl.Chemistry) | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="chemistry-crawlchemistry">Chemistry (<code>Crawl.Chemistry</code>)</h1>
+
+<p>Simulate elemental interactions (fire, water, temperature, electricity, airflow) and resolve runtime hazards in plain .NET.</p>
+<h2 id="overview-and-boundaries">Overview and boundaries</h2>
+<table>
+<thead>
+<tr>
+<th>Boundary</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Owns</strong></td>
+<td>Elemental components (<code>Flame</code>, <code>Water</code>, <code>Fuel</code>, <code>Burning</code>, <code>Wet</code>, <code>Cold</code>, <code>Heat</code>, <code>Frozen</code>, <code>Electricity</code>, <code>Conductor</code>, <code>Wind</code>, <code>Updraft</code>, <code>Toxin</code>), elemental effects (<code>Ignite</code>, <code>Douse</code>, <code>Freeze</code>, <code>Thaw</code>), and hazard resolution (<code>Hazards/</code>)</td>
+</tr>
+<tr>
+<td><strong>Depends on</strong></td>
+<td><code>Crawl.Core</code>, <code>Crawl.Entities</code>, <code>Crawl.State</code>, <code>Crawl.Capabilities</code>, <code>Crawl.Grounding</code></td>
+</tr>
+<tr>
+<td><strong>Game owns</strong></td>
+<td>Authored entity presets, VFX/audio cues, and Godot area/physics placement</td>
+</tr>
+</tbody>
+</table>
+<h2 id="key-concepts">Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Source component</th>
+<th>Affected state / effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fire &amp; water</strong></td>
+<td><code>Flame</code>, <code>Water</code></td>
+<td><code>Fuel</code>, <code>Burning</code>, <code>Wet</code>, <code>Ignite</code>, <code>Douse</code></td>
+</tr>
+<tr>
+<td><strong>Temperature</strong></td>
+<td><code>Heat</code>, <code>Cold</code></td>
+<td><code>Freezable</code>, <code>Frozen</code>, <code>Freeze</code>, <code>Thaw</code></td>
+</tr>
+<tr>
+<td><strong>Electricity</strong></td>
+<td><code>Electricity</code>, <code>Conductor</code></td>
+<td><code>Soakable</code>, <code>ElectricDischarged</code>, <code>ConductorEnergized</code></td>
+</tr>
+<tr>
+<td><strong>Airflow &amp; toxin</strong></td>
+<td><code>Wind</code>, <code>Updraft</code>, <code>Toxin</code></td>
+<td>Directional push, lift, and area damage</td>
+</tr>
+</tbody>
+</table>
+<p>Register the elemental effect handlers (<code>IgniteHandler</code>, <code>DouseHandler</code>, <code>FreezeHandler</code>, <code>ThawHandler</code>) in your scene's <code>EffectResolver</code> so actions and reactions can apply elemental transitions through the standard action stack.</p>
+<h2 id="minimal-working-example">Minimal working example</h2>
+<pre><code class="lang-csharp">using Crawl.Chemistry;
+using Crawl.Entities;
+using Crawl.State;
+
+var world = new WorldState(new Crawl.Core.UidAllocator());
+var torch = world.Entities.Create().Id;
+world.Entities.Set(torch, new Position(0, 0, 0));
+world.Entities.Set(torch, new Flame(Radius: 2.0));
+
+var crate = world.Entities.Create().Id;
+world.Entities.Set(crate, new Position(1, 0, 0));
+world.Entities.Set(crate, new Fuel(Seconds: 6.0, Radius: 1.5));
+</code></pre>
+<p>With <code>IgniteHandler</code> registered, submitting an <code>ApplyEffect</code> for <code>Ignite</code> transitions <code>crate</code> to <code>Burning</code> and emits <code>MaterialIgnited</code>.</p>
+<h2 id="guides-and-api">Guides and API</h2>
+<ul>
+<li><strong>Namespace:</strong> <code>Crawl.Chemistry</code></li>
+<li><strong>Action stack and effects:</strong> <a href="../../framework/state/README.html">State</a> and <a href="../../framework/state/docs/add-an-effect.html">Add an effect</a></li>
+<li><strong>Godot scene wiring:</strong> <a href="../../../addons/crawl/docs/write-a-scene-module.html">Write a scene module</a></li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

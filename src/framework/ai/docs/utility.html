@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Score choices with utility | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Score choices with utility | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../index.html">
+            <img id="logo" class="svg" src="../../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="score-choices-with-utility">Score choices with utility</h1>
+
+<p>Use a <code>utility</code> block when a brain should weigh several inputs before running an action or changing states.
+The highest positive score wins. Here, distance and health determine whether the NPC closes in or backs off.</p>
+<pre><code class="lang-yaml">- utility:
+    label: fight
+    options:
+      - label: close in
+        action: { block: move_towards_target, args: { minimum_distance: 1.2 } }
+        considerations:
+          - input: { block: distance_to_target, args: { min: 1.2, max: 6 } }
+          - input: { block: health, args: { min: 0, max: 1 } }
+            curve: { kind: logistic, slope: 12, x_shift: 0.4 }
+      - label: back off
+        weight: 0.5
+        action: { block: move_away_from_target, args: { maximum_distance: 6 } }
+</code></pre>
+<h2 id="how-an-option-scores">How an option scores</h2>
+<ol>
+<li>Each consideration reads its input and maps the raw value from <code>min</code>..<code>max</code> onto 0..1, clamping outside values.</li>
+<li>The curve turns that into a score in 0..1. Without <code>curve</code>, the score equals the input.</li>
+<li>The option multiplies its scores. To keep options with many considerations competitive, each score <code>s</code> first
+becomes <code>s + (1 − s) × (1 − 1/n) × s</code>, where <code>n</code> is the number of considerations.</li>
+<li>The result is multiplied by <code>weight</code>, default 1. An option with no considerations scores its weight.</li>
+</ol>
+<p>A consideration that scores 0 makes its option 0, and an option that scores 0 is never picked. Ties go to the earlier
+option. An input that cannot be read, such as the distance to a missing target, scores 0.</p>
+<p>Two consideration scores of 0.5 each become 0.625, so the option scores about 0.39 at weight 1. In the
+example above, a target 6 m away and full health give <code>close in</code> a score near 1, above <code>back off</code> at 0.5.</p>
+<h2 id="curves">Curves</h2>
+<p>Brain and director scoring share <a href="../../core/README.html"><code>Crawl.Core</code></a>. A C# extension that builds a curve imports
+<code>Crawl.Core</code> for <code>ResponseCurve</code> and <code>CurveKind</code>. Existing brain YAML keeps the same curve fields.</p>
+<table>
+<thead>
+<tr>
+<th><code>kind</code></th>
+<th>Formula</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>linear</code></td>
+<td><code>slope × (x − x_shift) + y_shift</code></td>
+<td>Steady preference</td>
+</tr>
+<tr>
+<td><code>polynomial</code></td>
+<td><code>slope × (x − x_shift)^exponent + y_shift</code></td>
+<td>Preference that rises slowly, then fast</td>
+</tr>
+<tr>
+<td><code>logistic</code></td>
+<td><code>exponent / (1 + e^(−slope × (x − x_shift))) + y_shift</code></td>
+<td>A soft threshold at <code>x_shift</code></td>
+</tr>
+<tr>
+<td><code>step</code></td>
+<td><code>1</code> when <code>x ≥ x_shift</code>, else <code>0</code>, plus <code>y_shift</code></td>
+<td>A hard threshold</td>
+</tr>
+</tbody>
+</table>
+<p>Every curve clamps to 0..1. Set <code>invert: true</code> to return <code>1 − y</code>, so high inputs score low. The default is 1 for <code>slope</code> and <code>exponent</code>, and 0 for <code>x_shift</code> and <code>y_shift</code>.</p>
+<p>The brain's trace records every option's score and each consideration's raw, normalized and curve values. The editor's
+AI debugger tab shows them as bars.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

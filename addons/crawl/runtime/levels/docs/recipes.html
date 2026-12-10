@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Level look recipes | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Level look recipes | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../../index.html">
+            <img id="logo" class="svg" src="../../../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="level-look-recipes">Level look recipes</h1>
+
+<p>Choose a recipe by the visual change you want to make, then <a href="designer-guide.html#the-edit-and-preview-loop">preview it with the same seed</a>.
+Paths in the YAML recipes start at <code>data/presentation/</code>. The README in each folder lists its keys.</p>
+<h2 id="apply-the-pixel-look-to-a-custom-scene">Apply the pixel look to a custom scene</h2>
+<p>Follow <a href="painted-scenes.html#add-a-character-to-a-scene-with-its-own-camera-and-lights">Add a painted character</a> to reuse the character rig and screen pass. To change the swatches across scenes, use the <a href="painted-scenes.html#change-the-palette">four-colour palette recipe</a>.</p>
+<h2 id="recolour-a-town-style">Recolour a town style</h2>
+<p>In <code>towns/styles/timber.yaml</code>, change <code>roof</code> to blue-grey and <code>timber</code> to a paler brown. Every town that uses
+the <code>timber</code> style takes the new colours.</p>
+<pre><code class="lang-yaml">wall: [0.9, 0.85, 0.74]
+timber: [0.45, 0.36, 0.28]
+roof: [0.32, 0.36, 0.44]
+base: [0.58, 0.56, 0.53]
+</code></pre>
+<p>Which towns use which style comes from <code>src/fields/Data/settlements.yaml</code>.</p>
+<h2 id="add-a-town-building-style">Add a town building style</h2>
+<p>Copy <code>towns/styles/timber.yaml</code> to a new file, such as <code>towns/styles/marsh.yaml</code>, and change its colours. Towns use it
+when <code>settlements.yaml</code> gives a layout the style <code>marsh</code>. A layout whose style has no file uses <code>fallback_style</code> from
+<code>towns/town.yaml</code>.</p>
+<h2 id="warm-the-torches-and-make-them-reach-further">Warm the torches and make them reach further</h2>
+<p>In <code>look/torches.yaml</code>, raise <code>range</code> and move <code>colour</code> towards orange. Rooms whose theme sets its own <code>torch</code> colour
+keep it.</p>
+<pre><code class="lang-yaml">colour: [1.0, 0.66, 0.4]
+range: 12
+</code></pre>
+<h2 id="dim-the-torches-in-one-kind-of-room">Dim the torches in one kind of room</h2>
+<p>Set <code>torch_range</code> and <code>torch_energy</code> in that room theme's file, such as <code>themes/crypt.yaml</code>. Other themes keep the
+values in <code>look/torches.yaml</code>.</p>
+<pre><code class="lang-yaml">torch: [0.55, 0.7, 1.0]
+torch_range: 7
+torch_energy: 0.8
+</code></pre>
+<h2 id="change-the-figure-for-an-encounter">Change the figure for an encounter</h2>
+<p>Each fill role has a file in <code>look/figures/</code>. To show the <code>goblin-pack</code> encounter as larger skeleton warriors, set its
+entry in <code>look/figures/enemies.yaml</code>:</p>
+<pre><code class="lang-yaml">goblin-pack: {model: Skeleton_Warrior, size: 1.15}
+</code></pre>
+<p><code>model</code> is a file name in the <code>characters</code> folder of <code>look/models.yaml</code>, without <code>.glb</code>. Each file's <code>default</code> entry
+covers the ids it does not list.</p>
+<h2 id="use-your-own-model-as-room-decor">Use your own model as room decor</h2>
+<ol>
+<li><p>Put the model in the project, for example <code>art/props/lantern.glb</code>, and let Godot import it.</p>
+</li>
+<li><p>Add it to the <code>decor</code> list of a theme file, such as <code>themes/crypt.yaml</code>, by its full path:</p>
+<pre><code class="lang-yaml">decor:
+  - {model: candle_melted}
+  - {model: res://art/props/lantern.glb, height: 1.6}
+</code></pre>
+</li>
+</ol>
+<p><code>height</code> hangs the model on the wall that many metres up. Leave it out to stand the model on the floor. <code>scale</code>
+multiplies its size, after the pack scale of 0.75. Decor gets the painted look automatically.</p>
+<h2 id="add-a-room-theme">Add a room theme</h2>
+<ol>
+<li>Copy a theme file in <code>themes/</code> and rename it, for example <code>themes/ossuary.yaml</code>. The file name is the theme's name.</li>
+<li>Set <code>purposes</code> to the room purposes it suits, and <code>styles</code> to <code>[built]</code>, <code>[cave]</code> or both.</li>
+<li>Add <code>ossuary</code> to the <code>themes</code> list of <code>environments/dungeon.yaml</code>. A theme no environment lists is never picked.</li>
+<li>Preview a room with it: <code>--theme=ossuary</code>.</li>
+</ol>
+<h2 id="make-the-land-flatter-or-hillier">Make the land flatter or hillier</h2>
+<p>In the environment file, such as <code>environments/nature.yaml</code>, lower or raise the <code>landscape</code> heights:</p>
+<pre><code class="lang-yaml">landscape:
+  near_rise: [0, 0.6]
+  far_rise: [-0.5, 1.4]
+  terrace_height: 0.5
+  outcrop_share: 0
+</code></pre>
+<p><code>near_rise</code> and <code>far_rise</code> set how high the land stands next to the level and from 6 cells out. <code>terrace_height</code> is
+the step between levels of land, and <code>outcrop_share: 0</code> removes the rock outcrops from open ground.</p>
+<h2 id="add-more-water-or-make-it-deeper">Add more water, or make it deeper</h2>
+<p>In the environment file's <code>water</code> block, raise <code>ponds</code> for more ponds and streams in the valleys, and <code>pond_depth</code> for
+deeper beds. <code>near_pond_reach</code> sets how far from a room the nearest pond may lie.</p>
+<pre><code class="lang-yaml">water:
+  ponds: 0.8
+  pond_depth: 1.6
+  near_pond_reach: 6
+</code></pre>
+<h2 id="make-the-diorama-slab-deeper-or-tighter">Make the diorama slab deeper or tighter</h2>
+<p>In the environment file's <code>slab</code> block, set <code>margin</code> (cells of land round the level) and <code>depth</code> (metres of cut side):</p>
+<pre><code class="lang-yaml">slab:
+  diorama: true
+  margin: 4
+  depth: 9
+</code></pre>
+<p>For towns, set <code>slab.depth</code> in <code>towns/town.yaml</code>.</p>
+<h2 id="keep-walls-and-trees-more-visible-in-front-of-the-party">Keep walls and trees more visible in front of the party</h2>
+<p>In <code>look/occlusion.yaml</code>, raise <code>faded_opacity</code> so things in front of the party stay more visible, and lower
+<code>fade_speed</code> for a gentler fade:</p>
+<pre><code class="lang-yaml">faded_opacity: 0.45
+fade_speed: 3
+</code></pre>
+<h2 id="replace-a-town-building-or-landmark-with-a-model">Replace a town building or landmark with a model</h2>
+<p>Add a file in <code>towns/models/</code> named for the building kind or landmark id:</p>
+<pre><code class="lang-yaml"># towns/models/well.yaml
+path: res://art/props/stone_well.glb
+</code></pre>
+<pre><code class="lang-yaml"># towns/models/inn.yaml
+path: res://art/buildings/inn.tscn
+scale: 1.2
+painted: false
+</code></pre>
+<p>The model's origin goes to the centre of the footprint, on the ground, with its +Z axis facing the street. Size the
+model to the footprint, which <code>src/fields/Data/settlements.yaml</code> gives in cells of 2 m. A landmark has one cell.
+<code>painted: false</code> keeps the model's own materials instead of the painted look.</p>
+<h2 id="change-how-often-walls-are-broken">Change how often walls are broken</h2>
+<p>Walls come from the kit. Open <code>kits/kaykit_dungeon.yaml</code> and change the weights of the first two <code>wall</code> candidates.
+Each weight is the chance that a wall the kit reaches gets that model:</p>
+<pre><code class="lang-yaml">wall:
+  - {model: wall_broken, weight: 0.03, shape: broken, then: [wall_rubble]}
+  - {model: wall_cracked, weight: 0.3, worn: true}
+  - {model: wall, worn: true, themed: true}
+</code></pre>
+<p>Now about one wall in thirty is broken, and three in ten of the rest are cracked. To add a variant, add a candidate
+before <code>wall</code>. <code>kits/README.md</code> lists every key.</p>
+<h2 id="change-one-room-template">Change one room template</h2>
+<p>Add a file named for the template's id to <code>rooms/</code>. It applies wherever the generator places that template. To make
+the round vault a shrine with candles on its empty corner slots and shelves on half its walls:</p>
+<pre><code class="lang-yaml"># rooms/round-vault.yaml
+theme: shrine
+markers:
+  wall: [{model: wall_shelves, weight: 0.5}]
+slots:
+  corner: [{model: candle_triple}]
+</code></pre>
+<p>Run the preview with <code>--explain=x,y</code> on a cell of the room to check which file each choice came from.
+<code>rooms/README.md</code> lists every key, and how theme keys such as <code>decor_density</code> merge over the theme.</p>
+<h2 id="turn-nature-or-decor-off-in-some-rooms">Turn nature or decor off in some rooms</h2>
+<p>Each part of the build is a named pass. Switch one off in an environment file for every room, or in a room file for
+one template:</p>
+<pre><code class="lang-yaml"># rooms/camp-hollow.yaml
+passes: {nature: off, decor: off}
+</code></pre>
+<p>Camp hollows now keep bare floors. <code>environments/README.md</code> lists the passes that can be switched off. To add a pass of
+your own in C#, see <a href="internals.html#add-a-pass">Add a pass</a>.</p>
+<h2 id="change-one-placed-room-in-code">Change one placed room in code</h2>
+<p>For a quest room or set piece, give one placed room a look in C#. The hook's look goes over the template's file:</p>
+<pre><code class="lang-csharp">RoomLooks.Override(room =&gt; room.Purpose == &quot;goal&quot;
+  ? new RoomLook { Theme = &quot;crypt&quot;, ThemeKeys = new() { [&quot;decor_density&quot;] = 0.2 }, Source = &quot;goal rooms&quot; }
+  : null);
+</code></pre>
+<p><code>Source</code> names the hook in <code>--explain</code> output. <code>Override</code> returns a handle: dispose it to remove that hook, or call
+<code>RoomLooks.Clear()</code> to remove every hook.</p>
+<h2 id="use-a-model-only-in-some-rooms">Use a model only in some rooms</h2>
+<p>A kit candidate's <code>when</code> names rules that must all hold. The built-in rules cover caves, corridors, outdoor levels,
+floor bases and hazards. For anything else, register a rule in C# before the first level builds:</p>
+<pre><code class="lang-csharp">KitRules.Register(&quot;crypt&quot;, marker =&gt; marker.Tags.Theme == &quot;crypt&quot;);
+</code></pre>
+<pre><code class="lang-yaml"># kits/kaykit_dungeon.yaml
+wall:
+  - {model: wall_shelves, when: [crypt], weight: 0.3}
+  - {model: wall_broken, weight: 0.125, shape: broken, then: [wall_rubble]}
+</code></pre>
+<p>Crypt walls now hold shelves about three times in ten. <code>MarkerTags</code> gives the tile, hazard, floor base, room area,
+template, purpose and theme of the marker's cell.</p>
+<h2 id="swap-a-model-pack">Swap a model pack</h2>
+<p>Point <code>dungeon</code>, <code>forest</code> or <code>characters</code> in <code>look/models.yaml</code> at another folder:</p>
+<pre><code class="lang-yaml">dungeon: res://art/my_dungeon
+</code></pre>
+<p>The walls, floors, doorways, gates, posts, torches, stairs, bridge decks, barriers and hazard tiles come from the kit,
+so a new building pack needs a kit of its own. Copy <code>kits/kaykit_dungeon.yaml</code> to <code>kits/my_dungeon.yaml</code>, change its
+model names, and name it in <code>look/models.yaml</code>:</p>
+<pre><code class="lang-yaml">dungeon: res://art/my_dungeon
+kit: my_dungeon
+</code></pre>
+<p>The kit is checked when it loads, so a missing model stops the build with its marker kind, for example
+<code>kits/my_dungeon.yaml: wall: wall_old is not an imported model.</code></p>
+<p>The new folder also has to hold a model of every name the themes and <code>look/props/</code> use, and the names the framework
+still places itself for fires and fountains:</p>
+<ul>
+<li>Building pack, <code>&lt;name&gt;.gltf</code>: <code>floor_tile_large</code> (the floor height is measured from it), <code>floor_tile_big_grate</code>,
+<code>floor_tile_big_grate_open</code>, <code>pillar</code>, <code>column</code>, <code>torch_mounted</code>, <code>barrier</code>, <code>rubble_half</code>, <code>stairs_wood</code>,
+<code>bed_floor</code>, <code>box_stacked</code>, <code>crates_stacked</code>, <code>keg</code>, <code>barrel_large</code>, <code>barrel_small_stack</code>, <code>banner_red</code>,
+<code>banner_shield_red</code>, <code>sword_shield</code>, <code>candle_triple</code>, <code>chest</code>, <code>chest_gold</code>, <code>coin_stack_large</code>, <code>coin_stack_small</code>,
+<code>table_medium_decorated_A</code> and <code>trunk_medium_A</code>.</li>
+<li>Nature pack, <code>&lt;name&gt;_Color1.gltf</code> sharing one colour atlas: the trees, bushes, rocks and grass the themes name, and
+<code>Tree_1_A</code>, <code>Bush_1_A</code>, <code>Bush_1_B</code>, <code>Bush_1_C</code>, <code>Grass_2_A</code> to <code>Grass_2_D</code>, <code>Rock_1_D</code>, <code>Rock_1_E</code> and <code>Rock_1_G</code>.</li>
+</ul>
+<p>A floor tile and a wall are 4 model units wide, the size of the KayKit tiles. A theme file fails to load when it names
+a missing model, and a level fails to build when one of the framework's names is missing.</p>
+<h2 id="keep-the-look-in-another-folder">Keep the look in another folder</h2>
+<p>Set the <code>crawl/levels/look_folder</code> project setting in <code>project.godot</code>:</p>
+<pre><code class="lang-ini">[crawl]
+
+levels/look_folder=&quot;res://content/look&quot;
+</code></pre>
+<p>The folder needs the <code>environments/</code>, <code>themes/</code> and <code>towns/</code> folders and the <code>characters.yaml</code> character preset file.
+<code>look/</code> may be left out, and any file in it, to keep the defaults.</p>
+<h2 id="build-a-decor-prop-in-code">Build a decor prop in code</h2>
+<p>When no model fits, a programmer can build a prop from meshes and register it as a piece builder under a name the
+themes can use. Register it in an autoload's <code>_Ready</code>. Files check builder names when a level builds, so once a theme,
+kit or room file names your builder, every scene that builds a level needs it registered, including the preview and
+headless smokes. An autoload runs before each of them. Registering a name again replaces the builder, so calling the
+registration twice is safe.</p>
+<pre><code class="lang-csharp">using Crawl3.Levels;
+using Godot;
+
+public partial class LookHooks : Node
+{
+  public override void _Ready()
+  {
+    PieceBuilders.Register(new PieceBuilder(&quot;bone_pile&quot;, piece =&gt;
+    {
+      for (int i = 0; i &lt; 3; i++)
+      {
+        piece.Node.AddChild(new MeshInstance3D
+        {
+          Mesh = new CapsuleMesh { Radius = 0.06f * piece.Scale, Height = 0.5f * piece.Scale },
+          Position = new Vector3(0.15f * i - 0.15f, 0.06f, 0.3f),
+          Rotation = new Vector3(Mathf.Pi / 2, (piece.Seed + i) % 6, 0),
+          MaterialOverride = PieceRequest.Paint(new Color(0.86f, 0.82f, 0.7f)),
+        });
+      }
+    }));
+  }
+}
+</code></pre>
+<p>Then name it in a theme file's <code>decor</code> list: <code>- {model: bone_pile, scale: 1.2}</code>. The node's origin is on the floor 0.3 m
+out from the wall, and +Z points into the room. <code>piece.Seed</code> differs per cell, so props can vary.</p>
+<p>A kit or room file can name the same builder in place of a model, with settings the builder reads:</p>
+<pre><code class="lang-yaml"># rooms/crypt-hall.yaml
+slots:
+  centre:
+    - {builder: bone_pile, scale: 1.5, settings: {bones: 5}}
+</code></pre>
+<p><code>piece.Number(&quot;bones&quot;, 3)</code> reads the setting, and <code>piece.Name</code> is the marker kind, here <code>slot.centre</code>.</p>
+<h2 id="build-a-town-building-or-landmark-in-code">Build a town building or landmark in code</h2>
+<p>Register a builder named <code>building.&lt;kind&gt;</code> or <code>landmark.&lt;id&gt;</code>. It replaces the built-in shape in every town built after
+it:</p>
+<pre><code class="lang-csharp">PieceBuilders.Register(new PieceBuilder(&quot;landmark.well&quot;, piece =&gt;
+{
+  piece.Node.AddChild(new MeshInstance3D
+  {
+    Mesh = new CylinderMesh { TopRadius = 0.9f, BottomRadius = 1f, Height = 0.9f },
+    Position = new Vector3(0, 0.45f, 0),
+    MaterialOverride = PieceRequest.Paint(piece.Style!.Base),
+  });
+}));
+</code></pre>
+<p><code>piece.Width</code> and <code>piece.Depth</code> give the space in metres, <code>piece.Style</code> the town style's colours, <code>piece.Door</code> a
+building's door offset along its front, and <code>piece.Random</code> the town's random source. A model file for the same name in
+<code>towns/models/</code> wins over a registered builder.</p>
+<h2 id="build-one-kind-of-building-differently-in-one-style">Build one kind of building differently in one style</h2>
+<p>A style file picks a builder for all its buildings with <code>builder</code>, and for single kinds with <code>kinds</code>. Each <code>kinds</code>
+entry names a <code>builder</code>, and its other keys go to the builder as settings:</p>
+<pre><code class="lang-yaml"># towns/styles/harbour.yaml
+kinds:
+  inn: {builder: model, path: res://art/buildings/harbour_inn.tscn, scale: 1.1}
+  warehouse: {builder: stone_warehouse}
+</code></pre>
+<p>The <code>model</code> builder takes <code>path</code>, <code>scale</code> and <code>painted</code>, as a <code>towns/models/</code> file does. A style's <code>kinds</code> entry wins
+over <code>towns/models/</code> and over a <code>building.&lt;kind&gt;</code> builder, so one style can differ from the rest.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

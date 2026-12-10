@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class DungeonSetup | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class DungeonSetup | Crawl3 ">
+      
+      <meta name="description" content="Collects a seeded dungeon request and starts the realized level after validation.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl3.Dungeon.DungeonSetup' data-commentid='T:Crawl3.Dungeon.DungeonSetup' id='Crawl3_Dungeon_DungeonSetup'>Class DungeonSetup    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/DungeonSetup.cs#L10'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl3.Dungeon.html'>Crawl3.Dungeon</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl3.dll</dd></dl>
+</div><p>Collects a seeded dungeon request and starts the realized level after validation.</p>
+<pre><code class='lang-csharp'>[ScriptPath(&quot;res://scenes/dungeon/DungeonSetup.cs&quot;)]
+public class DungeonSetup : Control, IDisposable</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+GodotObject
+</div>
+<div>
+Node
+</div>
+<div>
+CanvasItem
+</div>
+<div>
+Control
+</div>
+<div>
+<a href='Crawl3.Dungeon.DungeonSetup.html'>DungeonSetup</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.idisposable'>IDisposable</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+Control.NotificationResized
+</div>
+<div>
+Control.NotificationMouseEnter
+</div>
+<div>
+Control.NotificationMouseExit
+</div>
+<div>
+Control.NotificationMouseEnterSelf
+</div>
+<div>
+Control.NotificationMouseExitSelf
+</div>
+<div>
+Control.NotificationFocusEnter
+</div>
+<div>
+Control.NotificationFocusExit
+</div>
+<div>
+Control.NotificationThemeChanged
+</div>
+<div>
+Control.NotificationScrollBegin
+</div>
+<div>
+Control.NotificationScrollEnd
+</div>
+<div>
+Control.NotificationLayoutDirectionChanged
+</div>
+<div>
+Control._AccessibilityGetContextualInfo()
+</div>
+<div>
+Control._CanDropData(Vector2, Variant)
+</div>
+<div>
+Control._DropData(Vector2, Variant)
+</div>
+<div>
+Control._GetAccessibilityContainerName(Node)
+</div>
+<div>
+Control._GetCursorShape(Vector2)
+</div>
+<div>
+Control._GetDragData(Vector2)
+</div>
+<div>
+Control._GetMaximumSize()
+</div>
+<div>
+Control._GetMinimumSize()
+</div>
+<div>
+Control._GetTooltip(Vector2)
+</div>
+<div>
+Control._GetTooltipAutoTranslateModeAt(Vector2)
+</div>
+<div>
+Control._GuiInput(InputEvent)
+</div>
+<div>
+Control._HasPoint(Vector2)
+</div>
+<div>
+Control._MakeCustomTooltip(string)
+</div>
+<div>
+Control._StructuredTextParser(Array, string)
+</div>
+<div>
+Control.AcceptEvent()
+</div>
+<div>
+Control.GetMaximumSize()
+</div>
+<div>
+Control.GetCombinedMaximumSize()
+</div>
+<div>
+Control.GetMinimumSize()
+</div>
+<div>
+Control.GetCombinedMinimumSize()
+</div>
+<div>
+Control.GetBoundMinimumSize()
+</div>
+<div>
+Control.SetAnchorsPreset(Control.LayoutPreset, bool)
+</div>
+<div>
+Control.SetOffsetsPreset(Control.LayoutPreset, Control.LayoutPresetMode, int)
+</div>
+<div>
+Control.SetAnchorsAndOffsetsPreset(Control.LayoutPreset, Control.LayoutPresetMode, int)
+</div>
+<div>
+Control.SetAnchor(Side, float, bool, bool)
+</div>
+<div>
+Control.SetAnchorAndOffset(Side, float, float, bool)
+</div>
+<div>
+Control.SetBegin(Vector2)
+</div>
+<div>
+Control.SetEnd(Vector2)
+</div>
+<div>
+Control.SetPosition(Vector2, bool)
+</div>
+<div>
+Control.SetSize(Vector2, bool)
+</div>
+<div>
+Control.ResetSize()
+</div>
+<div>
+Control.SetGlobalPosition(Vector2, bool)
+</div>
+<div>
+Control.GetBegin()
+</div>
+<div>
+Control.GetEnd()
+</div>
+<div>
+Control.GetCombinedPivotOffset()
+</div>
+<div>
+Control.GetParentAreaSize()
+</div>
+<div>
+Control.GetScreenPosition()
+</div>
+<div>
+Control.GetRect()
+</div>
+<div>
+Control.GetGlobalRect()
+</div>
+<div>
+Control.GetFocusModeWithOverride()
+</div>
+<div>
+Control.HasFocus(bool)
+</div>
+<div>
+Control.GrabFocus(bool)
+</div>
+<div>
+Control.ReleaseFocus()
+</div>
+<div>
+Control.FindPrevValidFocus()
+</div>
+<div>
+Control.FindNextValidFocus()
+</div>
+<div>
+Control.FindValidFocusNeighbor(Side)
+</div>
+<div>
+Control.PlayThemeSound(AudioStream)
+</div>
+<div>
+Control.BeginBulkThemeOverride()
+</div>
+<div>
+Control.EndBulkThemeOverride()
+</div>
+<div>
+Control.AddThemeIconOverride(StringName, Texture2D)
+</div>
+<div>
+Control.AddThemeStyleboxOverride(StringName, StyleBox)
+</div>
+<div>
+Control.AddThemeFontOverride(StringName, Font)
+</div>
+<div>
+Control.AddThemeFontSizeOverride(StringName, int)
+</div>
+<div>
+Control.AddThemeColorOverride(StringName, Color)
+</div>
+<div>
+Control.AddThemeConstantOverride(StringName, int)
+</div>
+<div>
+Control.AddThemeSoundOverride(StringName, AudioStream)
+</div>
+<div>
+Control.RemoveThemeIconOverride(StringName)
+</div>
+<div>
+Control.RemoveThemeStyleboxOverride(StringName)
+</div>
+<div>
+Control.RemoveThemeFontOverride(StringName)
+</div>
+<div>
+Control.RemoveThemeFontSizeOverride(StringName)
+</div>
+<div>
+Control.RemoveThemeColorOverride(StringName)
+</div>
+<div>
+Control.RemoveThemeConstantOverride(StringName)
+</div>
+<div>
+Control.RemoveThemeSoundOverride(StringName)
+</div>
+<div>
+Control.GetThemeIcon(StringName, StringName)
+</div>
+<div>
+Control.GetThemeStylebox(StringName, StringName)
+</div>
+<div>
+Control.GetThemeFont(StringName, StringName)
+</div>
+<div>
+Control.GetThemeFontSize(StringName, StringName)
+</div>
+<div>
+Control.GetThemeColor(StringName, StringName)
+</div>
+<div>
+Control.GetThemeConstant(StringName, StringName)
+</div>
+<div>
+Control.GetThemeSound(StringName, StringName)
+</div>
+<div>
+Control.HasThemeIconOverride(StringName)
+</div>
+<div>
+Control.HasThemeStyleboxOverride(StringName)
+</div>
+<div>
+Control.HasThemeFontOverride(StringName)
+</div>
+<div>
+Control.HasThemeFontSizeOverride(StringName)
+</div>
+<div>
+Control.HasThemeColorOverride(StringName)
+</div>
+<div>
+Control.HasThemeConstantOverride(StringName)
+</div>
+<div>
+Control.HasThemeSoundOverride(StringName)
+</div>
+<div>
+Control.HasThemeIcon(StringName, StringName)
+</div>
+<div>
+Control.HasThemeStylebox(StringName, StringName)
+</div>
+<div>
+Control.HasThemeFont(StringName, StringName)
+</div>
+<div>
+Control.HasThemeFontSize(StringName, StringName)
+</div>
+<div>
+Control.HasThemeColor(StringName, StringName)
+</div>
+<div>
+Control.HasThemeConstant(StringName, StringName)
+</div>
+<div>
+Control.HasThemeSound(StringName, StringName)
+</div>
+<div>
+Control.GetThemeDefaultBaseScale()
+</div>
+<div>
+Control.GetThemeDefaultFont()
+</div>
+<div>
+Control.GetThemeDefaultFontSize()
+</div>
+<div>
+Control.GetParentControl()
+</div>
+<div>
+Control.GetTooltip(Vector2?)
+</div>
+<div>
+Control.GetCursorShape(Vector2?)
+</div>
+<div>
+Control.ForceDrag(Variant, Control)
+</div>
+<div>
+Control.AccessibilityDrag()
+</div>
+<div>
+Control.AccessibilityDrop()
+</div>
+<div>
+Control.GetMouseFilterWithOverride()
+</div>
+<div>
+Control.GrabClickFocus()
+</div>
+<div>
+Control.SetDragForwarding(Callable, Callable, Callable)
+</div>
+<div>
+Control.SetDragPreview(Control)
+</div>
+<div>
+Control.IsDragSuccessful()
+</div>
+<div>
+Control.WarpMouse(Vector2)
+</div>
+<div>
+Control.UpdateMaximumSize()
+</div>
+<div>
+Control.UpdateMinimumSize()
+</div>
+<div>
+Control.IsLayoutRtl()
+</div>
+<div>
+Control.EmitSignalResized()
+</div>
+<div>
+Control.EmitSignalGuiInput(InputEvent)
+</div>
+<div>
+Control.EmitSignalMouseEntered()
+</div>
+<div>
+Control.EmitSignalMouseExited()
+</div>
+<div>
+Control.EmitSignalFocusEntered()
+</div>
+<div>
+Control.EmitSignalFocusExited()
+</div>
+<div>
+Control.EmitSignalSizeFlagsChanged()
+</div>
+<div>
+Control.EmitSignalMaximumSizeChanged()
+</div>
+<div>
+Control.EmitSignalMinimumSizeChanged()
+</div>
+<div>
+Control.EmitSignalThemeChanged()
+</div>
+<div>
+Control.InvokeGodotClassMethod(in godot_string_name, NativeVariantPtrArgs, out godot_variant)
+</div>
+<div>
+Control.HasGodotClassMethod(in godot_string_name)
+</div>
+<div>
+Control.HasGodotClassSignal(in godot_string_name)
+</div>
+<div>
+Control.CustomMinimumSize
+</div>
+<div>
+Control.CustomMaximumSize
+</div>
+<div>
+Control.PropagateMaximumSize
+</div>
+<div>
+Control.ClipContents
+</div>
+<div>
+Control.AnchorLeft
+</div>
+<div>
+Control.AnchorTop
+</div>
+<div>
+Control.AnchorRight
+</div>
+<div>
+Control.AnchorBottom
+</div>
+<div>
+Control.OffsetLeft
+</div>
+<div>
+Control.OffsetTop
+</div>
+<div>
+Control.OffsetRight
+</div>
+<div>
+Control.OffsetBottom
+</div>
+<div>
+Control.GrowHorizontal
+</div>
+<div>
+Control.GrowVertical
+</div>
+<div>
+Control.Size
+</div>
+<div>
+Control.Position
+</div>
+<div>
+Control.GlobalPosition
+</div>
+<div>
+Control.Rotation
+</div>
+<div>
+Control.RotationDegrees
+</div>
+<div>
+Control.Scale
+</div>
+<div>
+Control.PivotOffset
+</div>
+<div>
+Control.PivotOffsetRatio
+</div>
+<div>
+Control.SizeFlagsHorizontal
+</div>
+<div>
+Control.SizeFlagsVertical
+</div>
+<div>
+Control.SizeFlagsStretchRatio
+</div>
+<div>
+Control.OffsetTransformEnabled
+</div>
+<div>
+Control.OffsetTransformPosition
+</div>
+<div>
+Control.OffsetTransformPositionRatio
+</div>
+<div>
+Control.OffsetTransformScale
+</div>
+<div>
+Control.OffsetTransformRotation
+</div>
+<div>
+Control.OffsetTransformPivot
+</div>
+<div>
+Control.OffsetTransformPivotRatio
+</div>
+<div>
+Control.OffsetTransformVisualOnly
+</div>
+<div>
+Control.LocalizeNumeralSystem
+</div>
+<div>
+Control.LayoutDirection
+</div>
+<div>
+Control.TranslationContext
+</div>
+<div>
+Control.AutoTranslate
+</div>
+<div>
+Control.TooltipText
+</div>
+<div>
+Control.TooltipAutoTranslateMode
+</div>
+<div>
+Control.FocusNeighborLeft
+</div>
+<div>
+Control.FocusNeighborTop
+</div>
+<div>
+Control.FocusNeighborRight
+</div>
+<div>
+Control.FocusNeighborBottom
+</div>
+<div>
+Control.FocusNext
+</div>
+<div>
+Control.FocusPrevious
+</div>
+<div>
+Control.FocusMode
+</div>
+<div>
+Control.FocusBehaviorRecursive
+</div>
+<div>
+Control.MouseFilter
+</div>
+<div>
+Control.MouseBehaviorRecursive
+</div>
+<div>
+Control.MouseForcePassScrollEvents
+</div>
+<div>
+Control.MouseDefaultCursorShape
+</div>
+<div>
+Control.ShortcutContext
+</div>
+<div>
+Control.AccessibilityName
+</div>
+<div>
+Control.AccessibilityDescription
+</div>
+<div>
+Control.AccessibilityLive
+</div>
+<div>
+Control.AccessibilityControlsNodes
+</div>
+<div>
+Control.AccessibilityDescribedByNodes
+</div>
+<div>
+Control.AccessibilityLabeledByNodes
+</div>
+<div>
+Control.AccessibilityFlowToNodes
+</div>
+<div>
+Control.Theme
+</div>
+<div>
+Control.ThemeTypeVariation
+</div>
+<div>
+Control.Resized
+</div>
+<div>
+Control.GuiInput
+</div>
+<div>
+Control.MouseEntered
+</div>
+<div>
+Control.MouseExited
+</div>
+<div>
+Control.FocusEntered
+</div>
+<div>
+Control.FocusExited
+</div>
+<div>
+Control.SizeFlagsChanged
+</div>
+<div>
+Control.MaximumSizeChanged
+</div>
+<div>
+Control.MinimumSizeChanged
+</div>
+<div>
+Control.ThemeChanged
+</div>
+<div>
+CanvasItem.NotificationTransformChanged
+</div>
+<div>
+CanvasItem.NotificationLocalTransformChanged
+</div>
+<div>
+CanvasItem.NotificationDraw
+</div>
+<div>
+CanvasItem.NotificationVisibilityChanged
+</div>
+<div>
+CanvasItem.NotificationEnterCanvas
+</div>
+<div>
+CanvasItem.NotificationExitCanvas
+</div>
+<div>
+CanvasItem.NotificationWorld2DChanged
+</div>
+<div>
+CanvasItem._Draw()
+</div>
+<div>
+CanvasItem.GetCanvasItem()
+</div>
+<div>
+CanvasItem.IsVisibleInTree()
+</div>
+<div>
+CanvasItem.Show()
+</div>
+<div>
+CanvasItem.Hide()
+</div>
+<div>
+CanvasItem.QueueRedraw()
+</div>
+<div>
+CanvasItem.MoveToFront()
+</div>
+<div>
+CanvasItem.DrawLine(Vector2, Vector2, Color, float, bool)
+</div>
+<div>
+CanvasItem.DrawDashedLine(Vector2, Vector2, Color, float, float, bool, bool)
+</div>
+<div>
+CanvasItem.DrawPolyline(Vector2[], Color, float, bool)
+</div>
+<div>
+CanvasItem.DrawPolyline(ReadOnlySpan&lt;Vector2&gt;, Color, float, bool)
+</div>
+<div>
+CanvasItem.DrawPolylineColors(Vector2[], Color[], float, bool)
+</div>
+<div>
+CanvasItem.DrawPolylineColors(ReadOnlySpan&lt;Vector2&gt;, ReadOnlySpan&lt;Color&gt;, float, bool)
+</div>
+<div>
+CanvasItem.DrawEllipseArc(Vector2, float, float, float, float, int, Color, float, bool)
+</div>
+<div>
+CanvasItem.DrawArc(Vector2, float, float, float, int, Color, float, bool)
+</div>
+<div>
+CanvasItem.DrawMultiline(Vector2[], Color, float, bool)
+</div>
+<div>
+CanvasItem.DrawMultiline(ReadOnlySpan&lt;Vector2&gt;, Color, float, bool)
+</div>
+<div>
+CanvasItem.DrawMultilineColors(Vector2[], Color[], float, bool)
+</div>
+<div>
+CanvasItem.DrawMultilineColors(ReadOnlySpan&lt;Vector2&gt;, ReadOnlySpan&lt;Color&gt;, float, bool)
+</div>
+<div>
+CanvasItem.DrawRect(Rect2, Color, bool, float, bool)
+</div>
+<div>
+CanvasItem.DrawCircle(Vector2, float, Color, bool, float, bool)
+</div>
+<div>
+CanvasItem.DrawEllipse(Vector2, float, float, Color, bool, float, bool)
+</div>
+<div>
+CanvasItem.DrawTexture(Texture2D, Vector2, Color?)
+</div>
+<div>
+CanvasItem.DrawTextureRect(Texture2D, Rect2, bool, Color?, bool)
+</div>
+<div>
+CanvasItem.DrawTextureRectRegion(Texture2D, Rect2, Rect2, Color?, bool, bool)
+</div>
+<div>
+CanvasItem.DrawMsdfTextureRectRegion(Texture2D, Rect2, Rect2, Color?, double, double, double)
+</div>
+<div>
+CanvasItem.DrawLcdTextureRectRegion(Texture2D, Rect2, Rect2, Color?)
+</div>
+<div>
+CanvasItem.DrawStyleBox(StyleBox, Rect2)
+</div>
+<div>
+CanvasItem.DrawPrimitive(Vector2[], Color[], Vector2[], Texture2D)
+</div>
+<div>
+CanvasItem.DrawPrimitive(ReadOnlySpan&lt;Vector2&gt;, ReadOnlySpan&lt;Color&gt;, ReadOnlySpan&lt;Vector2&gt;, Texture2D)
+</div>
+<div>
+CanvasItem.DrawPolygon(Vector2[], Color[], Vector2[], Texture2D)
+</div>
+<div>
+CanvasItem.DrawPolygon(ReadOnlySpan&lt;Vector2&gt;, ReadOnlySpan&lt;Color&gt;, ReadOnlySpan&lt;Vector2&gt;, Texture2D)
+</div>
+<div>
+CanvasItem.DrawColoredPolygon(Vector2[], Color, Vector2[], Texture2D)
+</div>
+<div>
+CanvasItem.DrawColoredPolygon(ReadOnlySpan&lt;Vector2&gt;, Color, ReadOnlySpan&lt;Vector2&gt;, Texture2D)
+</div>
+<div>
+CanvasItem.DrawString(Font, Vector2, string, HorizontalAlignment, float, int, Color?, TextServer.JustificationFlag, TextServer.Direction, TextServer.Orientation, float)
+</div>
+<div>
+CanvasItem.DrawMultilineString(Font, Vector2, string, HorizontalAlignment, float, int, int, Color?, TextServer.LineBreakFlag, TextServer.JustificationFlag, TextServer.Direction, TextServer.Orientation, float)
+</div>
+<div>
+CanvasItem.DrawStringOutline(Font, Vector2, string, HorizontalAlignment, float, int, int, Color?, TextServer.JustificationFlag, TextServer.Direction, TextServer.Orientation, float)
+</div>
+<div>
+CanvasItem.DrawMultilineStringOutline(Font, Vector2, string, HorizontalAlignment, float, int, int, int, Color?, TextServer.LineBreakFlag, TextServer.JustificationFlag, TextServer.Direction, TextServer.Orientation, float)
+</div>
+<div>
+CanvasItem.DrawChar(Font, Vector2, string, int, Color?, float)
+</div>
+<div>
+CanvasItem.DrawCharOutline(Font, Vector2, string, int, int, Color?, float)
+</div>
+<div>
+CanvasItem.DrawMesh(Mesh, Texture2D, Transform2D?, Color?)
+</div>
+<div>
+CanvasItem.DrawMultimesh(MultiMesh, Texture2D)
+</div>
+<div>
+CanvasItem.DrawSetTransform(Vector2, float, Vector2?)
+</div>
+<div>
+CanvasItem.DrawSetTransformMatrix(Transform2D)
+</div>
+<div>
+CanvasItem.DrawAnimationSlice(double, double, double, double)
+</div>
+<div>
+CanvasItem.DrawEndAnimation()
+</div>
+<div>
+CanvasItem.GetTransform()
+</div>
+<div>
+CanvasItem.GetGlobalTransform()
+</div>
+<div>
+CanvasItem.GetGlobalTransformWithCanvas()
+</div>
+<div>
+CanvasItem.GetViewportTransform()
+</div>
+<div>
+CanvasItem.GetViewportRect()
+</div>
+<div>
+CanvasItem.GetCanvasTransform()
+</div>
+<div>
+CanvasItem.GetScreenTransform()
+</div>
+<div>
+CanvasItem.GetLocalMousePosition()
+</div>
+<div>
+CanvasItem.GetGlobalMousePosition()
+</div>
+<div>
+CanvasItem.GetCanvas()
+</div>
+<div>
+CanvasItem.GetCanvasLayerNode()
+</div>
+<div>
+CanvasItem.GetWorld2D()
+</div>
+<div>
+CanvasItem.SetInstanceShaderParameter(StringName, Variant)
+</div>
+<div>
+CanvasItem.GetInstanceShaderParameter(StringName)
+</div>
+<div>
+CanvasItem.SetNotifyLocalTransform(bool)
+</div>
+<div>
+CanvasItem.IsLocalTransformNotificationEnabled()
+</div>
+<div>
+CanvasItem.SetNotifyTransform(bool)
+</div>
+<div>
+CanvasItem.IsTransformNotificationEnabled()
+</div>
+<div>
+CanvasItem.ForceUpdateTransform()
+</div>
+<div>
+CanvasItem.MakeCanvasPositionLocal(Vector2)
+</div>
+<div>
+CanvasItem.MakeInputLocal(InputEvent)
+</div>
+<div>
+CanvasItem.SetVisibilityLayerBit(uint, bool)
+</div>
+<div>
+CanvasItem.GetVisibilityLayerBit(uint)
+</div>
+<div>
+CanvasItem.EmitSignalDraw()
+</div>
+<div>
+CanvasItem.EmitSignalVisibilityChanged()
+</div>
+<div>
+CanvasItem.EmitSignalHidden()
+</div>
+<div>
+CanvasItem.EmitSignalItemRectChanged()
+</div>
+<div>
+CanvasItem.InvokeGodotClassMethod(in godot_string_name, NativeVariantPtrArgs, out godot_variant)
+</div>
+<div>
+CanvasItem.HasGodotClassMethod(in godot_string_name)
+</div>
+<div>
+CanvasItem.HasGodotClassSignal(in godot_string_name)
+</div>
+<div>
+CanvasItem.Visible
+</div>
+<div>
+CanvasItem.Modulate
+</div>
+<div>
+CanvasItem.SelfModulate
+</div>
+<div>
+CanvasItem.ShowBehindParent
+</div>
+<div>
+CanvasItem.TopLevel
+</div>
+<div>
+CanvasItem.ClipChildren
+</div>
+<div>
+CanvasItem.OversamplingWithScale
+</div>
+<div>
+CanvasItem.LightMask
+</div>
+<div>
+CanvasItem.VisibilityLayer
+</div>
+<div>
+CanvasItem.ZIndex
+</div>
+<div>
+CanvasItem.ZAsRelative
+</div>
+<div>
+CanvasItem.YSortEnabled
+</div>
+<div>
+CanvasItem.TextureFilter
+</div>
+<div>
+CanvasItem.TextureRepeat
+</div>
+<div>
+CanvasItem.Material
+</div>
+<div>
+CanvasItem.UseParentMaterial
+</div>
+<div>
+CanvasItem.Draw
+</div>
+<div>
+CanvasItem.VisibilityChanged
+</div>
+<div>
+CanvasItem.Hidden
+</div>
+<div>
+CanvasItem.ItemRectChanged
+</div>
+<div>
+Node.NotificationEnterTree
+</div>
+<div>
+Node.NotificationExitTree
+</div>
+<div>
+Node.NotificationMovedInParent
+</div>
+<div>
+Node.NotificationReady
+</div>
+<div>
+Node.NotificationPaused
+</div>
+<div>
+Node.NotificationUnpaused
+</div>
+<div>
+Node.NotificationPhysicsProcess
+</div>
+<div>
+Node.NotificationProcess
+</div>
+<div>
+Node.NotificationParented
+</div>
+<div>
+Node.NotificationUnparented
+</div>
+<div>
+Node.NotificationSceneInstantiated
+</div>
+<div>
+Node.NotificationDragBegin
+</div>
+<div>
+Node.NotificationDragEnd
+</div>
+<div>
+Node.NotificationPathRenamed
+</div>
+<div>
+Node.NotificationChildOrderChanged
+</div>
+<div>
+Node.NotificationInternalProcess
+</div>
+<div>
+Node.NotificationInternalPhysicsProcess
+</div>
+<div>
+Node.NotificationPostEnterTree
+</div>
+<div>
+Node.NotificationDisabled
+</div>
+<div>
+Node.NotificationEnabled
+</div>
+<div>
+Node.NotificationResetPhysicsInterpolation
+</div>
+<div>
+Node.NotificationEditorPreSave
+</div>
+<div>
+Node.NotificationEditorPostSave
+</div>
+<div>
+Node.NotificationWMMouseEnter
+</div>
+<div>
+Node.NotificationWMMouseExit
+</div>
+<div>
+Node.NotificationWMWindowFocusIn
+</div>
+<div>
+Node.NotificationWMWindowFocusOut
+</div>
+<div>
+Node.NotificationWMCloseRequest
+</div>
+<div>
+Node.NotificationWMGoBackRequest
+</div>
+<div>
+Node.NotificationWMSizeChanged
+</div>
+<div>
+Node.NotificationWMDpiChange
+</div>
+<div>
+Node.NotificationVpMouseEnter
+</div>
+<div>
+Node.NotificationVpMouseExit
+</div>
+<div>
+Node.NotificationWMPositionChanged
+</div>
+<div>
+Node.NotificationWMOutputMaxLinearValueChanged
+</div>
+<div>
+Node.NotificationOsMemoryWarning
+</div>
+<div>
+Node.NotificationTranslationChanged
+</div>
+<div>
+Node.NotificationWMAbout
+</div>
+<div>
+Node.NotificationCrash
+</div>
+<div>
+Node.NotificationOsImeUpdate
+</div>
+<div>
+Node.NotificationApplicationResumed
+</div>
+<div>
+Node.NotificationApplicationPaused
+</div>
+<div>
+Node.NotificationApplicationFocusIn
+</div>
+<div>
+Node.NotificationApplicationFocusOut
+</div>
+<div>
+Node.NotificationTextServerChanged
+</div>
+<div>
+Node.NotificationApplicationPipModeEntered
+</div>
+<div>
+Node.NotificationApplicationPipModeExited
+</div>
+<div>
+Node.NotificationAccessibilityUpdate
+</div>
+<div>
+Node.NotificationAccessibilityInvalidate
+</div>
+<div>
+Node.GetNode&lt;T&gt;(NodePath)
+</div>
+<div>
+Node.GetNodeOrNull&lt;T&gt;(NodePath)
+</div>
+<div>
+Node.GetChild&lt;T&gt;(int, bool)
+</div>
+<div>
+Node.GetChildOrNull&lt;T&gt;(int, bool)
+</div>
+<div>
+Node.GetOwner&lt;T&gt;()
+</div>
+<div>
+Node.GetOwnerOrNull&lt;T&gt;()
+</div>
+<div>
+Node.GetParent&lt;T&gt;()
+</div>
+<div>
+Node.GetParentOrNull&lt;T&gt;()
+</div>
+<div>
+Node._EnterTree()
+</div>
+<div>
+Node._ExitTree()
+</div>
+<div>
+Node._GetAccessibilityConfigurationWarnings()
+</div>
+<div>
+Node._GetConfigurationWarnings()
+</div>
+<div>
+Node._GetFocusedAccessibilityElement()
+</div>
+<div>
+Node._Input(InputEvent)
+</div>
+<div>
+Node._PhysicsProcess(double)
+</div>
+<div>
+Node._Process(double)
+</div>
+<div>
+Node._Ready()
+</div>
+<div>
+Node._ShortcutInput(InputEvent)
+</div>
+<div>
+Node._UnhandledInput(InputEvent)
+</div>
+<div>
+Node._UnhandledKeyInput(InputEvent)
+</div>
+<div>
+Node.PrintOrphanNodes()
+</div>
+<div>
+Node.GetOrphanNodeIds()
+</div>
+<div>
+Node.AddSibling(Node, bool)
+</div>
+<div>
+Node.AddChild(Node, bool, Node.InternalMode)
+</div>
+<div>
+Node.RemoveChild(Node)
+</div>
+<div>
+Node.Reparent(Node, bool)
+</div>
+<div>
+Node.GetChildCount(bool)
+</div>
+<div>
+Node.GetChildren(bool)
+</div>
+<div>
+Node.GetChild(int, bool)
+</div>
+<div>
+Node.HasNode(NodePath)
+</div>
+<div>
+Node.GetNode(NodePath)
+</div>
+<div>
+Node.GetNodeOrNull(NodePath)
+</div>
+<div>
+Node.GetParent()
+</div>
+<div>
+Node.FindChild(string, bool, bool)
+</div>
+<div>
+Node.FindChildren(string, string, bool, bool)
+</div>
+<div>
+Node.FindParent(string)
+</div>
+<div>
+Node.HasNodeAndResource(NodePath)
+</div>
+<div>
+Node.GetNodeAndResource(NodePath)
+</div>
+<div>
+Node.IsInsideTree()
+</div>
+<div>
+Node.IsPartOfEditedScene()
+</div>
+<div>
+Node.IsAncestorOf(Node)
+</div>
+<div>
+Node.IsGreaterThan(Node)
+</div>
+<div>
+Node.GetPath()
+</div>
+<div>
+Node.GetPathTo(Node, bool)
+</div>
+<div>
+Node.AddToGroup(StringName, bool)
+</div>
+<div>
+Node.RemoveFromGroup(StringName)
+</div>
+<div>
+Node.IsInGroup(StringName)
+</div>
+<div>
+Node.MoveChild(Node, int)
+</div>
+<div>
+Node.GetGroups()
+</div>
+<div>
+Node.GetIndex(bool)
+</div>
+<div>
+Node.PrintTree()
+</div>
+<div>
+Node.PrintTreePretty()
+</div>
+<div>
+Node.GetTreeString()
+</div>
+<div>
+Node.GetTreeStringPretty()
+</div>
+<div>
+Node.PropagateNotification(int)
+</div>
+<div>
+Node.PropagateCall(StringName, Array, bool)
+</div>
+<div>
+Node.SetPhysicsProcess(bool)
+</div>
+<div>
+Node.GetPhysicsProcessDeltaTime()
+</div>
+<div>
+Node.IsPhysicsProcessing()
+</div>
+<div>
+Node.GetProcessDeltaTime()
+</div>
+<div>
+Node.SetProcess(bool)
+</div>
+<div>
+Node.IsProcessing()
+</div>
+<div>
+Node.SetProcessInput(bool)
+</div>
+<div>
+Node.IsProcessingInput()
+</div>
+<div>
+Node.SetProcessShortcutInput(bool)
+</div>
+<div>
+Node.IsProcessingShortcutInput()
+</div>
+<div>
+Node.SetProcessUnhandledInput(bool)
+</div>
+<div>
+Node.IsProcessingUnhandledInput()
+</div>
+<div>
+Node.SetProcessUnhandledKeyInput(bool)
+</div>
+<div>
+Node.IsProcessingUnhandledKeyInput()
+</div>
+<div>
+Node.CanProcess()
+</div>
+<div>
+Node.QueueAccessibilityUpdate()
+</div>
+<div>
+Node.GetAccessibilityElement()
+</div>
+<div>
+Node.SetDisplayFolded(bool)
+</div>
+<div>
+Node.IsDisplayedFolded()
+</div>
+<div>
+Node.SetProcessInternal(bool)
+</div>
+<div>
+Node.IsProcessingInternal()
+</div>
+<div>
+Node.SetPhysicsProcessInternal(bool)
+</div>
+<div>
+Node.IsPhysicsProcessingInternal()
+</div>
+<div>
+Node.IsPhysicsInterpolated()
+</div>
+<div>
+Node.IsPhysicsInterpolatedAndEnabled()
+</div>
+<div>
+Node.ResetPhysicsInterpolation()
+</div>
+<div>
+Node.CanAutoTranslate()
+</div>
+<div>
+Node.SetTranslationDomainInherited()
+</div>
+<div>
+Node.GetWindow()
+</div>
+<div>
+Node.GetLastExclusiveWindow()
+</div>
+<div>
+Node.GetTree()
+</div>
+<div>
+Node.CreateTween()
+</div>
+<div>
+Node.Duplicate(int)
+</div>
+<div>
+Node.ReplaceBy(Node, bool)
+</div>
+<div>
+Node.SetSceneInstanceLoadPlaceholder(bool)
+</div>
+<div>
+Node.GetSceneInstanceLoadPlaceholder()
+</div>
+<div>
+Node.SetEditableInstance(Node, bool)
+</div>
+<div>
+Node.IsEditableInstance(Node)
+</div>
+<div>
+Node.GetViewport()
+</div>
+<div>
+Node.QueueFree()
+</div>
+<div>
+Node.RequestReady()
+</div>
+<div>
+Node.IsNodeReady()
+</div>
+<div>
+Node.SetMultiplayerAuthority(int, bool)
+</div>
+<div>
+Node.GetMultiplayerAuthority()
+</div>
+<div>
+Node.IsMultiplayerAuthority()
+</div>
+<div>
+Node.RpcConfig(StringName, Variant)
+</div>
+<div>
+Node.GetNodeRpcConfig()
+</div>
+<div>
+Node.Atr(string, StringName)
+</div>
+<div>
+Node.AtrN(string, StringName, int, StringName)
+</div>
+<div>
+Node.Rpc(StringName, params Variant[])
+</div>
+<div>
+Node.Rpc(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+Node.RpcId(long, StringName, params Variant[])
+</div>
+<div>
+Node.RpcId(long, StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+Node.UpdateConfigurationWarnings()
+</div>
+<div>
+Node.CallDeferredThreadGroup(StringName, params Variant[])
+</div>
+<div>
+Node.CallDeferredThreadGroup(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+Node.SetDeferredThreadGroup(StringName, Variant)
+</div>
+<div>
+Node.NotifyDeferredThreadGroup(int)
+</div>
+<div>
+Node.CallThreadSafe(StringName, params Variant[])
+</div>
+<div>
+Node.CallThreadSafe(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+Node.SetThreadSafe(StringName, Variant)
+</div>
+<div>
+Node.NotifyThreadSafe(int)
+</div>
+<div>
+Node.EmitSignalReady()
+</div>
+<div>
+Node.EmitSignalRenamed()
+</div>
+<div>
+Node.EmitSignalTreeEntered()
+</div>
+<div>
+Node.EmitSignalTreeExiting()
+</div>
+<div>
+Node.EmitSignalTreeExited()
+</div>
+<div>
+Node.EmitSignalChildEnteredTree(Node)
+</div>
+<div>
+Node.EmitSignalChildExitingTree(Node)
+</div>
+<div>
+Node.EmitSignalChildOrderChanged()
+</div>
+<div>
+Node.EmitSignalReplacingBy(Node)
+</div>
+<div>
+Node.EmitSignalEditorDescriptionChanged(Node)
+</div>
+<div>
+Node.EmitSignalEditorStateChanged()
+</div>
+<div>
+Node.InvokeGodotClassMethod(in godot_string_name, NativeVariantPtrArgs, out godot_variant)
+</div>
+<div>
+Node.HasGodotClassMethod(in godot_string_name)
+</div>
+<div>
+Node.HasGodotClassSignal(in godot_string_name)
+</div>
+<div>
+Node.Name
+</div>
+<div>
+Node.UniqueNameInOwner
+</div>
+<div>
+Node.SceneFilePath
+</div>
+<div>
+Node.Owner
+</div>
+<div>
+Node.Multiplayer
+</div>
+<div>
+Node.ProcessMode
+</div>
+<div>
+Node.ProcessPriority
+</div>
+<div>
+Node.ProcessPhysicsPriority
+</div>
+<div>
+Node.ProcessThreadGroup
+</div>
+<div>
+Node.ProcessThreadGroupOrder
+</div>
+<div>
+Node.ProcessThreadMessages
+</div>
+<div>
+Node.PhysicsInterpolationMode
+</div>
+<div>
+Node.AutoTranslateMode
+</div>
+<div>
+Node.EditorDescription
+</div>
+<div>
+Node.Ready
+</div>
+<div>
+Node.Renamed
+</div>
+<div>
+Node.TreeEntered
+</div>
+<div>
+Node.TreeExiting
+</div>
+<div>
+Node.TreeExited
+</div>
+<div>
+Node.ChildEnteredTree
+</div>
+<div>
+Node.ChildExitingTree
+</div>
+<div>
+Node.ChildOrderChanged
+</div>
+<div>
+Node.ReplacingBy
+</div>
+<div>
+Node.EditorDescriptionChanged
+</div>
+<div>
+Node.EditorStateChanged
+</div>
+<div>
+GodotObject.NotificationPostinitialize
+</div>
+<div>
+GodotObject.NotificationPredelete
+</div>
+<div>
+GodotObject.NotificationExtensionReloaded
+</div>
+<div>
+GodotObject.InstanceFromId(ulong)
+</div>
+<div>
+GodotObject.IsInstanceIdValid(ulong)
+</div>
+<div>
+GodotObject.IsInstanceValid(GodotObject?)
+</div>
+<div>
+GodotObject.WeakRef(GodotObject?)
+</div>
+<div>
+GodotObject.Dispose()
+</div>
+<div>
+GodotObject.Dispose(bool)
+</div>
+<div>
+GodotObject.ToString()
+</div>
+<div>
+GodotObject.ToSignal(GodotObject, StringName)
+</div>
+<div>
+GodotObject._Get(StringName)
+</div>
+<div>
+GodotObject._GetPropertyList()
+</div>
+<div>
+GodotObject._IterGet(Variant)
+</div>
+<div>
+GodotObject._IterInit(Array)
+</div>
+<div>
+GodotObject._IterNext(Array)
+</div>
+<div>
+GodotObject._Notification(int)
+</div>
+<div>
+GodotObject._PropertyCanRevert(StringName)
+</div>
+<div>
+GodotObject._PropertyGetRevert(StringName)
+</div>
+<div>
+GodotObject._Set(StringName, Variant)
+</div>
+<div>
+GodotObject._ValidateProperty(Dictionary)
+</div>
+<div>
+GodotObject.Free()
+</div>
+<div>
+GodotObject.GetClass()
+</div>
+<div>
+GodotObject.IsClass(StringName)
+</div>
+<div>
+GodotObject.Set(StringName, Variant)
+</div>
+<div>
+GodotObject.Get(StringName)
+</div>
+<div>
+GodotObject.SetIndexed(NodePath, Variant)
+</div>
+<div>
+GodotObject.GetIndexed(NodePath)
+</div>
+<div>
+GodotObject.GetPropertyList()
+</div>
+<div>
+GodotObject.GetMethodList()
+</div>
+<div>
+GodotObject.PropertyCanRevert(StringName)
+</div>
+<div>
+GodotObject.PropertyGetRevert(StringName)
+</div>
+<div>
+GodotObject.Notification(int, bool)
+</div>
+<div>
+GodotObject.GetInstanceId()
+</div>
+<div>
+GodotObject.SetScript(Variant)
+</div>
+<div>
+GodotObject.GetScript()
+</div>
+<div>
+GodotObject.SetMeta(StringName, Variant)
+</div>
+<div>
+GodotObject.RemoveMeta(StringName)
+</div>
+<div>
+GodotObject.GetMeta(StringName, Variant)
+</div>
+<div>
+GodotObject.HasMeta(StringName)
+</div>
+<div>
+GodotObject.GetMetaList()
+</div>
+<div>
+GodotObject.AddUserSignal(string, Array)
+</div>
+<div>
+GodotObject.HasUserSignal(StringName)
+</div>
+<div>
+GodotObject.RemoveUserSignal(StringName)
+</div>
+<div>
+GodotObject.EmitSignal(StringName, params Variant[])
+</div>
+<div>
+GodotObject.EmitSignal(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+GodotObject.Call(StringName, params Variant[])
+</div>
+<div>
+GodotObject.Call(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+GodotObject.CallDeferred(StringName, params Variant[])
+</div>
+<div>
+GodotObject.CallDeferred(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+GodotObject.SetDeferred(StringName, Variant)
+</div>
+<div>
+GodotObject.Callv(StringName, Array)
+</div>
+<div>
+GodotObject.HasMethod(StringName)
+</div>
+<div>
+GodotObject.GetMethodArgumentCount(StringName)
+</div>
+<div>
+GodotObject.HasSignal(StringName)
+</div>
+<div>
+GodotObject.GetSignalList()
+</div>
+<div>
+GodotObject.GetSignalConnectionList(StringName)
+</div>
+<div>
+GodotObject.GetIncomingConnections()
+</div>
+<div>
+GodotObject.Connect(StringName, Callable, uint)
+</div>
+<div>
+GodotObject.Disconnect(StringName, Callable)
+</div>
+<div>
+GodotObject.IsConnected(StringName, Callable)
+</div>
+<div>
+GodotObject.HasConnections(StringName)
+</div>
+<div>
+GodotObject.SetBlockSignals(bool)
+</div>
+<div>
+GodotObject.IsBlockingSignals()
+</div>
+<div>
+GodotObject.NotifyPropertyListChanged()
+</div>
+<div>
+GodotObject.SetMessageTranslation(bool)
+</div>
+<div>
+GodotObject.CanTranslateMessages()
+</div>
+<div>
+GodotObject.Tr(StringName, StringName)
+</div>
+<div>
+GodotObject.TrN(StringName, StringName, int, StringName)
+</div>
+<div>
+GodotObject.GetTranslationDomain()
+</div>
+<div>
+GodotObject.SetTranslationDomain(StringName)
+</div>
+<div>
+GodotObject.IsQueuedForDeletion()
+</div>
+<div>
+GodotObject.CancelFree()
+</div>
+<div>
+GodotObject.EmitSignalScriptChanged()
+</div>
+<div>
+GodotObject.EmitSignalPropertyListChanged()
+</div>
+<div>
+GodotObject.InvokeGodotClassMethod(in godot_string_name, NativeVariantPtrArgs, out godot_variant)
+</div>
+<div>
+GodotObject.HasGodotClassMethod(in godot_string_name)
+</div>
+<div>
+GodotObject.HasGodotClassSignal(in godot_string_name)
+</div>
+<div>
+GodotObject.NativeInstance
+</div>
+<div>
+GodotObject.ScriptChanged
+</div>
+<div>
+GodotObject.PropertyListChanged
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone'>object.MemberwiseClone()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl3.Dungeon.DungeonSetup._Notification(System.Int32)' data-commentid='M:Crawl3.Dungeon.DungeonSetup._Notification(System.Int32)' id='Crawl3_Dungeon_DungeonSetup__Notification_System_Int32_'>_Notification(int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/DungeonSetup.cs#L76'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Refreshes the active labels and choices when Godot changes locale.</p>
+<pre><code class='lang-csharp'>public override void _Notification(int what)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>what</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The Godot notification.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Dungeon.DungeonSetup._Ready' data-commentid='M:Crawl3.Dungeon.DungeonSetup._Ready' id='Crawl3_Dungeon_DungeonSetup__Ready'>_Ready()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/DungeonSetup.cs#L39'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Loads playable catalog choices and binds the settings controls.</p>
+<pre><code class='lang-csharp'>public override void _Ready()</code></pre><h3 class='section api' data-uid='Crawl3.Dungeon.DungeonSetup._UnhandledInput(Godot.InputEvent)' data-commentid='M:Crawl3.Dungeon.DungeonSetup._UnhandledInput(Godot.InputEvent)' id='Crawl3_Dungeon_DungeonSetup__UnhandledInput_Godot_InputEvent_'>_UnhandledInput(InputEvent)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/scenes/dungeon/DungeonSetup.cs#L86'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns to the main menu when the cancel action is pressed outside a control.</p>
+<pre><code class='lang-csharp'>public override void _UnhandledInput(InputEvent inputEvent)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>inputEvent</code> InputEvent  </dt>
+<dd>
+
+
+<p>The unhandled Godot input event.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

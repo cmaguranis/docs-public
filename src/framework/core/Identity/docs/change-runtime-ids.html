@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Change runtime ID issuance | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Change runtime ID issuance | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../../index.html">
+            <img id="logo" class="svg" src="../../../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="change-runtime-id-issuance">Change runtime ID issuance</h1>
+
+<p>When changing ID issuance, keep the full GUID stable through an action's continuations and resolve short references in the issuing scope.</p>
+<p><code>SceneSession.Create</code> gives its world and action machine the same <code>UidAllocator</code>. The allocator uses
+<code>Guid.NewGuid()</code>. <code>Allocate</code> keeps the issued ID for prefix lookup until <code>Release</code> forgets it, and
+<code>AllocateTransient</code> does not keep it. Call <code>Release</code> from every path that removes the object for good, as
+<code>EntityStore.Destroy</code>, <code>WorldState.EndEncounter</code>, and the effect registry do. <code>WorldState</code>, <code>EntityStore</code>, and <code>ActionStackMachine</code> require the allocator, so a test creates its
+own <code>UidAllocator</code>.
+<code>src/framework/scene/SceneSession.cs</code> · <code>src/framework/core/Identity/UidAllocator.cs</code></p>
+<p><code>ActionStackMachine.PushInOrder</code> pushes the frames in reverse, each with a new transient GUID, so the first action
+runs first. The action stack, not the GUID value, determines which frame runs next. A continuation keeps its frame's GUID, and emitted
+events identify that frame through <code>SequencedEvent.Action</code>. A new move execution and each choice offer
+receive their own transient GUIDs from the same
+allocator. The session's numeric event sequence tracks emission order. If an action throws during
+a step, the machine clears queued work and keeps changes already applied by the action.
+<code>src/framework/state/Actions/ActionStackMachine.cs</code></p>
+<p>When adding an instance ID, wrap <code>Guid</code> in a type owned by the issuing library and use the session's
+allocator. Use <code>Allocate</code> when a person reads the ID back and needs prefix lookup, and <code>AllocateTransient</code> for IDs
+issued in large numbers. Keep authored keys such as procedure names separate.</p>
+<p>Run from the repository root:</p>
+<pre><code class="lang-bash">dotnet test src/tests/scene.Tests/scene.Tests.csproj --filter FullyQualifiedName~RuntimeIdTests
+</code></pre>
+<p>RuntimeIdTests (<code>src/tests/scene.Tests/RuntimeIdTests.cs</code>) checks prefix matching, rejection of
+ambiguous references, session scope, child execution order, and continuation identity.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

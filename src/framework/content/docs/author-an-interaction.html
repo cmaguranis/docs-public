@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Author an interaction | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Author an interaction | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../index.html">
+            <img id="logo" class="svg" src="../../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="author-an-interaction">Author an interaction</h1>
+
+<p>Declare what an actor can do in an <code>interactions</code> sheet, then register the C# procedure that runs when the player
+chooses it.</p>
+<p>The row names roles such as <code>actor</code> and <code>opponent</code> and lists the facts that must hold. The compiler turns the list
+into a clingo rule. The solver returns candidate role bindings for each actor, and <code>OfferInteractions</code> turns
+each candidate into a choice. Picking a choice runs the procedure with those entities. Follow the exchange fixture
+first, then run the smaller healing example. <a href="../../../../scenes/docs/run-the-exchange-fixture.html">Run the exchange fixture</a></p>
+<h2 id="write-the-row">Write the row</h2>
+<p><code>Tests/fixtures/exchange/interactions.yaml</code> defines the exchange.</p>
+<pre><code class="lang-yaml">interactions:
+  - id: exchange
+    label: exchange-engage
+    description: exchange-engage-description
+    roles: [actor, opponent]
+    requires:
+      - exchange_ready(actor)
+      - in_encounter(actor, ?enc)
+      - in_encounter(opponent, ?enc)
+      - tag(opponent, armoured)
+    procedure: exchange
+    args:
+      approach: { x: 0.10, y: 0.05, z: 0.0 }
+      effects:
+        - { effect: lower-guard, amount: 2 }
+      cue: exchange.recoil
+</code></pre>
+<p>A sheet is one YAML document with a single <code>interactions</code> sequence. Every field except <code>requires</code> is required.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>The interaction's name. It is unique across all sheets and a valid ASP constant: lowercase letters, digits and underscores, starting with a letter. <code>a</code> is reserved.</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>The Fluent key of the name a player sees.</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>The Fluent key of the line under the name.</td>
+</tr>
+<tr>
+<td><code>roles</code></td>
+<td>The role names in order. The first is the actor. A list has at least one role, and each name is unique and a valid ASP constant.</td>
+</tr>
+<tr>
+<td><code>requires</code></td>
+<td>Patterns that must all hold, written over the roles. There is no OR. With no <code>requires</code> and only the actor role, every actor can take the interaction.</td>
+</tr>
+<tr>
+<td><code>procedure</code></td>
+<td>The ID of a procedure registered for interactions.</td>
+</tr>
+<tr>
+<td><code>args</code></td>
+<td>A mapping bound to the procedure's argument record, exactly as for <a href="register-a-move-procedure.html#register-a-typed-procedure">moves</a>. Use <code>{}</code> for none.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="write-the-patterns">Write the patterns</h2>
+<p>A pattern is <code>relation(arg, ...)</code> over a relation that a built-in or a registered projector declares. A relation with
+no arguments is written as its bare name.</p>
+<table>
+<thead>
+<tr>
+<th>You write</th>
+<th>It means</th>
+<th>Allowed at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A role name, such as <code>opponent</code></td>
+<td>The entity bound to that role</td>
+<td>Entity positions, and positions that take an entity or an encounter</td>
+</tr>
+<tr>
+<td><code>_</code></td>
+<td>Any value</td>
+<td>Every position</td>
+</tr>
+<tr>
+<td><code>?</code> and a lowercase name, such as <code>?enc</code></td>
+<td>A variable. Every pattern of this interaction that uses the name matches the same value</td>
+<td>Entity, encounter, entity-or-encounter, constant and number positions</td>
+</tr>
+<tr>
+<td>A lowercase name, such as <code>armoured</code></td>
+<td>A constant</td>
+<td>Constant positions</td>
+</tr>
+<tr>
+<td>An integer, such as <code>2</code></td>
+<td>A number, inside the range the relation declares</td>
+<td>Number positions</td>
+</tr>
+</tbody>
+</table>
+<p>In <code>in_encounter(opponent, ?enc)</code>, the first argument is an entity, so <code>opponent</code> is a role. The second is an
+encounter, so <code>?enc</code> is a variable. Because both <code>in_encounter</code> patterns use <code>?enc</code>, the actor and the opponent must
+share one encounter. In <code>tag(opponent, armoured)</code>, the second argument is a constant. A variable can also join two
+constants. In <code>locked(target, ?key)</code> and <code>carries(actor, ?key, _)</code>, <code>?key</code> is the item ID that the target's lock needs
+and the actor carries.</p>
+<p>A bare name at an entity, encounter or entity-or-encounter position must be a role, so a misspelled role such as
+<code>tag(oponent, armoured)</code> is an error and not a pattern that silently matches every entity. A variable must appear in at
+least two arguments, because a variable used once matches any value and <code>_</code> says that. A variable must also hold one
+kind of value. An entity-or-encounter position agrees with an entity or an encounter.</p>
+<p>Keep these rules in mind.</p>
+<ul>
+<li><strong>Roles are distinct.</strong> The compiler adds an inequality for every pair of roles, so no role binds the actor or
+another role. An interaction cannot target its own actor.</li>
+<li><strong>Every role after the actor appears in a pattern.</strong> Only a pattern binds a role to an entity. <code>Compile</code> rejects a
+role that no pattern names, so the content check reports it. The actor needs no pattern, because the actor is the
+entity you ask about.</li>
+<li><strong><code>a</code> is reserved.</strong> The compiled rules write the actor as <code>a</code>, so <code>a</code> cannot be an interaction ID or a pattern
+constant.</li>
+<li><strong>Quote a pattern with a comma in a flow sequence.</strong> In <code>requires: [in_encounter(actor, ?enc)]</code>, YAML splits the item
+at the comma. Write <code>requires: ['in_encounter(actor, ?enc)']</code> or use the block form with one <code>- pattern</code> per line, as
+the fixture does. A pattern with one argument needs no quotes.</li>
+</ul>
+<pre><code class="lang-text">interactions.yaml, line 2, interactions entry 1 ('heal_ally'), field 'requires[0]', pattern 'in_encounter(actor': expected relation(arg, ...), such as in_encounter(actor, ?enc).
+</code></pre>
+<h2 id="register-the-procedure">Register the procedure</h2>
+<p>A procedure is the C# that runs when a player picks the interaction. Register it in a
+<code>ProcedureRegistry&lt;InteractionBindings&gt;</code> with the same <code>Add&lt;TArgs&gt;</code> call that moves use. Your compiler receives the
+interaction ID and the bound <code>args</code> record, and returns a factory from the role entities to the root action.
+<code>Tests/ExchangeFixtureActions.cs</code> registers the exchange.</p>
+<pre><code class="lang-csharp">internal sealed record ExchangeArgs(Position Approach, IReadOnlyList&lt;EffectSpec&gt; Effects, [AddressedCue] CueName Cue);
+
+internal static ProcedureRegistry&lt;InteractionBindings&gt; Procedures { get; } =
+  new ProcedureRegistry&lt;InteractionBindings&gt;().Add&lt;ExchangeArgs&gt;(
+    &quot;exchange&quot;,
+    (_, args) =&gt; bindings =&gt; Engage(bindings.Actor, bindings[&quot;opponent&quot;], args.Approach, args.Effects, args.Cue));
+</code></pre>
+<p><code>InteractionBindings</code> holds the entity for each role. <code>bindings.Actor</code> is the first role, and <code>bindings[&quot;opponent&quot;]</code>
+reads a role by name. The indexer throws <code>KeyNotFoundException</code> for a role the interaction does not declare. The
+compiler runs once at startup and the factory runs each time a player picks the interaction, so each pick builds a new
+action. Procedure rules are the same as for moves: put range checks in the record, keep branches and loops in C#, and
+let <code>Cue</code> and <code>Text</code> fields record their usages.</p>
+<p>The factory can return any <code>GameAction</code>. Unlike a move root, it does not need to be an <code>IMoveAction</code>. A <code>Text</code> field is
+checked and recorded when the sheet compiles, even if the action never reads it. If the scene should show the text, the
+action must put it in an event, as the <code>Result</code> text in the <code>crawl-interaction</code> template does.</p>
+<h2 id="compile-the-catalog-and-load-the-rules">Compile the catalog and load the rules</h2>
+<p>Compile the sheets with the procedures and the relations the patterns can name. <code>FactProjectors.Relations</code> lists every
+relation the built-ins and the registered projectors can produce, so a pattern that names anything else fails at
+compile time with its file and line. In <code>InitializeWorld</code> the scene's services do not exist yet, so
+<code>Tests/ExchangeFixture.cs</code> builds a <code>FactProjectors</code> from its own <code>Projectors</code>.</p>
+<pre><code class="lang-csharp">catalog = InteractionCatalog.Compile(
+  [LoadSource(&quot;interactions.yaml&quot;)], Procedures, new FactProjectors(Projectors).Relations, Context);
+</code></pre>
+<p>If a row names <code>carries</code>, add <code>new InventoryFacts()</code> to the projectors you compile against, but not to the module's
+<code>Projectors</code>. <code>BaseGameScene</code> registers <code>InventoryFacts</code> once for every scene, and a second registration throws
+<code>ArgumentException</code>. Do the same for relations that another module projects, such as the interactables' <code>usable</code>.</p>
+<pre><code class="lang-csharp">var relations = new FactProjectors([new InventoryFacts(), .. Projectors]).Relations;
+</code></pre>
+<p>Derived relations are not in <code>FactProjectors.Relations</code>. A catalog of your own whose rows name the interactables'
+<code>usable</code>-based relations, such as <code>permitted</code> or <code>unlocked</code>, passes their rules too:
+<code>InteractionCatalog.Compile(sources, procedures, relations, context, derived: [InteractableContent.Rules])</code>.</p>
+<p>Then return the catalog's rules from the module's <code>RuleSets</code>. The scene registers them with the one <code>ISolver</code> it builds
+from every module's rule sets, so you add no solver in <code>RegisterServices</code>.</p>
+<pre><code class="lang-csharp">public IEnumerable&lt;RuleSet&gt; RuleSets =&gt; [catalog.Rules()];
+</code></pre>
+<p><code>catalog.Rules()</code> writes the clingo program and loads it with <code>RuleSet.Load</code> the first time you call it. Later calls
+return the same <code>RuleSet</code> object. The solver matches rule sets by reference, and <code>OfferInteractions</code> solves with the
+same object from the catalog you give it. Load needs native clingo. The scene throws <code>InvalidOperationException</code> when no
+projector produces a relation the rules read, and when a module provides <code>ISolver</code> itself. <code>ISolver</code> and <code>RuleSet</code> are
+in <code>Crawl.Grounding</code>. A plain .NET host builds its own <code>WorldSolver</code>, as in the example at the end of this guide.
+<a href="../../grounding/docs/add-a-rule-set.html">Add a rule set</a></p>
+<h2 id="offer-the-interactions">Offer the interactions</h2>
+<p><code>OfferInteractions</code> asks the solver for the actor's candidates and offers one choice for each. Submit it from a
+button, a menu or another action.</p>
+<pre><code class="lang-csharp">new OfferInteractions(
+  actor,
+  catalog,
+  Otherwise: new ReportUnavailable(),
+  Extra: new Choice(Text.Of(&quot;exchange-decline&quot;), Text.Of(&quot;exchange-decline-description&quot;), new Decline()))
+</code></pre>
+<p><code>ReportUnavailable</code> and <code>Decline</code> are the exchange's own actions. The first emits an <code>Unavailable</code> event and the second
+emits <code>Declined</code>.</p>
+<ul>
+<li>The choices follow the answer's order: interaction ID first, then the bindings. Each uses its interaction's <code>Label</code>
+and <code>Description</code>, and selecting it runs the factory with that candidate's bindings.</li>
+<li>Each label and description gets one text argument per role name, holding the bound entity's display name. See
+<a href="#name-the-roles-in-a-label">Name the roles in a label</a>.</li>
+<li><code>Extra</code> is an optional last row, such as Decline, with its own action.</li>
+<li><code>Otherwise</code> runs when the actor has no candidates. The block then offers nothing, not even <code>Extra</code>.</li>
+<li>The host must register an <code>ISolver</code>. The block throws <code>InvalidOperationException</code> if a candidate names an interaction
+that is not in the catalog, which means the rules came from a different catalog.</li>
+</ul>
+<p>The exchange wraps the block in a small <code>IMoveAction</code> named <code>exchange</code>, so every event from the offer to the result
+shares one move ID. Without a wrapper, the events of the offer are not tied to a move. The wrapper is a convenience of
+the exchange, not part of the block. <a href="../../state/docs/compose-a-move.html">Compose a move</a></p>
+<h3 id="name-the-roles-in-a-label">Name the roles in a label</h3>
+<p>A label can name the entities that fill its roles, so two targets of one interaction read differently. Give each
+object a <code>display-name</code>, which is a Fluent key, and use the role names as variables in the label's message.</p>
+<pre><code class="lang-yaml">objects:
+  knight:
+    display-name: object-knight
+    tags: [wounded]
+  squire:
+    display-name: object-squire
+    tags: [wounded]
+</code></pre>
+<pre><code class="lang-ftl"># data/text/en/heal.ftl
+heal-ally = Heal { $ally }
+object-knight = the knight
+object-squire = the squire
+</code></pre>
+<pre><code class="lang-ftl"># data/text/fr/heal.ftl
+heal-ally = Soigner { $ally }
+object-knight = le chevalier
+object-squire = l'écuyer
+</code></pre>
+<p>With two wounded allies, an English player sees <code>Heal the knight</code> and <code>Heal the squire</code>. A French player sees
+<code>Soigner le chevalier</code> and <code>Soigner l'écuyer</code>.</p>
+<ul>
+<li>The argument holds the display name as a nested <code>Text</code>. The localizer formats it in the same locale as the label,
+then inserts it.</li>
+<li>An entity without a <code>display-name</code> gets its short ID instead, the first eight hex digits of its ID as the inspector
+shows it, such as <code>Heal 0e5d3c1a</code>.</li>
+<li>An argument that the authored text already names is left alone.</li>
+<li>A message that ignores the arguments, such as <code>exchange-engage = Engage</code>, shows the same text for every target.</li>
+</ul>
+<p>Offer test (<code>src/tests/scene.Tests/OfferInteractionsTests.cs</code>)</p>
+<h2 id="check-text-keys-and-cues">Check text keys and cues</h2>
+<p>The catalog collects what the sheet names so that you can check it before a player does.</p>
+<ul>
+<li><code>catalog.TextKeys</code> lists each label, each description and each <code>Text</code> field of the arguments, with its location.
+Check them against the Fluent files in a test, as <code>ExchangeContentTests</code> does with <code>data/text/en</code>. Keys that C# adds,
+such as the decline row's, are not in the list, so check them too.</li>
+<li><code>catalog.Cues</code> lists each <code>CueName</code> in the arguments. Return it from the module's <code>UsedCues</code>, mark an argument
+<code>[AddressedCue]</code> when the procedure emits the cue with a source or target, and <code>CuePlaybackModule</code> fails the scene at startup when a cue has no mapping. <a href="../../../../addons/crawl/docs/present-a-cue.html#check-that-content-cues-have-a-mapping">Present a cue</a></li>
+</ul>
+<pre><code class="lang-text">res://Tests/fixtures/exchange/interactions.yaml, line 16, interactions entry 1 ('exchange'), procedure 'exchange', field 'cue': cue 'exchange.recoil' is emitted with a source or target, so it needs a mapping under actor:.
+</code></pre>
+<h2 id="the-rules-the-compiler-writes">The rules the compiler writes</h2>
+<p>The exchange compiles to this program. <code>catalog.Rules().Program</code> returns it.</p>
+<pre><code class="lang-prolog">#show candidate/2.
+#program actor(a).
+% exchange
+candidate(exchange, (a, Opponent)) :- exchange_ready(a); in_encounter(a, Enc); in_encounter(Opponent, Enc); tag(Opponent, armoured); Opponent != a.
+</code></pre>
+<p>The actor role is <code>a</code>, every other role is a variable (<code>opponent</code> becomes <code>Opponent</code>), and a pattern variable such as
+<code>?enc</code> becomes <code>Enc</code>. The body lists your patterns in order and then <code>!=</code> for each pair of roles. A role that appears only
+where a pattern also accepts encounters gets an <code>entity(Role)</code> literal, so it binds an entity and not an encounter.</p>
+<p>Each head is <code>candidate(Id, Bindings)</code>, where <code>Bindings</code> is a tuple of the role entities with <code>a</code> first. The solver
+grounds the <code>#program actor(a).</code> part once for each actor you ask about, with <code>a</code> bound to that actor. Because every
+head carries <code>a</code>, two actors never derive the same atom, so one actor's candidates cannot show up in another's list.
+The body also reads only world facts and never <code>candidate</code>, so one actor's part cannot read what another's derived.
+<a href="../../grounding/docs/ground-actor-parts.html">Ground actor parts</a> explains the mechanism for rules you write yourself.</p>
+<h2 id="derive-a-relation-that-patterns-cannot-state">Derive a relation that patterns cannot state</h2>
+<p>A pattern joins facts and checks values, but it cannot say that a fact is absent or offer a choice between two cases.
+Write that requirement as ASP rules and pass them to <code>Compile</code> as <code>DerivedRelations</code>. A row can then name the derived
+relation like any other.</p>
+<pre><code class="lang-csharp">var unlocked = new Relation(&quot;unlocked&quot;, Arg.Entity);
+var locks = new DerivedRelations(
+  &quot;locks.lp&quot;,
+  &quot;unlocked(T) :- usable(T), not locked(T, _).&quot;,
+  Reads: [ActivatableFacts.Usable, LockFacts.Locked],
+  Derives: [unlocked]);
+var catalog = InteractionCatalog.Compile(sources, procedures, projectors.Relations, derived: [locks]);
+</code></pre>
+<pre><code class="lang-yaml">requires:
+  - unlocked(target)
+</code></pre>
+<p>Example test (<code>src/tests/interactables.Tests/AuthorAnInteractionExampleTests.cs</code>) runs this C# and fails when the code
+above and the test drift apart.</p>
+<p>A row that needs the actor to carry the key of a lock needs no derived relation. Join the two facts on a variable:</p>
+<pre><code class="lang-yaml">requires:
+  - locked(target, ?key)
+  - carries(actor, ?key, _)
+</code></pre>
+<p><code>catalog.Rules()</code> appends the program after the compiled rows, starting in the <code>base</code> part. Rules in <code>base</code> read only
+world facts. A rule that depends on the actor goes after <code>#program actor(a).</code>, and every head there carries <code>a</code> first,
+like the compiled rows, so one actor's answers never reach another actor's part. Test that with two actors in one solve,
+as <code>ActivateTests.Actor_parts_solved_together_do_not_leak_keys_or_tags</code> does. <code>Compile</code> throws <code>ArgumentException</code> when a
+derived relation has the name and arity of a declared one. The
+environments rules (<code>src/game-systems/environments/Interactables/Rules/interactables.lp</code>) are a complete example.</p>
+<h2 id="join-your-own-relation-with-carries">Join your own relation with <code>carries</code></h2>
+<p>A row can require the actor to carry whatever item another entity names, without naming the item in YAML. Give the
+other entity a component that holds the item ID, and project it as an <code>Arg.Constant</code> written with
+<code>InventoryFacts.Constant(id)</code>. That turns <code>moon-pearl</code> into <code>moon_pearl</code>, the same constant that <code>carries</code> uses, so a
+<code>?item</code> variable joins the two facts.</p>
+<pre><code class="lang-csharp">public sealed record Wants(string Item) : IComponent;
+
+public sealed class WantsFacts : FactProjector&lt;Wants&gt;
+{
+  public static readonly Relation WantsRelation = new(&quot;wants&quot;, Arg.Entity, Arg.Constant);
+
+  public override IReadOnlyList&lt;Relation&gt; Relations =&gt; [WantsRelation];
+
+  protected override IEnumerable&lt;Fact&gt; Facts(EntityId entity, Wants component) =&gt;
+    [Fact.Of(WantsRelation, entity, InventoryFacts.Constant(component.Item))];
+}
+</code></pre>
+<pre><code class="lang-yaml">roles: [actor, target]
+requires:
+  - wants(target, ?item)
+  - carries(actor, ?item, _)
+</code></pre>
+<p>A <code>Fact.Of</code> constant with a hyphen throws <code>ArgumentException</code>, so always pass the ID through <code>InventoryFacts.Constant</code>.
+The procedure reads the authored ID from the component, not from the binding: <code>bindings</code> holds only role entities.</p>
+<h2 id="a-second-example-heal-ally">A second example: heal ally</h2>
+<p>A healer can heal any other entity tagged <code>wounded</code>. This example needs clingo and runs without a scene. It builds the
+catalog, prints the rules, asks two actors for their candidates, and runs the offer through an action machine.</p>
+<p>The sheet has two roles and two tag patterns.</p>
+<pre><code class="lang-yaml">interactions:
+  - id: heal_ally
+    label: heal-ally
+    description: heal-ally-description
+    roles: [actor, ally]
+    requires:
+      - tag(actor, healer)
+      - tag(ally, wounded)
+    procedure: heal
+    args: { amount: 2 }
+</code></pre>
+<p>The procedure adds to the ally's <code>Health</code>.</p>
+<pre><code class="lang-csharp">using Crawl.Content;
+using Crawl.Entities;
+using Crawl.Grounding;
+using Crawl.Core;
+using Crawl.State;
+
+var projectors = new FactProjectors([]);
+var procedures = new ProcedureRegistry&lt;InteractionBindings&gt;()
+  .Add&lt;HealArgs&gt;(&quot;heal&quot;, (_, args) =&gt; bindings =&gt; new Heal(bindings[&quot;ally&quot;], args.Amount));
+var catalog = InteractionCatalog.Compile([new ContentSource(&quot;interactions.yaml&quot;, yaml)], procedures, projectors.Relations);
+var rules = catalog.Rules();
+Console.Write(rules.Program);
+
+var allocator = new UidAllocator();
+var world = new WorldState(allocator);
+var healer = world.Entities.Create().Id;
+var knight = world.Entities.Create().Id;
+var bystander = world.Entities.Create().Id;
+world.Entities.Set(healer, Tags.Of(&quot;healer&quot;));
+world.Entities.Set(knight, Tags.Of(&quot;wounded&quot;));
+world.Entities.Set(knight, new Health(3));
+
+var solver = new WorldSolver(world, [rules], projectors);
+var answer = solver.Solve(null, rules, [healer, bystander], modelLimit: 1);
+foreach (var candidate in answer.Candidates(healer))
+{
+  Console.WriteLine($&quot;healer: {candidate.Interaction}, ally is the knight: {candidate.Bindings[1] == knight}&quot;);
+}
+
+Console.WriteLine($&quot;bystander: {answer.Candidates(bystander).Count} candidates&quot;);
+
+var machine = new ActionStackMachine(world, allocator, ActionServices.Empty.With&lt;ISolver&gt;(solver));
+machine.Run(new OfferInteractions(healer, catalog, new DoNothing()));
+ChoicesOffered? offer = null;
+while (offer is null &amp;&amp; machine.Status == MachineStatus.Running)
+{
+  offer = machine.Step().Select(entry =&gt; entry.Event).OfType&lt;ChoicesOffered&gt;().SingleOrDefault();
+}
+
+Console.WriteLine($&quot;offered: {string.Join(&quot;, &quot;, offer!.Options.Select(option =&gt; option.Label.Key))}&quot;);
+machine.Select(offer.ChoiceId, 0);
+while (machine.Status == MachineStatus.Running)
+{
+  foreach (var entry in machine.Step().Select(entry =&gt; entry.Event).OfType&lt;Healed&gt;())
+  {
+    Console.WriteLine($&quot;healed from {entry.Before} to {entry.After}&quot;);
+  }
+}
+
+sealed record Health(int Value) : IComponent;
+sealed record Healed(EntityId Target, int Before, int After) : IGameEvent;
+sealed record HealArgs(int Amount);
+sealed record DoNothing : GameAction
+{
+  public override StepResult Execute(ActionContext context) =&gt; StepResult.Done;
+}
+
+sealed record Heal(EntityId Ally, int Amount) : GameAction
+{
+  public override StepResult Execute(ActionContext context)
+  {
+    var health = context.World.Entities.Get(Ally).Get&lt;Health&gt;();
+    context.World.Entities.Set(Ally, new Health(health.Value + Amount));
+    context.Emit(new Healed(Ally, health.Value, health.Value + Amount));
+    return StepResult.Done;
+  }
+}
+</code></pre>
+<p><code>yaml</code> is the sheet above. The program prints the generated rules and then what each actor can do.</p>
+<pre><code class="lang-text">#show candidate/2.
+#program actor(a).
+% heal_ally
+candidate(heal_ally, (a, Ally)) :- tag(a, healer); tag(Ally, wounded); Ally != a.
+healer: heal_ally, ally is the knight: True
+bystander: 0 candidates
+offered: heal-ally
+healed from 3 to 5
+</code></pre>
+<p>Only the healer is offered the interaction. The knight is wounded, but it has no <code>healer</code> tag, so the same rule
+derives nothing for it.</p>
+<h2 id="common-errors">Common errors</h2>
+<p>Compile errors start with the file, line, entry number and interaction ID. These are the ones you are likely to meet.</p>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Cause and fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>...field 'requires[0]', pattern 'in_encounter(actor': expected relation(arg, ...), such as in_encounter(actor, ?enc).</code></td>
+<td>An unquoted comma in a flow sequence split the pattern. Quote it or use the block list.</td>
+</tr>
+<tr>
+<td><code>...field 'requires[1]', pattern 'wounded(ally)': relation 'wounded' is not declared.</code></td>
+<td>No built-in or projector declares the relation. Use <code>tag(ally, wounded)</code>, or register a projector.</td>
+</tr>
+<tr>
+<td><code>...pattern 'in_encounter(actor)': in_encounter has 1 argument here but is declared with 2 arguments.</code></td>
+<td>The pattern has the wrong number of arguments.</td>
+</tr>
+<tr>
+<td><code>...pattern 'tag(actor, opponent)': role 'opponent' at argument 2, which holds a constant.</code></td>
+<td>A role sits at a constant or number position. Write the constant, or use a relation that takes an entity there.</td>
+</tr>
+<tr>
+<td><code>...pattern 'tag(3, armoured)': number 3 at argument 1, which holds an entity.</code></td>
+<td>A number or constant sits at an entity position. Use a role, <code>_</code> or a <code>?variable</code>.</td>
+</tr>
+<tr>
+<td><code>...('heal-ally'): Interaction ID 'heal-ally' is not a valid ASP constant. Use lowercase letters, digits and underscores, starting with a letter.</code></td>
+<td>An ID or role name has a hyphen or a capital letter. Write <code>heal_ally</code>.</td>
+</tr>
+<tr>
+<td><code>...pattern 'tag(oponent, armoured)': 'oponent' at argument 1, which holds an entity, is not a role. Write ?oponent for a variable, or did you mean role 'opponent'?</code></td>
+<td>A bare name at an entity, encounter or entity-or-encounter position must be a role. Fix the typo, or write <code>?name</code> for a variable.</td>
+</tr>
+<tr>
+<td><code>...pattern 'tag(?opponent, armoured)': '?opponent' at argument 1 names role 'opponent'. Write opponent without the ? for the role</code></td>
+<td>A variable has a role's name. Drop the <code>?</code> to mean the role, or rename the variable.</td>
+</tr>
+<tr>
+<td><code>...pattern 'locked(target, ?Key)': '?Key' at argument 2 is not a variable. Write ? and then a lowercase name, such as ?key</code></td>
+<td>A variable name starts with a capital letter or is not a valid ASP name.</td>
+</tr>
+<tr>
+<td><code>...pattern 'in_encounter(actor, ?enc)': '?enc' appears in no other argument, so it matches any value. Use '_' for that.</code></td>
+<td>A variable is used once. Write <code>_</code>, or use <code>?enc</code> in a second pattern.</td>
+</tr>
+<tr>
+<td><code>...pattern 'locked(target, ?kind)': '?kind' holds a constant here and an encounter elsewhere, so it can never match.</code></td>
+<td>One variable sits at positions that hold different kinds of value. Use two variables.</td>
+</tr>
+<tr>
+<td><code>...('a'): Interaction ID 'a' is reserved: the compiled rules use 'a' for the actor.</code></td>
+<td>Rename the interaction. The same applies to the constant <code>a</code> in a pattern.</td>
+</tr>
+<tr>
+<td><code>...('heal_ally'): Unknown procedure 'mend'.</code></td>
+<td>No procedure with that ID is in the <code>ProcedureRegistry</code> you passed.</td>
+</tr>
+<tr>
+<td><code>...procedure 'heal', field 'extra': unknown field. Expected fields: 'amount'</code></td>
+<td><code>args</code> has a field that the record lacks. The binder also reports a missing or mistyped field.</td>
+</tr>
+<tr>
+<td><code>b.yaml, line 2, interactions entry 1 ('aim'): Duplicate interaction ID 'aim' (also in a.yaml).</code></td>
+<td>Two sheets define the same ID.</td>
+</tr>
+<tr>
+<td><code>...('heal_ally'): Role 'ally' appears in no 'requires' pattern, so nothing binds it. Add a pattern that names it, such as tag(ally, _).</code></td>
+<td>Thrown by <code>Compile</code>. Add a pattern that names the role.</td>
+</tr>
+<tr>
+<td><code>Rule set 'compiled interactions (interactions.yaml)' reads exchange_ready/1, but no registered projector produces it.</code></td>
+<td>Thrown by <code>new WorldSolver(...)</code>. Register the module's projector.</td>
+</tr>
+<tr>
+<td><code>...field 'cue': cue 'exchange.recoil' is emitted with a source or target, so it needs a mapping under actor:.</code></td>
+<td>Thrown at scene startup. Add the cue under the named map of the cue mapping sheet.</td>
+</tr>
+<tr>
+<td><code>Rule set 'compiled interactions (interactions.yaml)' is not registered with this solver.</code></td>
+<td>Thrown when <code>OfferInteractions</code> solves. Register <code>catalog.Rules()</code> of the catalog you pass to <code>OfferInteractions</code> with the <code>WorldSolver</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="related-guides">Related guides</h2>
+<ul>
+<li><a href="../README.html#interaction-sheets">Content library</a></li>
+<li><a href="../../grounding/docs/ground-actor-parts.html">Ground actor parts</a></li>
+<li><a href="../../../../docs/guide/recipes.html#add-an-interaction">Add an interaction</a>, the recipe with the files to touch.</li>
+<li><a href="register-a-move-procedure.html">Register a move procedure</a></li>
+<li><a href="../../../../scenes/docs/run-the-exchange-fixture.html">Run and extend the exchange fixture</a></li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

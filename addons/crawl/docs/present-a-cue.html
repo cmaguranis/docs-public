@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Present a cue | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Present a cue | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="present-a-cue">Present a cue</h1>
+
+<p>Emit <code>CueTriggered</code> from an action and use the scene's cue mapping to play an animation, pulse or sound.</p>
+<h2 id="play-an-animated-cue">Play an animated cue</h2>
+<p>Open <code>Tests/KaykitSmoke.tscn</code> and press <strong>F6</strong> to see the Knight's reaction and a pulse at
+the world anchor. Run the same scene headlessly from the repository root to check presentation order.</p>
+<pre><code class="lang-bash">dotnet build Crawl3.slnx
+GODOT=/Applications/Godot_mono.app/Contents/MacOS/Godot
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --import
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/KaykitSmoke.tscn
+</code></pre>
+<p>The targeted action emits <code>new CueTriggered(&quot;demo.recoil&quot;, source, target)</code> and sentinel 1 in the same
+step. The next action step emits sentinel 2. The Knight starts its recoil, the marker releases sentinel 1,
+and the next client update delivers sentinel 2. Expect <code>CRAWL3_KAYKIT_MARKER_OK</code> and <code>CRAWL3_KAYKIT_OK</code> in the output.</p>
+<p>Add a <code>CuePlaybackModule</code> child node to the scene root, after a <code>FiguresModule</code> because the cue module requires the
+<code>SceneFigures</code> service it provides. Set <strong>Cue Mapping Sheet</strong> on the cue module to a YAML sheet. Set <strong>Cue Media Sheet</strong> to
+the sheet containing any sound and VFX recipes you reference. The fixture mapping contains these rows.</p>
+<pre><code class="lang-yaml">actor:
+  demo.recoil: { clip: recoil, wait: marker }
+  demo.recoil-end: { clip: recoil, wait: end }
+world:
+  demo.pulse: { sound: tap, vfx: pulse }
+</code></pre>
+<p>Each preset-backed actor supplies the referenced local clip slots. Use <code>marker</code> to release delivery at
+<code>marker_seconds</code>, <code>end</code> to release it at clip completion, or <code>none</code> (the default) to let delivery proceed
+while the clip plays. Sound and VFX also play without holding delivery. The fixture emits
+<code>new CueTriggered(&quot;demo.pulse&quot;)</code> to play both recipes at the world anchor.</p>
+<p>To reuse the emitter in another scene, pass the new session's IDs and set the <strong>Cue Mapping Sheet</strong> of its cue module to
+<code>res://Tests/kaykit-cues-alternate.yaml</code>. The second composition in the smoke runs the same targeted action.
+The Knight still reacts and sentinel 1 is now delivered in the same update as the cue.</p>
+<p>Fixture action (<code>Tests/KaykitStage.cs</code>) · Fixture mappings (<code>Tests/kaykit-cues.yaml</code>) · Media recipes (<code>data/presentation/cue-media.yaml</code>) · <a href="../../../scenes/docs/add-a-character-preset.html">Add a character preset</a></p>
+<h2 id="check-that-content-cues-have-a-mapping">Check that content cues have a mapping</h2>
+<p>A move, interaction or object sheet can name a cue in a <code>CueName</code> field, such as <code>cue: exchange.recoil</code>. A module that
+compiles sheets returns the <code>Cues</code> of each catalog from its <code>UsedCues</code> member, so the usages of every module add up.
+<code>CuePlaybackModule</code> calls <code>CueMappingCheck.Require</code> against its <strong>Cue Mapping Sheet</strong> while the scene builds its client
+in <code>_Ready</code>, whenever the scene has that module.</p>
+<p>The router delivers a cue to the <code>actor:</code> map when its procedure emits it with a source or target, and to the <code>world:</code>
+map otherwise. Mark the procedure's argument with <code>[AddressedCue]</code> when it gives the cue a source or target, as the
+exchange fixture's <code>ExchangeArgs</code> does. The check then looks for the cue in the map that receives it. A cue that is not
+mapped there fails the scene at startup, even when the other map has it. The message lists every such cue with the file,
+line, move or interaction, and field that names it. <a href="../../../src/framework/content/README.html#cues-and-the-startup-check">Content library</a></p>
+<pre><code class="lang-text">res://Tests/fixtures/exchange/interactions.yaml, line 16, interactions entry 1 ('exchange'), procedure 'exchange', field 'cue': cue 'exchange.recoil' is emitted with a source or target, so it needs a mapping under actor:.
+</code></pre>
+<p>The check covers cues that sheets name. A cue that C# code emits with a string, such as <code>new CueTriggered(&quot;demo.recoil&quot;)</code>,
+is not checked, and an unmapped cue of that kind is still dropped. <a href="../../../scenes/docs/run-the-exchange-fixture.html">Exchange fixture</a></p>
+<h2 id="run-the-counter-fixture">Run the counter fixture</h2>
+<p>From the repository root, build the project and run the fixture with Godot Mono.</p>
+<pre><code class="lang-bash">dotnet build Crawl3.slnx
+GODOT=/Applications/Godot_mono.app/Contents/MacOS/Godot
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --import
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/SceneCompositionSmoke.tscn
+</code></pre>
+<p>The fixture's <code>CueCounter</code> action emits <code>counter.confirmed</code> with the counter entity as its target
+and no source. The same action step sets the counter to 12. The target's fake playback starts
+and holds delivery of <code>CounterSet(12)</code> until the fixture completes the playback task. Expect
+these lines in the output.</p>
+<pre><code class="lang-text">CRAWL3_COUNTER_CUE_OK counter.confirmed reached the counter entity before CounterSet(12)
+CRAWL3_SCENE_COMPOSITION_OK
+</code></pre>
+<p>Composition fixture (<code>Tests/SceneCompositionFixture.cs</code>) · <a href="../../../src/framework/state/docs/step-an-action.html#emit-a-cue">Emit a cue in an action</a></p>
+<h2 id="register-a-recipient">Register a recipient</h2>
+<p><code>CueRouter</code> and <code>PresentationContext</code> live in the Godot-free <code>Crawl.Scene</code> library and <code>CueTriggered</code> lives in
+<code>Crawl.State</code>, so add <code>using Crawl.Scene;</code> and <code>using Crawl.State;</code>. The <a href="../../../src/framework/scene/README.html">scene library README</a> shows the same routing in a console
+program. The counter fixture installs its router in <code>Recipients</code>, a member of its <code>Composition</code> scene module.</p>
+<pre><code class="lang-csharp">var router = new CueRouter(new Dictionary&lt;EntityId, Action&lt;CueTriggered, PresentationContext&gt;&gt;
+{
+  [counterEntity] = waitForCounterCue ? PresentCounterCue : RecordCounterCue,
+});
+return [router.Handle, scene.ReceiveEvent];
+</code></pre>
+<p>The fixture's recipient receives the cue before the general event observer. It checks the cue ID,
+records the target, and registers its completion task.</p>
+<pre><code class="lang-csharp">private void PresentCounterCue(CueTriggered cue, PresentationContext context)
+{
+  if (cue.Cue != &quot;counter.confirmed&quot;)
+  {
+    return;
+  }
+
+  presentedCueTarget = cue.Target;
+  cueCompletion = new TaskCompletionSource();
+  context.WaitFor(cueCompletion.Task);
+}
+</code></pre>
+<p>Use that pattern in your scene. A recipient starts playback and registers the task for the
+point at which delivery should resume. For a cue you want to play without delaying delivery,
+start the playback and return without calling <code>WaitFor</code>. Keep the playback owned by the module
+and stop it in the module's <code>Release()</code>.</p>
+<p>Supply an optional world callback as the second argument to <code>CueRouter</code> to handle cues with
+no source and no target. When a cue carries an address, the router uses its target first or
+its source if the target is absent. If the chosen address has no recipient, delivery continues.
+Each recipient receives the whole cue and checks for an exact ID match.</p>
+<p>To reuse the emitter in a second composition, register its counter entity ID with a different
+callback. The smoke fixture sets <code>secondScene.waitForCounterCue = false</code> before attaching the
+second scene, which registers <code>RecordCounterCue</code>. It runs the same <code>CueCounter</code> action with the
+second scene's entity ID. The callback records the cue, and the following counter event reaches
+its handler during the same update.</p>
+<p>The action requests a cue by ID. The scene decides how to present it and when to signal
+completion. Keep authored player-facing text in Fluent and use <code>GameText.Format</code> when you
+display it in Godot. Open <strong>API: Crawl.Scene</strong> in the documentation site for the public
+<code>CueRouter</code> and <code>PresentationContext</code> contracts.</p>
+<p><a href="../../../src/framework/scene/README.html">Scene library</a> · Cue router (<code>src/framework/scene/CueRouter.cs</code>) · <a href="../../../src/framework/scene/docs/change-presentation-delivery.html">Presentation delivery</a> · <a href="../../../src/framework/localization/docs/add-a-localized-string.html">Localized strings</a></p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

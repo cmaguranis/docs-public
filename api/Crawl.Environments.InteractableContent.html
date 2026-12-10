@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class InteractableContent | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class InteractableContent | Crawl3 ">
+      
+      <meta name="description" content="The pieces a scene registers to use interactables: component keys for object sheets, fact projectors, the
+derived relations and the compiled interactions.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.Environments.InteractableContent' data-commentid='T:Crawl.Environments.InteractableContent' id='Crawl_Environments_InteractableContent'>Class InteractableContent    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/environments/Interactables/InteractableContent.cs#L21'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.Environments.html'>Crawl.Environments</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl.Environments.dll</dd></dl>
+</div><p>The pieces a scene registers to use interactables: component keys for object sheets, fact projectors, the
+derived relations and the compiled interactions.</p>
+<pre><code class='lang-csharp'>public static class InteractableContent</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.Environments.InteractableContent.html'>InteractableContent</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone'>object.MemberwiseClone()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Examples</h2><pre><code class="lang-csharp">var projectors = new FactProjectors([new InventoryFacts(), .. InteractableContent.Projectors()]);
+var objects = ObjectCatalog.Compile([new ContentSource("door.yaml", yaml)], InteractableContent.Components());
+var catalog = InteractableContent.Compile(projectors.Relations);
+var solver = new WorldSolver(world, [catalog.Rules()], projectors);
+machine.Run(new Activate(hero, door, catalog));</code></pre>
+<h2 class='section'>Fields</h2><h3 class='section api' data-uid='Crawl.Environments.InteractableContent.Permitted' data-commentid='F:Crawl.Environments.InteractableContent.Permitted' id='Crawl_Environments_InteractableContent_Permitted'>Permitted    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/environments/Interactables/InteractableContent.cs#L27'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>permitted(A, T)</code>: actor A may activate T, which is usable and needs no tag or a tag A has. Derived in the actor part.</p>
+<pre><code class='lang-csharp'>public static readonly Relation Permitted</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Environments.InteractableContent.Unlocked' data-commentid='F:Crawl.Environments.InteractableContent.Unlocked' id='Crawl_Environments_InteractableContent_Unlocked'>Unlocked    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/environments/Interactables/InteractableContent.cs#L24'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>unlocked(T)</code>: T is usable and has no lock, or its lock is open. Derived in <code>base</code>.</p>
+<pre><code class='lang-csharp'>public static readonly Relation Unlocked</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl.Environments.InteractableContent.Interactions' data-commentid='P:Crawl.Environments.InteractableContent.Interactions' id='Crawl_Environments_InteractableContent_Interactions'>Interactions    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/environments/Interactables/InteractableContent.cs#L43'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The built-in interaction sheet: unlock, open and close doors, unlock and open containers, toggle switches and
+advance selectors.</p>
+<pre><code class='lang-csharp'>public static ContentSource Interactions { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Content.ContentSource.html'>ContentSource</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Environments.InteractableContent.Rules' data-commentid='P:Crawl.Environments.InteractableContent.Rules' id='Crawl_Environments_InteractableContent_Rules'>Rules    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/environments/Interactables/InteractableContent.cs#L39'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The hand-written rules that derive <span class="xref">Crawl.Environments.InteractableContent.Unlocked</span> and <span class="xref">Crawl.Environments.InteractableContent.Permitted</span>. Both need negation or a choice between two cases, which a pattern cannot state.</p>
+<pre><code class='lang-csharp'>public static DerivedRelations Rules { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Content.DerivedRelations.html'>DerivedRelations</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl.Environments.InteractableContent.Compile(System.Collections.Generic.IReadOnlyCollection{Crawl.Grounding.Relation},System.Collections.Generic.IEnumerable{Crawl.Content.ContentSource},Crawl.Content.ProcedureRegistry{Crawl.Content.InteractionBindings},Crawl.Content.ContentContext)' data-commentid='M:Crawl.Environments.InteractableContent.Compile(System.Collections.Generic.IReadOnlyCollection{Crawl.Grounding.Relation},System.Collections.Generic.IEnumerable{Crawl.Content.ContentSource},Crawl.Content.ProcedureRegistry{Crawl.Content.InteractionBindings},Crawl.Content.ContentContext)' id='Crawl_Environments_InteractableContent_Compile_System_Collections_Generic_IReadOnlyCollection_Crawl_Grounding_Relation__System_Collections_Generic_IEnumerable_Crawl_Content_ContentSource__Crawl_Content_ProcedureRegistry_Crawl_Content_InteractionBindings__Crawl_Content_ContentContext_'>Compile(IReadOnlyCollection&lt;Relation&gt;, IEnumerable&lt;ContentSource&gt;?, ProcedureRegistry&lt;InteractionBindings&gt;?, ContentContext?)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/environments/Interactables/InteractableContent.cs#L108'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Compiles the built-in interaction sheet, any sheets of your own, and <span class="xref">Crawl.Environments.InteractableContent.Rules</span>.</p>
+<pre><code class='lang-csharp'>public static InteractionCatalog Compile(IReadOnlyCollection&lt;Relation&gt; relations, IEnumerable&lt;ContentSource&gt;? sources = null, ProcedureRegistry&lt;InteractionBindings&gt;? procedures = null, ContentContext? context = null)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>relations</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1'>IReadOnlyCollection</a>&lt;<a href='Crawl.Grounding.Relation.html'>Relation</a>&gt;  </dt>
+<dd>
+
+
+<p>The relations the scene's projectors produce, from <span class="xref">Crawl.Grounding.FactProjectors.Relations</span>. They must include the relations of <span class="xref">Crawl.Environments.InteractableContent.Projectors</span> and <span class="xref">Crawl.Items.InventoryFacts.Carries</span>.</p>
+
+</dd><dt><code>sources</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1'>IEnumerable</a>&lt;<a href='Crawl.Content.ContentSource.html'>ContentSource</a>&gt;?  </dt>
+<dd>
+
+
+<p>More interaction sheets, or null for none.</p>
+
+</dd><dt><code>procedures</code> <a href='Crawl.Content.ProcedureRegistry-1.html'>ProcedureRegistry</a>&lt;<a href='Crawl.Content.InteractionBindings.html'>InteractionBindings</a>&gt;?  </dt>
+<dd>
+
+
+<p>The procedures for all rows, or null for <span class="xref">Crawl.Environments.InteractableContent.Procedures(Crawl.Content.ProcedureRegistry{Crawl.Content.InteractionBindings})</span> alone.</p>
+
+</dd><dt><code>context</code> <a href='Crawl.Content.ContentContext.html'>ContentContext</a>?  </dt>
+<dd>
+
+
+<p>The effect kinds and event keys the arguments of your rows can name, or null for none.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.Content.InteractionCatalog.html'>InteractionCatalog</a>  </dt>
+<dd>
+
+
+<p>The catalog. Register <code>catalog.Rules()</code> with the scene's <span class="xref">Crawl.Grounding.WorldSolver</span>.</p>
+
+</dd></dl><h4 class='section'>Remarks</h4><p>Rows of your own run with the built-in ones, after them in catalog order, and can name the derived relations.</p>
+<h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.formatexception'>FormatException</a>  </dt>
+<dd>
+
+
+<p>A sheet is invalid. The message names the source, line and field.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Environments.InteractableContent.Components(Crawl.Content.ComponentRegistry)' data-commentid='M:Crawl.Environments.InteractableContent.Components(Crawl.Content.ComponentRegistry)' id='Crawl_Environments_InteractableContent_Components_Crawl_Content_ComponentRegistry_'>Components(ComponentRegistry?)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/environments/Interactables/InteractableContent.cs#L52'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Registers the object sheet keys <code>activatable</code>, <code>lock</code>, <code>door</code>, <code>switch</code>, <code>selector</code>,
+<code>container</code> and <code>inventory</code> (when not already registered).</p>
+<pre><code class='lang-csharp'>public static ComponentRegistry Components(ComponentRegistry? registry = null)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>registry</code> <a href='Crawl.Content.ComponentRegistry.html'>ComponentRegistry</a>?  </dt>
+<dd>
+
+
+<p>The registry to add to, or null for a new one.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.Content.ComponentRegistry.html'>ComponentRegistry</a>  </dt>
+<dd>
+
+
+<p>The registry, so registrations chain.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentexception'>ArgumentException</a>  </dt>
+<dd>
+
+
+<p>The registry already has one of the interactable keys or types.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Environments.InteractableContent.Procedures(Crawl.Content.ProcedureRegistry{Crawl.Content.InteractionBindings})' data-commentid='M:Crawl.Environments.InteractableContent.Procedures(Crawl.Content.ProcedureRegistry{Crawl.Content.InteractionBindings})' id='Crawl_Environments_InteractableContent_Procedures_Crawl_Content_ProcedureRegistry_Crawl_Content_InteractionBindings__'>Procedures(ProcedureRegistry&lt;InteractionBindings&gt;?)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/environments/Interactables/InteractableContent.cs#L89'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Registers the procedures the built-in rows name: <code>open-door</code>, <code>close-door</code>, <code>take-contents</code>,
+<code>toggle-switch</code> and <code>advance-selector</code>, and <code>set-selector</code> for rows of your own.</p>
+<pre><code class='lang-csharp'>public static ProcedureRegistry&lt;InteractionBindings&gt; Procedures(ProcedureRegistry&lt;InteractionBindings&gt;? registry = null)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>registry</code> <a href='Crawl.Content.ProcedureRegistry-1.html'>ProcedureRegistry</a>&lt;<a href='Crawl.Content.InteractionBindings.html'>InteractionBindings</a>&gt;?  </dt>
+<dd>
+
+
+<p>The registry to add to, or null for a new one.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.Content.ProcedureRegistry-1.html'>ProcedureRegistry</a>&lt;<a href='Crawl.Content.InteractionBindings.html'>InteractionBindings</a>&gt;  </dt>
+<dd>
+
+
+<p>The registry, so registrations chain.</p>
+
+</dd></dl><h4 class='section'>Remarks</h4><p>They build <span class="xref">Crawl.Environments.OpenDoor</span>, <span class="xref">Crawl.Environments.SetDoor</span> with <code>Open: false</code>, <span class="xref">Crawl.Environments.TakeContents</span>,
+<span class="xref">Crawl.Environments.ToggleSwitch</span>, <span class="xref">Crawl.Environments.AdvanceSelector</span> and <span class="xref">Crawl.Environments.SetSelector</span> for the <code>target</code> role.
+<span class="xref">Crawl.Environments.OpenDoor</span> and <span class="xref">Crawl.Environments.TakeContents</span> unlock a locked target with the actor's key first.
+<code>set-selector</code> takes <code>args: { position: name }</code> and the others take <code>args: {}</code>.</p>
+<h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentexception'>ArgumentException</a>  </dt>
+<dd>
+
+
+<p>The registry already has one of the procedure IDs.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Environments.InteractableContent.Projectors' data-commentid='M:Crawl.Environments.InteractableContent.Projectors' id='Crawl_Environments_InteractableContent_Projectors'>Projectors()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/environments/Interactables/InteractableContent.cs#L75'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Creates the projectors for interactable components.</p>
+<pre><code class='lang-csharp'>public static IReadOnlyList&lt;IFactProjector&gt; Projectors()</code></pre><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Grounding.IFactProjector.html'>IFactProjector</a>&gt;  </dt>
+<dd>
+
+
+<p>One projector each for <span class="xref">Crawl.Environments.Activatable</span>, <span class="xref">Crawl.Environments.KeyLock</span>, <span class="xref">Crawl.Environments.Door</span>, <span class="xref">Crawl.Environments.Switch</span>, <span class="xref">Crawl.Environments.Selector</span> and <span class="xref">Crawl.Environments.Container</span>.</p>
+
+</dd></dl><h4 class='section'>Remarks</h4><p>The built-in rows also read <code>carries</code>, which <span class="xref">Crawl.Items.InventoryFacts</span> in <code>Crawl.Content</code> projects. Register it
+once with the scene's projectors. <code>BaseGameScene</code> does that for every scene.</p>
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

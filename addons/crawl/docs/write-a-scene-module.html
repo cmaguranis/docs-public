@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Write a scene module | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Write a scene module | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="write-a-scene-module">Write a scene module</h1>
+
+<p>Add one feature to a scene by writing a node that implements <code>ISceneModule</code>.</p>
+<p><code>BaseGameScene</code> collects modules from its direct children and from <code>CreateModules()</code>. Implement the members
+your feature needs for world state, services, fact projection, reactions or presentation. Each member has a default.
+See <a href="../../../scripts/README.html#scene-modules">module callbacks</a> for when the root calls each one.</p>
+<h2 id="write-a-minimal-module">Write a minimal module</h2>
+<p>Derive from <code>Node</code>, implement <code>ISceneModule</code>, and add the node as a child of the scene root. This module prints one
+line when the scene starts.</p>
+<pre><code class="lang-csharp">using Crawl.State;
+using Crawl3.Framework;
+using Godot;
+
+public partial class GreetingModule : Node, ISceneModule
+{
+  public void Started(BaseGameScene scene, ActionServices services) =&gt;
+    GD.Print($&quot;Scene started with {scene.Actors.Count} actors.&quot;);
+}
+</code></pre>
+<p>Attach <code>GreetingModule</code> to a child node of the arena root in <code>scenes/world/World.tscn</code>. When the
+scene runs, Output shows <code>Scene started with 2 actors.</code> The member is public because it implements an interface
+member. The scene calls it through <code>ISceneModule</code>.</p>
+<h2 id="follow-the-phases">Follow the phases</h2>
+<p>When the scene root's <code>_Ready</code> runs, it does the following in order. Each step calls every module in module order
+before the next step starts.</p>
+<ol>
+<li><strong>Collect.</strong> The modules are the root's direct child nodes that implement <code>ISceneModule</code>, in tree order, then the
+modules <code>CreateModules()</code> returns. The scene reads each module's <code>Reactions</code> now, before the world exists.</li>
+<li><strong>Create actors.</strong> The scene creates one entity per <code>SceneActor</code> and sets its <code>Position</code> from the marker.</li>
+<li><strong><code>InitializeWorld(scene, world, actors)</code>.</strong> Add components and encounters. <code>actors</code> lists each entity with its
+definition and marker node.</li>
+<li><strong><code>RegisterServices(services, world)</code>.</strong> Register each scene service with <code>services.Register&lt;T&gt;(instance)</code>.
+The scene supplies <code>FactProjectors</code> from <code>InventoryFacts</code> and every module's projectors, and supplies
+<code>SolveInspection</code> in debug builds. Duplicate registrations fail and name the contributing modules.</li>
+<li><strong>Complete the services.</strong> The scene gathers <code>UsedCues</code> into <code>CueUsages</code>, builds the one <code>ISolver</code> from the
+loaded <code>RuleSets</code> and registered projectors, and checks the requirements against the completed services.</li>
+<li><strong><code>Recipients(session, services)</code>.</strong> Return the event callbacks. The client delivers each event to the callbacks of
+the first module first.</li>
+<li><strong><code>Started(scene, services)</code>.</strong> <code>Session</code> and <code>Client</code> now exist. The scene then reads
+<code>DrivesClientAutomatically</code>, so set it to false here to step the client yourself.</li>
+</ol>
+<p>While the scene runs, the client calls every module's <code>IsPresentationReady()</code> before it steps or accepts input. It
+is ready when all modules are. Each world clock tick calls every module's <code>Tick(elapsed)</code>. On exit, the scene stops the client, calls <code>Release()</code> on each module, and disposes
+the session.</p>
+<h2 id="compile-interactions-against-scene-facts">Compile interactions against scene facts</h2>
+<p>Write interaction requirements in YAML. If the requirements read a custom component, declare its fact relation in a
+C# projector and return that projector from a scene module's <code>Projectors</code>. The compiler can then read that relation
+even when a different module, such as <code>InteractablesModule</code>, loads the interaction sheet.</p>
+<p>If you compile your own interaction catalog, read the combined vocabulary in <code>RegisterServices</code>:</p>
+<pre><code class="lang-csharp">catalog = InteractionCatalog.Compile(sources, procedures, services.Get&lt;FactProjectors&gt;().Relations, context);
+</code></pre>
+<p>Return the catalog's rules from <code>RuleSets</code> and cues from <code>UsedCues</code>. The scene registers both after <code>RegisterServices</code>,
+so the interaction can use the new relation without a second solver. <a href="../../../src/framework/content/docs/author-an-interaction.html">Author an interaction</a></p>
+<h2 id="apply-an-object-definition">Apply an object definition</h2>
+<p>An actor can name an object definition from an <code>ObjectCatalog</code> in its <strong>Object</strong> property (<code>SceneActor.Object</code>). The
+scene does not read it. A module compiles the catalog in <code>InitializeWorld</code> and applies the definition to each actor
+that names one. The exchange module does this with its <code>objects.yaml</code>. <a href="../../../src/framework/content/docs/define-an-object.html">Define an object</a></p>
+<pre><code class="lang-csharp">var objects = ObjectCatalog.Compile([LoadSource(&quot;objects.yaml&quot;)], Components(), Context);
+foreach (var spawned in actors.Where(spawned =&gt; spawned.Definition.Object.Length != 0))
+{
+  objects.Apply(spawned.Definition.Object, world.Entities, spawned.Entity);
+}
+</code></pre>
+<h2 id="give-actors-settings-from-your-addon">Give actors settings from your addon</h2>
+<p>The Crawl addon does not know your addon's per-actor settings. Put them in a <code>[GlobalClass]</code> resource, have authors add
+it to the actor's <strong>Extensions</strong> array, and read it in your module with <code>SceneActor.Extension&lt;T&gt;()</code>, which returns
+null for an actor without one. The AI addon's <code>ActorBrain</code> works this way: <code>BrainsModule</code> gives a brain only to actors
+with an <code>ActorBrain</code>.</p>
+<pre><code class="lang-csharp">[GlobalClass]
+public partial class PatrolRoute : Resource
+{
+  [Export]
+  public string Route { get; set; } = &quot;&quot;;
+}
+
+foreach (var spawned in actors)
+{
+  if (spawned.Definition.Extension&lt;PatrolRoute&gt;() is { } patrol)
+  {
+    GD.Print($&quot;{spawned.Definition.MarkerPath} patrols {patrol.Route}&quot;);
+  }
+}
+</code></pre>
+<p>An actor at <code>Guard</code> with a <code>PatrolRoute</code> whose <strong>Route</strong> is <code>east-wall</code> prints <code>Guard patrols east-wall</code>.</p>
+<h2 id="register-and-require-scene-services">Register and require scene services</h2>
+<p>You can add a module as a direct scene child or return it from <code>CreateModules()</code>. Both use the same registration hook.
+The Godot framework hosts the session and orders registration and startup. Your game chooses the modules and uses YAML
+to configure authored content. Service wiring and procedures live in C#. See
+<a href="../../../docs/guide/framework-and-game.html">Framework and game</a> for what belongs on each side.</p>
+<p>Register an instance under the type that its consumers use. For example, a navigation module that has baked
+<code>routes</code> registers it with <code>services.Register&lt;IPathfinder&gt;(routes)</code>. The module that creates the routes owns them
+and disposes them in <code>Release</code>. A patrol module declares that it needs the registered pathfinder.</p>
+<pre><code class="lang-csharp">using Crawl.Entities;
+using Crawl.Capabilities;
+using Crawl.State;
+using Crawl3.Framework;
+using Godot;
+
+/// &lt;summary&gt;Checks patrol routes with the pathfinder supplied by this scene.&lt;/summary&gt;
+public partial class PatrolModule : Node, ISceneModule
+{
+  private IPathfinder? routes;
+
+  /// &lt;summary&gt;Requires the pathfinder used by patrol actions.&lt;/summary&gt;
+  /// &lt;param name=&quot;services&quot;&gt;The scene registration.&lt;/param&gt;
+  /// &lt;param name=&quot;world&quot;&gt;The initialized world.&lt;/param&gt;
+  public void RegisterServices(SceneRegistration services, WorldState world) =&gt; services.Require&lt;IPathfinder&gt;();
+
+  /// &lt;summary&gt;Reads the pathfinder after all modules have registered.&lt;/summary&gt;
+  /// &lt;param name=&quot;scene&quot;&gt;The scene root.&lt;/param&gt;
+  /// &lt;param name=&quot;services&quot;&gt;The completed scene services.&lt;/param&gt;
+  public void Started(BaseGameScene scene, ActionServices services) =&gt; routes = services.Get&lt;IPathfinder&gt;();
+
+  /// &lt;summary&gt;Checks whether the current scene has a path between the two points.&lt;/summary&gt;
+  /// &lt;param name=&quot;start&quot;&gt;The start in scene-local metres.&lt;/param&gt;
+  /// &lt;param name=&quot;destination&quot;&gt;The destination in scene-local metres.&lt;/param&gt;
+  /// &lt;returns&gt;True if the started scene can find a complete path.&lt;/returns&gt;
+  public bool CanPatrolBetween(Position start, Position destination) =&gt;
+    routes?.FindPath(start, destination) is not null;
+
+  /// &lt;summary&gt;Releases the reference without disposing the provider's pathfinder.&lt;/summary&gt;
+  public void Release() =&gt; routes = null;
+}
+</code></pre>
+<p>In a scene with no module that provides <code>IPathfinder</code>, <code>_Ready</code> throws and names the module and the service:</p>
+<pre><code class="lang-text">System.InvalidOperationException: PatrolModule requires IPathfinder, which no module provides
+</code></pre>
+<p>Add a <code>NavMeshRoutesModule</code> child node to fix it, as the arena does. Its <code>Geometry</code> and <code>Links</code> paths resolve relative
+to the module node, so from a child of the root they start with <code>../</code>.</p>
+<pre><code class="lang-text">[node name=&quot;NavMeshRoutes&quot; type=&quot;Node&quot; parent=&quot;.&quot;]
+script = ExtResource(&quot;8_routes&quot;)
+Geometry = Array[NodePath]([NodePath(&quot;../Ground/Mesh&quot;), NodePath(&quot;../Pillar/Mesh&quot;), NodePath(&quot;../Ledge/Mesh&quot;)])
+Links = Array[NodePath]([NodePath(&quot;../Navigation/LedgeLink&quot;)])
+</code></pre>
+<p>Try the module with the <a href="../../../scenes/docs/scene-composition.html">scene composition starter</a>. Put the consumer before the
+navigation module in the tree. It still reads the navigation module's service because <code>Started</code> runs after registration.
+If you instance the scene twice, each consumer reads its own scene's pathfinder.</p>
+<p>If you need an instance while registering, use
+<code>services.Get&lt;T&gt;()</code> or <code>services.TryGet&lt;T&gt;(out var service)</code> and place its provider first. Most modules read the completed
+services in <code>Recipients</code> or <code>Started</code>. Game actions and reactions read required instances through <code>Service&lt;T&gt;()</code>. Use <code>TryService&lt;T&gt;(out var service)</code> only
+for an optional host feature. A plain .NET host can build <code>ActionServices</code> directly. <a href="../../../src/framework/state/README.html">State actions</a></p>
+<h2 id="register-a-reaction">Register a reaction</h2>
+<p>Return <code>IReaction</code> values from <code>Reactions</code>. They run for each committed event, in module order and then in the order
+you return them, before the machine's own countdown. This module resets any counter that a <code>CounterSet</code> event sets
+above 10.</p>
+<pre><code class="lang-csharp">using Crawl.Entities;
+using Crawl.State;
+
+public partial class CounterResetModule : Node, ISceneModule
+{
+  public IEnumerable&lt;IReaction&gt; Reactions =&gt; [new ResetAboveTen()];
+}
+
+public sealed record Counter(int Value) : IComponent;
+public sealed record CounterSet(EntityId Entity, int Value) : IGameEvent;
+
+public sealed record SetCounter(EntityId Entity, int Value) : GameAction
+{
+  public override StepResult Execute(ActionContext context)
+  {
+    context.World.Entities.Set(Entity, new Counter(Value));
+    context.Emit(new CounterSet(Entity, Value));
+    return StepResult.Done;
+  }
+}
+
+public sealed class ResetAboveTen : IReaction
+{
+  public void React(ReactionContext context, SequencedEvent committed)
+  {
+    if (committed.Event is CounterSet { Value: &gt; 10 } set)
+    {
+      context.Push(new SetCounter(set.Entity, 0));
+    }
+  }
+}
+</code></pre>
+<p>Submit <code>new SetCounter(entity, 12)</code> through <code>Client.Submit</code>. The client delivers a <code>CounterSet</code> with value 12 and then
+one with value 0. The scene reads <code>Reactions</code> before <code>InitializeWorld</code>, so build reactions without state from
+<code>InitializeWorld</code>. Pass what they need in the events instead. See
+<a href="../../../src/framework/state/docs/ongoing-effects.html#when-reactions-run">Ongoing effects</a> for ordering and the loop cap, and the
+<a href="../../../src/framework/state/README.html#reactions">state README</a> for the <code>IReaction</code> shape.</p>
+<h2 id="act-on-the-world-clock">Act on the world clock</h2>
+<p>Implement <code>Tick(elapsed)</code> when your feature does something after game time passes, such as a torch that burns down or
+a trap that rearms. Count the time the scene passes in and keep no timer of your own. <code>BaseGameScene.TickClock</code> calls
+every module's <code>Tick</code> with the same <code>elapsed</code>, then submits <code>AdvanceClock(elapsed)</code> and the actions the modules
+returned as one client submission. Your actions run after the clock advance and the reactions to its <code>ClockAdvanced</code>,
+in module order. This module sets the first actor's counter once per second of game time, using the <code>SetCounter</code>
+action from the reaction example.</p>
+<pre><code class="lang-csharp">public partial class HeartbeatModule : Node, ISceneModule
+{
+  private EntityId first;
+  private TimeSpan sinceBeat;
+  private int beats;
+
+  public void InitializeWorld(BaseGameScene scene, WorldState world, IReadOnlyList&lt;SpawnedActor&gt; actors) =&gt;
+    first = actors[0].Entity;
+
+  public IEnumerable&lt;GameAction&gt; Tick(TimeSpan elapsed)
+  {
+    sinceBeat += elapsed;
+    if (sinceBeat &lt; TimeSpan.FromSeconds(1))
+    {
+      return [];
+    }
+
+    sinceBeat = TimeSpan.Zero;
+    beats++;
+    return [new SetCounter(first, beats)];
+  }
+}
+</code></pre>
+<p>Add a <code>WorldClockModule</code> next to it. The client delivers <code>CounterSet</code> with value 1, 2, 3 and so on, about once per
+second while the client accepts actions. The clock ticks every 0.1 seconds by default, so a beat can come up to one
+tick late. Work on an action stack of its own, such as a director runner, can run inside <code>Tick</code> and return no actions,
+as <code>DirectorsModule</code> does. A turn-based scene leaves <code>WorldClockModule</code> out and calls <code>scene.TickClock(step)</code> once per
+turn while <code>Client.CanSubmit</code> is true. <code>TickClock</code> throws <code>InvalidOperationException</code> when the client cannot accept
+actions.</p>
+<h2 id="release-what-you-create">Release what you create</h2>
+<p><code>Release()</code> runs on every module in reverse order, so the last module in the list releases first. It runs on exit and
+when <code>_Ready</code> fails, so it must be safe when your earlier members never ran. Null-check what you created, as
+<code>NavMeshRoutesModule</code> does.</p>
+<pre><code class="lang-csharp">public void Release()
+{
+  routes?.Dispose();
+  routes = null;
+}
+</code></pre>
+<p>If one module's <code>Release()</code> throws, the scene still releases the others. It rethrows a single error as is, and wraps
+several in an <code>AggregateException</code>. A module in the scene tree is freed with the scene. A module node you add in code
+without a parent also becomes a child of the scene, so the scene frees it too.</p>
+<h2 id="add-a-module-as-a-child-node-or-from-code">Add a module as a child node or from code</h2>
+<p>Add a child node when the module's settings belong in the editor. Attach the script, set its exports, and the scene
+picks it up in tree order. <code>World.tscn</code> does this for <code>FiguresModule</code>, <code>NavMeshRoutesModule</code>, <code>InspectorModule</code> and
+<code>CounterDemo</code>.</p>
+<p>Override <code>CreateModules()</code> when the module needs constructor values or runs from a test or stage. The modules it
+returns run after the child nodes, in the order returned.</p>
+<pre><code class="lang-csharp">protected override IEnumerable&lt;ISceneModule&gt; CreateModules() =&gt;
+[
+  new FiguresModule { Name = &quot;Figures&quot;, CharacterPresetSheet = &quot;res://data/presentation/characters.yaml&quot; },
+  new CuePlaybackModule { Name = &quot;Cues&quot;, CueMappingSheet = &quot;res://Tests/kaykit-cues.yaml&quot; },
+];
+</code></pre>
+<p>KaykitStage (<code>Tests/KaykitStage.cs</code>) and NavigationStage (<code>Tests/NavigationStage.cs</code>) build their modules this
+way. A module that is not a <code>Node</code> also works, as the private <code>Fixture</code> class in <code>NavigationStage</code> shows.</p>
+<h2 id="test-a-module">Test a module</h2>
+<p>Create a <code>BaseGameScene</code> subclass that returns the module under test, call <code>_Ready()</code>, and check the result. This
+test confirms that <code>PatrolModule</code> fails without a pathfinder.</p>
+<pre><code class="lang-csharp">public partial class ProbeScene : BaseGameScene
+{
+  public List&lt;ISceneModule&gt; Modules { get; init; } = [];
+
+  protected override IEnumerable&lt;ISceneModule&gt; CreateModules() =&gt; Modules;
+}
+
+var scene = new ProbeScene { Modules = [new PatrolModule()] };
+try
+{
+  scene._Ready();
+}
+catch (InvalidOperationException error)
+{
+  GD.Print(error.Message);
+}
+finally
+{
+  scene.Free();
+}
+</code></pre>
+<p>The output is <code>PatrolModule requires IPathfinder, which no module provides</code>. A module on a node with another name, such as a node named <code>Guard</code>, reads <code>PatrolModule (Guard) requires IPathfinder, which no module provides</code>. <code>SceneCompositionSmoke.CheckModules</code> runs
+this pattern for missing services, duplicate registrations, failures in <code>RegisterServices</code> and
+<code>Recipients</code>, module order, reaction order and reverse-order release. Run it from the repository root.</p>
+<pre><code class="lang-bash">GODOT=/Applications/Godot_mono.app/Contents/MacOS/Godot
+dotnet build Crawl3.slnx
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --import
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/SceneCompositionSmoke.tscn
+</code></pre>
+<p>Expect <code>CRAWL3_SCENE_COMPOSITION_OK</code> in the output.</p>
+<h2 id="test-a-module-in-your-games-scene">Test a module in your game's scene</h2>
+<p>To check a module inside a scene that has its own nodes and modules, such as <code>scenes/Main.tscn</code> in a game made from the
+template, add a probe module to the scene before it enters the tree, then read what the probe saw. The scene collects its
+modules in <code>_Ready</code>, so the probe must be a child of the scene root by then. The probe's <code>Started</code> member receives the
+final services. The scene steps its client on the next frame, so a probe that submits an action must wait for the result
+in <code>_Process</code>.</p>
+<pre><code class="lang-csharp">public partial class ProbeModule : Node, ISceneModule
+{
+  private BaseGameScene? scene;
+  private EntityId hero;
+  private bool submitted;
+
+  public void InitializeWorld(BaseGameScene scene, WorldState world, IReadOnlyList&lt;SpawnedActor&gt; actors) =&gt;
+    hero = actors[0].Entity;
+
+  public void Started(BaseGameScene scene, ActionServices services) =&gt; this.scene = scene;
+
+  public override void _Process(double delta)
+  {
+    if (scene is { Client.CanSubmit: true } &amp;&amp; !submitted)
+    {
+      scene.Client.Submit(new Announce(hero));
+      submitted = true;
+    }
+  }
+}
+</code></pre>
+<p>Drive it from a script that runs headless with <code>--script</code>. Set the locale first when the test needs one.</p>
+<pre><code class="lang-gdscript">extends SceneTree
+
+func _initialize() -&gt; void:
+	TranslationServer.set_locale(&quot;fr&quot;)
+	var main: Node = load(&quot;res://scenes/Main.tscn&quot;).instantiate()
+	var probe := Node.new()
+	probe.set_script(load(&quot;res://scripts/ProbeModule.cs&quot;))
+	main.add_child(probe)
+	root.add_child(main)
+</code></pre>
+<p>The scene's <code>_Ready</code> runs on the first frame, not inside <code>_initialize</code>, so wait a few frames before you read a node. A
+service that is missing makes <code>_Ready</code> throw, and Godot prints the module's error message with a stack trace.</p>
+<p>ISceneModule source (<code>addons/crawl/runtime/framework/ISceneModule.cs</code>) · BaseGameScene source (<code>addons/crawl/runtime/framework/BaseGameScene.cs</code>) · Module checks (<code>Tests/SceneCompositionSmoke.cs</code>) · <a href="attach-a-scene-client.html">Attach a scene client</a></p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Build graybox geometry in Godot | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Build graybox geometry in Godot | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="build-graybox-geometry-in-godot">Build graybox geometry in Godot</h1>
+
+<p>Reference <code>level-rendering.csproj</code> (<code>Crawl.LevelRendering.Godot</code>) from a Godot .NET project to build an <code>ArrayMesh</code> at runtime. The library targets the repository's Godot 4.8 .NET build and .NET 10. The Crawl client already references it.</p>
+<pre><code class="lang-csharp">using Crawl.LevelRendering;
+using Godot;
+using System.Text.Json.Nodes;
+
+// Inside a Godot node, using the JSON from the graybox exporter.
+var text = Godot.FileAccess.GetFileAsString(&quot;res://levels/vault.json&quot;);
+var level = JsonNode.Parse(text)!.AsObject();
+var model = new MeshInstance3D { Mesh = GrayboxLevelMesh.Build(level) };
+AddChild(model);
+</code></pre>
+<p>The mesh groups triangles by material. Grid X maps to Godot X, map Y to Godot Z, and each elevation to 1.25 units along Godot Y. Build the mesh on the Godot thread. You can cache and reuse the returned resource. For a standalone export, include the JSON in the Godot export preset's non-resource file filter. For a playable <code>RealizedLevel</code>, use <code>LevelRenderInput.Create(level)</code> to supply the same mesh and collision builders. See <a href="../../game-systems/level-generation/README.html">Level generation</a> for the generator and the level-gen adapter (<code>src/labs/level-gen/wfc-adapter/README.md</code>) for workbench <code>level-map</code> JSON.</p>
+<p>Room glyphs <code>0</code> (aperture) and <code>~</code> (chasm) leave an opening in the floor. The adjoining slab ends at the rim. Rock across the opening still has a wall. Fixture positions stay aligned with their gameplay cells.</p>
+<p>Use <code>CaveModules.Solve(level, roomId, seed)</code> to fit rotated multi-cell banks and corners to a cavern before calling <code>Build</code>. Pass the returned plan into another solve to cover additional caverns. Use <code>AtriumLedge.Solve(level, roomId, seed)</code> to generate an isolated three-story landmark room with an open middle story and a ledge connected to the stair. It requires a landmark and an aligned stair spanning two elevations. Pass <code>cutaway: true</code> to <code>Build</code> for the atrium section view. The full level retains the generator's upper platforms, controls and link data. The meshes depict the layout. Gameplay controls, traversal rules and character movement belong to the host.</p>
+<p>You can also build primitives directly, without any level input.</p>
+<pre><code class="lang-csharp">var kit = new GrayboxPrimitives();
+kit.CircularRoom(Vector2.Zero, radius: 5, baseHeight: 0, height: 3.75f);
+kit.Landmark(Vector2.Zero, ground: 0);
+kit.SpiralStair(new Vector2(3, 0), low: 0, high: 2.5f, half: 1);
+AddChild(new MeshInstance3D { Mesh = kit.ToMesh() });
+</code></pre>
+<p>Use <code>Box</code> for square slabs, <code>Prism</code> for an arbitrary simple footprint or taper, and <code>StackedWall</code> along an open polyline for a wall with mitered joints. Its curved profile adds a floor toe and a ceiling cove. Set <code>curved: false</code> for hard edges.</p>
+<p>The embedded graybox style (<code>src/game-systems/level-generation/Wfc/data/graybox.yaml</code>) supplies the wall profiles, material palette, story height, spiral stair step count and landmark dimensions. For a YAML plan, pass <code>RealizationYaml.Read(text)</code> to <code>GrayboxLevelMesh.Build</code> and include <code>*.yaml</code> in your Godot export filter.</p>
+<p>Natural cavern floors use seeded Voronoi polygons. The floor perimeter supplies the exposed wall edges. Solved cave modules supply their own banks. Tiles beside square features such as bridges, gates and stair openings meet their fixed edges.</p>
+<p>Attach <code>GrayboxLevelCollision.Build(plan)</code> beside the visible mesh to walk a level.
+Pass the player's foot-relative collider to <code>CreateWalker(collider)</code>. If the mesh uses
+a world scale, pass the matching <code>unitsPerCell</code> to <code>Build</code> so the collision triangles line up.
+The one-cell spiral turns twice between east-side landings. Its collision uses the ramp
+triangles from the stair plan. Shaft walls reach the next landing on closed sides to
+contain falling characters. Corridor approaches stay open.
+Straight stairs use separate ramps and paired landing positions. The game host moves the
+walker between those landings.
+When a playable level supplies fitted stairs, the builder cuts the measured portion of each upper slab
+and ends boundary walls at the stair mouth. The visible mesh and collision retain a flat deck at the arrival socket.
+The host places the fitted flight and landing scenes in those openings.
+A <code>Lift</code> link leaves both shaft cells open and supplies no stair geometry. The host adds the moving deck and guards where the shaft meets the corridor.</p>
+<p>Use <code>GrayboxLevelMesh.BuildStories(level, metresPerCell: 8)</code> for independent story meshes and solid occluders. Scale the mesh instances and collision by the same eight metres per cell. The first UV channel stores the solid index for per-solid fading. The second stores coordinates in metres along each planar surface. For a grid with eight one-metre squares across the image, sample it at <code>UV2 / 8.0</code> in a repeating material.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Dungeon scenes | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Dungeon scenes | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="dungeon-scenes">Dungeon scenes</h1>
+
+<p>Use <a href="#walk-a-seeded-dungeon">New Game</a> to walk a generated dungeon, or <a href="#replay-the-playable-dungeon-catalog">choose a combat encounter</a>
+to fight on its generated layout.</p>
+<h2 id="walk-a-seeded-dungeon">Walk a seeded dungeon</h2>
+<p>From the Maaack menu, select <strong>New Game</strong>, then <strong>Generate</strong> to start layout seed 42, wall finish seed 7,
+the locked control chamber, labyrinthine topology and stacked layout. Change the seed or any of
+those settings before generating. A rejected request keeps your settings and shows the failing procedure. Use
+<strong>Main menu</strong> in the dungeon to end the run and start again with a fresh player and session.</p>
+<p>Use the shared <a href="../../addons/crawl/runtime/input/README.html#read-movement">movement controls</a> to walk relative to
+the camera with the KayKit rogue. The scene shows the current story and fades walls or treads blocking the view
+of the player. The cutaway keeps collision active. Each cell is eight metres, shown as eight major squares
+of the Kenney prototype grid. The shared player capsule is 0.8 metres wide and 1.8 metres tall.</p>
+<p>Follow the straight flights and landings between stories. The fitter places straight, quarter-turn and
+switchback arrangements where the adjoining rooms, clearance and landings fit. You can walk continuously
+across a shared landing to the next story.</p>
+<p>For the locked control chamber, press the shared <strong>Interact</strong> action when the key prompt appears. Take the key,
+unlock its doorway, pull the lever, and follow the passage through the raised portcullis to the exit. Each
+key matches the lock it was placed for. The <strong>Unobstructed exit</strong>, <strong>Locked exit</strong>, and <strong>Remote-controlled gate</strong>
+presets exercise the same actions in shorter routes.</p>
+<p>For <strong>Alternative gate</strong>, pull either bound lever. <strong>Two-switch gate</strong> takes both, and <strong>Threshold gate</strong>
+takes any two of its three levers. A lever in another room mechanism does not advance the mission gate.
+In <strong>Switch-operated lift</strong>, pull the assigned lever to start the platform, wait for it at the shaft entrance,
+walk onto its platform, then step off when it reaches the far landing. Rails block access while the platform is away.</p>
+<p>Optional room stock can include connected clues, water receivers, control devices, obstructions, and pressure plates.
+Clearing rubble, a barricade or a movable block opens a side passage or a shorter route through a loop. You can finish the mission with these optional crossings closed. Damaged steps and narrow ledges need their placed tool.
+Supply fixtures give you combat items. Crossing a pressure trap, toxic pool, unstable tile or loose masonry can cost health.
+Toxic water douses flames and costs one health per second of exposure while liquid. Sleeping creatures wake on close approach, combat noise or injury. Rival adventurers are disabled pending encounter design.
+Read both assigned inscriptions to learn the connected fact. Water from a reservoir fills only its associated receiver.
+An armed hazard blocks its tile until you operate its device, and a damaged machine takes its assigned component.
+A timed gate stays open for the travel interval declared by its blueprint. The world clock and the dungeon crossing
+speed determine that interval. Flame, standing water and flammable material use the existing elemental simulation and
+the loaded collision. A closed doorway stops contact across its panel.</p>
+<p>In <strong>Guarded exit</strong>, watch the KayKit guard and reach the assigned exit crossing. A guard who sees the player shows
+an alert. Nearby hostiles can start combat within 6 metres along a clear route. Sneak to preserve a manual opening against an unaware guard. The encounter can also stock patrolling guards. A guard follows its own
+assigned waypoints and pauses at each watch post. The NPC’s walking speed is authored in metres per second.
+The watch timer starts when its capsule arrives at the post and runs for the generated number of seconds.
+Vision filters by range and cone before casting a Godot physics ray. Solid architecture and closed gates block
+the ray. Hearing checks open passages when a sound event occurs. An alerted guard uses the same Godot walking
+map to investigate. The patrol smoke crosses the inspector's seed-5 passage once while exposed and once while
+unseen, then runs the stacked patrol over its stairs.</p>
+<p>In <strong>Escort the scout</strong>, meet the scout at the marked meeting point and interact there to start following.
+In <strong>Rescue the engineer</strong>, bring the matching key to the cell and unlock it. The engineer follows after release.
+Lead your companion to the marked escort destination and wait there for them. They wait before blocked passages
+and resume when a route opens. Across clear level ground, companions take a direct route at walking speed.
+The escort ends once the assigned companion arrives at the destination with you.</p>
+<p>New Game selects stock that the playable scene can use. The inspector and CLI keep the full authored catalog.
+A captured New Game graph record includes the exact request needed for the CLI to reproduce its placements.
+Run the scene directly to preview the same playable realization pipeline.</p>
+<pre><code class="lang-sh">&quot;$GODOT&quot; --path . res://scenes/dungeon/DungeonWalk.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/DungeonNewGameSmoke.tscn
+# CRAWL3_DUNGEON_NEW_GAME_OK
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/DungeonMissionSmoke.tscn
+# CRAWL3_DUNGEON_MISSION_OK
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/DungeonLiftSmoke.tscn
+# CRAWL3_DUNGEON_LIFT_OK
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/DungeonSystemicSmoke.tscn
+# CRAWL3_DUNGEON_SYSTEMIC_OK
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/DungeonChemistrySmoke.tscn
+# CRAWL3_DUNGEON_CHEMISTRY_OK
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/DungeonPatrolSmoke.tscn
+# CRAWL3_DUNGEON_PATROL_OK
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/DungeonEscortSmoke.tscn
+# CRAWL3_DUNGEON_ESCORT_OK
+</code></pre>
+<p>The <a href="../../src/game-systems/level-generation/README.html">shared level generator</a> returns one <code>RealizedLevel</code> with
+tile coordinates, stair pieces, placements, connections and mission bindings. The setup passes it directly to
+<code>DungeonWalk.ConfigureRun</code> in memory. The Godot scene places the meshes, entities and colliders, then bakes its
+walking map from the realized geometry. Patrol, escort and combat movement query that map and follow the result
+through collision. Live blockers invalidate affected segments immediately and queue a native rebake. The finish
+seed changes surfaces independently from the layout and gameplay stream. Use the graybox CLI (<code>src/tools/level-gen-graybox/README.md</code>)
+to write the handoff for debugging.</p>
+<h2 id="author-an-npc">Author an NPC</h2>
+<p>Keep each archetype in its own actor sheet (<code>data/fortress/actors</code>). Use
+<code>data/fortress/actors/dungeon-checkpoint-guard.yaml</code> as an example. It
+selects the <code>dungeon-guard</code> visual in <code>data/presentation/characters.yaml</code>, the
+<code>checkpoint_guard</code> combat loadout (<code>data/combat/fortress/checkpoint_guard.yaml</code>), the <code>guard</code> C# brain
+and a walking speed of 9.6 m/s. The dungeon catalog validates these references and selects archetypes for
+placements. Change the <code>walking-speed.metres_per_second</code> value to tune exploration movement. Active combat
+movement uses the combat action’s speed and distance budget.</p>
+<h2 id="check-the-authored-stair-pieces">Check the authored stair pieces</h2>
+<p>The flight and landing scenes (<code>scenes/dungeon/stairs</code>) use a smooth walking surface and side guards.
+The flight repeats eight KayKit stair modules over a 12.8 m run and a 5 m rise.
+Each opening provides 2.45 m of clear width. The 7 m by 3.5 m landing has a straight exit,
+a right-turn exit, and a switchback exit offset 3.5 m from the entry. When fitting a
+flight to a landing, face their adjoining sockets in the same direction. A landing
+socket that does not meet another walking surface receives a guard in a fitted assembly.</p>
+<p>Edit the stair sheets (<code>data/level-generation/fortress/stairs</code>) with the scene geometry.
+One map unit is 8 m. Map X increases east, map Y increases south, and height
+is relative to the piece's origin. A socket heading counts clockwise quarter turns from north.
+Each exit lists its walking points in order from the entry to the exit. Each flight
+clearance strip extends 2.10 m above its high end to accommodate the upright capsule on the slope.</p>
+<pre><code class="lang-sh">&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/DungeonSharedStairSmoke.tscn -- --pieces
+# CRAWL3_DUNGEON_SHARED_STAIR_OK
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/DungeonSharedStairSmoke.tscn -- --generated
+# CRAWL3_DUNGEON_SHARED_STAIR_OK
+</code></pre>
+<p>The generated check loads the stair pieces into the fortress catalog and opens rescue-engineer seed 32.
+It walks the player capsule along native routes across a two-story shared deck and a quarter-turn landing.</p>
+<h2 id="replay-the-playable-dungeon-catalog">Replay the playable dungeon catalog</h2>
+<p>All rows use finish seed 7 and fitted stair pieces. Each smoke starts its listed encounter through Maaack's New Game menu and plays the generated route using actual input.</p>
+<table>
+<thead>
+<tr>
+<th>Encounters</th>
+<th>Layout seed</th>
+<th>Topology and stack</th>
+<th>Smoke</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>locked_control_chamber</code></td>
+<td>42</td>
+<td>Labyrinthine, stacked</td>
+<td><code>DungeonMissionSmoke</code></td>
+</tr>
+<tr>
+<td><code>unobstructed_exit</code>, <code>locked_exit</code>, <code>remote_controlled_gate</code>, <code>alternative_gate</code>, <code>two_switch_gate</code>, <code>threshold_gate</code></td>
+<td>42</td>
+<td>Labyrinthine, single story</td>
+<td><code>DungeonMissionSmoke</code></td>
+</tr>
+<tr>
+<td><code>switch_operated_lift</code></td>
+<td>42</td>
+<td>Compact, stacked</td>
+<td><code>DungeonLiftSmoke</code></td>
+</tr>
+<tr>
+<td><code>dueling_hall</code>, <code>keyed_boss_arena</code>, <code>shielded_commander</code>, <code>tunnel_assault_timed</code>, <code>tunnel_assault_waves</code></td>
+<td>42</td>
+<td>Compact, single story</td>
+<td><code>DungeonCombatSmoke</code></td>
+</tr>
+<tr>
+<td><code>combat_checkpoint</code></td>
+<td>63</td>
+<td>Compact, single story</td>
+<td><code>DungeonCombatCheckpointSmoke</code></td>
+</tr>
+<tr>
+<td><code>guarded_exit</code></td>
+<td>42</td>
+<td>Labyrinthine, single story</td>
+<td><code>DungeonPatrolSmoke</code></td>
+</tr>
+<tr>
+<td><code>escort_scout</code></td>
+<td>37</td>
+<td>Compact, stacked</td>
+<td><code>DungeonEscortSmoke</code></td>
+</tr>
+<tr>
+<td><code>rescue_engineer</code></td>
+<td>6 and 42</td>
+<td>Compact, single story and Labyrinthine, stacked</td>
+<td><code>DungeonEscortSmoke</code></td>
+</tr>
+</tbody>
+</table>
+<p>The coverage inventory (<code>game/dungeon/docs/catalog-coverage.md</code>) maps the authored controls and blueprint pins to their focused tests. Choose <strong>Dueling hall</strong> to start at the level entrance and follow the approach into the hall. With the default stacked layout, the hall is one floor below the entrance. Press <strong>E</strong> within five generated tiles of a visible opponent to select an opening melee attack when a route is available. After you commit, the attacker closes to weapon reach and swings. To change the approach radius, select the root node of <code>scenes/dungeon/DungeonWalk.tscn</code> and edit <strong>Melee Opener Radius Tiles</strong> in the Godot Inspector. Set it to <code>0</code> to require weapon reach before committing. A guard who detects you within its pursuit range can also close the gap and strike first. Defeating the commander completes the mission. A moving defender keeps following its patrol through the opening wind-up and can walk out of range. The guard and commander loadouts in <code>data/combat/fortress/</code> set the direct and peripheral cone widths in degrees and the exposure time needed to identify you. Sneaking shows both cones. Guards can follow a strike they hear around a corner and join the fight when they see you. Sound travels through open passages within the shorter of the strike and listener ranges. In combat, choose <strong>Relocate</strong> and click a walkable surface to follow the Godot route over ramps and landings. A nearby usable interaction takes priority over the field menu. After you collect a key, pressing <strong>E</strong> at its empty location opens the menu. Run <code>DungeonCombatSmoke.tscn -- --move-budget</code> with <code>--fixed-fps 30</code> to verify a 0.1 m combat step on both render and physics frames. Choose <strong>Keyed boss arena</strong> to collect the barracks key, open its gate, and defeat the guardian. In <strong>Shielded commander</strong>, the commander blocks damage until you operate the linked cutoff.</p>
+<p>In <strong>Tunnel assault</strong>, cross the approach and enter the defended room. Guards emerge from the connected mouth when their capsule fits. A blocking body or wall delays deployment. The timed roster has two guards. You must stay inside for 60 simulation seconds, even if the mouth stays blocked throughout. If you defeat both attackers early, stay in the room until the timer expires. The wave encounter requires every guard in each of its three rosters to die. Choices pause the clock. Leaving the room or dying fails the hold. Successful <strong>Escape</strong> ends the current fight while the hold continues. The surviving guards stand where they disengaged until they detect you again or hear a new disturbance. Each deployment in <code>data/combat/fortress/tunnel-rosters.yaml</code> names a reinforcement request such as <code>reinforcement_guard</code>. The NPC catalog validates each request, duty, and package before the hold starts, and the active profile is installed when the mouth opens.</p>
+<p>In <strong>Combat checkpoint</strong>, follow the entrance passage west and approach either gap in the partition. Defeat <strong>Guard</strong> to complete the mission. <strong>Ranged guard</strong> carries a bow and shares warnings with the guard. Hold a gap to see the melee guard screen the firing line, or approach through the opposite gap to draw it across the room. Use <strong>Evasion</strong> to move behind the partition. The archer repositions if the wall blocks its next shot. An arrow already in flight follows its original target and can hit if that target is still exposed. Watch the initiative gauge for an opponent’s committed move, target and wind-up. At a command prompt, <strong>Look</strong> shows details and marks a planted melee swing or Evasion destination. Focus <strong>Critical</strong> to see whether it can interrupt the current preparation.</p>
+<p>Edit <code>data/combat/fortress/checkpoint_guard.yaml</code> and <code>ranged_guard.yaml</code> to tune health, attack, movement range, assistance and warning distances. The guard starts with 32 HP and 7 attack. The archer starts with 28 HP and 5 attack. Both guards use Combo for ordinary attacks. Their assistance reaches 12 m across the 8 m between starting positions. The ranged guard carries and equips <code>scout-bow</code>, whose weapon style gives its Combo and Critical arrows 6 m of reach. You can find the supported fields and ranges in the combat loadout schema (<code>schemas/melee-loadout.schema.json</code>).</p>
+<p>Run the two New Game combat smokes.</p>
+<pre><code class="lang-sh">&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/DungeonCombatSmoke.tscn
+# CRAWL3_DUNGEON_COMBAT_INSPECTION_OK
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/DungeonCombatCheckpointSmoke.tscn
+# CRAWL3_DUNGEON_COMBAT_CHECKPOINT_OK
+</code></pre>
+<p>Append <code>-- --holds</code> to run the tunnel cases, <code>-- --shielded</code> to test the protected commander, or <code>-- --senses</code> to check generated hearing and peripheral vision.
+Append <code>-- --diagonal</code> to the combat or escort smoke to verify that an actor crosses an open room diagonally.
+Append <code>-- --live-routes</code> to close a generated door during combat movement and check the native detour,
+an unreachable destination and a colliderless blocker.</p>
+<h2 id="former-dungeon-and-arena-samples">Former dungeon and arena samples</h2>
+<p>This reference describes the removed <code>DungeonScene</code>, <code>ArenaScene</code>, and their smoke scenes. Use the dungeon
+sections above for the running game.</p>
+<p>The former dungeon and arena samples used <code>LevelModule</code> for one level and <code>RunModule</code> for several floors.
+The <a href="../../addons/crawl/runtime/levels/README.html">level look</a> provides the visuals and lighting for both.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LevelModule.cs</code></td>
+<td>Generates a level from a <code>DungeonSpec</code> and a seed, or takes a generated one, places its hazards, fills its rooms, and spawns the party, passages, hazards and residents into the world.</td>
+</tr>
+<tr>
+<td><code>RunModule.cs</code></td>
+<td>Generates a run of floors and their links, spawns the current floor, and gives each floor its own level manager.</td>
+</tr>
+<tr>
+<td><code>LevelManagerModule.cs</code></td>
+<td>Adds a <code>LevelManager</code> for the level module's level, which eases or intensifies combat rooms ahead of the party.</td>
+</tr>
+<tr>
+<td><code>HazardsModule.cs</code></td>
+<td>Adds the hazard catalog, the hazard rules for the scene's solver, and the damage, heal and stun handlers.</td>
+</tr>
+<tr>
+<td><code>LevelScenes.cs</code></td>
+<td>The lighting, visuals, party light, camera and enemy group query that <code>DungeonScene</code> and <code>ArenaScene</code> share.</td>
+</tr>
+<tr>
+<td><code>DungeonScene.tscn</code></td>
+<td>A run of floors, each a level on one map, showing the party's floor with <code>DungeonVisuals</code> and <code>DungeonLighting</code>.</td>
+</tr>
+<tr>
+<td><code>ArenaScene.tscn</code></td>
+<td>A level of separate arenas, shown one at a time, with a doorway, gate or broken edge at each exit by passage status.</td>
+</tr>
+<tr>
+<td><code>DungeonPreview.tscn</code></td>
+<td>A viewer for a generated level with an orbit camera, which can save a screenshot.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="build-a-level-scene">Build a level scene</h3>
+<p>With clingo installed, create the <code>LevelModule</code> before calling <code>base._Ready()</code>. Return the level and a
+<code>HazardsModule</code> with the same catalog from <code>CreateModules</code>. The example below generates the arena layout for seed 5
+and prints its enemy group and hazard counts.</p>
+<pre><code class="lang-csharp">using Crawl.Dungeon;
+using Crawl3.Dungeon;
+using Crawl3.Framework;
+using Godot;
+
+public partial class MyLevelScene : BaseGameScene
+{
+  private LevelModule level = null!;
+
+  public override void _Ready()
+  {
+    level = new LevelModule(new DungeonSpec(), seed: 5, LevelLayout.Arenas);
+    AddChild(new Marker3D { Name = &quot;Party&quot; });
+    Actors = [new SceneActor { MarkerPath = &quot;Party&quot; }];
+    base._Ready();
+    GD.Print($&quot;{level.EnemyGroups.Count} enemy groups, {level.Hazards.Count} hazards&quot;);
+  }
+
+  protected override IEnumerable&lt;ISceneModule&gt; CreateModules() =&gt; [new HazardsModule(level.Catalog), level];
+}
+</code></pre>
+<pre><code class="lang-text">2 enemy groups, 4 hazards
+</code></pre>
+<p>The module's <code>Map</code> or <code>Arenas</code> holds the level, and <code>Graph</code>, <code>Rooms</code>, <code>Placements</code> and <code>Fill</code> hold what was generated.
+After the world starts, <code>Party</code>, <code>EnemyGroups</code>, <code>Hazards</code> and <code>PassageEntities</code> hold the spawned entities. The first
+actor is the party. It starts with 20 health, one point for each point of the pacing meter, and the tags <code>nimble</code>,
+<code>rope</code> and <code>torch</code>, which hazard approaches read.</p>
+<h3 id="play-the-level">Play the level</h3>
+<p>Submit the population and hazard actions against the module's entities. Each needs the services that
+<code>HazardsModule</code> adds.</p>
+<ul>
+<li><code>new StartEncounter(level.Party, level.EnemyGroups[0])</code> offers fight or talk, then emits <code>EncounterStarted</code> for combat.</li>
+<li><code>new Rest(level.Party, area)</code> rests at a camp or in a cleared room.</li>
+<li><code>new TakeContents(level.Party, chest)</code> opens a room-fill chest, a <code>Container</code> with a loot table, without an activation zone.</li>
+<li><code>new OfferHazardApproaches(level.Party, level.Hazards[0])</code> offers the ways past a hazard.</li>
+</ul>
+<p><code>DungeonScene</code> also adds a <code>RandomModule</code> seeded from <code>Seed</code>, a <code>LootModule</code>, exposed as <code>scene.Loot</code>, that loads the
+items, entries and tables in <code>res://data/loot/</code>, and an <code>InteractablesModule</code>, exposed as <code>scene.Interactables</code>. The
+party carries an unbounded <code>Inventory</code>, and its marker carries a <code>CharacterBody3D</code>, <code>scene.PartyBody</code>, that the module
+knows as the party. Each room-fill chest on the current floor gets an <code>InteractableZone</code> in <code>scene.ChestZones</code>. When the
+party presses <code>interact</code> inside a zone, or code submits the same press, the chest opens and its lid swings up:</p>
+<pre><code class="lang-csharp">var (chest, zone) = scene.ChestZones.First();
+scene.Interactables.TrySubmit(scene.Party, chest, ActivationTrigger.Press);
+// Once the scene is idle again: zone.ShowsOpen is true and the party's pack holds the loot.
+</code></pre>
+<p>The chest's table rolls into the pack and <code>scene.Loot.MessageShown</code> raises one message such as <code>You take 1 iron sword.</code>
+The scene rebuilds the zones after a floor change or a level manager refill, once the scene is idle. Only the
+current floor's residents are active. The scene matches them with current fill slots by area, entry and cell.
+A rebuilt zone shows the restored container's open state rather than rolling its table again.
+A scene built on <code>LevelModule</code> alone has no loot module, so its chests open but roll nothing.
+Loot procedures (<code>src/game-systems/inventory/Loot</code>)</p>
+<h3 id="add-the-level-manager">Add the level manager</h3>
+<p>Create a <code>LevelManagerModule</code> from the level module after it, return it from <code>CreateModules</code> after the level module,
+and submit a <code>LevelManagerCheck</code> each time the party enters a room. Read the current fill from the level manager module,
+because the level module's <code>Fill</code> is the fill the level started with. The module requires a <code>SessionRandom</code>, so return a
+<code>RandomModule</code> first: the checks draw their preference ranks from that one stream.</p>
+<p>The dungeon scene supplies the room-lock policy. It protects open neighbours of the party's room, engaged or cleared
+groups, and opened chests. The monitor also protects rooms the party entered. <code>RunModule</code> uses the same policy with
+a separate monitor on every floor. A standalone host can supply its own locks.</p>
+<pre><code class="lang-csharp">levelManager = new LevelManagerModule(level);
+// in CreateModules: [new RandomModule { Name = &quot;Random&quot;, Seed = 5 }, new HazardsModule(level.Catalog), level, levelManager]
+Client.Submit(new LevelManagerCheck(level.Party, area));
+// after the step: levelManager.Adjustments lists each RoomRefilled, such as area 2 eased from threat 2 to 1
+</code></pre>
+<p><code>DungeonScene.EnterRoom(area)</code> and <code>ArenaScene.Enter(area)</code> submit the check when the scene is idle, and skip it
+otherwise. <code>DungeonScene</code> uses a <code>RunModule</code> instead, see <a href="#walk-a-run-of-floors">Walk a run of floors</a>. <code>LevelModule.EnemyGroups</code> lists the
+groups spawned at the start, so query <code>EnemyGroup</code> components for the current ones.
+Level manager describes the decision.</p>
+<h3 id="walk-a-run-of-floors">Walk a run of floors</h3>
+<p><code>DungeonScene</code> holds a run of <code>Floors</code> floors (3 by default) from its <code>Seed</code>, and the party starts at the stair up of
+floor <code>LevelIndex</code>. Its <code>RunModule</code> generates every floor and the links between them with <code>DungeonRun.Generate</code>, and
+spawns only the current floor into the world. See <a href="../../src/game-systems/floors/README.html">Floors</a> for the underlying floor state and links.</p>
+<p>Call <code>scene.UseLink(id)</code> with a link id from <code>scene.LinksHere(area)</code> to take the party through it. On <code>FloorChanged</code>
+the scene rebuilds <code>DungeonVisuals</code> and <code>LevelLinkVisuals</code> for the new floor only, so other floors stay out of the scene
+tree, and moves the party marker to the arrival cell, where the <code>IsometricCamera</code> follows it. <code>EnterRoom(area)</code> submits
+<code>new LevelManagerCheck(party, area, floor)</code>, which uses that floor's level manager from the <code>FloorLevelManagers</code> service.</p>
+<pre><code class="lang-csharp">var scene = GD.Load&lt;PackedScene&gt;(&quot;res://scenes/dungeon/DungeonScene.tscn&quot;).Instantiate&lt;DungeonScene&gt;();
+scene.Seed = 4;
+AddChild(scene);
+var drop = scene.LinksHere().First(l =&gt; l.Kind == LinkKind.Drop);
+scene.UseLink(drop.Id);
+// after the step: scene.CurrentFloor is 1 and scene.CurrentArea is drop.To.Area
+</code></pre>
+<p>To build your own run scene, return <code>[new RandomModule { Name = &quot;Random&quot;, Seed = runSeed }, new HazardsModule(run.Catalog), run]</code>
+from <code>CreateModules</code> with a <code>RunModule</code> created before <code>base._Ready()</code>, and do not add a <code>LevelManagerModule</code>. The run
+module requires the <code>SessionRandom</code> that <code>RandomModule</code> adds.</p>
+<p><code>LevelLinkVisuals</code> draws a drop as a pit with rubble at its rim, a shortcut as wooden stairs at its foot and a grate
+over a shaft at its top (open once climbed), and a secret stair as wooden stairs sunk into the floor above, with a faint
+draft of dust and broken floor chips as a hint, and narrow stairs up from the bonus room. Pass <code>LevelLinkVisuals.Openings</code> and
+<code>LevelLinkVisuals.Cells</code> to <code>BuildMap</code>, so the floor gets a pit under each opening and no decor on any link end. A build
+without them has no openings, whatever an earlier build on the same node had.
+In the nature environment an opening is a cave mouth instead, as the stairs down are (see
+<a href="../../addons/crawl/runtime/levels/docs/level-visuals.html#organic-ground">Organic ground</a>), so the drop's rubble sits beside it. Set <code>LevelLinkVisuals.CaveMouths</code> to
+<code>DungeonVisuals.Entrances</code> after <code>BuildMap</code>, as <code>DungeonScene</code> and <code>DungeonPreview</code> do. A shortcut's top in a cave
+mouth is a wooden barred gate in the arch: shut (<code>mouth_gate</code> in <code>Shown</code>) until the party climbs up, then swung open
+into the room (<code>mouth_gate_open</code>). A secret stair's top in a cave mouth hides behind two bushes and a rock with the
+dust draft rising between them: covering the mouth while the link is closed (<code>mouth_brush</code>), parted to the sides while
+it is open (<code>mouth_brush_parted</code>). Secret stairs start open, so a new run shows the parted bushes.</p>
+<pre><code class="lang-csharp">visuals.BuildMap(level.Map!, level.Placements, level.Fill, LevelLinkVisuals.Openings(links, floor), LevelLinkVisuals.Cells(links, floor));
+linkVisuals.CaveMouths = visuals.Entrances;
+linkVisuals.Show(level.Map!, floor, links.Select(l =&gt; (l, l.StartsOpen)));
+// outdoors linkVisuals.Shown has (shortcut.To.Cell, &quot;mouth_gate&quot;) for a shut shortcut
+</code></pre>
+<h3 id="show-a-level-in-3d">Show a level in 3D</h3>
+<p><code>DungeonScene</code> and <code>ArenaScene</code> draw their level with <code>DungeonVisuals</code> and light it with <code>DungeonLighting</code> from the
+Crawl addon. YAML sheets in <code>data/presentation/</code> set the look. The <a href="../../addons/crawl/runtime/levels/docs/level-visuals.html">level visuals reference</a>
+describes what each part of a level is built from, and the <a href="../../addons/crawl/runtime/levels/docs/designer-guide.html">designer guide</a>
+how to change it. <code>DungeonPreview.tscn</code> shows a level with an orbit camera and can save a screenshot. Its arguments are
+in <a href="../../addons/crawl/runtime/levels/docs/level-visuals.html#preview-a-level">Preview a level</a>.</p>
+<h3 id="run-the-smokes">Run the smokes</h3>
+<pre><code class="lang-sh">GODOT=/Applications/Godot_mono.app/Contents/MacOS/Godot
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/DungeonNewGameSmoke.tscn
+# CRAWL3_DUNGEON_NEW_GAME_OK
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/DungeonCatalogSmoke.tscn
+# CRAWL3_DUNGEON_CATALOG_OK
+</code></pre>
+<p>The dungeon and arena use the <code>exploration</code> shot from <code>data/presentation/camera.yaml</code>. See <a href="../../addons/crawl/runtime/levels/docs/camera.html">Track subjects and direct cutscenes</a> to tune it or trigger a reveal from scene code.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

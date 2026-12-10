@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>The life of an action | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="The life of an action | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="the-life-of-an-action">The life of an action</h1>
+
+<p>Choose <strong>Engage</strong> in the exchange fixture to trace one action from a button press to movement, a Guard change and
+an animation marker that releases event delivery.</p>
+<p><a href="../../scenes/docs/run-the-exchange-fixture.html">Run the fixture</a>, then follow the scene wiring in
+<code>Tests/ExchangeFixture.cs</code> and the procedure in
+<code>Tests/ExchangeFixtureActions.cs</code>. If you are tracing a specific handoff, start
+with <a href="#run-the-steps">action steps</a>, <a href="#present-the-events">presentation</a> or <a href="#when-something-fails">failure behavior</a>.</p>
+<h2 id="compose-the-scene">Compose the scene</h2>
+<p><code>BaseGameScene._Ready</code> builds the session before any input arrives. The exchange scene has five module nodes under its
+root, in this tree order: <code>Exchange</code> (the <code>ExchangeFixture</code> script), <code>Figures</code>, <code>Cues</code>, <code>NavMeshRoutes</code> and <code>Inspector</code>.
+The scene calls each member on every module in that order. In order:</p>
+<ol>
+<li>It collects the modules, then reads each <code>SceneActor</code> in <strong>Actors</strong>, creates an entity, and sets <code>Position</code> from the
+spawn marker.</li>
+<li>It calls <code>InitializeWorld</code> on each module. <code>Exchange</code> compiles <code>interactions.yaml</code> into an <code>InteractionCatalog</code>,
+compiles <code>objects.yaml</code> and <code>encounters.yaml</code>, applies the object each <code>SceneActor</code> names (<code>player</code> gives the Rogue
+<code>ExchangeReady(true)</code>, <code>knight</code> gives the Knight <code>Guard(5)</code> and the tag <code>armoured</code>), creates an <code>exchange</code> encounter
+from the YAML kind, and joins both actors.
+<code>Figures</code> builds a KayKit figure for each actor with a <strong>Visual Preset</strong>.</li>
+<li>It builds the service bag from each module's <code>Projectors</code>, calls <code>RegisterServices</code> on each module, then gathers <code>UsedCues</code>. <code>Exchange</code>
+adds an <code>EffectResolver</code> with <code>LowerGuardHandler</code> and the <code>EffectKinds</code>, and returns the catalogs' cues from <code>UsedCues</code>.
+<code>Figures</code> adds <code>SceneFigures</code>, and <code>NavMeshRoutes</code> bakes the geometry and adds it as <code>IPathfinder</code>. The scene then
+adds one <code>ISolver</code>, a <code>WorldSolver</code> built from every module's <code>RuleSets</code> and the scene's projectors. <code>Exchange</code> returns
+<code>catalog.Rules()</code>, so the scene's solver includes its <code>ExchangeReadyFacts</code> projector and the compiled interaction rules.</li>
+<li>It checks that every module's <code>Requires</code> is in the bag. <code>Exchange</code> requires <code>IPathfinder</code> and <code>Cues</code> requires
+<code>SceneFigures</code>.</li>
+<li>It creates the <code>SceneSession</code> with every module's <code>Reactions</code>, then collects each module's <code>Recipients</code>. <code>Exchange</code>
+shows results on its controls, <code>Figures</code> adds the path playback, and <code>Cues</code> adds <code>CuePlayback</code>.</li>
+<li>It creates the <code>SceneClient</code> and calls <code>Started</code> on each module. <code>Inspector</code> binds Output to the session. The scene
+then starts calling <code>Client.UpdateWithin(budget)</code> from <code>_Process</code>, which repeats <code>Client.Update()</code> until the session
+is idle, waits, or spends the frame's <strong>Step Budget Milliseconds</strong>.</li>
+</ol>
+<p>The <code>Exchange</code> module compiles its interaction, object and encounter sheets in <code>InitializeWorld</code> and loads the
+interaction rules as a <code>RuleSet</code> when the scene builds its solver, so a bad sheet or pattern stops the scene before it is ready. <a href="../../addons/crawl/docs/write-a-scene-module.html">Write a scene module</a></p>
+<h2 id="run-the-steps">Run the steps</h2>
+<p>The client runs at most one action step per <code>Update</code>, and only while the machine is <code>Running</code> and presentation is
+ready. The table lists each step after <strong>Start exchange</strong> and <strong>Engage</strong>. <code>A</code>, <code>M</code>, and <code>Q</code> stand for GUIDs.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Frame that runs</th>
+<th>Action ID</th>
+<th>Move ID</th>
+<th>What it does</th>
+<th>Events (sequence)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Submit</td>
+<td></td>
+<td></td>
+<td></td>
+<td><code>Client.Submit(Offer(actor, catalog))</code> queues the root. Status becomes <code>Running</code>.</td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>OfferMove</code></td>
+<td>A1</td>
+<td>M</td>
+<td>A new <code>IMoveAction</code> frame gets move ID M. It pushes the <code>OfferInteractions</code> block.</td>
+<td>none</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>OfferInteractions</code></td>
+<td>A2</td>
+<td>M</td>
+<td>Asks <code>ISolver</code> for the Rogue's candidates through the rules compiled from <code>interactions.yaml</code>. The Rogue is ready and shares an encounter with the Knight, who has the <code>armoured</code> tag from <code>objects.yaml</code>, so the <code>Answer</code> holds <code>candidate(exchange, (Rogue, Knight))</code>. It pushes a <code>ChoiceAction</code> with <code>exchange-engage</code> and the Decline row.</td>
+<td>none</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>ChoiceAction</code></td>
+<td>A3</td>
+<td>M</td>
+<td>Offers the two options with choice ID Q and suspends the machine.</td>
+<td><code>ChoicesOffered</code> (1)</td>
+</tr>
+<tr>
+<td>Select</td>
+<td></td>
+<td></td>
+<td></td>
+<td>The button calls <code>Client.Select(Q, 0)</code>. The session pushes the Engage action, which the <code>exchange</code> procedure built from the candidate's bindings, and clears the offer.</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>GoToDestination</code></td>
+<td>A4</td>
+<td>M</td>
+<td><code>GoTo.TryCommit</code> finds the path, writes the Rogue's new <code>Position</code>, and stages <code>PathFollowed</code>. Then it pushes <code>ApplyEffects</code>, <code>EmitCue</code>, and <code>Finish</code>.</td>
+<td><code>PathFollowed</code> (2)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>ApplyEffects</code></td>
+<td>A5</td>
+<td>M</td>
+<td>Pushes one <code>ApplyEffect</code> for each effect row. The exchange has one.</td>
+<td>none</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>ApplyEffect</code></td>
+<td>A6</td>
+<td>M</td>
+<td>Validates the request, runs <code>LowerGuardHandler</code>, and sets <code>Guard(3)</code>.</td>
+<td><code>GuardLowered</code> (3), <code>EffectApplied</code> (4)</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>EmitCue</code></td>
+<td>A7</td>
+<td>M</td>
+<td>Emits <code>CueTriggered(&quot;exchange.recoil&quot;, Rogue, Knight)</code>.</td>
+<td><code>CueTriggered</code> (5)</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>Finish</code></td>
+<td>A8</td>
+<td>M</td>
+<td>Emits <code>ExchangeFinished</code>. The stack is empty, so status becomes <code>Idle</code>.</td>
+<td><code>ExchangeFinished</code> (6)</td>
+</tr>
+</tbody>
+</table>
+<p>Children run in the order they were pushed, before any continuation of the parent. Every frame below the move inherits
+move ID M, so one move ID joins all its events. The sequence number counts committed events across the session.</p>
+<p>Reactions run at the same point, when a step commits its events. The machine calls each registered reaction once for
+each event, and a reaction can push actions that run before the rest of the stack. The exchange registers none. See
+<a href="../../src/framework/state/docs/ongoing-effects.html">Ongoing effects</a> for reaction order, looping reactions, and effects that count events.</p>
+<pre><code class="lang-mermaid">sequenceDiagram
+  participant UI as Scene buttons
+  participant C as SceneClient
+  participant S as SceneSession
+  participant M as ActionStackMachine
+  participant R as Recipients
+  UI-&gt;&gt;C: Submit(Offer)
+  C-&gt;&gt;S: Submit
+  loop each Update while Running and ready
+    C-&gt;&gt;S: Step()
+    S-&gt;&gt;M: Step()
+    M--&gt;&gt;S: SequencedEvents
+    S--&gt;&gt;C: the step's events
+    C-&gt;&gt;R: deliver each event to every recipient
+    R--&gt;&gt;C: optional WaitFor(task)
+  end
+  Note over C: Suspended after step 3
+  UI-&gt;&gt;C: AvailableChoice, then Select(Q, 0)
+  C-&gt;&gt;S: Select(Q, 0)
+</code></pre>
+<h2 id="present-the-events">Present the events</h2>
+<p>After each step commits, the client queues the step's events and delivers them one at a time. Each event goes to every
+recipient in registration order: the exchange's <code>Present</code> handler first, then <code>PositionHandler</code>, then <code>CuePlayback</code>.</p>
+<ul>
+<li><strong><code>ChoicesOffered</code></strong>. No recipient waits. Once delivery is done and the client is ready, <code>Client.AvailableChoice</code>
+returns the offer and the exchange shows Engage and Decline, formatted with <code>GameText.Format</code>.</li>
+<li><strong><code>PathFollowed</code></strong>. <code>PositionHandler</code> tweens the Rogue's figure along the waypoints and calls <code>WaitFor</code> with a task that
+completes on arrival. The world already holds the final position. Step 5 does not run until the figure arrives.</li>
+<li><strong><code>GuardLowered</code></strong>. The <code>Present</code> handler formats <code>exchange-result</code> with the before and after values.</li>
+<li><strong><code>CueTriggered</code></strong>. <code>CuePlayback</code> routes the cue to the target, the Knight. The fixture's <code>cues.yaml</code> maps
+<code>exchange.recoil</code> to the <code>recoil</code> clip with <code>wait: marker</code>, so the client holds the next event until the clip
+reaches the preset's <code>marker_seconds</code>.</li>
+<li><strong><code>ExchangeFinished</code></strong>. Delivered after the marker. The client is idle and ready, so <strong>Start exchange</strong> enables again.</li>
+</ul>
+<p>An update that starts with pending presentation only continues delivery. It does not run an action step.</p>
+<h2 id="when-something-fails">When something fails</h2>
+<ul>
+<li><strong>An action throws.</strong> The step's events are discarded and take no sequence numbers. The machine clears its stack and
+pending choice and returns to <code>Idle</code>. World writes made before the throw remain. A clingo failure while
+<code>OfferInteractions</code> solves takes this path with a <code>ClingoException</code>.</li>
+<li><strong>A recipient throws or a wait faults.</strong> The step already committed. The client stops, drops queued events, and
+throws with the event's sequence number and cue ID. Recreate the scene to present again.</li>
+<li><strong>A choice is stale.</strong> <code>Select</code> with an old choice ID or an out-of-range index throws and leaves the current offer intact.</li>
+<li><strong>The scene pauses.</strong> The session rejects <code>Submit</code>, <code>Select</code>, and <code>Step</code>. The playback clock stops. Resume continues
+the same session.</li>
+</ul>
+<h2 id="trace-it-yourself">Trace it yourself</h2>
+<p>Run the exchange in the editor with <strong>F6</strong> and watch <strong>Output</strong>. With the <code>Inspector</code> module in the scene, the session prints one
+line per action and one per event.</p>
+<pre><code class="lang-text">Crawl action &lt;action-id&gt; move=&lt;move-id&gt; GoToDestination
+Crawl event #2 action=&lt;action-id&gt; move=&lt;move-id&gt; PathFollowed entity=&lt;entity-id&gt; destination=...
+</code></pre>
+<p>The <strong>Crawl</strong> tab in the editor's Debugger panel shows each entity's components and facts, the last 20 solves, and the
+event log. <a href="../../scripts/docs/inspect-a-running-scene.html">Inspect a running scene</a> ·
+<a href="../../scenes/docs/trace-the-exchange-projector.html">Trace the exchange projector</a></p>
+<h2 id="go-deeper">Go deeper</h2>
+<ul>
+<li><a href="../../src/framework/state/docs/change-action-execution.html">Change action execution</a> for frame order and move IDs.</li>
+<li><a href="../../src/framework/state/docs/change-step-event-delivery.html">Change step event delivery</a> for sequencing.</li>
+<li><a href="../../src/framework/scene/docs/change-presentation-delivery.html">Change presentation delivery</a> for waits, pause, and exit.</li>
+<li><a href="../../src/framework/scene/docs/scene-session-lifecycle.html">Work with a scene session</a> for ownership and disposal.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

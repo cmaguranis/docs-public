@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Author ASP rules in VS Code | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Author ASP rules in VS Code | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="author-asp-rules-in-vs-code">Author ASP rules in VS Code</h1>
+
+<p>Use VS Code to edit a Crawl rule, jump to clingo errors, and run a rule against fixture facts.</p>
+<h2 id="set-up-vs-code">Set up VS Code</h2>
+<p>Install Python 3 and VS Code. Check that <code>code --version</code> works in your terminal. On macOS, use <strong>Shell Command: Install 'code' command in PATH</strong> from the VS Code Command Palette, then open a new terminal. <a href="https://code.visualstudio.com/docs/configure/command-line">VS Code CLI setup</a></p>
+<p>Run one command from the checkout. On Windows, use <code>py -3 src/tools/asp/setup.py</code>.</p>
+<pre><code class="lang-sh">python3 src/tools/asp/setup.py
+</code></pre>
+<p>Setup creates <code>.venv-asp</code>, installs the pinned clingo Python bindings there, and installs <strong>aspls</strong> in the profile targeted by <code>code</code>. It skips dependencies that are already installed. If you already opened the Crawl folder, you can also run <strong>ASP: Set up tooling</strong> from <strong>Tasks: Run Task</strong>. <a href="https://pypi.org/project/clingo/5.8.3/">clingo Python bindings</a> · <a href="https://marketplace.visualstudio.com/items?itemName=paolaguarasci.aspls">aspls</a></p>
+<p>Open the folder with <code>code .</code>, then open <code>src/hazards/Rules/resolution.lp</code>. The status bar should show <strong>ASP</strong>. Aspls starts its language server on first use and provides syntax highlighting, live syntax diagnostics, completion, hover, and go-to-definition.</p>
+<h2 id="run-the-example">Run the example</h2>
+<p>From the Command Palette, choose <strong>Tasks: Run Task</strong>, then choose <strong>ASP: Run hazard fixture</strong>. The Terminal shows what the rogue and guard can do at a chasm.</p>
+<pre><code class="lang-text">tag/2: 2 grounded atoms
+Model 1: approach(rogue,chasm_one,bridge) approach(rogue,chasm_one,jump)
+  tag/2: tag(guard,heavy_armour) tag(rogue,rope)
+SAT
+</code></pre>
+<p>Run <strong>ASP: Test hazard fixture</strong>. Expect <code>PASS: 1 model(s) checked</code>. The task requires the rogue's jump and forbids the armoured guard's jump.</p>
+<h2 id="edit-and-check-a-rule">Edit and check a rule</h2>
+<ul>
+<li><strong>Find a predicate.</strong> Use <strong>Go to Definition</strong> or <strong>Find All References</strong>. <strong>ASP: Index active file</strong> also lists each predicate as name/arity, with program part, role, file, line and column.</li>
+<li><strong>Start an actor rule.</strong> Type <code>crawl-actor</code> in an ASP file and choose the workspace snippet. Use <code>crawl-candidate</code> inside an actor part to keep the actor first in the candidate's bindings tuple.</li>
+<li><strong>Confirm a diagnostic.</strong> Save the file and run <strong>ASP: Lint active file</strong>. Open <strong>Problems</strong> and select a diagnostic to jump to it. The task uses clingo's parser and checks Crawl's program parts and actor rule heads. Aspls has its own parser and can flag syntax that clingo accepts. Crawl disables aspls's single-use predicate hint because C# often supplies a predicate that a rule reads only once.</li>
+<li><strong>Check grounding.</strong> Run <strong>ASP: Check hazard fixture</strong> to check that the rules ground with both actors, or use the CLI's <code>check</code> command with your own facts. Grounding instantiates rules for your inputs and can reveal unsafe variables or undefined predicates that the syntax check cannot see.</li>
+</ul>
+<h2 id="give-a-rule-its-own-test">Give a rule its own test</h2>
+<p>Open the workspace tasks (<code>.vscode/tasks.json</code>) and copy <strong>ASP: Test hazard fixture</strong> with a new <code>label</code>. Keep each argument as a separate string in <code>args</code>.</p>
+<ul>
+<li>Pass the rule file and a small <code>.lp</code> fixture of input facts after <code>test</code>. Use the C# <code>RuleSet.Load</code> call's <code>reads</code> list to identify inputs. Pass <code>--read NAME/ARITY</code> for each input that has no facts in this fixture. This declares the predicate without adding facts. If the base part has a <code>#show candidate/2</code> for an actor part, pass <code>--read candidate/2</code> as Crawl does.</li>
+<li>Repeat <code>--actor SYMBOL</code> for each actor the rule should evaluate. Base grounds once, followed by each actor in order. With no actors, <code>run</code> and <code>test</code> ground only base. For actor rules, test each actor alone and both together in each order. <a href="../../framework/grounding/docs/ground-actor-parts.html">Ground actor parts</a></li>
+<li>Repeat <code>--expect ATOM</code> and <code>--reject ATOM</code> for the shown atoms you require and forbid. Assertions apply to every answer set, or every optimal answer set when the program optimizes. A failure prints the first counterexample. Use <code>--unsat</code> by itself to assert that no answer set exists. Keep passing cases small because the test enumerates applicable answer sets.</li>
+</ul>
+<p>Keep C# tests for typed relations and world fact projection. To turn a live query into a fixture, copy its relevant submitted atoms from <strong>F3 &gt; World analyzer &gt; Solves</strong>. Real entity atoms use <code>e(&quot;GUID&quot;)</code>. The hazard fixture uses short ASP constants. <a href="../../../scenes/docs/trace-the-exchange-projector.html">Trace the exchange projector</a></p>
+<h2 id="use-the-same-checks-from-a-terminal">Use the same checks from a terminal</h2>
+<p>For a terminal-only setup, append <code>--cli-only</code> to the setup command. Then run this from the checkout on macOS or Linux. On Windows, use <code>.venv-asp\Scripts\python.exe</code> for the interpreter.</p>
+<pre><code class="lang-sh">.venv-asp/bin/python src/tools/asp/asp.py check src/hazards/Rules/resolution.lp \
+  src/tools/asp/examples/hazard-facts.lp --read hazard_element/2 --read hazard_area/2
+</code></pre>
+<p>Expect <code>OK: parsed and grounded</code>. With an actor part, <code>check</code> grounds a placeholder actor if you omit <code>--actor</code>. Pass the fixture's real actors when you want to exercise their rules.</p>
+<ul>
+<li>Add <code>--predicate NAME/ARITY</code> to <code>index</code> to narrow the results.</li>
+<li>Add <code>--probe NAME/ARITY</code> to <code>run</code> to see how many atoms of that signature survived grounding and which are true in each model. This works for predicates hidden by <code>#show</code>. Use <code>--models 0</code> to see all reported models, including improving models for optimization programs.</li>
+<li>A CLI status of 2 means invalid input or a tool error. A failed <code>test</code> assertion returns 1. A <code>run</code> that prints either <code>SAT</code> or <code>UNSAT</code> returns 0. A satisfiable model can have zero shown atoms.</li>
+</ul>
+<p>For an unsatisfiable fixture, Potassco's constraint and assumption analysis can identify conflicting rules or facts. For a slow query, compare grounding and solve costs against Crawl's world load test. <a href="https://docs.potassco.org/clingo-explaid/">clingexplaid</a> · <a href="../../framework/grounding/docs/load-baseline.html">Crawl load baseline</a></p>
+<p>Run the authoring tool's own tests with <code>.venv-asp/bin/python src/tools/asp/test_asp.py</code>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

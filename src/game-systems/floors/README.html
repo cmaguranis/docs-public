@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Floors | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Floors | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="floors">Floors</h1>
+
+<p>Turn a <a href="../level-generation/README.html">generated run's link plans</a> into <code>LevelLink</code> entities with
+<code>RunFloors.SpawnLinks</code>. Submit <code>UseLevelLink</code> to move the party and restore the destination floor's state.</p>
+<h2 id="how-floors-persist">How floors persist</h2>
+<p>Mark the party and other entities that must survive a floor change with <code>RunWide</code>. <code>SpawnLinks</code> already marks
+level links. <code>UseLevelLink</code> changes floors with the <code>EnterFloor</code> action. On departure, <code>EnterFloor</code> pushes the world's
+<code>Store</code> action for each remaining entity and records their IDs under the floor in the <code>StoredFloors</code> resource. The
+components stay in the world's <code>StoredEntities</code> resource. On arrival, it pushes <code>Restore</code> for each stored entity on a
+return visit, or calls the scene's <code>IFloorSpawner</code> on a first visit. Then it sets <code>CurrentFloor</code> and emits
+<code>FloorEntered</code>. Spawn the start floor yourself with the spawner before the first step.</p>
+<p>Push <code>EnterFloor(depth)</code> yourself to change floors without a link, as a player respawn on another floor does. It moves
+no entity, so place the party afterwards. Entering the current floor does nothing. Both actions throw
+<code>InvalidOperationException</code> without a <code>CurrentFloor</code> resource or an <code>IFloorSpawner</code> service.</p>
+<pre><code class="lang-mermaid">flowchart TD
+  link[&quot;UseLevelLink can cross&quot;] --&gt; leave[&quot;Store each departing floor entity&quot;]
+  leave --&gt; stored[&quot;StoredFloors keeps the IDs, StoredEntities the components&quot;]
+  leave --&gt; enter{&quot;Has the destination been visited?&quot;}
+  stored -.-&gt;|On return| enter
+  enter --&gt;|Yes| restore[&quot;Restore each stored entity&quot;]
+  enter --&gt;|No| spawn[&quot;IFloorSpawner creates the first visit&quot;]
+  restore --&gt; entered[&quot;Set CurrentFloor, emit FloorEntered&quot;]
+  spawn --&gt; entered
+  entered --&gt; arrival[&quot;UseLevelLink sets the party position, emits FloorChanged&quot;]
+  live[&quot;RunWide entities stay in the world&quot;] -.-&gt; arrival
+</code></pre>
+<p>So a cleared group stays cleared, taken loot stays taken, a broken bridge stays broken and the level manager's swaps stay in
+place. Systems that find rooms by area id, such as <code>Passages.Between</code> and the level manager, never see another floor's rooms.
+<code>Store</code> detaches each entity first: a floor entity in an encounter leaves it, and an effect that targets a floor entity
+expires with <code>EffectExpiredReason.TargetStored</code>. Removing the last member does not end the encounter. Submit
+<code>EndEncounter</code> explicitly when the encounter and its effects should end. Leaving fails with
+<code>InvalidOperationException</code>, and changes nothing, only while the party is in an encounter.</p>
+<p>A dead entity that waits in the respawn queue of <a href="../respawn/README.html#respawn-across-the-floors-of-a-run">Crawl.Respawn</a>
+is not in the floor's stored set. It still respawns only while the party is on the floor it died on. A player who dies
+on another floor than their checkpoint respawns on the checkpoint's floor through <code>EnterFloor</code>.</p>
+<h2 id="link-kinds">Link kinds</h2>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>From</th>
+<th>To</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Stairs</code></td>
+<td>the goal's stair down of floor <code>d</code></td>
+<td>the entry's stair up of floor <code>d + 1</code></td>
+<td>both ways</td>
+</tr>
+<tr>
+<td><code>Drop</code></td>
+<td>a pit in a branch room of floor <code>d</code></td>
+<td>a main-path room of floor <code>d + 1</code></td>
+<td>one way, down</td>
+</tr>
+<tr>
+<td><code>Shortcut</code></td>
+<td>a ladder deep in floor <code>d + 1</code></td>
+<td>a hatch in a branch room of floor <code>d</code></td>
+<td>closed until used from below, then both ways</td>
+</tr>
+<tr>
+<td><code>SecretStair</code></td>
+<td>a room of floor <code>d</code></td>
+<td>a discovery at a branch end of floor <code>d + 1</code></td>
+<td>both ways</td>
+</tr>
+<tr>
+<td><code>Climb</code></td>
+<td>the foot of a rope or ledge on a lower floor</td>
+<td>a floor above</td>
+<td>one way, up. The run generator never plans one, so a generator of your own does</td>
+</tr>
+</tbody>
+</table>
+<p>A link is open or closed (<code>LevelLink.Open</code>). Generated links start open, except a shortcut. Submit
+<code>SetLevelLinkOpen(link, open)</code> to open or close one: it emits <code>LevelLinkOpened</code> or <code>LevelLinkClosed</code> when the state
+changes. To make a link follow a lever or a selector, use the <a href="README.html">link controls</a> library.</p>
+<p><code>UseLevelLink(party, link)</code> handles each direction as follows.</p>
+<table>
+<thead>
+<tr>
+<th>Link and direction</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Closed shortcut, from its <code>From</code> end</td>
+<td>Crosses, then opens the shortcut and emits <code>LevelLinkOpened</code> before <code>FloorChanged</code>.</td>
+</tr>
+<tr>
+<td>Any other closed link, from either end</td>
+<td>Emits <code>LevelLinkLocked</code>. The party stays.</td>
+</tr>
+<tr>
+<td>Drop or climb, from its <code>To</code> end</td>
+<td>Throws <code>InvalidOperationException</code>.</td>
+</tr>
+<tr>
+<td>Other allowed crossing</td>
+<td>Stores the departure floor (<code>EntityStored</code> per entity), brings in the destination (<code>EntityRestored</code> per entity on a return), sets <code>CurrentFloor</code> and emits <code>FloorEntered</code>, then sets the party position and emits <code>FloorChanged</code>.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Emitted by</th>
+<th>Presentation use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EntityStored</code>, <code>EntityRestored</code></td>
+<td>The <code>Store</code> and <code>Restore</code> actions that <code>EnterFloor</code> pushes</td>
+<td>None. Rebuild the floor on <code>FloorEntered</code></td>
+</tr>
+<tr>
+<td><code>FloorEntered(FromFloor, Floor)</code></td>
+<td><code>EnterFloor</code>, after a link crossing or a respawn on another floor</td>
+<td>Show the new floor</td>
+</tr>
+<tr>
+<td><code>FloorChanged(Party, Link, FromFloor, Arrival)</code></td>
+<td><code>UseLevelLink</code>, after <code>FloorEntered</code></td>
+<td>Place the party at the arrival cell</td>
+</tr>
+<tr>
+<td><code>LevelLinkOpened(Link)</code></td>
+<td><code>UseLevelLink</code>, crossing a closed shortcut from below, or <code>SetLevelLinkOpen</code></td>
+<td>Show the link as open</td>
+</tr>
+<tr>
+<td><code>LevelLinkClosed(Link)</code></td>
+<td><code>SetLevelLinkOpen</code></td>
+<td>Show the link as closed</td>
+</tr>
+<tr>
+<td><code>LevelLinkLocked(Link, Floor)</code></td>
+<td><code>UseLevelLink</code>, on a closed link</td>
+<td>Tell the player it is locked</td>
+</tr>
+</tbody>
+</table>
+<p>Check that the party stands at <code>LevelLink.EndOn(floor)</code> before offering the link or submitting the action.
+<code>UseLevelLink</code> checks the floor and direction, and the host checks proximity.</p>
+<p><code>LevelLinkFacts</code> projects <code>level_link(L, Kind)</code>, <code>link_end(L, Floor, Area)</code>, <code>link_open(L)</code> and <code>link_one_way(L)</code>, and
+<code>CurrentFloorFacts</code> projects <code>current_floor(F)</code>.</p>
+<h2 id="example">Example</h2>
+<p>This example builds a world with one stair link by hand, so it runs without clingo. A spawner puts an enemy group on
+each new floor. The group cleared on floor 0 is the same entity, still cleared, after a trip down and back.</p>
+<pre><code class="lang-csharp">using Crawl.Dungeon;
+using Crawl.Entities;
+using Crawl.Floors;
+using Crawl.Core;
+using Crawl.Population;
+using Crawl.State;
+
+var allocator = new UidAllocator();
+var world = new WorldState(allocator);
+var party = world.Entities.Create().Id;
+world.Entities.Set(party, new Position(0, 0, 0));
+world.Entities.Set(party, new RunWide());
+var stairs = world.Entities.Create().Id;
+world.Entities.Set(stairs, new LevelLink(0, LinkKind.Stairs,
+  new LinkEnd(0, 6, new Cell(10, 4)), new LinkEnd(1, 0, new Cell(3, 3)), Open: true));
+world.Entities.Set(stairs, new RunWide());
+world.Resources.Set(new CurrentFloor(0));
+
+var spawner = new GroupSpawner();
+spawner.Spawn(world, 0);
+var group = world.Entities.Query&lt;EnemyGroup&gt;().Single().Id;
+world.Entities.Set(group, world.Entities.Get(group).Get&lt;EnemyGroup&gt;() with { Cleared = true });
+
+var machine = new ActionStackMachine(world, allocator, ActionServices.Empty.With&lt;IFloorSpawner&gt;(spawner));
+foreach (var trip in new[] { &quot;down&quot;, &quot;up&quot; })
+{
+  machine.Run([new UseLevelLink(party, stairs)]);
+  while (machine.Status == MachineStatus.Running)
+  {
+    machine.Step();
+  }
+
+  Console.WriteLine($&quot;{trip}: floor {world.Resources.Get&lt;CurrentFloor&gt;().Depth}&quot;);
+}
+
+Console.WriteLine(world.Entities.Get(group).Get&lt;EnemyGroup&gt;().Cleared);
+
+sealed class GroupSpawner : IFloorSpawner
+{
+  public void Spawn(WorldState world, int floor) =&gt;
+    world.Entities.Set(world.Entities.Create().Id, new EnemyGroup(2, floor + 1, false, []));
+}
+</code></pre>
+<pre><code class="lang-text">down: floor 1
+up: floor 0
+True
+</code></pre>
+<h2 id="play-a-generated-run">Play a generated run</h2>
+<p>A generated run works the same way. <code>RunFloors.SpawnLinks</code> creates the link entities and returns them indexed by
+link id, and the spawner fills each floor's rooms the first time the party arrives. Fill a floor with its own
+<code>RunFloor.Seed</code> and its spec's <code>LevelIndex</code>. The <code>StoredFloors</code> resource needs no setup. This example takes the stairs down on seed 4 and needs
+clingo installed.</p>
+<pre><code class="lang-csharp">using Crawl.Dungeon;
+using Crawl.Floors;
+using Crawl.Core;
+using Crawl.Population;
+using Crawl.State;
+
+var run = DungeonRun.Generate(new RunSpec(Floors: 3), seed: 4);
+var allocator = new UidAllocator();
+var world = new WorldState(allocator);
+var links = RunFloors.SpawnLinks(world, run);
+var party = world.Entities.Create().Id;
+world.Entities.Set(party, new RunWide());
+world.Entities.Set(party, DungeonRun.StairCell(run.Floors[0].Level, down: false).Centre());
+world.Resources.Set(new CurrentFloor(0));
+var spawner = new FillSpawner(run);
+spawner.Spawn(world, 0);
+
+var machine = new ActionStackMachine(world, allocator, ActionServices.Empty.With&lt;IFloorSpawner&gt;(spawner));
+var stairs = links[run.LinksOn(0).First(l =&gt; l.Kind == LinkKind.Stairs).Id];
+machine.Run(new UseLevelLink(party, stairs));
+while (machine.Status == MachineStatus.Running)
+{
+  machine.Step();
+}
+
+Console.WriteLine($&quot;floor {world.Resources.Get&lt;CurrentFloor&gt;().Depth}: {world.Entities.Query&lt;EnemyGroup&gt;().Count()} enemy groups&quot;);
+
+sealed class FillSpawner(DungeonRun run) : IFloorSpawner
+{
+  public void Spawn(WorldState world, int floor)
+  {
+    var f = run.Floors[floor];
+    PopulationSpawner.Spawn(world, RoomFiller.Fill(f.Level.Rooms, FillCatalog.Default(), f.Spec.LevelIndex, f.Seed));
+  }
+}
+</code></pre>
+<pre><code class="lang-text">floor 1: 3 enemy groups
+</code></pre>
+<p>A spawner may also place hazards and passages, as the scene's does. Give the party <code>RunWide</code>, or leaving a floor
+stores the party with it.</p>
+<p>In a Godot scene, the dungeon scene's <code>RunModule</code> does this wiring: it creates the links, supplies the spawner from each
+floor's <code>LevelModule</code>, and gives each floor its own level manager. See <a href="../../../scenes/dungeon/README.html#walk-a-run-of-floors">the dungeon scene guide</a>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

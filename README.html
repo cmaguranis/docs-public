@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Crawl3 | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Crawl3 | Crawl3 ">
+      
+      
+      <link rel="icon" href="favicon.ico">
+      <link rel="stylesheet" href="public/docfx.min.css">
+      <link rel="stylesheet" href="public/main.css">
+      <meta name="docfx:navrel" content="toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="index.html">
+            <img id="logo" class="svg" src="logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="crawl3">Crawl3</h1>
+
+<p>This repository contains a reusable gameplay framework for Godot .NET and Crawl, a game built with it.
+The framework runs gameplay actions against an entity world and realizes multi-story level layouts with constrained wave function collapse (WFC).
+Crawl supplies its own scenes, game rules, assets, and content. See <a href="docs/guide/framework-and-game.html">Framework and game</a>
+for where each kind of change belongs.</p>
+<ul>
+<li><a href="docs/guide/developer-getting-started-linux.html">Set up a Linux development checkout</a>, including a fresh container,
+Godot .NET, native dependencies, and editor and art tooling.</li>
+<li><a href="#get-started">Build this checkout</a> and <a href="#run-the-exchange-fixture">run the exchange fixture</a> to see one action query
+clingo, offer a choice, move an actor, apply an effect and play a cue.</li>
+<li><a href="docs/guide/create-a-game.html">Create a game from scratch</a> with the <code>dotnet new</code> templates, wire a <a href="docs/guide/minimal-scene.html">minimal runnable scene</a>, or <a href="docs/guide/recipes.html">find a recipe</a>
+for a change to an existing game.</li>
+<li><a href="src/game-systems/level-generation/README.html">Generate a level and realize it with WFC</a> and <a href="src/godot/level-rendering/README.html">render it in Godot</a>.</li>
+<li><a href="src/framework/content/README.html#items-and-equipment">Author items, inventory and equipment</a> to equip a combatant or use a consumable.</li>
+<li><a href="scenes/combat/README.html">Play in-place combat</a> in the two-room level or <a href="scenes/dungeon/README.html#replay-the-playable-dungeon-catalog">choose a generated fight in New Game</a>.</li>
+</ul>
+<p>Each scene owns an entity world and an action stack. Author moves and interactions in YAML, implement their
+procedures in C#, and put player-facing text in Fluent. The Godot client delivers committed events to presentation
+before it runs the next step.</p>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li>.NET 10 SDK.</li>
+<li>Godot 4.8 beta 3 with .NET (Mono). The commands below assume macOS and this path:
+<code>GODOT=/Applications/Godot_mono.app/Contents/MacOS/Godot</code>.</li>
+<li>clingo 5.8.3 for world queries. On Apple Silicon macOS, run <code>brew install clingo</code>. Scenes that never solve run
+without it. <a href="src/framework/clingo/README.html">clingo setup</a></li>
+</ul>
+<h2 id="get-started">Get started</h2>
+<p>From the repository root, build, import, and run the unit tests.</p>
+<pre><code class="lang-sh">GODOT=/Applications/Godot_mono.app/Contents/MacOS/Godot
+dotnet build Crawl3.slnx
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --import
+dotnet test Crawl3.slnx
+</code></pre>
+<p>Install clingo before running the test suite. The clingo, grounding, content and scene tests use it.
+Once the build and import succeed, <a href="#run-the-exchange-fixture">open a fixture</a>. Use
+<a href="docs/guide/architecture.html">the architecture guide</a> to find the library that owns a behavior, or
+<a href="docs/guide/action-lifecycle.html">trace an action</a> from the button press to its animation.</p>
+<h2 id="create-your-own-game">Create your own game</h2>
+<p>Follow <a href="docs/guide/create-a-game.html">Create a game from scratch</a> to make a separate Godot project, run your first
+move, and verify the game and content. See the <a href="templates/README.html">template reference</a> for options and item templates.</p>
+<h2 id="play-a-seeded-dungeon">Play a seeded dungeon</h2>
+<p>Press <strong>F5</strong> in Godot to open the Maaack main menu. Choose <strong>New Game</strong>, then <strong>Generate</strong> to walk the
+seed-42 dungeon. Find the key, open its matching door, pull the lever, and cross the exit. Change the seeds,
+encounter, or topology before generating another layout.
+See <a href="scenes/dungeon/README.html">dungeon scenes</a> for the dungeon controls and smoke checks.</p>
+<h2 id="run-the-mixed-arena">Run the mixed arena</h2>
+<p>Open <code>scenes/world/World.tscn</code> in the editor and press <strong>F6</strong>. The arena starts
+with an idle Rogue and Knight. Press <strong>Esc</strong> for the pause menu and choose <strong>Exit Game</strong> to close the run.</p>
+<p>Press <strong>F3</strong> in the arena and open <strong>Debugger</strong> in the Dear ImGui workbench. Enter <code>crawl_submit action:set-counter</code> and then <code>crawl_step</code>. The
+first event reports <code>CounterSet(12)</code> with sequence <code>1</code>, and the session returns to <code>Idle</code>.
+<a href="scripts/docs/drive-a-scene-from-the-terminal.html">Drive a scene from the terminal</a> walks through a YAML move and
+both answers to its choice. <a href="scripts/docs/inspect-a-running-scene.html">Inspect a running scene</a> covers the profiler,
+world analyzer, and scene-specific tools.</p>
+<h2 id="play-the-initiative-trial">Play the initiative trial</h2>
+<p>Open <code>scenes/initiative/InitiativeField.tscn</code> in Godot and press <strong>F6</strong> to replay the legacy
+patrol-to-arena fight. Use the <a href="scenes/initiative/README.html">Initiative Trial guide</a> when comparing arena behavior
+with <a href="scenes/combat/README.html">in-place combat</a>.</p>
+<h2 id="run-the-exchange-fixture">Run the exchange fixture</h2>
+<p>Open <code>Tests/ExchangeFixture.tscn</code> and press <strong>F6</strong>. Click <strong>Start exchange</strong> and choose
+<strong>Engage</strong>. The Rogue moves toward the Knight, the Knight's Guard drops from <code>5</code> to <code>3</code>, and the Knight recoils.
+The Engage option is an interaction that <code>Tests/fixtures/exchange/interactions.yaml</code> defines, and the
+solver offers it because the Rogue is ready and shares an encounter with an armoured opponent. This needs clingo. <a href="scenes/docs/run-the-exchange-fixture.html">Run and extend the exchange fixture</a></p>
+<h2 id="query-world-facts">Query world facts</h2>
+<p>Use the <a href="src/framework/grounding/README.html">grounding guide</a> to register a <a href="src/framework/grounding/docs/register-a-component-projector.html">component projector</a> and call
+a solve from an action. With clingo installed, open <code>Tests/WorldFactsSmoke.tscn</code> and press <strong>F6</strong>. The Output panel
+shows one marked member, and the check verifies that the next solve omits the row after the member leaves.</p>
+<pre><code class="lang-sh">&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/WorldFactsSmoke.tscn
+# CRAWL3_WORLD_FACTS_OK
+</code></pre>
+<h2 id="other-fixtures">Other fixtures</h2>
+<p>The <a href="Tests/README.html">fixtures and smokes guide</a> lists smoke scenes and shows how to write one on <code>SmokeRunner</code>.</p>
+<ul>
+<li><code>Tests/KaykitSmoke.tscn</code>: the Knight recoils, the clip marker releases the next event, and a world
+pulse follows. <a href="addons/crawl/docs/present-a-cue.html">Present a cue</a></li>
+<li><code>Tests/NavigationSmoke.tscn</code>: a character runs around a pillar, walks, and hops onto a ledge.
+<a href="src/framework/capabilities/Pathfinding/docs/go-to-a-destination.html">Go to a destination</a></li>
+<li><code>Tests/MovingPlatformSmoke.tscn</code>: a character boards a ferry, rides two stops across a
+gap and steps off. Prints <code>CRAWL3_MOVING_PLATFORM_OK</code>. <a href="src/game-systems/environments/README.html">Environments</a></li>
+<li><code>Tests/SceneCompositionSmoke.tscn</code> with its fixture scene (<code>Tests/SceneCompositionFixture.tscn</code>): two independent sessions run a plain action and both
+branches of a YAML move. <a href="src/framework/content/README.html">Content</a></li>
+<li><code>Tests/NpcBrainSmoke.tscn</code>: a sentry patrols, spots the player, chases in real time, then thinks
+once per turn in an encounter. Prints <code>CRAWL3_NPC_BRAIN_OK</code>. <a href="src/framework/ai/README.html">AI</a></li>
+<li><code>Tests/ApproachSlotsSmoke.tscn</code> sends twenty NPCs toward six slots and shows claims in
+world space. <a href="addons/crawl_ai/README.html#inspect-approaches-in-world">Overlay controls</a></li>
+<li><code>Tests/AiDebuggerRoundTrip.gd</code>: runs the sentry demo under <code>--remote-debug</code> and plays the
+remote AI debug protocol: register, views, pause, force, step, mode and hot reload. Prints
+<code>CRAWL3_AI_DEBUGGER_OK</code>. <a href="addons/crawl_ai/README.html">AI debugger</a></li>
+<li><a href="scenes/combat/README.html#verify-combat">In-place combat smokes</a> check opening attacks, party commands and timing.</li>
+<li><a href="scenes/dungeon/README.html#replay-the-playable-dungeon-catalog">Dungeon combat smoke</a> plays the five generated combat presets.</li>
+<li><code>Tests/InputActionsSmoke.tscn</code>: presses keys and joypad buttons, holds a press while the
+session is busy, remaps <code>interact</code> through Maaack's settings, and splits two local players by joypad. Prints
+<code>CRAWL3_INPUT_ACTIONS_OK</code>. <a href="addons/crawl/runtime/input/README.html">Input actions</a></li>
+<li><code>Tests/InteractablesSmoke.tscn</code>: a hero body walks into activation zones, opens a locked
+door with its key, empties a chest and flips an automatic lever. Prints <code>CRAWL3_INTERACTABLES_OK</code>.
+<a href="src/game-systems/environments/README.html">Environments</a></li>
+<li><code>Tests/LootSmoke.tscn</code>: a slime dies, its pickup appears, and the hero walks over and picks the
+coins up into its pack. Prints <code>CRAWL3_LOOT_OK</code>. <a href="src/game-systems/inventory/README.html">Inventory</a></li>
+<li><code>Tests/LocalizationSmoke.tscn</code>: the localization autoload configures <code>GameText</code> from the
+embedded Fluent files, and formatting without a localizer throws. Prints <code>CRAWL3_LOCALIZATION_OK</code>.
+<a href="src/framework/localization/README.html">Localization</a></li>
+</ul>
+<h2 id="libraries">Libraries</h2>
+<p>Source libraries live in three layers under <a href="src/README.html"><code>src/</code></a>: plain .NET <a href="src/framework/README.html">Framework</a> primitives, composed <a href="src/game-systems/README.html">Game Systems</a>, and <a href="src/godot/README.html">Godot libraries</a>.</p>
+<h3 id="layer-1-framework-srcframework">Layer 1: Framework (<code>src/framework/</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Namespace</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="src/framework/core/README.html">core</a></td>
+<td><code>Crawl.Core</code></td>
+<td>Runtime GUIDs (<code>UidAllocator</code>), Fluent <code>Text</code> keys, and utility scoring curves.</td>
+</tr>
+<tr>
+<td><a href="src/framework/entities/README.html">entities</a></td>
+<td><code>Crawl.Entities</code></td>
+<td>Immutable entity-component store (<code>EntityStore</code>, <code>Position</code>, <code>Tags</code>) and planar geometry.</td>
+</tr>
+<tr>
+<td><a href="src/framework/state/README.html">state</a></td>
+<td><code>Crawl.State</code></td>
+<td>World state, snapshots, checkpoints, <code>ActionStackMachine</code>, events, reactions, and ongoing effects.</td>
+</tr>
+<tr>
+<td><a href="src/framework/clingo/README.html">clingo</a></td>
+<td><code>Crawl.Clingo</code></td>
+<td>Managed wrapper over the native clingo C API.</td>
+</tr>
+<tr>
+<td><a href="src/framework/grounding/README.html">grounding</a></td>
+<td><code>Crawl.Grounding</code></td>
+<td>Typed ASP relations, fact projectors, and <code>ISolver</code> / <code>WorldSolver</code>.</td>
+</tr>
+<tr>
+<td><a href="src/framework/localization/README.html">localization</a></td>
+<td><code>Crawl.Localization</code></td>
+<td>Fluent catalog loader and locale-fallback formatter.</td>
+</tr>
+<tr>
+<td><a href="src/framework/scene/README.html">scene</a></td>
+<td><code>Crawl.Scene</code></td>
+<td><code>SceneSession</code>, presentation event delivery, cue routing, and optional inspection.</td>
+</tr>
+<tr>
+<td><a href="src/framework/content/README.html">content</a></td>
+<td><code>Crawl.Content</code></td>
+<td>Startup YAML compilers for moves, interactions, objects, and encounter kinds.</td>
+</tr>
+<tr>
+<td><a href="src/framework/generators/README.html">generators</a></td>
+<td><code>Crawl.Generators</code></td>
+<td>Weighted YAML oracle tables with conditional filtering.</td>
+</tr>
+<tr>
+<td><a href="src/framework/capabilities/README.html">capabilities</a></td>
+<td><code>Crawl.Capabilities</code></td>
+<td>Character capabilities (movement, perception, health, stun) and pathfinding contracts (<code>Pathfinding/</code>).</td>
+</tr>
+<tr>
+<td><a href="src/framework/ai/README.html">ai</a></td>
+<td><code>Crawl.AI</code></td>
+<td>State-machine NPC brains with utility scoring, approach slots, and intensity/tempo directors.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="layer-2-game-systems-srcgame-systems">Layer 2: Game systems (<code>src/game-systems/</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Namespace</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="src/game-systems/level-generation/README.html">level-generation</a></td>
+<td><code>Crawl.LevelGeneration</code></td>
+<td>Mission graphs, room prefabs, spatial validation, and constrained WFC realization.</td>
+</tr>
+<tr>
+<td><a href="src/game-systems/environments/README.html">environments</a></td>
+<td><code>Crawl.Environments</code></td>
+<td>Doors, chests, switches, activation rules, and moving platforms with riders.</td>
+</tr>
+<tr>
+<td><a href="src/game-systems/chemistry/README.html">chemistry</a></td>
+<td><code>Crawl.Chemistry</code></td>
+<td>Elemental interactions (fire, water, temperature, electricity, airflow) and hazards.</td>
+</tr>
+<tr>
+<td><a href="src/game-systems/inventory/README.html">inventory</a></td>
+<td><code>Crawl.Items</code></td>
+<td>Item definitions, immutable inventories, equipment, loot tables, and pickups.</td>
+</tr>
+<tr>
+<td><a href="src/game-systems/combat/README.html">combat</a></td>
+<td><code>Crawl.Combat</code></td>
+<td>Engagement, initiative, timed orders, opening advantage, and move execution.</td>
+</tr>
+<tr>
+<td><a href="src/game-systems/respawn/README.html">respawn</a></td>
+<td><code>Crawl.Respawn</code></td>
+<td>Checkpoints, lives, game over, and ID-preserving entity respawns.</td>
+</tr>
+<tr>
+<td><a href="src/game-systems/floors/README.html">floors</a></td>
+<td><code>Crawl.Floors</code></td>
+<td>Multi-floor run state, transitions, and control-bound floor links.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="layer-3-godot-integration-srcgodot--addons">Layer 3: Godot integration (<code>src/godot/</code> &amp; <code>addons/</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Namespace</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="src/godot/level-rendering/README.html">level-rendering</a></td>
+<td><code>Crawl.LevelRendering</code></td>
+<td>Runtime <code>ArrayMesh</code> and <code>StaticBody3D</code> collision builders for realized level plans.</td>
+</tr>
+<tr>
+<td><a href="addons/crawl/README.html">Crawl addon</a></td>
+<td><code>Crawl3.*</code></td>
+<td>Reusable Godot <code>BaseGameScene</code>, scene modules, input, presentation, level look, and editor plugin.</td>
+</tr>
+<tr>
+<td><a href="addons/crawl_ai/README.html">Crawl AI addon</a></td>
+<td><code>Crawl3.AI</code></td>
+<td><code>BrainsModule</code>, brain driver, and NPC brain inspector.</td>
+</tr>
+</tbody>
+</table>
+<p>To validate game data, reference <a href="src/tools/contentcheck/README.html">Crawl.ContentCheck</a> from a console project. It
+compiles the game's content and reports errors with file and line. The <a href="addons/crawl/README.html">editor plugin</a> runs the
+same project.</p>
+<p><a href="scripts/README.html">scripts/</a> contains demo and debug client code. <a href="scenes/README.html">scenes/</a> contains Crawl's scenes and game-side composition.</p>
+<h3 id="library-dependencies">Library dependencies</h3>
+<p>Dependencies flow downward from the game and Godot integration through composed game systems to standalone framework primitives. See <a href="src/README.html"><code>src/README.md</code></a> for the placement litmus test.</p>
+<pre><code class="lang-mermaid">flowchart TD
+  game[&quot;Crawl Game&lt;br/&gt;game/ · scenes/ · scripts/ · data/&quot;]
+  addons[&quot;Layer 3a: Godot Addons&lt;br/&gt;addons/crawl/ · addons/crawl_ai/&quot;]
+  godot[&quot;Layer 3b: Godot Libraries&lt;br/&gt;src/godot/level-rendering&quot;]
+  systems[&quot;Layer 2: Game Systems&lt;br/&gt;src/game-systems/*&quot;]
+  framework[&quot;Layer 1: Framework&lt;br/&gt;src/framework/*&quot;]
+
+  game --&gt; addons
+  game --&gt; godot
+  game --&gt; systems
+  game --&gt; framework
+  addons --&gt; godot
+  addons --&gt; systems
+  addons --&gt; framework
+  godot --&gt; systems
+  godot --&gt; framework
+  systems --&gt; framework
+</code></pre>
+<h2 id="repository-layout">Repository layout</h2>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/</code></td>
+<td>Layered libraries (<code>framework/</code>, <code>game-systems/</code>, <code>godot/</code>), <a href="src/tools/contentcheck/README.html">content check</a>, and CLI/editor tools</td>
+</tr>
+<tr>
+<td><code>src/tests/</code></td>
+<td>One xUnit project per library plus <code>scene.Tests</code> and <code>test-support</code></td>
+</tr>
+<tr>
+<td><code>addons/crawl/</code></td>
+<td>Reusable Godot scripts (<code>runtime/</code>), guides (<code>docs/</code>), and editor plugin. <a href="addons/crawl/README.html">Crawl addon</a></td>
+</tr>
+<tr>
+<td><code>addons/crawl_ai/</code></td>
+<td><code>BrainsModule</code>, brain driver, and NPC brain inspector. <a href="addons/crawl_ai/README.html">Crawl AI addon</a></td>
+</tr>
+<tr>
+<td><code>scripts/</code></td>
+<td>Demo and debug client code: <code>debug/</code> (counter demo) and <code>text/</code> (menu title)</td>
+</tr>
+<tr>
+<td><code>scenes/</code></td>
+<td><a href="scenes/README.html">Godot scenes</a>, including the mixed arena, generated dungeons, and Initiative Trial</td>
+</tr>
+<tr>
+<td><code>data/</code></td>
+<td>Fluent text in <code>data/text/&lt;locale&gt;/</code> and presentation YAML in <code>data/presentation/</code></td>
+</tr>
+<tr>
+<td><code>Tests/</code></td>
+<td>Development scenes, smoke checks, and their fixtures</td>
+</tr>
+<tr>
+<td><code>templates/</code></td>
+<td>The <code>dotnet new</code> template pack: <code>crawl-game</code> and item templates. <a href="templates/README.html">Templates</a></td>
+</tr>
+<tr>
+<td><code>maaack/</code>, <code>addons/</code></td>
+<td>Menu, pause, and options scenes from Maaack's Game Template, and the Dear ImGui Godot backend</td>
+</tr>
+<tr>
+<td><code>art/</code></td>
+<td>KayKit models, animations, and props</td>
+</tr>
+<tr>
+<td><code>docs/guide/</code></td>
+<td>Architecture, action lifecycle, minimal scene, recipes, and <a href="docs/guide/performance.html">efficient code</a></td>
+</tr>
+<tr>
+<td><code>docs/site/</code></td>
+<td>Documentation site build</td>
+</tr>
+</tbody>
+</table>
+<h2 id="author-asp-rules">Author ASP rules</h2>
+<p>Open Crawl in VS Code and use the <a href="src/tools/asp/README.html">ASP authoring guide</a> to set up highlighting, completion, linting, and fixture tasks.</p>
+<h2 id="change-a-framework-primitive">Change a framework primitive</h2>
+<ul>
+<li><a href="src/framework/state/docs/change-action-execution.html">Change action execution</a>.</li>
+<li><a href="addons/crawl/docs/change-character-playback.html">Change character playback</a>.</li>
+<li><a href="src/framework/scene/docs/change-presentation-delivery.html">Change presentation delivery</a>.</li>
+<li><a href="src/framework/state/docs/change-step-event-delivery.html">Change step event delivery</a> or <a href="src/framework/scene/docs/scene-session-lifecycle.html">trace the session lifecycle</a>.</li>
+<li><a href="src/framework/state/docs/change-effect-application.html">Change effect application</a>.</li>
+<li><a href="src/framework/content/docs/move-catalog-lint.html">Change move catalog validation</a>.</li>
+<li><a href="src/framework/grounding/docs/change-world-fact-projection.html">Change world fact projection</a> or <a href="src/framework/grounding/docs/change-world-grounding.html">world grounding</a>.</li>
+<li><a href="src/framework/core/Identity/docs/change-runtime-ids.html">Change runtime ID issuance</a>.</li>
+<li><a href="src/framework/entities/docs/change-the-entity-store.html">Change the entity store</a>.</li>
+<li><a href="src/framework/state/docs/change-world-snapshots.html">Change world snapshots</a>.</li>
+<li><a href="scripts/docs/change-menu-routing.html">Change menu routing</a>.</li>
+<li><a href="docs/guide/subsystem-analysis.html">Review a subsystem with ripgrep, ast-grep, and Roslyn</a>.</li>
+</ul>
+<h2 id="verify">Verify</h2>
+<p>After the <a href="#get-started">build and import</a>, run the unit tests, style check and headless smoke scenes from the
+repository root. Keep clingo installed for solver-backed tests and smokes.</p>
+<pre><code class="lang-sh">GODOT=/Applications/Godot_mono.app/Contents/MacOS/Godot
+dotnet test Crawl3.slnx
+dotnet format style Crawl3.slnx --diagnostics IDE0011 --verify-no-changes --no-restore
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/FrameworkArenaSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/DungeonNewGameSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/DungeonMissionSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/DungeonLiftSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/DungeonSystemicSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/DungeonChemistrySmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/DungeonPatrolSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/DungeonEscortSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/DungeonWalkSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/DungeonSharedStairSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/DungeonCatalogSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/DungeonCombatSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/DungeonCombatCheckpointSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/InPlaceCombatSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/InitiativeFieldSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/InitiativeTrialSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/InitiativeDeliverySmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/InitiativeHazardsSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/InitiativeTacticsSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/InitiativeTimingSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/InitiativeEvasionSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/InitiativeCrowdSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/KaykitSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/NavigationSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/MovingPlatformSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/SceneCompositionSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/WorldFactsSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/ExchangeFixtureSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/LocalizationSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/InputActionsSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/LootSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/NpcBrainSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/ApproachSlotsSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/RespawnSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/InteractablesSmoke.tscn
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --script res://Tests/AiDebuggerRoundTrip.gd
+</code></pre>
+<p>Check each smoke's <a href="Tests/README.html">success marker</a> as well as its exit code. After changing world fact projection, relations, or
+the solver, also run the <a href="src/framework/grounding/docs/load-baseline.html">load test</a>.</p>
+<h3 id="yaml-authoring">YAML authoring</h3>
+<p>Use the Red Hat YAML extension for IntelliSense and run <code>uv run --script src/tools/yaml-lint/lint.py</code> to validate
+Crawl's YAML files. See the <a href="src/tools/yaml-lint/README.html">YAML authoring guide</a> to add or update a schema.</p>
+<h3 id="template-test">Template test</h3>
+<pre><code class="lang-sh">dotnet test templates/tests/templates.Tests.csproj
+</code></pre>
+<p>The template test creates each template in a temporary directory, then builds and tests it. It takes several minutes and
+is not part of <code>dotnet test Crawl3.slnx</code>. Run it after you change anything under <code>templates/</code> or <code>addons/crawl/</code>.</p>
+<h2 id="documentation-site">Documentation site</h2>
+<p>The <a href="docs/site/README.html">documentation site build</a> combines these guides with the API reference generated from XML
+comments. Contributor rules, including documentation style, are in <code>AGENTS.md</code>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

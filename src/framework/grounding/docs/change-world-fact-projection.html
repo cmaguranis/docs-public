@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Change world fact projection | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Change world fact projection | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../index.html">
+            <img id="logo" class="svg" src="../../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="change-world-fact-projection">Change world fact projection</h1>
+
+<p>Before changing projection, trace each fact from its world record, component or resource to the typed snapshot.</p>
+<ol>
+<li><code>WorldState.Capture()</code> collects the current entities, component values, resources and active encounter membership.</li>
+<li><code>FactSnapshot.Build</code> emits an <code>entity/1</code> fact for each entity and dispatches each component by its exact runtime
+type. Components with no registered projector contribute no facts. A projector that emits a relation missing from
+its <code>Relations</code> list throws <code>InvalidOperationException</code> here.</li>
+<li>After the entities, <code>FactSnapshot.Build</code> dispatches each world resource in the capture by its exact runtime type to
+its <code>ResourceProjector</code>, with the same declared-relation check. Resources with no registered projector contribute no
+facts. A resource origin has no entity ID.</li>
+<li><code>WorldFacts</code> reads encounter membership from the capture. Empty encounters still contribute <code>encounter/1</code> facts.</li>
+<li><code>Fact</code> validates arity, argument kind and numeric bounds against its <code>Relation</code>. The snapshot deduplicates equal
+facts by their text and sorts them ordinally. <code>WorldSolver</code> passes each fact's clingo atom to the solver without
+converting it again.</li>
+</ol>
+<p>Pass <code>captureOrigins: true</code> to keep an origin for every emission before facts are deduplicated. Inspect
+<code>snapshot.Origins[fact]</code> for the emitter name, the full entity or encounter IDs, and the source values captured as
+display text. An equal atom emitted twice still appears once in <code>snapshot.Facts</code>, with two origins. Origins never hold
+a projector or its source record.</p>
+<p>World state owns membership. To test a membership change, build a fact snapshot, remove the membership through
+<code>WorldState.LeaveEncounter</code>, and build another snapshot from a new capture. Expect the old membership only in the first
+snapshot and both existence facts in the second.</p>
+<p>To add a built-in relation, add it to <code>Relations</code> and to the built-in list at the top of <code>FactProjectors</code>, project it
+in <code>FactSnapshot</code> or <code>WorldFacts</code>, and reserve its name in <code>Relations.IsReservedName</code>. Rule sets then list it in <code>reads</code> like any other
+relation.</p>
+<p>Run <code>dotnet test src/tests/grounding.Tests/grounding.Tests.csproj</code> for focused checks of snapshot isolation,
+registration and validation. Apply the repository load test guidance (<code>AGENTS.md</code>) when changing projection or
+relation ranges.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

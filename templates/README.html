@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Templates | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Templates | Crawl3 ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="templates">Templates</h1>
+
+<p>Use <code>dotnet new crawl-game</code> to start a Godot .NET game backed by a Crawl3 checkout, then use the item templates to
+add components, effects, moves, interactions, reactions or scene modules.</p>
+<p>For the first runnable game, start with <a href="../docs/guide/create-a-game.html">Create a game from scratch</a>.</p>
+<p>New games reference the <a href="../src/game-systems/level-generation/README.html">constrained WFC level realization engine</a>. You can solve a footprint directly in game code and add the <a href="../src/game-systems/level-generation/README.html">Godot renderer</a> when you want a mesh.</p>
+<h2 id="install">Install</h2>
+<p>Pass the Crawl3 repository root to <code>dotnet new install</code>. The game template copies
+<code>addons/crawl/</code> and <code>addons/imgui-godot/</code> from that checkout. If you install only <code>templates/</code>, template loading fails with
+&quot;Failed to load the template 'Crawl game'&quot;.</p>
+<pre><code class="lang-sh">dotnet new install /path/to/crawl3
+</code></pre>
+<pre><code class="lang-text">Crawl component     crawl-component    [C#]      Crawl/Game/Component
+Crawl effect        crawl-effect       [C#]      Crawl/Game/Effect
+Crawl game          crawl-game         [C#]      Crawl/Godot/Game
+Crawl interaction   crawl-interaction  [C#]      Crawl/Godot/Game
+Crawl move          crawl-move         [C#]      Crawl/Godot/Game
+Crawl reaction      crawl-reaction     [C#]      Crawl/Game/Reaction
+Crawl scene module  crawl-module       [C#]      Crawl/Godot/Game
+</code></pre>
+<p>To remove the pack, run <code>dotnet new uninstall /path/to/crawl3</code>. After you change a template in the checkout, run
+<code>dotnet new install</code> again.</p>
+<p>If installation warns that multiple templates use the same identity, a nested checkout may contain an older copy. Stage just the package inputs in a directory you can keep installed. From the checkout root:</p>
+<pre><code class="lang-sh">pack=&quot;$(mktemp -d)&quot;
+mkdir -p &quot;$pack/templates&quot; &quot;$pack/addons&quot;
+cp -R templates/crawl-* &quot;$pack/templates/&quot;
+cp -R addons/crawl addons/imgui-godot &quot;$pack/addons/&quot;
+dotnet new install &quot;$pack&quot;
+</code></pre>
+<p>Use your original checkout for <code>--crawl-root</code> when creating the game.</p>
+<h2 id="create-a-game">Create a game</h2>
+<p>Run this from a parent directory outside the framework checkout so the game has its own project root.</p>
+<pre><code class="lang-sh">dotnet new crawl-game -n MyGame --crawl-root /path/to/crawl3
+cd MyGame
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-n</code>, <code>--name</code></td>
+<td>the folder name</td>
+<td>The game name. It names the <code>.csproj</code> file and the test project. Any name works, including a Crawl library's name such as <code>Dungeon</code>, because each library's assembly is named after its namespace, such as <code>Crawl.Dungeon</code>.</td>
+</tr>
+<tr>
+<td><code>--crawl-root</code></td>
+<td><code>../crawl3</code></td>
+<td>The Crawl3 checkout. A relative path is relative to the new game folder. The game, its tests and the content check share the <code>CrawlRoot</code> property in the generated <code>Directory.Build.props</code>. Absolute paths stay as supplied and relative paths resolve from the game root. Override it later with <code>dotnet build -p:CrawlRoot=/other/checkout</code>.</td>
+</tr>
+<tr>
+<td><code>--game-namespace</code></td>
+<td><code>Game</code></td>
+<td>The C# namespace of the game code. The item templates take the same parameter and must use the same value.</td>
+</tr>
+</tbody>
+</table>
+<p>For a game that hosts generated levels, set <code>&lt;CrawlLevels&gt;true&lt;/CrawlLevels&gt;</code> in its project file. This includes the level visuals and the <a href="../src/game-systems/level-generation/README.html">level generation</a> libraries.</p>
+<p>You get one scene, one component with its projector, one rule set, one YAML move, one object and English text, all
+working together. Pressing <strong>Rest</strong> heals the hero when a rule says the hero is wounded.
+Use the <a href="../Tests/README.html#run-a-standalone-smoke-in-a-generated-game">standalone Godot smoke example</a> to check a generated game headlessly.</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MyGame.csproj</code>, <code>project.godot</code></td>
+<td>The Godot .NET project. The Crawl editor plugin is enabled.</td>
+</tr>
+<tr>
+<td><code>scenes/Main.tscn</code></td>
+<td>The starter scene. It mounts <code>GameModule</code> as a child node.</td>
+</tr>
+<tr>
+<td><code>scripts/</code></td>
+<td>Godot-only code. <code>GameModule.cs</code> wires in the content and rule sets and draws the <strong>Rest</strong> button and result text through ImGui.</td>
+</tr>
+<tr>
+<td><code>addons/crawl/</code></td>
+<td>The <a href="../addons/crawl/README.html">Crawl addon</a>, copied from Crawl3: the client scripts such as <code>BaseGameScene</code>, <code>GameText</code> and <code>InspectorModule</code>, and the editor plugin.</td>
+</tr>
+<tr>
+<td><code>game/</code></td>
+<td>Godot-free game code: <code>Health</code>, <code>HealthFacts</code>, <code>Rest</code>, <code>GameRules</code> and <code>GameContent.cs</code>, which holds every registration.</td>
+</tr>
+<tr>
+<td><code>data/</code></td>
+<td><code>moves/</code>, <code>objects/</code> and <code>interactions/</code> YAML, <code>rules/*.lp</code> and <code>text/en/*.ftl</code>.</td>
+</tr>
+<tr>
+<td><code>tests/</code></td>
+<td>An xUnit project that links <code>game/</code> and reads <code>data/</code> from disk. <code>GameRoot.ReadSheets</code> reads the sheets and <code>SessionSteps.RunUntilStopped</code> steps a session. The item templates' tests use both.</td>
+</tr>
+<tr>
+<td><code>tools/content-check/</code></td>
+<td>The content check tool. See <a href="#check-content">Check content</a>.</td>
+</tr>
+</tbody>
+</table>
+<p>The libraries stay in your checkout and the game references them through <code>CrawlRoot</code>. The addon does not: the
+template copies <code>addons/crawl/</code> and <code>addons/imgui-godot/</code> once when you create the game, because Godot instantiates a node script only from the
+game's own assembly, so the scripts must live inside <code>res://</code>. To update the addon, replace the folder with the one
+from the checkout:</p>
+<pre><code class="lang-sh">rm -rf addons/crawl
+cp -R /path/to/crawl3/addons/crawl /path/to/crawl3/addons/imgui-godot addons/
+</code></pre>
+<p>The addon's C# files keep their namespaces (<code>Crawl3.Framework</code>, <code>Crawl3.Presentation</code> and others), so
+<code>--game-namespace</code> does not change them. The generated <code>README.md</code> in the game has the build, run and test commands.
+The rule sets need clingo.</p>
+<h3 id="keep-framework-code-separate-from-your-game">Keep framework code separate from your game</h3>
+<p>Use Crawl's libraries and copied addon as dependencies. Keep the game's procedures and registrations in <code>game/</code>, and
+put Godot input, visuals and scene wiring in <code>scripts/</code> and <code>scenes/</code>. The test and content-check projects link
+<code>game/</code> without Godot, so you can check your game rules independently of the scene.</p>
+<p>Put authored values in YAML when a typed sheet can describe them, such as which object to spawn, what move to offer
+or how much a procedure costs. Keep branches, repeats and state changes in C#. Put rules that derive facts without
+changing state in <code>data/rules/</code>, and player-facing text in Fluent. Keep game code and content out of the copied addons
+so you can update them without overwriting your work.</p>
+<h2 id="add-content">Add content</h2>
+<p>Run an item template from the game's root folder. Each one writes new files and never edits an existing one.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Files it writes</th>
+<th>Registration it asks for in <code>game/GameContent.cs</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dotnet new crawl-component -n Stamina</code></td>
+<td><code>game/Stamina.cs</code>, <code>game/StaminaFacts.cs</code>, <code>tests/StaminaTests.cs</code></td>
+<td><code>.Register&lt;Stamina&gt;(&quot;stamina&quot;)</code> above <code>// crawl-component</code>, and <code>new StaminaFacts(),</code> above <code>// crawl-projector</code></td>
+</tr>
+<tr>
+<td><code>dotnet new crawl-effect -n Chill</code></td>
+<td><code>game/Chill.cs</code>, <code>tests/ChillTests.cs</code></td>
+<td><code>.Register&lt;Chill&gt;(&quot;chill&quot;)</code> above <code>// crawl-effect</code>, and <code>new ChillHandler(),</code> above <code>// crawl-effect-handler</code></td>
+</tr>
+<tr>
+<td><code>dotnet new crawl-reaction -n AfterRest</code></td>
+<td><code>game/AfterRest.cs</code>, <code>tests/AfterRestTests.cs</code></td>
+<td><code>new AfterRest(),</code> above <code>// crawl-reaction</code></td>
+</tr>
+<tr>
+<td><code>dotnet new crawl-move -n Smash</code></td>
+<td><code>game/Smash.cs</code>, <code>data/moves/smash.yaml</code>, <code>data/text/en/smash.ftl</code>, <code>tests/SmashTests.cs</code></td>
+<td><code>.Add&lt;SmashArgs&gt;(&quot;smash&quot;, Smash.Compile)</code> above <code>// crawl-move</code></td>
+</tr>
+<tr>
+<td><code>dotnet new crawl-interaction -n HealAlly</code></td>
+<td><code>game/HealAlly.cs</code>, <code>data/interactions/heal-ally.yaml</code>, <code>data/text/en/heal-ally.ftl</code>, <code>tests/HealAllyTests.cs</code></td>
+<td><code>.Add&lt;HealAllyArgs&gt;(&quot;heal-ally&quot;, HealAlly.Compile)</code> above <code>// crawl-interaction</code></td>
+</tr>
+<tr>
+<td><code>dotnet new crawl-module -n Greeting</code></td>
+<td><code>scripts/GreetingModule.cs</code></td>
+<td>none. Add a <code>Node</code> child to the scene root in the Godot editor and attach the script. It is Godot code, so it has no test.</td>
+</tr>
+</tbody>
+</table>
+<p>Each template also takes <code>--game-namespace</code>. The options in the next section change what the effect, move and reaction
+templates generate. Without them you get the small examples described in the table.</p>
+<p>Every template prints its registration lines in a comment at the top of its first C# file. A move or an interaction can
+also ask for a second line, <code>CrawlItemResult result =&gt; result.Message,</code> above <code>// crawl-message</code>, to show its text in the scene.</p>
+<h3 id="options-for-the-effect-move-and-reaction-templates">Options for the effect, move and reaction templates</h3>
+<p>Each option is a <code>true</code> or <code>false</code> parameter. The default is <code>false</code>, and the default output is the example in the table
+above.</p>
+<h4 id="make-an-effect-that-lasts">Make an effect that lasts</h4>
+<pre><code class="lang-sh">dotnet new crawl-effect -n Frost --ongoing true
+</code></pre>
+<p>The effect lowers <code>Health</code> by <code>Amount</code> at the end of each round and wears off after a number of rounds. It writes
+<code>game/Frost.cs</code> and <code>tests/FrostTests.cs</code> with these pieces:</p>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Frost</code></td>
+<td>The spec, an <code>OngoingEffect</code> with <code>Amount</code>, a <code>Lifetime</code> and a <code>Stacking</code> policy. The default policy is <code>Refresh</code>.</td>
+</tr>
+<tr>
+<td><code>FrostHandler</code></td>
+<td>Checks that the target is an actor with <code>Health</code>, registers the effect, and emits <code>FrostStarted</code> and <code>FrostEnded</code> from the <code>OnAdded</code> and <code>OnExpired</code> hooks.</td>
+</tr>
+<tr>
+<td><code>FrostRoundEnded</code></td>
+<td>The event that the lifetime counts. Your game emits its own turn or round event, so replace this one with it.</td>
+</tr>
+<tr>
+<td><code>FrostReaction</code></td>
+<td>After each <code>FrostRoundEnded</code>, pushes <code>FrostHurt</code> for every active <code>Frost</code> on an actor.</td>
+</tr>
+<tr>
+<td><code>FrostHurt</code></td>
+<td>The action that lowers <code>Health</code> and emits <code>FrostApplied</code>. Change it to change what the effect does.</td>
+</tr>
+</tbody>
+</table>
+<p>Add four lines to <code>game/GameContent.cs</code>, each above its marker:</p>
+<pre><code class="lang-csharp">.Register&lt;Frost&gt;(&quot;frost&quot;)                            // crawl-effect
+new FrostHandler(),                                  // crawl-effect-handler
+.Register&lt;FrostRoundEnded&gt;(&quot;frost-round-ended&quot;)      // crawl-event
+new FrostReaction(),                                 // crawl-reaction
+</code></pre>
+<p>A sheet then gives the effect a lifetime with <code>until</code>:</p>
+<pre><code class="lang-yaml">effects: [{ effect: frost, amount: 1, until: { event: frost-round-ended, count: 3 } }]
+</code></pre>
+<p>The generated tests apply the effect, end rounds until it expires, check that health stops at 0, check <code>Refresh</code> and
+<code>Separate</code> stacking, and compile a YAML row. The framework counts the lifetime down. The reaction does the work. See
+<a href="../src/framework/state/docs/ongoing-effects.html">Ongoing effects</a> for lifetimes, hooks and stacking.</p>
+<h4 id="offer-a-choice-in-a-move">Offer a choice in a move</h4>
+<pre><code class="lang-sh">dotnet new crawl-move -n Pick --choices true
+</code></pre>
+<p>The move offers the rows under <code>choices</code> in its sheet. Selecting <code>accept</code> runs the move and emits <code>PickResult</code>.
+Selecting <code>skip</code> emits <code>PickSkipped</code>. The command writes the usual four files, and the files change like this:</p>
+<ul>
+<li><code>data/moves/pick.yaml</code> gets two rows, each with an <code>id</code>, a <code>label</code> and a <code>description</code>.</li>
+<li><code>data/text/en/pick.ftl</code> gets the four Fluent keys for the labels and descriptions.</li>
+<li><code>game/Pick.cs</code> gets <code>PickArgs.Choices</code>, a <code>Compile</code> that rejects an unknown row ID with the file and line, and the actions
+<code>AcceptPick</code> and <code>SkipPick</code>. To add an option, add its ID to <code>Pick.ChoiceIds</code>, add a case to <code>Outcome</code> and add a row to
+the sheet.</li>
+<li><code>tests/PickTests.cs</code> checks the offer, then selects each option with <code>session.Select(offer.ChoiceId, index)</code> and
+checks the events.</li>
+</ul>
+<p>You can use <code>--choices</code> with <code>--effects</code>. The effects apply when the player selects <code>accept</code>.
+See <a href="../src/framework/state/docs/compose-a-move.html">Compose a move</a>.</p>
+<h4 id="emit-a-cue-from-a-move">Emit a cue from a move</h4>
+<pre><code class="lang-sh">dotnet new crawl-move -n Shout --cue true
+</code></pre>
+<p>The move emits the cue <code>shout.used</code> for its actor. <code>data/moves/shout.yaml</code> gets <code>cue: shout.used</code>, <code>ShoutArgs</code> gets
+<code>[AddressedCue] CueName Cue</code>, and the move pushes <code>EmitCue(Args.Cue, Actor)</code>. The generated test checks that the move
+emits <code>CueTriggered</code> for the actor and that the content reports the cue as addressed.</p>
+<p>The template writes only the content side. A scene plays the cue after you map it under <code>actor:</code> in its cue mapping
+sheet, which is Godot-side configuration that depends on the animations your game has. <code>GameModule.UsedCues</code> already
+reports the cue. Until a module checks the mapping, nothing fails when the mapping is missing. See
+<a href="../docs/guide/recipes.html#play-a-cue-with-animation">Present a cue</a>. You can combine <code>--cue</code> with <code>--effects</code> and
+<code>--choices</code>. With a choice, the cue plays when the player selects <code>accept</code>.</p>
+<h4 id="react-to-another-event">React to another event</h4>
+<pre><code class="lang-sh">dotnet new crawl-reaction -n AfterCalm --event NotWounded --event-args 'Actor, Text.Of(&quot;test&quot;)'
+</code></pre>
+<p>The reaction runs after each <code>NotWounded</code> and pushes <code>AfterCalmAction</code> for the entity in the event's <code>Actor</code> property. The
+generated test builds the event it waits for, so <code>--event-args</code> gives the constructor arguments. It can use <code>Actor</code>, the
+entity the action should change. The default fits <code>Healed(Actor, Before, After, Message)</code>. If the event names the entity
+in a property other than <code>Actor</code>, pass that property with <code>--event-entity</code>. The test file keeps the
+reaction tests apart from the action test, so replacing the action body changes only <code>The_action_gives_one_health</code>.</p>
+<h3 id="what-the-generated-code-is-a-starting-point-for">What the generated code is a starting point for</h3>
+<p>The options above remove most rewriting. Some output is still an example that you edit.</p>
+<ul>
+<li><code>crawl-effect</code> without <code>--ongoing</code> makes an instant effect that lowers <code>Health</code>. With <code>--ongoing</code>, the round event and
+what <code>FrostHurt</code> does are examples.</li>
+<li><code>crawl-move</code> has an <code>Amount</code> and a <code>Result</code> message as placeholders. Replace the root action's body with the move's real
+work.</li>
+<li><code>crawl-reaction</code> pushes an action that gives 1 health. Replace the action and its test.</li>
+<li><code>crawl-component</code> writes a projector with <code>Max</code> set to 10. Set it to the top of your component's range.</li>
+<li>A rule set has no template. Add a <code>RuleSet</code> to <code>game/GameRules.cs</code>: a record parameter, an entry in <code>All</code>, a
+<code>RuleSet.Load(...)</code> line in <code>Load</code> and a <code>Relation</code> field for what it shows, as <code>health.lp</code> does.</li>
+<li><code>crawl-game</code> has no cue mapping module. <code>GameModule.UsedCues</code> reports the cues that <code>data/</code> names, and nothing checks
+them at startup until you add a module that maps cues. To check without one, keep the cue IDs your game presents on
+actors in a list and call <code>CueMappingCheck.Require(content.Moves.Cues, actorCueIds, [])</code> in a test. A cue argument that
+the move emits with a source or target needs <code>[AddressedCue]</code> on it, which <code>--cue</code> adds. See
+<a href="../docs/guide/recipes.html#play-a-cue-with-animation">Present a cue</a>.</li>
+</ul>
+<h3 id="registration-markers">Registration markers</h3>
+<p><code>game/GameContent.cs</code> holds one section for each kind of registration, and each section ends with a marker comment. You
+add a line above the marker, never below it. The markers are:</p>
+<table>
+<thead>
+<tr>
+<th>Marker</th>
+<th>Section</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>// crawl-component</code></td>
+<td>Component keys that <code>data/objects/*.yaml</code> can name</td>
+</tr>
+<tr>
+<td><code>// crawl-projector</code></td>
+<td>Component fact projectors</td>
+</tr>
+<tr>
+<td><code>// crawl-resource-projector</code></td>
+<td>World resource projectors</td>
+</tr>
+<tr>
+<td><code>// crawl-effect</code></td>
+<td>Effect kinds</td>
+</tr>
+<tr>
+<td><code>// crawl-effect-handler</code></td>
+<td>Effect handlers</td>
+</tr>
+<tr>
+<td><code>// crawl-event</code></td>
+<td>Event keys for lifetimes in YAML</td>
+</tr>
+<tr>
+<td><code>// crawl-move</code></td>
+<td>Move procedures</td>
+</tr>
+<tr>
+<td><code>// crawl-interaction</code></td>
+<td>Interaction procedures</td>
+</tr>
+<tr>
+<td><code>// crawl-reaction</code></td>
+<td>Reactions</td>
+</tr>
+<tr>
+<td><code>// crawl-message</code></td>
+<td>Player messages for events</td>
+</tr>
+</tbody>
+</table>
+<p>YAML and Fluent files need no registration. Every <code>.yaml</code> file in a <code>data/</code> folder is read, and every <code>.ftl</code> file under
+<code>data/text/&lt;locale&gt;/</code> is merged. The item templates that write a test give you a test to edit as you change the generated code.</p>
+<h2 id="check-content">Check content</h2>
+<p>The game includes <code>tools/content-check/</code>, a console project that compiles every sheet in <code>data/</code> and checks that each
+Fluent key the sheets name exists. The editor plugin runs it from <strong>Project &gt; Tools &gt; Crawl Check Content</strong> and after
+you save a <code>.yaml</code> or <code>.ftl</code> file. To run it by hand from the game folder:</p>
+<pre><code class="lang-sh">dotnet run --project tools/content-check/content-check.csproj -- .
+</code></pre>
+<pre><code class="lang-text">crawl-content-check: 0 problem(s)
+</code></pre>
+<p>The <a href="../addons/crawl/README.html">Crawl editor plugin</a> describes the editor command and the in-game Content tab, and the
+<a href="../src/tools/contentcheck/README.html">content check tool</a> describes the output.</p>
+<h2 id="test-the-templates">Test the templates</h2>
+<p>After you change a template in the Crawl3 checkout, run the <a href="../README.html#template-test">template test</a>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

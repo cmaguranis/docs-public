@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Add a rule set | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Add a rule set | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../index.html">
+            <img id="logo" class="svg" src="../../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="add-a-rule-set">Add a rule set</h1>
+
+<p>Use a relation, projector, rule set and typed answer to let an ASP rule decide whether an action proceeds.</p>
+<p>The example gives an entity a <code>Rating</code> and lets a <code>Cheer</code> action proceed only for entities whose rating is 2 or more. It needs clingo installed.</p>
+<ol>
+<li><p>Declare the relations. Each declares its argument kinds and numeric range. <code>rating</code> is the input and <code>strong</code> is the answer.</p>
+<pre><code class="lang-csharp">public static readonly Relation RatingRelation = new(&quot;rating&quot;, Arg.Entity, Arg.Number(1, 3));
+public static readonly Relation StrongRelation = new(&quot;strong&quot;, Arg.Entity);
+</code></pre>
+</li>
+<li><p>Write a projector that declares <code>RatingRelation</code> in <code>Relations</code> and emits it with <code>Fact.Of</code>.</p>
+<pre><code class="lang-csharp">public sealed record Rating(int Value) : IComponent;
+
+public sealed class RatingFacts : FactProjector&lt;Rating&gt;
+{
+  public override IReadOnlyList&lt;Relation&gt; Relations =&gt; [RatingRelation];
+
+  protected override IEnumerable&lt;Fact&gt; Facts(EntityId entity, Rating component) =&gt;
+    [Fact.Of(RatingRelation, entity, component.Value)];
+}
+</code></pre>
+</li>
+<li><p>Write the rules, usually in a <code>.lp</code> file. Do not write <code>#defined</code> lines. Show only the answer.</p>
+<pre><code class="lang-prolog">strong(E) :- rating(E, R), R &gt;= 2.
+#show strong/1.
+</code></pre>
+</li>
+<li><p>Load the rule set once, in the module's <code>InitializeWorld</code>, and list the relations it reads and shows.</p>
+<pre><code class="lang-csharp">var rules = RuleSet.Load(&quot;strong.lp&quot;, programText, reads: [RatingRelation], shows: [StrongRelation]);
+</code></pre>
+<p>A syntax error, or a body atom that is not in <code>reads</code>, throws <code>FormatException</code> here with <code>strong.lp</code> in the message.</p>
+</li>
+<li><p>Return the projector from the module's <code>Projectors</code> and the rule set from <code>RuleSets</code>. The scene builds the one <code>ISolver</code> from every module's rule sets, so you add no solver yourself.</p>
+<pre><code class="lang-csharp">public IEnumerable&lt;IFactProjector&gt; Projectors =&gt; [new RatingFacts()];
+
+public IEnumerable&lt;RuleSet&gt; RuleSets =&gt; [rules];
+</code></pre>
+<p>If <code>rating/2</code> had no projector, the scene would throw <code>InvalidOperationException</code> when it builds the solver: <code>Rule set 'strong.lp' reads rating/2, but no registered projector produces it.</code></p>
+</li>
+<li><p>Solve from the action and check the typed answer.</p>
+<pre><code class="lang-csharp">public sealed record Cheered(EntityId Target) : IGameEvent;
+public sealed record Declined(EntityId Target) : IGameEvent;
+
+public sealed record Cheer(RuleSet Rules, EntityId Target) : GameAction
+{
+  public override StepResult Execute(ActionContext context)
+  {
+    var answer = context.Service&lt;ISolver&gt;().Solve(context.ActionId, Rules, [], modelLimit: 1);
+    context.Emit(answer.Holds(Fact.Of(StrongRelation, Target)) ? new Cheered(Target) : new Declined(Target));
+    return StepResult.Done;
+  }
+}
+</code></pre>
+</li>
+</ol>
+<p>Run <code>Cheer</code> once for an entity with <code>Rating(1)</code> and once for one with <code>Rating(3)</code>. The events are:</p>
+<pre><code class="lang-text">Rating(1): Declined
+Rating(3): Cheered
+</code></pre>
+<p>To list every entity that qualifies instead of testing one, read <code>answer.Facts(StrongRelation)</code> and call <code>Entity(0)</code> on each fact. A <code>Rating(4)</code> throws when the projector builds the fact, because 4 is outside <code>1..3</code>.</p>
+<p>Use the <a href="../../../tools/asp/README.html">ASP authoring tools</a> to check the rule against fixture facts, inspect intermediate predicates, and test expected answers.</p>
+<p>After changing a rule, a projector or a relation, run the load test described in the <a href="load-baseline.html">load baseline</a>. The <a href="../../clingo/README.html">clingo README</a> covers installing the native library.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class OpponentAwareness | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class OpponentAwareness | Crawl3 ">
+      
+      <meta name="description" content="Tracks an observer&#39;s peripheral exposure to each opponent and remembers identified opponents.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.Capabilities.OpponentAwareness' data-commentid='T:Crawl.Capabilities.OpponentAwareness' id='Crawl_Capabilities_OpponentAwareness'>Class OpponentAwareness    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/framework/capabilities/OpponentAwareness.cs#L18'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.Capabilities.html'>Crawl.Capabilities</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl.Capabilities.dll</dd></dl>
+</div><p>Tracks an observer's peripheral exposure to each opponent and remembers identified opponents.</p>
+<pre><code class='lang-csharp'>public sealed record OpponentAwareness : IComponent, IEquatable&lt;OpponentAwareness&gt;</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.Capabilities.OpponentAwareness.html'>OpponentAwareness</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='Crawl.Entities.IComponent.html'>IComponent</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.iequatable-1'>IEquatable&lt;OpponentAwareness&gt;</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Constructors</h2><h3 class='section api' data-uid='Crawl.Capabilities.OpponentAwareness.#ctor' data-commentid='M:Crawl.Capabilities.OpponentAwareness.#ctor' id='Crawl_Capabilities_OpponentAwareness__ctor'>OpponentAwareness()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/framework/capabilities/OpponentAwareness.cs#L24'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Starts with no exposure or identified opponents.</p>
+<pre><code class='lang-csharp'>public OpponentAwareness()</code></pre><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl.Capabilities.OpponentAwareness.Identify(Crawl.Entities.EntityId)' data-commentid='M:Crawl.Capabilities.OpponentAwareness.Identify(Crawl.Entities.EntityId)' id='Crawl_Capabilities_OpponentAwareness_Identify_Crawl_Entities_EntityId_'>Identify(EntityId)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/framework/capabilities/OpponentAwareness.cs#L49'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Records the identity of a directly seen opponent or the subject of a received warning.</p>
+<pre><code class='lang-csharp'>public OpponentAwareness Identify(EntityId subject)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>subject</code> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+<p>The identified opponent.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.Capabilities.OpponentAwareness.html'>OpponentAwareness</a>  </dt>
+<dd>
+
+
+<p>The updated awareness.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Capabilities.OpponentAwareness.Observe(Crawl.Entities.EntityId,Crawl.Capabilities.SightRegion,System.Double,System.Double)' data-commentid='M:Crawl.Capabilities.OpponentAwareness.Observe(Crawl.Entities.EntityId,Crawl.Capabilities.SightRegion,System.Double,System.Double)' id='Crawl_Capabilities_OpponentAwareness_Observe_Crawl_Entities_EntityId_Crawl_Capabilities_SightRegion_System_Double_System_Double_'>Observe(EntityId, SightRegion, double, double)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/framework/capabilities/OpponentAwareness.cs#L59'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Updates visual exposure without discarding an identification when sight is lost.</p>
+<pre><code class='lang-csharp'>public OpponentAwareness Observe(EntityId subject, SightRegion region, double seconds, double identifyAfter)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>subject</code> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+<p>The observed opponent.</p>
+
+</dd><dt><code>region</code> <a href='Crawl.Capabilities.SightRegion.html'>SightRegion</a>  </dt>
+<dd>
+
+
+<p>Where the opponent is visible during this step.</p>
+
+</dd><dt><code>seconds</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>Elapsed simulation time.</p>
+
+</dd><dt><code>identifyAfter</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>Continuous peripheral exposure required to identify an opponent.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.Capabilities.OpponentAwareness.html'>OpponentAwareness</a>  </dt>
+<dd>
+
+
+<p>The updated awareness.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Capabilities.OpponentAwareness.Of(Crawl.Entities.EntityId)' data-commentid='M:Crawl.Capabilities.OpponentAwareness.Of(Crawl.Entities.EntityId)' id='Crawl_Capabilities_OpponentAwareness_Of_Crawl_Entities_EntityId_'>Of(EntityId)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/framework/capabilities/OpponentAwareness.cs#L37'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Reads the observer's awareness of one opponent.</p>
+<pre><code class='lang-csharp'>public AwarenessLevel Of(EntityId subject)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>subject</code> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+<p>The specific opponent.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.Capabilities.AwarenessLevel.html'>AwarenessLevel</a>  </dt>
+<dd>
+
+
+<p>The level of awareness for this opponent.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

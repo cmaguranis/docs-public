@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Inspect a running scene | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Inspect a running scene | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="inspect-a-running-scene">Inspect a running scene</h1>
+
+<p>Press <strong>F3</strong> in a debug build to open the Dear ImGui workbench. It runs in the game window, including when you
+launch a scene directly with <strong>F6</strong>.</p>
+<ul>
+<li><strong>Debugger</strong> runs a scene's registered debug actions, steps the action stack, and answers choices. Open
+<code>scenes/world/World.tscn</code>, press <strong>F6</strong>, and run <code>crawl_submit action:set-counter</code> followed by <code>crawl_step</code>. The debugger reports
+<code>CounterSet(12)</code>. In other framework scenes, enable <strong>Manual stepping</strong> to drive the client one update at a time,
+then turn it off to resume automatic processing. <a href="drive-a-scene-from-the-terminal.html">Walk through choices and presentation waits</a>.</li>
+<li><strong>Profiler</strong> plots the last 240 process frame deltas and reports engine process and physics time, draw calls, object
+counts and managed memory. For a framework session it also shows the latest action step and asynchronous presentation
+wait. If the scene records solves it shows query duration, submitted atoms, and model count.</li>
+<li><strong>World analyzer</strong> captures a framework session's entities, resources, solves and presented events. Open the
+exchange fixture (<code>Tests/ExchangeFixture.tscn</code>), select <strong>Start exchange</strong>, then press <strong>Capture world</strong>
+after the offer appears. <strong>Solves</strong> shows the rule program, submitted atoms with their origins, warnings and
+shown models. <strong>Entities</strong> shows components, positions, encounters, effects and the latest facts for the selected
+entity. Use the session picker if the current scene owns several sessions. The selected session determines
+which scene panels and terminal commands are available.</li>
+<li><strong>Initiative combat</strong> shows live gauge, phase, order, position, target and resources for each fighter.</li>
+<li><strong>Dungeon generation</strong> and <strong>Arena generation</strong> show the seed, current area, generation and setup time, fill,
+hazards, exits or floor links, and recorded pacing decisions.</li>
+<li><strong>NPC brains</strong> inspects state transitions and utility scores and can pause, step, force a state or reload a
+brain sheet. <a href="../../addons/crawl_ai/README.html">Debug the sentry</a>.</li>
+<li><strong>Content</strong> runs the generated game's content-check tool and shows its output in the workbench.
+<a href="../../addons/crawl/README.html#check-content">Configure the tool</a>.</li>
+</ul>
+<h2 id="record-a-rendered-replay">Record a rendered replay</h2>
+<p>Capture complete process frames to CSV while an existing smoke scene drives the game. Run from the repository
+root with the rendered window visible. This example records the generated Dueling Hall from its first
+process frame with a player through the end of the replay.</p>
+<pre><code class="lang-sh">GODOT=/Applications/Godot_mono.app/Contents/MacOS/Godot
+CRAWL_PROFILE_CSV=/tmp/crawl-frames.csv \
+CRAWL_PROFILE_SCENE=res://Tests/DungeonCombatSmoke.tscn \
+CRAWL_PROFILE_WATCH=Walker CRAWL_PROFILE_MARKER=Combat/SneakVision \
+&quot;$GODOT&quot; --path . --resolution 1280x720 --always-on-top \
+  --rendering-method gl_compatibility --rendering-driver opengl3 \
+  --script res://scripts/debug/record-rendered-frames.gd -- --default-duel
+python3 scripts/debug/summarize-rendered-frames.py /tmp/crawl-frames.csv --budget-ms 16
+</code></pre>
+<p>Use <code>CRAWL_PROFILE_WATCH</code> to begin capture when a relative <code>Node3D</code> path exists in the current scene and
+to record its world position. Omit it to record every scene. The optional marker records whether another
+<code>Node3D</code> is visible in the scene tree at the start of the frame. Actual visibility also depends on the camera
+and draw. The summary reports the maximum and frames above budget, and exits with status 1 if any frame
+exceeds the budget or lacks exactly one draw callback. Check the Godot exit status separately to confirm the
+smoke completed the intended route.</p>
+<p><code>wall_ms</code> uses a monotonic clock between consecutive process callbacks. Use <code>unix_start_us</code> and
+<code>last_post_draw_us</code> to align with a native trace. <code>viewport_update_ms</code> measures between Godot's pre-draw
+and post-draw signals. Use <code>pre_draw_ms</code> and <code>post_draw_ms</code> to locate time outside that update.
+These intervals describe callback boundaries, so <code>post_draw_ms</code> can also include presentation waits, OS events,
+and work before the next process callback. The window columns show the focus and mode at frame start and count
+focus changes through the interval. For display presentation or GPU execution time, use the corresponding
+native trace tracks.
+Engine process and physics monitors can lag. Pipeline counters are cumulative and apply to Mobile and Forward+.
+The recorder buffers rows in memory and saves them on normal engine shutdown.</p>
+<p>Use separate runs for the frame budget and native attribution. Record the renderer, driver, engine build,
+display settings, seed, and shader cache state with each comparison.</p>
+<h2 id="capture-a-macos-native-trace">Capture a macOS native trace</h2>
+<p>Use the launcher with Xcode Instruments installed. It saves the trace, frame CSV, and game output in the same
+directory. Run native traces separately from the 16 ms acceptance measurement.</p>
+<pre><code class="lang-sh">CRAWL_PROFILE_TEMPLATE=&quot;System Trace&quot; \
+bash scripts/debug/trace-rendered-replay-macos.sh /tmp/crawl-native-trace \
+  --rendering-method gl_compatibility --rendering-driver opengl3 -- --default-duel
+</code></pre>
+<p>The launcher defaults to Time Profiler for CPU call stacks and a 45-second capture limit. Use System Trace
+to investigate waiting and scheduling. Set <code>CRAWL_PROFILE_TRACE_LIMIT</code> long enough for the scene to exit and
+flush the CSV. Check <code>target.log</code> for the smoke result. Use the same <code>CRAWL_PROFILE_SCENE</code>, <code>CRAWL_PROFILE_WATCH</code>, and <code>CRAWL_PROFILE_MARKER</code> settings as
+the recorder to capture a different replay. Override the Godot executable with <code>CRAWL_PROFILE_GODOT</code> or the
+project directory with <code>CRAWL_PROFILE_PROJECT</code>.</p>
+<p>See the Dueling Hall issue catalog (<code>docs/notes/dueling-hall-performance.md</code>) for examples of aligning
+the CSV with a native trace and testing a rendering hypothesis.</p>
+<h2 id="add-inspection-to-a-scene">Add inspection to a scene</h2>
+<p>In debug builds, <code>BaseGameScene.Solves</code> retains the latest 20 solve attempts. Add an <code>InspectorModule</code> child
+to capture committed events and figure paths and to log action and event lines to Godot Output.
+Press <strong>Capture world</strong> again to refresh all views together.</p>
+<p>Console tools can read the same data from <code>SceneInspection.Capture(session.ReadWorld(), solves, events)</code>.
+It returns an <code>InspectionReport</code> without a Godot dependency. See <a href="../../src/framework/scene/README.html#inspect-a-scene">Inspect a scene</a>
+for a runnable example. The module still answers remote <code>crawl:request</code> with <code>crawl:snapshot</code>; run
+<code>Tests/EditorDebuggerRoundTrip.gd</code> to exercise that transport.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

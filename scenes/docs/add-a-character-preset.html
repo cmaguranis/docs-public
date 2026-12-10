@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Add a character preset | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Add a character preset | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="add-a-character-preset">Add a character preset</h1>
+
+<p>Set <strong>Visual Preset</strong> on a <code>SceneActor</code> to place a rigged character with animation clips and optional props at
+its spawn marker.</p>
+<h2 id="add-a-knight-with-a-sword">Add a Knight with a sword</h2>
+<ol>
+<li><a href="scene-composition.html">Compose a scene</a> with a spawn marker and a <code>SceneActor</code>.</li>
+<li>Add a <code>FiguresModule</code> child and set <strong>Character Preset Sheet</strong> to <code>res://data/presentation/characters.yaml</code>.</li>
+<li>Set <strong>Visual Preset</strong> on the actor to <code>knight</code> and run the scene. The Knight idles at the marker with a sword in its right hand.</li>
+</ol>
+<p>To add a preset of your own, copy this row into your scene's preset sheet under a new ID and enter that ID in <strong>Visual Preset</strong>.
+Each clip slot names an animation in an imported library. The keys <code>idle</code>, <code>walk</code>, and <code>run</code> supply the three
+locomotion blend points at 0, 1.5, and 4 metres per second.</p>
+<pre><code class="lang-yaml">knight:
+  model_path: res://art/kaykit/characters/Knight.glb
+  scale: 0.75
+  animation_libraries:
+    General: res://art/kaykit/animations/Rig_Medium_General.glb
+    MovementBasic: res://art/kaykit/animations/Rig_Medium_MovementBasic.glb
+  clips:
+    idle: {animation: General/Idle_A}
+    walk: {animation: MovementBasic/Walking_A}
+    run: {animation: MovementBasic/Running_A}
+    recoil: {animation: General/Hit_A, marker_seconds: 0.20}
+  attachments:
+    - bone: handslot.r
+      model_path: res://art/kaykit/props/sword_1handed.gltf
+</code></pre>
+<p>The shipped sheet shares the Medium rig's <code>animation_libraries</code> and <code>clips</code> between <code>rogue</code> and <code>knight</code> with YAML anchors
+(<code>&amp;medium_rig_libraries</code> and <code>*medium_rig_libraries</code>). Do the same for presets that share a rig.</p>
+<p>Add a <code>hop</code> one-shot, as the shipped presets do, to play it on legs that cross a navigation link. Without <code>hop</code>, the
+figure still follows the hop arc over 0.45 seconds. Omit <code>attachments</code> for an unarmed figure. For an attachment, use the bone name from the imported skeleton and
+the resource path of a prop scene. One-shots use local IDs such as <code>recoil</code>. A <code>marker_seconds</code> value must fall
+after the start and before the end of the one-shot. To use the clip in an action, <a href="../../addons/crawl/docs/present-a-cue.html">map its cue in the scene</a>.</p>
+<p><code>rig_path</code> names the node path from the model root to its <code>Skeleton3D</code> and defaults to <code>Rig_Medium/Skeleton3D</code>. Change
+it when a model places its skeleton at a different path, since bone attachments mount on the node it names.</p>
+<p>Stop and restart the scene after editing its YAML. Composition reports an invalid preset before installing
+the client. In an export, include the YAML sheets as non-resource files and include the model, animation
+libraries, and prop resources referenced by those sheets.</p>
+<p>Shipped presets (<code>data/presentation/characters.yaml</code>) · Example scene (<code>Tests/KaykitStage.tscn</code>) · <a href="../../addons/crawl/docs/change-character-playback.html">Change character playback</a></p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

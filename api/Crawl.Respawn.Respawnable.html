@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class Respawnable | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class Respawnable | Crawl3 ">
+      
+      <meta name="description" content="Brings an enemy or object back after it dies, when the player respawns, after some seconds of world time, or both.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.Respawn.Respawnable' data-commentid='T:Crawl.Respawn.Respawnable' id='Crawl_Respawn_Respawnable'>Class Respawnable    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/respawn/Components.cs#L22'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.Respawn.html'>Crawl.Respawn</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl.Respawn.dll</dd></dl>
+</div><p>Brings an enemy or object back after it dies, when the player respawns, after some seconds of world time, or both.</p>
+<pre><code class='lang-csharp'>public sealed record Respawnable : IComponent, IEquatable&lt;Respawnable&gt;</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.Respawn.Respawnable.html'>Respawnable</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='Crawl.Entities.IComponent.html'>IComponent</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.iequatable-1'>IEquatable&lt;Respawnable&gt;</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Remarks</h2><p>When an entity with this component dies, <span class="xref">Crawl.Respawn.RespawnDeaths</span> takes it out of the world with the
+<span class="xref">Crawl.State.Store</span> action, so it comes back later with the same ID and components. An entity
+that can never come back, because <span class="xref">Crawl.Respawn.Respawnable.WithPlayer</span> is false and it has no timed respawns left, is destroyed
+instead. The entity needs a <span class="xref">Crawl.Capabilities.Health</span> component to die, and it comes back at full health.</p>
+<h2 class='section'>Constructors</h2><h3 class='section api' data-uid='Crawl.Respawn.Respawnable.#ctor(System.Boolean,System.Collections.Generic.IReadOnlyList{System.Int32},System.Boolean,System.Double,System.Int32)' data-commentid='M:Crawl.Respawn.Respawnable.#ctor(System.Boolean,System.Collections.Generic.IReadOnlyList{System.Int32},System.Boolean,System.Double,System.Int32)' id='Crawl_Respawn_Respawnable__ctor_System_Boolean_System_Collections_Generic_IReadOnlyList_System_Int32__System_Boolean_System_Double_System_Int32_'>Respawnable(bool, IReadOnlyList&lt;int&gt;?, bool, double, int)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/respawn/Components.cs#L34'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Creates respawn settings.</p>
+<pre><code class='lang-csharp'>public Respawnable(bool withPlayer = false, IReadOnlyList&lt;int&gt;? checkpoints = null, bool returnToStart = true, double afterSeconds = 0, int times = -1)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>withPlayer</code> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>Whether the entity respawns when the player respawns at a checkpoint.</p>
+
+</dd><dt><code>checkpoints</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>&gt;?  </dt>
+<dd>
+
+
+<p>The checkpoint orders whose respawns bring the entity back. Null or empty means every
+respawn, including one at the player's start before any checkpoint.</p>
+
+</dd><dt><code>returnToStart</code> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>Whether a player respawn moves the entity back to its <span class="xref">Crawl.Respawn.RespawnStart</span>, alive
+or dead. When false, a dead entity comes back where it died and a living one stays where it is.</p>
+
+</dd><dt><code>afterSeconds</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>The world-clock seconds after its death when the entity respawns where it died, or 0 for
+no timed respawn.</p>
+
+</dd><dt><code>times</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>How many timed respawns the entity has left. A negative number means unlimited.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception'>ArgumentOutOfRangeException</a>  </dt>
+<dd>
+
+
+<p><code class="paramref">afterSeconds</code> is negative or not finite.</p>
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl.Respawn.Respawnable.AfterSeconds' data-commentid='P:Crawl.Respawn.Respawnable.AfterSeconds' id='Crawl_Respawn_Respawnable_AfterSeconds'>AfterSeconds    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/respawn/Components.cs#L60'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The world-clock seconds after its death when the entity respawns where it died, or 0 for no timed respawn.</p>
+<pre><code class='lang-csharp'>public double AfterSeconds { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Respawn.Respawnable.Checkpoints' data-commentid='P:Crawl.Respawn.Respawnable.Checkpoints' id='Crawl_Respawn_Respawnable_Checkpoints'>Checkpoints    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/respawn/Components.cs#L54'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The checkpoint orders whose player respawns bring the entity back. Empty means every player respawn.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;int&gt; Checkpoints { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Respawn.Respawnable.HasTimedRespawn' data-commentid='P:Crawl.Respawn.Respawnable.HasTimedRespawn' id='Crawl_Respawn_Respawnable_HasTimedRespawn'>HasTimedRespawn    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/respawn/Components.cs#L66'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether a timed respawn can still bring the entity back.</p>
+<pre><code class='lang-csharp'>public bool HasTimedRespawn { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Respawn.Respawnable.ReturnToStart' data-commentid='P:Crawl.Respawn.Respawnable.ReturnToStart' id='Crawl_Respawn_Respawnable_ReturnToStart'>ReturnToStart    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/respawn/Components.cs#L57'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether a player respawn moves the entity back to its <span class="xref">Crawl.Respawn.RespawnStart</span>.</p>
+<pre><code class='lang-csharp'>public bool ReturnToStart { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Respawn.Respawnable.Times' data-commentid='P:Crawl.Respawn.Respawnable.Times' id='Crawl_Respawn_Respawnable_Times'>Times    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/respawn/Components.cs#L63'><i class='bi bi-code-slash'></i></a></h3>
+ <p>How many timed respawns the entity has left. A negative number means unlimited.</p>
+<pre><code class='lang-csharp'>public int Times { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Respawn.Respawnable.WithPlayer' data-commentid='P:Crawl.Respawn.Respawnable.WithPlayer' id='Crawl_Respawn_Respawnable_WithPlayer'>WithPlayer    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/respawn/Components.cs#L51'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether the entity respawns when the player respawns at a checkpoint.</p>
+<pre><code class='lang-csharp'>public bool WithPlayer { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl.Respawn.Respawnable.RespawnsAt(System.Nullable{System.Int32})' data-commentid='M:Crawl.Respawn.Respawnable.RespawnsAt(System.Nullable{System.Int32})' id='Crawl_Respawn_Respawnable_RespawnsAt_System_Nullable_System_Int32__'>RespawnsAt(int?)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/respawn/Components.cs#L71'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether a player respawn at a checkpoint of this order brings the entity back.</p>
+<pre><code class='lang-csharp'>public bool RespawnsAt(int? checkpointOrder)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>checkpointOrder</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>?  </dt>
+<dd>
+
+
+<p>The order of the checkpoint the player respawns at, or null at the player's start.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>True when <span class="xref">Crawl.Respawn.Respawnable.WithPlayer</span> is set and the list is empty or names the order.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Respawn.Respawnable.UseTimedRespawn' data-commentid='M:Crawl.Respawn.Respawnable.UseTimedRespawn' id='Crawl_Respawn_Respawnable_UseTimedRespawn'>UseTimedRespawn()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/respawn/Components.cs#L76'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns a copy with one timed respawn used up. An unlimited count stays unlimited.</p>
+<pre><code class='lang-csharp'>public Respawnable UseTimedRespawn()</code></pre><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.Respawn.Respawnable.html'>Respawnable</a>  </dt>
+<dd>
+
+
+<p>The updated settings.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Combat in two rooms | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Combat in two rooms | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="combat-in-two-rooms">Combat in two rooms</h1>
+
+<p>Open <code>scenes/combat/TwoRoomLevel.tscn</code> in Godot and press F6. Walk Scout toward the doorway with WASD or the left stick. Hold Shift or the left shoulder button to sneak at half speed and see the nearby guards' vision. Red shows direct sight. Amber shows peripheral sight, where sustained exposure can identify you. Walls clip both regions. Press Interact to open Affordances. Choose <strong>Control Warden</strong> or <strong>Control Scout</strong> to move that party member and follow them with the camera. If Scout or Warden is within reach of a guard, the menu offers their melee strike. A nearby opponent with a clear line appears with <strong>Move closer</strong> until your weapon can reach. Focus a strike to see what the target knows about that attacker and what the target is doing. Confirm to attack, or press Back to continue exploring at the same position. A guard can strike first if it sees a party member within reach.</p>
+<p>The scene freezes its clock, brains, and physics during a choice. Once you commit, the target can still move until the opener reaches its animation marker. If the target steps beyond reach or a wall blocks the strike, it misses. If the attack begins and lands from behind while the target remains unaware, the attacker reaches ACT and the target starts at zero initiative. A strike that begins and lands on the flank can earn the same advantage on one roll at the marker. If the target recognizes you during wind-up, the strike uses ordinary initiative. The same rules apply to a guard that starts the fight. An adjacent ally can assist the defender even if it faces away. An assistant who recognizes the attacker keeps its normal opening gauge. A guard farther away can hear the impact, investigate its recorded origin, and join at zero on acquiring a party member. A warning can identify an opponent when the sender recognizes them and the listener is configured to accept it. A two-room guard gives up on a blocked sound after four simulation seconds and resumes its routine.</p>
+<p>After impact, the initiative panel shows every participant. Each committed fighter's gauge shows the move, its target and the time remaining in preparation. The label switches to approach, swing, or bow release as the order executes, then clears on cancellation or recovery. At COM, choose an attack and its target. Combo lands two marker-timed hits and can spend its remaining Move to reach another guard if the first falls. A worn Combo Ring adds one hit. Critical cancels a preparing attack when it lands before ACT. Once the target reaches ACT, it can take damage and initiative setback while continuing its order. Rush spends SP when committed. Endure reduces damage until the next command. Evasion lets you click a floor position or aim with the right stick or keypad and confirm. Each actor moves its original collider along the baked floor and spends its own movement allowance. After Combo or Critical, the fighter recovers where the order ends.</p>
+<p>Choose <strong>Look</strong> at COM and focus a fighter to see their stats, committed move and target while time stands still. Look distinguishes preparation and approach from a swing or shot about to release. It shows when the cancel window closes. The orange floor marker shows a planted melee swing’s fixed endpoint or the destination of a committed Evasion.</p>
+<p>Focus <strong>Critical</strong> to see whether its estimated impact could cancel the target’s attack. The estimate includes preparation, approach, the impact marker and any arrow flight at the current combat clock cadence. It counts detours around bodies and reports an unreachable strike when a fighter blocks a narrow route. A bow can shoot across disconnected floor when the target is in range and has a clear firing line. Once combat resumes, moving fighters and cover can change the outcome. A separate battle message confirms a successful cancel.</p>
+<p>Tactics lets you assign Manual, Play Fair, Withdraw, Safety, Power Up, Go Wild, Meanie or Each Own to an individual or the whole party. The Automate shortcut chooses Play Fair for the party. Take Over restores manual control, including from a paused choice.</p>
+<p>Press Back or choose Wait to pass a party member's turn. Choose Escape at a party command to attempt to disengage. The living party's share of total Move determines the odds. Failure spends the command. Success cancels every participant's pending command, keeps their bodies and health, resumes each guard's own routine, and restores free movement. Escaped participants need fresh detection or a newly committed attack to fight again. Uninvolved guards keep their current awareness. You also return to exploration if pursuit expires or the last engaged guard falls.</p>
+<p><code>scenes/combat/InPlaceCombat.cs</code> binds the actors created by <code>BaseGameScene</code> to the combat clock, animation markers, and the scene's action stack. The fighter sheets (<code>data/combat/two-room</code>) select an existing initiative ability and configure HP, damage modifiers, vision, and patrol motion. Set <code>peripheral_vision_degrees</code> alongside the existing direct cone width. Use <code>peripheral_exposure_seconds</code> and <code>flank_advantage_chance</code> in the loadout to tune the defaults of 1.6 seconds and 50%. Set hostile <code>response</code> values under <code>loadout</code> as shown in the patrolling guard (<code>data/combat/two-room/corner-guard.yaml</code>). Distances are in scene metres. <code>assist_distance</code> applies to the candidate ally and uses an unobstructed local connection to the original defender. <code>acquisition_distance</code> sets sight-based pursuit and recruitment distance. A zero value limits acquisition to melee reach. <code>proximity_distance</code> optionally identifies opponents within a clear line without facing them. The scene supplies an acoustic path to combat so an open doorway carries sound and a sealed floor blocks it. Set <code>hearing_distance</code>, <code>warning_distance</code>, <code>accept_warnings</code>, and <code>investigate</code> to select reactions to <code>combat-strike</code> and <code>combat-alarm</code>. Set <code>pursuit_seconds</code> for loss of contact and <code>move_range</code> in the loadout for Escape odds. In the two-room fixture, the guard's spawn supplies its post. A positive <code>patrol_x</code> selects a patrol around that post. The shared procedure sheet (<code>data/initiative/procedures.yaml</code>) binds the ability to Strike. The level hosts that procedure at the marker without moving the attacker. The impact, damage, death, and cue share one move on the scene action stack.</p>
+<h2 id="bind-combat-to-a-level">Bind combat to a level</h2>
+<p><code>InPlaceCombat</code> uses the same <a href="../../src/game-systems/combat/README.html">engagement library</a> in both level hosts.
+TwoRoomLevel (<code>scenes/combat/TwoRoomLevel.cs</code>) supplies actors from fighter sheets and routes through the room. The generated dungeon host (<code>scenes/dungeon/DungeonWalk.cs</code>)
+supplies generated actors, stair routes, and sound paths through connected cells. Assist, warn, and investigate
+decisions live in the Crawl controller (<code>scenes/combat/InPlaceCombat.Response.cs</code>). Dungeon objectives (<code>scenes/dungeon/DungeonCombat.cs</code>)
+react to events from the level's existing action stack.</p>
+<h2 id="verify-combat">Verify combat</h2>
+<p>Run the keyboard smoke (<code>Tests/InPlaceCombatSmoke.tscn</code>) to verify inspection and cancel, rear and flank strikes, a patrol turn during wind-up, a hostile miss, warning timing, assistance, investigation, pursuit loss, Escape eligibility and outcomes, and fresh detection after walking away.</p>
+<pre><code class="lang-sh">GODOT=/Applications/Godot_mono.app/Contents/MacOS/Godot
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/InPlaceCombatSmoke.tscn
+</code></pre>
+<p>Run the party command smoke (<code>Tests/InPlacePartySmoke.tscn</code>) with the same command to exercise COM order, Endure, Rush, Combo, Critical, Look, tactics, crowd movement and Evasion. It prints <code>CRAWL3_IN_PLACE_PARTY_OK</code>.</p>
+<p>Run the timing smoke (<code>Tests/InPlaceTimingSmoke.tscn</code>) to exercise the ACT boundary, swing markers, initiative setbacks, weapon binding, mastery, and physical evasion. Append <code>-- --weapon-rules</code> for the focused weapon cases or <code>-- --intent</code> for Look, Critical’s timing hint and keyboard scrolling. The smoke prints <code>CRAWL3_IN_PLACE_TIMING_OK</code>.</p>
+<p>Set <code>command_move</code> in a fighter's loadout to choose its ordinary attack independently of its opening <code>move</code>. Set a hostile <code>role</code> to <code>sentinel</code> or <code>reaver</code> to choose from the shared enemy orders when the party clusters, prepares a move or leaves a clear approach. Look displays the selected order and target before COM when the guard observes a cluster. The level's <code>FighterSheets</code> property selects the roster. At commitment the fighter binds the equipped attack's reach, effects and practice skill for the whole order.</p>
+<h2 id="try-hazards-items-and-recovery">Try hazards, items and recovery</h2>
+<p>Run <code>scenes/combat/TwoRoomHazards.tscn</code> to play the same room with fire, water, electricity, cold and a wind-driven prop. The optional <code>HazardDirectory</code> supplies source definitions in metres relative to the <code>Hazards</code> node. Terrain and walls determine contact at the actors’ current floor height.</p>
+<p>During combat, choose <strong>Moves/Magic</strong> or <strong>Items</strong> to see the available orders for the acting member. After victory or escape, open <strong>Party and equipment</strong> to manage gear, dress wounds and rest. Living members earn battle XP after victory. Skill practice, MP, packs and tactics carry into subsequent engagements.</p>
+<h2 id="play-a-generated-encounter">Play a generated encounter</h2>
+<p>Use <strong>New Game</strong> to play a generated <a href="../dungeon/README.html#replay-the-playable-dungeon-catalog">dungeon encounter</a>. The tunnel defenses mount newly deployed guards on their own capsules and register their figures with the same combat and presentation services as the original actors.</p>
+<p>A hostile within 6 metres starts initiative at the fighters' current positions if it has a clear line and a connected walking route without a stair transition. Hold Sneak to approach an unaware guard and choose an opening strike. When that strike lands and the fight continues, the attacker and defender hop apart by up to 1 metre each before ordinary initiative advances. The floor and colliders limit the hop. Battle start and outcomes appear above the controls.</p>
+<p>Set <code>enemy_tactic: melee</code> on a hostile loadout to screen a ranged ally or attack an identified opponent within its movement allowance. Set <code>enemy_tactic: ranged</code> on a bow user to fire from a clear position or move to restore a shot. Author <code>enemy_opportunities: { preparing: Break }</code> to give either tactic an interrupt against a visible opponent's preparation. Both roles choose at COM. If an interrupt would land late, the threatened fighter tries to reach safety before impact or Guards if there is time. A fighter without a viable attack or defensive order moves closer when it can make progress, otherwise it waits.</p>
+<p>In a fight with these guards, a party member or tactical enemy prepares Combo for 1.25 seconds and Critical for 0.30 seconds. Approach, the weapon animation marker and any arrow flight take additional time. You can tune the preparation in <code>data/combat/dungeon-weapon-windups.yaml</code>. Run the timing smoke with <code>-- --enemy-orders</code> to exercise the decisions.</p>
+<p>Combo and Critical use the defender's facing at impact. Front hits deal normal damage, flank hits deal 10% more, and rear hits deal 25% more. The bow uses the direction from its release point. The host loads these multipliers, the facing angles, the guard divisor, and the initiative setbacks from <code>data/combat/weapon-rules.yaml</code>.</p>
+<p>In generated dungeons, other weapon strikes such as Rush deal 10% more damage from the flank or rear. Their critical hit chance is 15% from the rear and 5% from any other angle. A critical hit multiplies that damage by 1.5.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class LevelBlueprint | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class LevelBlueprint | Crawl3 ">
+      
+      <meta name="description" content="Spatial allocation, slot mappings and deferred obligations for a level blueprint.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.LevelGeneration.LevelBlueprint' data-commentid='T:Crawl.LevelGeneration.LevelBlueprint' id='Crawl_LevelGeneration_LevelBlueprint'>Class LevelBlueprint    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/LevelDefinitions.cs#L133'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.LevelGeneration.html'>Crawl.LevelGeneration</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl.LevelGeneration.dll</dd></dl>
+</div><p>Spatial allocation, slot mappings and deferred obligations for a level blueprint.</p>
+<pre><code class='lang-csharp'>public sealed record LevelBlueprint : IEquatable&lt;LevelBlueprint&gt;</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.LevelGeneration.LevelBlueprint.html'>LevelBlueprint</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.iequatable-1'>IEquatable&lt;LevelBlueprint&gt;</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelBlueprint.Category' data-commentid='P:Crawl.LevelGeneration.LevelBlueprint.Category' id='Crawl_LevelGeneration_LevelBlueprint_Category'>Category    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/LevelDefinitions.cs#L153'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Content budget category.</p>
+<pre><code class='lang-csharp'>public string Category { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelBlueprint.Constraints' data-commentid='P:Crawl.LevelGeneration.LevelBlueprint.Constraints' id='Crawl_LevelGeneration_LevelBlueprint_Constraints'>Constraints    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/LevelDefinitions.cs#L162'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Named graph constraints for required topology.</p>
+<pre><code class='lang-csharp'>public string[] Constraints { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>[]  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelBlueprint.ContentLinks' data-commentid='P:Crawl.LevelGeneration.LevelBlueprint.ContentLinks' id='Crawl_LevelGeneration_LevelBlueprint_ContentLinks'>ContentLinks    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/LevelDefinitions.cs#L186'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Content keys linked by the incidental machine in this allocation.</p>
+<pre><code class='lang-csharp'>public Dictionary&lt;string, string&gt; ContentLinks { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2'>Dictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>, <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelBlueprint.Contents' data-commentid='P:Crawl.LevelGeneration.LevelBlueprint.Contents' id='Crawl_LevelGeneration_LevelBlueprint_Contents'>Contents    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/LevelDefinitions.cs#L168'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Physical contents placed in addition to the bound mission features.</p>
+<pre><code class='lang-csharp'>public string[] Contents { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>[]  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelBlueprint.GateGuardCount' data-commentid='P:Crawl.LevelGeneration.LevelBlueprint.GateGuardCount' id='Crawl_LevelGeneration_LevelBlueprint_GateGuardCount'>GateGuardCount    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/LevelDefinitions.cs#L138'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Number of guards stationed at the gatehouse exit.</p>
+<pre><code class='lang-csharp'>public GraphRange? GateGuardCount { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.LevelGeneration.GraphRange.html'>GraphRange</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelBlueprint.GateGuardDistance' data-commentid='P:Crawl.LevelGeneration.LevelBlueprint.GateGuardDistance' id='Crawl_LevelGeneration_LevelBlueprint_GateGuardDistance'>GateGuardDistance    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/LevelDefinitions.cs#L141'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Allowed tile distance from a gatehouse guard to its exit gate.</p>
+<pre><code class='lang-csharp'>public GraphRange? GateGuardDistance { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.LevelGeneration.GraphRange.html'>GraphRange</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelBlueprint.Id' data-commentid='P:Crawl.LevelGeneration.LevelBlueprint.Id' id='Crawl_LevelGeneration_LevelBlueprint_Id'>Id    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/LevelDefinitions.cs#L150'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Authored catalog identifier.</p>
+<pre><code class='lang-csharp'>public string Id { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelBlueprint.Intensity' data-commentid='P:Crawl.LevelGeneration.LevelBlueprint.Intensity' id='Crawl_LevelGeneration_LevelBlueprint_Intensity'>Intensity    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/LevelDefinitions.cs#L192'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Expected gameplay pressure.</p>
+<pre><code class='lang-csharp'>public int Intensity { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelBlueprint.ItemSupport' data-commentid='P:Crawl.LevelGeneration.LevelBlueprint.ItemSupport' id='Crawl_LevelGeneration_LevelBlueprint_ItemSupport'>ItemSupport    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/LevelDefinitions.cs#L171'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Prop placed away from doors to support the bound item or key.</p>
+<pre><code class='lang-csharp'>public string? ItemSupport { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelBlueprint.MaxPerLevel' data-commentid='P:Crawl.LevelGeneration.LevelBlueprint.MaxPerLevel' id='Crawl_LevelGeneration_LevelBlueprint_MaxPerLevel'>MaxPerLevel    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/LevelDefinitions.cs#L195'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Maximum instances for a level, when limited.</p>
+<pre><code class='lang-csharp'>public int? MaxPerLevel { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelBlueprint.MinPatrolDisplacement' data-commentid='P:Crawl.LevelGeneration.LevelBlueprint.MinPatrolDisplacement' id='Crawl_LevelGeneration_LevelBlueprint_MinPatrolDisplacement'>MinPatrolDisplacement    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/LevelDefinitions.cs#L144'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Minimum tile displacement from the patrol actor to a waypoint, measured in cardinal steps across all floors.</p>
+<pre><code class='lang-csharp'>public int MinPatrolDisplacement { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelBlueprint.Obligations' data-commentid='P:Crawl.LevelGeneration.LevelBlueprint.Obligations' id='Crawl_LevelGeneration_LevelBlueprint_Obligations'>Obligations    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/LevelDefinitions.cs#L165'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Deferred physical placement or runtime requirements.</p>
+<pre><code class='lang-csharp'>public string[] Obligations { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>[]  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelBlueprint.OpenIntervalTiles' data-commentid='P:Crawl.LevelGeneration.LevelBlueprint.OpenIntervalTiles' id='Crawl_LevelGeneration_LevelBlueprint_OpenIntervalTiles'>OpenIntervalTiles    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/LevelDefinitions.cs#L147'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Movement turns the bound timed crossing remains traversable after activation.</p>
+<pre><code class='lang-csharp'>public int OpenIntervalTiles { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelBlueprint.Placements' data-commentid='P:Crawl.LevelGeneration.LevelBlueprint.Placements' id='Crawl_LevelGeneration_LevelBlueprint_Placements'>Placements    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/LevelDefinitions.cs#L156'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Eligible allocation types.</p>
+<pre><code class='lang-csharp'>public string[] Placements { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>[]  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelBlueprint.Realizes' data-commentid='P:Crawl.LevelGeneration.LevelBlueprint.Realizes' id='Crawl_LevelGeneration_LevelBlueprint_Realizes'>Realizes    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/LevelDefinitions.cs#L159'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Control id mapped to its logical-to-physical slot mapping.</p>
+<pre><code class='lang-csharp'>public Dictionary&lt;string, Dictionary&lt;string, string&gt;&gt; Realizes { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2'>Dictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>, <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2'>Dictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>, <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>&gt;&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelBlueprint.RoomArea' data-commentid='P:Crawl.LevelGeneration.LevelBlueprint.RoomArea' id='Crawl_LevelGeneration_LevelBlueprint_RoomArea'>RoomArea    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/LevelDefinitions.cs#L174'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Allowed number of walkable tiles in each occupied room.</p>
+<pre><code class='lang-csharp'>public GraphRange? RoomArea { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.LevelGeneration.GraphRange.html'>GraphRange</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelBlueprint.RoomHeight' data-commentid='P:Crawl.LevelGeneration.LevelBlueprint.RoomHeight' id='Crawl_LevelGeneration_LevelBlueprint_RoomHeight'>RoomHeight    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/LevelDefinitions.cs#L180'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Allowed room height in tiles.</p>
+<pre><code class='lang-csharp'>public GraphRange? RoomHeight { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.LevelGeneration.GraphRange.html'>GraphRange</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelBlueprint.RoomWidth' data-commentid='P:Crawl.LevelGeneration.LevelBlueprint.RoomWidth' id='Crawl_LevelGeneration_LevelBlueprint_RoomWidth'>RoomWidth    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/LevelDefinitions.cs#L177'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Allowed room width in tiles.</p>
+<pre><code class='lang-csharp'>public GraphRange? RoomWidth { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.LevelGeneration.GraphRange.html'>GraphRange</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelBlueprint.SolidContents' data-commentid='P:Crawl.LevelGeneration.LevelBlueprint.SolidContents' id='Crawl_LevelGeneration_LevelBlueprint_SolidContents'>SolidContents    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/LevelDefinitions.cs#L183'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Contents whose tiles block actor movement.</p>
+<pre><code class='lang-csharp'>public string[] SolidContents { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>[]  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelBlueprint.Weight' data-commentid='P:Crawl.LevelGeneration.LevelBlueprint.Weight' id='Crawl_LevelGeneration_LevelBlueprint_Weight'>Weight    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/LevelDefinitions.cs#L189'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Relative selection frequency.</p>
+<pre><code class='lang-csharp'>public int Weight { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

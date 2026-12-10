@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Entities | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Entities | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="entities">Entities</h1>
+
+<p>Use <code>Crawl.Entities</code> to store entities by ID and attach immutable components keyed by type.</p>
+<h2 id="what-it-does">What it does</h2>
+<p>An entity is an <code>EntityId</code> and the components attached to it. A component is any record that implements
+<code>IComponent</code>. <code>EntityStore</code> creates entities, replaces and removes components, enumerates entities that have one or
+two component types, and captures every entity's components for later reads.</p>
+<p>Use it to hold per-actor state such as position, health, or readiness. In a scene, the store lives inside
+<code>WorldState.Entities</code>, and actions change it through <code>context.World.Entities</code>. The framework defines one component,
+<code>Position</code>. Gameplay systems define the rest.</p>
+<p>State that changes during play is a component (per entity) or a <a href="../state/README.html#world-resources">resource</a> (one per
+world). Services in <code>ActionServices</code> are host objects such as a pathfinder, solver or effect resolver, never game state,
+because they are not captured in snapshots, not projected as facts and not visible to rules.</p>
+<p><code>EntityStore</code> requires the scene's <code>UidAllocator</code>, which issues and retains entity IDs so a prefix can resolve them.</p>
+<h2 id="key-types">Key types</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EntityId</code></td>
+<td>Typed wrapper for the entity's runtime <code>Guid</code>.</td>
+</tr>
+<tr>
+<td><code>IComponent</code></td>
+<td>Marker interface for component records. Keep components deeply immutable.</td>
+</tr>
+<tr>
+<td><code>EntityStore</code></td>
+<td><code>Create</code>, <code>Get</code>, <code>TryGet</code>, <code>Set(id, component)</code>, <code>Remove&lt;T&gt;(id)</code>, <code>Query&lt;T&gt;()</code>, <code>Query&lt;T1, T2&gt;()</code>, and <code>Capture()</code>.</td>
+</tr>
+<tr>
+<td><code>Entity</code></td>
+<td>Live entity with <code>Get&lt;T&gt;()</code> and <code>TryGet&lt;T&gt;(out component)</code>.</td>
+</tr>
+<tr>
+<td><code>EntitySnapshot</code></td>
+<td>Detached copy of one entity's components from <code>Capture()</code>.</td>
+</tr>
+<tr>
+<td><code>Tags</code></td>
+<td>A set of lowercase hyphenated names such as <code>armoured</code>. <code>Tags.Of(&quot;armoured&quot;)</code> builds one, <code>Has(name)</code> tests one, and rules read each as <code>tag(Entity, name)</code>.</td>
+</tr>
+<tr>
+<td><code>DisplayName</code></td>
+<td>The name players see, as a <code>Text</code> message so each locale translates it. Interaction labels show it in place of the short ID.</td>
+</tr>
+<tr>
+<td><code>Position</code></td>
+<td>Scene-local X, Y, and Z in metres, with Y vertical. Rejects non-finite values.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="example">Example</h2>
+<pre><code class="lang-csharp">using System;
+using System.Linq;
+using Crawl.Entities;
+using Crawl.Core;
+
+var entities = new EntityStore(new UidAllocator());
+var actor = entities.Create();
+entities.Set(actor.Id, new Position(1, 0, 2));
+var captured = entities.Capture().Single();
+
+entities.Set(actor.Id, new Position(5, 0, 2));
+if (captured.TryGet&lt;Position&gt;(out var before))
+{
+  Console.WriteLine($&quot;{before.X} -&gt; {entities.Get(actor.Id).Get&lt;Position&gt;().X}&quot;);
+}
+// 1 -&gt; 5
+</code></pre>
+<p>The capture keeps the value from before the second <code>Set</code>. <code>Set</code> keys a component by its concrete runtime type, so
+setting a <code>Position</code> replaces the existing <code>Position</code>. <code>Get&lt;T&gt;()</code> throws if the component is missing. <code>Query&lt;T&gt;()</code>
+visits the entities that exist when enumeration starts, so the loop can create or destroy entities. It skips an entity
+the loop destroys and does not visit one the loop creates.</p>
+<h2 id="remove-a-component-and-query-two">Remove a component and query two</h2>
+<p><code>Remove&lt;T&gt;(id)</code> removes the component of exactly type <code>T</code> and returns whether the entity had one. <code>Query&lt;T1, T2&gt;()</code>
+returns the entities that have both components. The order of the results is not defined.</p>
+<pre><code class="lang-csharp">using System;
+using System.Linq;
+using Crawl.Entities;
+using Crawl.Core;
+
+var entities = new EntityStore(new UidAllocator());
+var goblin = entities.Create();
+entities.Set(goblin.Id, new Position(1, 0, 2));
+entities.Set(goblin.Id, new Health(7));
+var rock = entities.Create();
+entities.Set(rock.Id, new Position(4, 0, 4));
+
+foreach (var (id, position, health) in entities.Query&lt;Position, Health&gt;())
+{
+  Console.WriteLine($&quot;{position.X} {health.Value}&quot;);
+}
+
+Console.WriteLine(entities.Remove&lt;Health&gt;(goblin.Id));
+Console.WriteLine(entities.Remove&lt;Health&gt;(goblin.Id));
+Console.WriteLine(entities.Query&lt;Position, Health&gt;().Count());
+// 1 7
+// True
+// False
+// 0
+
+sealed record Health(int Value) : IComponent;
+</code></pre>
+<p><code>Remove&lt;T&gt;</code> throws <code>KeyNotFoundException</code> for an unknown entity. To remove a whole entity, push the world's
+<a href="../state/README.html#destroy-an-entity"><code>Destroy</code> action</a> so that its encounter memberships and effects go with it.</p>
+<h2 id="tag-an-entity">Tag an entity</h2>
+<p><code>Tags</code> marks an entity with names that a rule can read without a C# projector. A name is lowercase words joined by
+hyphens, and <code>Tags.Of</code> throws <code>ArgumentException</code> for anything else.</p>
+<pre><code class="lang-csharp">entities.Set(knight.Id, Tags.Of(&quot;armoured&quot;, &quot;heavy-armour&quot;));
+Console.WriteLine(entities.Get(knight.Id).Get&lt;Tags&gt;().Has(&quot;armoured&quot;)); // True
+</code></pre>
+<p>Rules read the tags as <code>tag(Entity, armoured)</code> and <code>tag(Entity, heavy_armour)</code>. See the
+<a href="../grounding/README.html#tags">grounding README</a>.</p>
+<h2 id="name-an-entity">Name an entity</h2>
+<p><code>DisplayName</code> holds the <code>Text</code> that players see for an entity. Object sheets set it with the <code>display-name</code> key.
+Interaction choice labels pass it to their message, so each locale shows its own name.</p>
+<pre><code class="lang-csharp">entities.Set(door.Id, new DisplayName(Text.Of(&quot;object-oak-door&quot;)));
+Console.WriteLine(entities.Get(door.Id).Get&lt;DisplayName&gt;().Name); // object-oak-door
+</code></pre>
+<p><a href="../content/docs/author-an-interaction.html#name-the-roles-in-a-label">Name the roles in a label</a></p>
+<h2 id="guides">Guides</h2>
+<ul>
+<li><a href="docs/add-a-component.html">Add a component</a>.</li>
+<li><a href="docs/change-the-entity-store.html">Change the entity store</a>.</li>
+<li><a href="../state/docs/initialize-a-world.html">Initialize a world</a> to set starting components in a scene.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

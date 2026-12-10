@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Register a component projector | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Register a component projector | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../index.html">
+            <img id="logo" class="svg" src="../../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="register-a-component-projector">Register a component projector</h1>
+
+<p>Declare a relation in the consuming system and register a projector to turn a component or world resource into facts. <a href="#project-a-world-resource">Project a world resource</a> covers the resource case.</p>
+<pre><code class="lang-csharp">using Crawl.Entities;
+using Crawl.Grounding;
+using Crawl.Core;
+using Crawl.State;
+
+var world = new WorldState(new UidAllocator());
+var actor = world.Entities.Create().Id;
+world.Entities.Set(actor, new Rating(3));
+
+var projectors = new FactProjectors([new RatingProjector()]);
+var snapshot = FactSnapshot.Build(world.Capture(), projectors);
+foreach (var fact in snapshot.Facts)
+{
+  Console.WriteLine(fact);
+}
+
+sealed record Rating(int Value) : IComponent;
+
+sealed class RatingProjector : FactProjector&lt;Rating&gt;
+{
+  private static readonly Relation RatingRelation = new(&quot;rating&quot;, Arg.Entity, Arg.Number(1, 3));
+
+  public override IReadOnlyList&lt;Relation&gt; Relations =&gt; [RatingRelation];
+
+  protected override IEnumerable&lt;Fact&gt; Facts(EntityId entity, Rating component) =&gt;
+    [Fact.Of(RatingRelation, entity, component.Value)];
+}
+</code></pre>
+<pre><code class="lang-text">entity(e(&quot;9a94e97b292a45d58e22d1371626f49d&quot;))
+rating(e(&quot;9a94e97b292a45d58e22d1371626f49d&quot;),3)
+</code></pre>
+<p>Both lines use the same full entity ID, which differs on each run. Facts are sorted by their text.</p>
+<p>Change the component value to <code>2</code>, capture again and the second line ends in <code>,2)</code>. A value of <code>4</code> throws an
+<code>ArgumentException</code> when the projector builds the fact:</p>
+<pre><code class="lang-text">rating/2 argument 2: 4 is outside 1 to 3. (Parameter 'values')
+</code></pre>
+<h2 id="rules-for-a-projector">Rules for a projector</h2>
+<ul>
+<li>List every relation the projector can emit in <code>Relations</code>. Emitting a fact of any other name and arity throws an
+<code>InvalidOperationException</code> when the world is projected.</li>
+<li>Build facts with <code>Fact.Of(relation, values)</code>. It accepts <code>EntityId</code>, <code>EncounterId</code>, <code>int</code> and a constant <code>string</code>.
+Use <code>new Fact(relation, symbols)</code> when you already hold clingo <code>Symbol</code> values.</li>
+<li>Do not declare <code>entity</code>, <code>encounter</code>, <code>in_encounter</code>, <code>effect</code> or <code>tag</code>. The framework projects them, and <code>FactProjectors</code> throws
+<code>ArgumentException</code> for a projector that declares them.</li>
+<li>Register one projector per exact component type. A projector can return no facts or several. Pass system-specific
+tuning through the projector constructor.</li>
+<li>Read a fact's arguments back with <code>Entity(i)</code>, <code>Encounter(i)</code>, <code>Number(i)</code> and <code>Constant(i)</code>.</li>
+</ul>
+<p>Pass the same <code>FactProjectors</code> to the <code>WorldSolver</code> when you compose the scene, and list each relation a rule set reads
+in that rule set's <code>reads</code>. A rule set that reads a relation no projector produces fails when the <code>WorldSolver</code> is
+created. See <a href="add-a-rule-set.html">Add a rule set</a>. The cases in FactTests (<code>src/tests/grounding.Tests/FactTests.cs</code>)
+and FactProjectorsTests (<code>src/tests/grounding.Tests/FactProjectorsTests.cs</code>) cover projection, validation and
+registration.</p>
+<h2 id="project-a-world-resource">Project a world resource</h2>
+<p>A <a href="../../state/README.html#world-resources">world resource</a> such as the weather belongs to no entity, so its projector
+derives from <code>ResourceProjector&lt;T&gt;</code> and its facts have no entity argument. Register it as the second argument of
+<code>FactProjectors</code>. This program projects a <code>Weather</code> resource, then loads a rule that reads <code>weather/1</code> and asks whether
+the weather is fair. It needs clingo installed.</p>
+<pre><code class="lang-csharp">using Crawl.Grounding;
+using Crawl.Core;
+using Crawl.State;
+
+var world = new WorldState(new UidAllocator());
+world.Resources.Set(new Weather(&quot;clear&quot;));
+
+var projectors = new FactProjectors([], [new WeatherFacts()]);
+foreach (var fact in FactSnapshot.Build(world.Capture(), projectors).Facts)
+{
+  Console.WriteLine(fact);
+}
+
+var rules = RuleSet.Load(
+  &quot;fair.lp&quot;,
+  &quot;fair :- weather(clear). #show fair/0.&quot;,
+  reads: [WeatherFacts.WeatherRelation],
+  shows: [WeatherFacts.FairRelation]);
+var solver = new WorldSolver(world, [rules], projectors);
+Console.WriteLine($&quot;fair when clear: {solver.Solve(null, rules, [], modelLimit: 1).Holds(Fact.Of(WeatherFacts.FairRelation))}&quot;);
+
+world.Resources.Set(new Weather(&quot;rain&quot;));
+Console.WriteLine($&quot;fair when rain: {solver.Solve(null, rules, [], modelLimit: 1).Holds(Fact.Of(WeatherFacts.FairRelation))}&quot;);
+
+sealed record Weather(string Name) : IWorldResource;
+
+sealed class WeatherFacts : ResourceProjector&lt;Weather&gt;
+{
+  public static readonly Relation WeatherRelation = new(&quot;weather&quot;, Arg.Constant);
+  public static readonly Relation FairRelation = new(&quot;fair&quot;);
+
+  public override IReadOnlyList&lt;Relation&gt; Relations =&gt; [WeatherRelation];
+
+  protected override IEnumerable&lt;Fact&gt; Facts(Weather resource) =&gt;
+    [Fact.Of(WeatherRelation, resource.Name)];
+}
+</code></pre>
+<pre><code class="lang-text">weather(clear)
+fair when clear: True
+fair when rain: False
+</code></pre>
+<p>The solver captures the world on every <code>Solve</code>, so the second answer sees the new resource. The same rules as for a
+component projector apply. Declare every relation in <code>Relations</code>, never declare a built-in name, and register one
+projector per exact resource type. A constant argument must be a lowercase ASP identifier, so
+<code>Fact.Of(WeatherRelation, &quot;Rain&quot;)</code> throws <code>ArgumentException</code>. When the world has no <code>Weather</code>, the projector emits no
+facts.</p>
+<p>In a scene module, return the projector from <code>ISceneModule.ResourceProjectors</code>. The scene builds the <code>FactProjectors</code>
+service from every module's <code>Projectors</code> and <code>ResourceProjectors</code>, and the scene gives it to the one solver it builds
+from every module's <code>RuleSets</code>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

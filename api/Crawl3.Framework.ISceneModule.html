@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Interface ISceneModule | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Interface ISceneModule | Crawl3 ">
+      
+      <meta name="description" content="Adds one feature to a : world state, services, fact projectors, event recipients and
+the presentation it owns. Implement only the members the feature uses; every member has a default.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl3.Framework.ISceneModule' data-commentid='T:Crawl3.Framework.ISceneModule' id='Crawl3_Framework_ISceneModule'>Interface ISceneModule    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/framework/ISceneModule.cs#L19'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl3.Framework.html'>Crawl3.Framework</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl3.dll</dd></dl>
+</div><p>Adds one feature to a <span class="xref">Crawl3.Framework.BaseGameScene</span>: world state, services, fact projectors, event recipients and
+the presentation it owns. Implement only the members the feature uses; every member has a default.</p>
+<pre><code class='lang-csharp'>public interface ISceneModule</code></pre><h2 class='section'>Remarks</h2><p>The scene collects its modules from its direct child nodes that implement this interface, in tree order, then from
+<span class="xref">Crawl3.Framework.BaseGameScene.CreateModules</span>. It calls each member on every module in that order, and calls
+<span class="xref">Crawl3.Framework.ISceneModule.Release</span> in reverse order.</p>
+<h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl3.Framework.ISceneModule.Projectors' data-commentid='P:Crawl3.Framework.ISceneModule.Projectors' id='Crawl3_Framework_ISceneModule_Projectors'>Projectors    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/framework/ISceneModule.cs#L25'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The fact projectors this module contributes to the scene's <span class="xref">Crawl.Grounding.FactProjectors</span> service. The scene already
+registers <span class="xref">Crawl.Items.InventoryFacts</span>, so a module that returns it too fails the scene at startup.</p>
+<pre><code class='lang-csharp'>IEnumerable&lt;IFactProjector&gt; Projectors { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1'>IEnumerable</a>&lt;<a href='Crawl.Grounding.IFactProjector.html'>IFactProjector</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Framework.ISceneModule.Reactions' data-commentid='P:Crawl3.Framework.ISceneModule.Reactions' id='Crawl3_Framework_ISceneModule_Reactions'>Reactions    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/framework/ISceneModule.cs#L51'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The reactions this module registers on the session. They run for each committed event, in module order then in this order.</p>
+<pre><code class='lang-csharp'>IEnumerable&lt;IReaction&gt; Reactions { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1'>IEnumerable</a>&lt;<a href='Crawl.State.IReaction.html'>IReaction</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h4 class='section'>Remarks</h4><p>The scene reads this before any module's <span class="xref">Crawl3.Framework.ISceneModule.InitializeWorld(Crawl3.Framework.BaseGameScene,Crawl.State.WorldState,System.Collections.Generic.IReadOnlyList{Crawl3.Framework.SpawnedActor})</span> runs, so build the reactions from constructor or export state, not from state set while initializing.</p>
+<h3 class='section api' data-uid='Crawl3.Framework.ISceneModule.ResourceProjectors' data-commentid='P:Crawl3.Framework.ISceneModule.ResourceProjectors' id='Crawl3_Framework_ISceneModule_ResourceProjectors'>ResourceProjectors    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/framework/ISceneModule.cs#L28'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The world resource projectors this module contributes to the scene's <span class="xref">Crawl.Grounding.FactProjectors</span> service.</p>
+<pre><code class='lang-csharp'>IEnumerable&lt;IResourceProjector&gt; ResourceProjectors { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1'>IEnumerable</a>&lt;<a href='Crawl.Grounding.IResourceProjector.html'>IResourceProjector</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Framework.ISceneModule.RuleSets' data-commentid='P:Crawl3.Framework.ISceneModule.RuleSets' id='Crawl3_Framework_ISceneModule_RuleSets'>RuleSets    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/framework/ISceneModule.cs#L39'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The rule sets this module's actions solve. The scene registers every module's rule sets with the one
+<span class="xref">Crawl.Grounding.ISolver</span> it adds, so actions from different modules share it.</p>
+<pre><code class='lang-csharp'>IEnumerable&lt;RuleSet&gt; RuleSets { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1'>IEnumerable</a>&lt;<a href='Crawl.Grounding.RuleSet.html'>RuleSet</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h4 class='section'>Remarks</h4><p>The scene reads this after every module's <span class="xref">Crawl3.Framework.ISceneModule.RegisterServices(Crawl3.Framework.SceneRegistration,Crawl.State.WorldState)</span>, so rule sets compiled against the scene's
+<span class="xref">Crawl.Grounding.FactProjectors</span> are ready. Return the same loaded <span class="xref">Crawl.Grounding.RuleSet</span> objects that actions pass to
+<span class="xref">Crawl.Grounding.ISolver.Solve(System.Nullable{Crawl.State.ActionId},Crawl.Grounding.RuleSet,System.Collections.Generic.IReadOnlyList{Crawl.Entities.EntityId},System.Int32)</span>, because the solver matches them by reference.</p>
+<h3 class='section api' data-uid='Crawl3.Framework.ISceneModule.UsedCues' data-commentid='P:Crawl3.Framework.ISceneModule.UsedCues' id='Crawl3_Framework_ISceneModule_UsedCues'>UsedCues    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/framework/ISceneModule.cs#L47'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The cue IDs this module's content names, each with where it names them. The scene collects them from every module
+into the <span class="xref">Crawl.Scene.CueUsages</span> service, and <code>CuePlaybackModule</code> checks that each has a mapping.</p>
+<pre><code class='lang-csharp'>IEnumerable&lt;CueUsage&gt; UsedCues { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1'>IEnumerable</a>&lt;<a href='Crawl.State.CueUsage.html'>CueUsage</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h4 class='section'>Remarks</h4><p>Return the <code>Cues</code> of every move, interaction and object catalog the module compiles.
+The scene reads this after every module's <span class="xref">Crawl3.Framework.ISceneModule.RegisterServices(Crawl3.Framework.SceneRegistration,Crawl.State.WorldState)</span>.</p>
+<h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl3.Framework.ISceneModule.InitializeWorld(Crawl3.Framework.BaseGameScene,Crawl.State.WorldState,System.Collections.Generic.IReadOnlyList{Crawl3.Framework.SpawnedActor})' data-commentid='M:Crawl3.Framework.ISceneModule.InitializeWorld(Crawl3.Framework.BaseGameScene,Crawl.State.WorldState,System.Collections.Generic.IReadOnlyList{Crawl3.Framework.SpawnedActor})' id='Crawl3_Framework_ISceneModule_InitializeWorld_Crawl3_Framework_BaseGameScene_Crawl_State_WorldState_System_Collections_Generic_IReadOnlyList_Crawl3_Framework_SpawnedActor__'>InitializeWorld(BaseGameScene, WorldState, IReadOnlyList&lt;SpawnedActor&gt;)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/framework/ISceneModule.cs#L57'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Adds components and encounters after the scene creates the actors and their positions.</p>
+<pre><code class='lang-csharp'>void InitializeWorld(BaseGameScene scene, WorldState world, IReadOnlyList&lt;SpawnedActor&gt; actors)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>scene</code> <a href='Crawl3.Framework.BaseGameScene.html'>BaseGameScene</a>  </dt>
+<dd>
+
+
+<p>The scene root, which defines local coordinates and owns the nodes.</p>
+
+</dd><dt><code>world</code> <a href='Crawl.State.WorldState.html'>WorldState</a>  </dt>
+<dd>
+
+
+<p>The new world.</p>
+
+</dd><dt><code>actors</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl3.Framework.SpawnedActor.html'>SpawnedActor</a>&gt;  </dt>
+<dd>
+
+
+<p>The created actors in <span class="xref">Crawl3.Framework.BaseGameScene.Actors</span> order.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Framework.ISceneModule.IsPresentationReady' data-commentid='M:Crawl3.Framework.ISceneModule.IsPresentationReady' id='Crawl3_Framework_ISceneModule_IsPresentationReady'>IsPresentationReady()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/framework/ISceneModule.cs#L72'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether this module's presentation can accept input or advance. The scene is ready when every module is.</p>
+<pre><code class='lang-csharp'>bool IsPresentationReady()</code></pre><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>True when ready.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Framework.ISceneModule.Recipients(Crawl.Scene.SceneSession,Crawl.State.ActionServices)' data-commentid='M:Crawl3.Framework.ISceneModule.Recipients(Crawl.Scene.SceneSession,Crawl.State.ActionServices)' id='Crawl3_Framework_ISceneModule_Recipients_Crawl_Scene_SceneSession_Crawl_State_ActionServices_'>Recipients(SceneSession, ActionServices)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/framework/ISceneModule.cs#L68'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns the callbacks that receive each event after a step, in delivery order.</p>
+<pre><code class='lang-csharp'>IEnumerable&lt;Action&lt;SequencedEvent, PresentationContext&gt;&gt; Recipients(SceneSession session, ActionServices services)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>session</code> <a href='Crawl.Scene.SceneSession.html'>SceneSession</a>  </dt>
+<dd>
+
+
+<p>The new session.</p>
+
+</dd><dt><code>services</code> <a href='Crawl.State.ActionServices.html'>ActionServices</a>  </dt>
+<dd>
+
+
+<p>The final bag, with every module's services.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1'>IEnumerable</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.action-2'>Action</a>&lt;<a href='Crawl.State.SequencedEvent.html'>SequencedEvent</a>, <a href='Crawl.Scene.PresentationContext.html'>PresentationContext</a>&gt;&gt;  </dt>
+<dd>
+
+
+<p>The callbacks to register. The client calls them after those of earlier modules.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Framework.ISceneModule.RegisterServices(Crawl3.Framework.SceneRegistration,Crawl.State.WorldState)' data-commentid='M:Crawl3.Framework.ISceneModule.RegisterServices(Crawl3.Framework.SceneRegistration,Crawl.State.WorldState)' id='Crawl3_Framework_ISceneModule_RegisterServices_Crawl3_Framework_SceneRegistration_Crawl_State_WorldState_'>RegisterServices(SceneRegistration, WorldState)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/framework/ISceneModule.cs#L62'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Registers this module's services and requirements after all modules initialize the world.</p>
+<pre><code class='lang-csharp'>void RegisterServices(SceneRegistration services, WorldState world)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>services</code> <a href='Crawl3.Framework.SceneRegistration.html'>SceneRegistration</a>  </dt>
+<dd>
+
+
+<p>The scene registration available during this call. Scene projectors and earlier services are already available.</p>
+
+</dd><dt><code>world</code> <a href='Crawl.State.WorldState.html'>WorldState</a>  </dt>
+<dd>
+
+
+<p>The initialized world.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Framework.ISceneModule.Release' data-commentid='M:Crawl3.Framework.ISceneModule.Release' id='Crawl3_Framework_ISceneModule_Release'>Release()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/framework/ISceneModule.cs#L96'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Frees what this module created. The scene calls it when it exits the tree, after the client stops presentation and
+before it disposes the session, and when its <code>_Ready</code> fails. It must be safe when earlier calls never ran.</p>
+<pre><code class='lang-csharp'>void Release()</code></pre><h3 class='section api' data-uid='Crawl3.Framework.ISceneModule.Started(Crawl3.Framework.BaseGameScene,Crawl.State.ActionServices)' data-commentid='M:Crawl3.Framework.ISceneModule.Started(Crawl3.Framework.BaseGameScene,Crawl.State.ActionServices)' id='Crawl3_Framework_ISceneModule_Started_Crawl3_Framework_BaseGameScene_Crawl_State_ActionServices_'>Started(BaseGameScene, ActionServices)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/framework/ISceneModule.cs#L90'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Runs once the scene's <span class="xref">Crawl3.Framework.BaseGameScene.Session</span> and <span class="xref">Crawl3.Framework.BaseGameScene.Client</span> exist.</p>
+<pre><code class='lang-csharp'>void Started(BaseGameScene scene, ActionServices services)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>scene</code> <a href='Crawl3.Framework.BaseGameScene.html'>BaseGameScene</a>  </dt>
+<dd>
+
+
+<p>The scene root. Set <span class="xref">Crawl3.Framework.BaseGameScene.DrivesClientAutomatically</span> here to stop automatic steps.</p>
+
+</dd><dt><code>services</code> <a href='Crawl.State.ActionServices.html'>ActionServices</a>  </dt>
+<dd>
+
+
+<p>The final bag, with every module's services.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Framework.ISceneModule.Tick(System.TimeSpan)' data-commentid='M:Crawl3.Framework.ISceneModule.Tick(System.TimeSpan)' id='Crawl3_Framework_ISceneModule_Tick_System_TimeSpan_'>Tick(TimeSpan)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/framework/ISceneModule.cs#L85'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Advances this module's timed systems by one world clock tick and returns the actions to run in that tick. The
+scene calls it from <span class="xref">Crawl3.Framework.BaseGameScene.TickClock(System.TimeSpan)</span>, while the game machine is idle.</p>
+<pre><code class='lang-csharp'>IEnumerable&lt;GameAction&gt; Tick(TimeSpan elapsed)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>elapsed</code> <a href='https://learn.microsoft.com/dotnet/api/system.timespan'>TimeSpan</a>  </dt>
+<dd>
+
+
+<p>The game time this tick adds to the world clock.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1'>IEnumerable</a>&lt;<a href='Crawl.State.GameAction.html'>GameAction</a>&gt;  </dt>
+<dd>
+
+
+<p>The actions to run in the tick, or none.</p>
+
+</dd></dl><h4 class='section'>Remarks</h4><p>Keep no timer of your own: count the game time the scene passes here. Work that runs on its own action stack, such
+as a director runner, can run inside this call. Actions for the game's stack go in the result: they run after the
+tick's <span class="xref">Crawl.State.AdvanceClock</span> and the reactions to its <span class="xref">Crawl.State.ClockAdvanced</span>, in module order.</p>
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

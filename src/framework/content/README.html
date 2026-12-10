@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Content | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Content | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="content">Content</h1>
+
+<p>Give designers YAML for move variants, interaction requirements, object components, encounter names, and items.
+Compile the sheets at startup so the game can run typed C# actions and report invalid content before play.</p>
+<h2 id="what-it-does">What it does</h2>
+<p>Start with a <a href="#move-sheet-format">move sheet</a> to reuse a C# procedure with different arguments. Put branches and
+repeats in the procedure. The sheet supplies values, effect kinds, cue IDs and Fluent keys.</p>
+<p>Use <a href="#interaction-sheets">interaction sheets</a> to make actions available when their requirements hold,
+<a href="#object-definitions">object definitions</a> to configure entity components, <a href="#encounter-kinds">encounter kinds</a>
+to declare names for typed encounter members, and <a href="#items-and-equipment">items and equipment</a> to configure
+inventory payloads and slots.</p>
+<p><code>MoveCatalog&lt;TInput&gt;.Compile</code> validates the entries and compiles a factory for each move ID.
+<code>Build(moveId, input)</code> then passes runtime bindings to the factory and returns a fresh root action.</p>
+<pre><code class="lang-mermaid">flowchart TD
+  sheets[&quot;Move YAML: ID, procedure and args&quot;] --&gt; bind[&quot;MoveCatalog.Compile binds typed arguments&quot;]
+  registry[&quot;Registered C# procedures&quot;] --&gt; bind
+  bind --&gt; compile[&quot;Procedure compiler validates values&quot;]
+  compile --&gt; factory[&quot;Factory stored by authored move ID&quot;]
+  factory --&gt; build[&quot;Build with move ID and runtime input&quot;]
+  input[&quot;Actor, target or other game input&quot;] --&gt; build
+  build --&gt; action[&quot;Fresh root action for the stack&quot;]
+</code></pre>
+<h2 id="move-sheet-format">Move sheet format</h2>
+<p>A sheet is one YAML document with a single <code>moves</code> sequence. Each row has exactly <code>id</code>, <code>procedure</code> and <code>args</code>, where
+<code>args</code> is a mapping and can be <code>{}</code>. The counter fixture names one procedure and two values for it.</p>
+<pre><code class="lang-yaml">moves:
+  - id: confirm-counter
+    procedure: confirm-counter-value
+    args:
+      value: 24
+  - id: confirm-counter-alt
+    procedure: confirm-counter-value
+    args:
+      value: 31
+</code></pre>
+<p>The procedure's argument record has one constructor parameter for each field. The exchange fixture's record, in
+<code>Tests/ExchangeFixtureActions.cs</code>, shows the types the binder reads.</p>
+<pre><code class="lang-csharp">internal sealed record ExchangeArgs(
+  Position Approach,
+  IReadOnlyList&lt;EffectSpec&gt; Effects,
+  [AddressedCue] CueName Cue);
+</code></pre>
+<p>The binder fills <code>Position</code> from <code>x</code>, <code>y</code> and <code>z</code>, each <code>EffectSpec</code> from the registered effect kind, and a <code>ChoiceRow</code>
+from <code>id</code>, <code>label</code> and <code>description</code>. It rejects an unknown field, a missing required field and a value of the wrong
+type. A parameter is optional when it has a default value or a nullable type. The binder reads records and classes
+with exactly one public constructor, plus <code>string</code>, <code>bool</code>, <code>int</code>, <code>long</code>, <code>float</code>, <code>double</code>, enums, nullable values,
+<code>Text</code>, <code>CueName</code>, <code>EffectSpec</code>, lists, arrays and string-keyed dictionaries. Interaction sheets bind their <code>args</code>
+the same way.</p>
+<p>A procedure's compiler runs after binding. It checks what the types cannot, such as that two values agree, and returns
+the factory. Fixture YAML (<code>scripts/debug/counter-moves.yaml</code>) ·
+Test (<code>src/tests/content.Tests/ContentCatalogTests.cs</code>)</p>
+<h2 id="typed-and-raw-procedures">Typed and raw procedures</h2>
+<p>Prefer <code>Add&lt;TArgs&gt;</code>. It validates the field names and types for you and records cue and text usages. Put a range check in the argument type when it applies to every use of that type. A constructor or property
+initializer that throws <code>ArgumentOutOfRangeException</code> or <code>ArgumentException</code> for a parameter produces a field
+diagnostic. Use the procedure compiler for checks specific to one procedure.</p>
+<pre><code class="lang-csharp">public sealed record CounterArgs(int Value)
+{
+  public int Value { get; } = Value is &gt;= 1 and &lt;= 99
+    ? Value
+    : throw new ArgumentOutOfRangeException(nameof(Value), &quot;value must be from 1 to 99&quot;);
+}
+
+var procedures = new ProcedureRegistry&lt;EntityId&gt;()
+  .Add&lt;CounterArgs&gt;(&quot;confirm-counter-value&quot;, (id, args) =&gt; entity =&gt; new ConfirmCounter(id, entity, args.Value));
+var catalog = MoveCatalog&lt;EntityId&gt;.Compile([new ContentSource(&quot;moves.yaml&quot;, yaml)], procedures);
+Console.WriteLine(string.Join(&quot;, &quot;, catalog.Ids)); // confirm-counter, confirm-counter-alt
+</code></pre>
+<p><code>yaml</code> is the counter sheet and <code>ConfirmCounter</code> is your move action, an <code>IMoveAction</code> that takes the move ID, the entity
+and the value.</p>
+<p>The raw <code>Add(id, compile)</code> overload gives your compiler the <code>YamlMappingNode</code> and leaves every check to you. It records
+no cues or text keys. The counter fixture in <code>scripts/debug/</code> uses it. Raw and typed procedures can share one
+<code>ProcedureRegistry</code> object.</p>
+<h2 id="several-sources-and-ids">Several sources and <code>Ids</code></h2>
+<p>Pass several <code>ContentSource</code> values to load, for example, one sheet for each character. A move ID must be unique
+across all of them. A repeat fails with <code>b.yaml, line 3, moves entry 2 ('shared'): Duplicate move ID 'shared' (also in a.yaml).</code>
+<code>catalog.Ids</code> lists every compiled ID in source order and then row order. The debug terminal builds its <code>move:&lt;id&gt;</code>
+entries from it, so a new row appears in <code>crawl_actions</code> without a code change.</p>
+<h2 id="effect-rows">Effect rows</h2>
+<p>A field of type <code>EffectSpec</code> (or a list of them, or a subtype) holds effect rows. A row names a registered kind in
+<code>effect</code> and then gives the fields of that kind's record.</p>
+<pre><code class="lang-yaml">effects:
+  - { effect: lower-guard, amount: 2 }
+  - { effect: chill, cold: 2, until: { event: turn-ended, count: 2 }, stacking: refresh }
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>effect</code></td>
+<td>The kind name registered with <code>EffectKinds.Register&lt;TSpec&gt;(&quot;kind&quot;)</code>. An unknown kind lists the known ones.</td>
+</tr>
+<tr>
+<td>the record's fields</td>
+<td>One for each constructor parameter, in underscore case. <a href="#yaml-field-names">Field names</a>.</td>
+</tr>
+<tr>
+<td><code>until: removed</code></td>
+<td>The effect lasts until something removes it (<code>EffectLifetime.UntilRemoved</code>).</td>
+</tr>
+<tr>
+<td><code>until: { event: &lt;key&gt;, count: n }</code></td>
+<td>The effect expires after <code>n</code> committed events of the type registered under <code>&lt;key&gt;</code>. <code>count</code> must be at least 1.</td>
+</tr>
+<tr>
+<td><code>uses: n</code></td>
+<td>The effect expires after <code>n</code> uses (<code>EffectLifetime.Uses</code>). Use either <code>until</code> or <code>uses</code>, not both.</td>
+</tr>
+<tr>
+<td><code>stacking: separate</code>, <code>refresh</code> or <code>replace</code></td>
+<td>What happens when the same effect is applied again. The default is the parameter's default value.</td>
+</tr>
+</tbody>
+</table>
+<p>A constructor parameter of type <code>EffectLifetime</code> reads <code>until</code> and <code>uses</code>, and one of type <code>EffectStacking</code> reads
+<code>stacking</code>, whatever the parameters are named. A spec that has no such parameter, like an instant <code>LowerGuard</code>, rejects
+those fields. <code>until: encounter-ends</code> needs a runtime encounter, so the binder rejects it with a message that says to
+apply the effect from C# with <code>EffectLifetime.UntilEncounterEnds</code>.</p>
+<p>Pass the registry to the compiler with <code>new ContentContext(effects, events)</code>. Give the same <code>EffectKinds</code> object to
+<code>FactProjectors.WithEffectKinds</code> so that a rule reads an active effect as <code>effect(Target, lower_guard)</code>.
+<a href="docs/add-an-effect-kind-to-yaml.html">Add an effect kind to YAML</a></p>
+<h2 id="event-keys">Event keys</h2>
+<p><code>EventKeys.Register&lt;TEvent&gt;(&quot;turn-ended&quot;)</code> gives an event type the name that <code>until: { event: turn-ended, count: 2 }</code>
+uses. A key has lowercase words joined by hyphens. Registering a key or a type twice throws. An unknown key in a row
+lists the registered ones.</p>
+<h2 id="cues-and-the-startup-check">Cues and the startup check</h2>
+<p>A <code>CueName</code> field holds a cue ID. A move, interaction or object catalog collects every one in <code>catalog.Cues</code>, each with the place that names it.
+Mark the argument <code>[AddressedCue]</code> when the procedure emits the cue with a source or target, so the check looks for it
+under <code>actor:</code> instead of <code>world:</code>. A scene module that compiles content returns each catalog's <code>Cues</code> from its
+<code>UsedCues</code> member. <code>CuePlaybackModule</code> runs
+<code>CueMappingCheck.Require</code> against its mapping sheet while the scene builds its client, so a cue with no mapping fails at
+startup and lists every missing cue with its file, line, move or interaction, and field. Emit the cue from the procedure with
+<code>new EmitCue(args.Cue, source, target)</code>. <a href="../../../addons/crawl/docs/present-a-cue.html">Present a cue</a> ·
+<a href="../scene/README.html#check-that-every-cue-has-a-mapping">Check that every cue has a mapping</a></p>
+<h2 id="fluent-keys">Fluent keys</h2>
+<p>A <code>Text</code> field holds a Fluent message key, such as <code>exchange-engage</code>. The catalog collects each one in
+<code>catalog.TextKeys</code> with its location. The library does not load Fluent files, so check the keys in a test, as
+<code>ExchangeContentTests</code> does against <code>data/text/en</code>. <a href="../localization/docs/add-a-localized-string.html">Add a localized string</a></p>
+<h2 id="error-messages">Error messages</h2>
+<p>Compilation fails with a <code>FormatException</code> whose message starts with the source, line, move entry, move ID and
+procedure, and ends with the field path and the problem. This one comes from a <code>value: evil</code> row in a test.</p>
+<pre><code class="lang-text">counter-moves.yaml, line 5, moves entry 1 ('confirm-counter'), procedure 'confirm-counter-value', field 'value': expected an integer, got 'evil'
+</code></pre>
+<p>A field inside a list shows its index, as in <code>field 'effects[0].amount'</code>. A <code>FormatException</code> that your own compiler
+throws gets the same prefix without the field. <code>Build</code> throws if the ID is unknown or the factory returns an action that
+is not an <code>IMoveAction</code> with that ID.</p>
+<h2 id="interaction-sheets">Interaction sheets</h2>
+<p>An interaction sheet says what an actor can do, which other entities it involves, and what must be true first. The
+compiler turns the conditions into clingo rules, so the solver can list what each actor can do now and with whom.
+<code>OfferInteractions</code> offers those candidates, and the chosen one runs a C# procedure with the entities it found.</p>
+<pre><code class="lang-yaml">interactions:
+  - id: heal_ally
+    label: heal-ally
+    description: heal-ally-description
+    roles: [actor, ally]
+    requires:
+      - tag(actor, healer)
+      - tag(ally, wounded)
+    procedure: heal
+    args: { amount: 2 }
+</code></pre>
+<p>A row has <code>id</code>, <code>label</code>, <code>description</code>, <code>roles</code>, <code>procedure</code> and <code>args</code>, and optionally <code>requires</code>. The first role is the
+actor. Each <code>requires</code> entry is a pattern over a declared relation. A role name, <code>_</code> for any value, a constant or a
+number fills each argument, and <code>?name</code> is a variable that must hold the same value everywhere the row uses it, as in
+<code>in_encounter(actor, ?enc)</code> and <code>in_encounter(ally, ?enc)</code>. Compile the sheet with a
+<code>ProcedureRegistry&lt;InteractionBindings&gt;</code> and the relations the patterns can name, then load the catalog's rules once. A
+scene module returns them from <code>RuleSets</code>, and the scene registers them with its one solver. This example builds a
+<code>WorldSolver</code> itself, as a plain .NET host does.</p>
+<pre><code class="lang-csharp">var projectors = new FactProjectors([]);
+var procedures = new ProcedureRegistry&lt;InteractionBindings&gt;()
+  .Add&lt;HealArgs&gt;(&quot;heal&quot;, (_, args) =&gt; bindings =&gt; new Heal(bindings[&quot;ally&quot;], args.Amount));
+var catalog = InteractionCatalog.Compile(
+  [new ContentSource(&quot;interactions.yaml&quot;, yaml)], procedures, projectors.Relations);
+var rules = catalog.Rules();
+
+var solver = new WorldSolver(world, [rules], projectors);
+var answer = solver.Solve(null, rules, [healer], modelLimit: 1);
+foreach (var candidate in answer.Candidates(healer))
+{
+  Console.WriteLine($&quot;{candidate.Interaction}, ally is the knight: {candidate.Bindings[1] == knight}&quot;);
+}
+</code></pre>
+<p><code>yaml</code> is the sheet above and <code>HealArgs(int Amount)</code> is its argument record. <code>Heal</code> is your action that adds the amount
+to the ally's health, and <code>world</code> holds a <code>healer</code> entity tagged <code>healer</code> and a <code>knight</code> entity tagged <code>wounded</code>.
+Clingo must be installed.</p>
+<pre><code class="lang-text">heal_ally, ally is the knight: True
+</code></pre>
+<p>A requirement that a pattern cannot state, such as a negation or a choice between two cases, goes in hand-written rules.
+Pass them as <code>DerivedRelations</code> in the last argument of <code>Compile</code> (<code>derived:</code>), and patterns can name the relations they
+derive. A derived relation comes only from <code>derived:</code>, never from the <code>relations</code> argument, and it exists only in the
+catalog that compiles it. A second catalog that names the interactables' <code>unlocked</code> or <code>permitted</code> passes
+<code>derived: [InteractableContent.Rules]</code> too. The
+<a href="../../game-systems/environments/README.html">environments library</a> derives <code>unlocked(target)</code> this way. A
+join needs no rule: <code>locked(target, ?key)</code> and <code>carries(actor, ?key, _)</code> require the actor to carry the key of the
+target's lock. <a href="docs/author-an-interaction.html#derive-a-relation-that-patterns-cannot-state">Derive a relation</a> ·
+<a href="docs/author-an-interaction.html#join-your-own-relation-with-carries">Join your own relation with <code>carries</code></a></p>
+<p><code>catalog.Rules()</code> loads the rule set the first time and returns the same object after that, and the solver matches it
+by reference. An action offers the candidates with <code>new OfferInteractions(actor, catalog, otherwise)</code>, which solves with
+<code>catalog.Rules()</code>, and the exchange fixture does exactly that. Each offered label gets one argument per role, holding the bound entity's display
+name, so <code>heal-ally = Heal { $ally }</code> reads <code>Heal the knight</code>. See
+<a href="docs/author-an-interaction.html#name-the-roles-in-a-label">Name the roles in a label</a>. Compile errors name the file,
+line, entry and field, as for moves.</p>
+<pre><code class="lang-text">interactions.yaml, line 2, interactions entry 1 ('heal_ally'), field 'requires[1]', pattern 'wounded(ally)': relation 'wounded' is not declared.
+</code></pre>
+<p><a href="docs/author-an-interaction.html">Author an interaction</a>, with the field and pattern rules, the generated ASP and the
+common errors · Fixture YAML (<code>Tests/fixtures/exchange/interactions.yaml</code>) ·
+Procedure and offer (<code>Tests/ExchangeFixtureActions.cs</code>) · Tests (<code>src/tests/content.Tests/InteractionCatalogTests.cs</code>)</p>
+<h2 id="object-definitions">Object definitions</h2>
+<p>An object sheet defines the components of an entity by name, so a designer can add a character or prop without code.
+A scene module applies a definition with <code>ObjectCatalog.Apply</code>. Use <code>ObjectCatalog.Get&lt;T&gt;(id)</code> to read the same
+immutable component that <code>Apply</code> assigns to the entity.</p>
+<pre><code class="lang-yaml">objects:
+  knight:
+    display-name: object-knight
+    guard: { value: 5 }
+    tags: [armoured, heavy-armour]
+  statue: {}
+</code></pre>
+<p>Register each component type under a key, compile the sheet and apply an object to an entity.</p>
+<pre><code class="lang-csharp">internal sealed record Guard(int Value) : IComponent;
+
+var components = new ComponentRegistry().Register&lt;Guard&gt;(&quot;guard&quot;);
+var objects = ObjectCatalog.Compile([new ContentSource(&quot;objects.yaml&quot;, yaml)], components);
+objects.Apply(&quot;knight&quot;, world.Entities, entity);
+Console.WriteLine(string.Join(&quot;, &quot;, objects.Ids)); // knight, statue
+Console.WriteLine(world.Entities.Get(entity).Get&lt;Guard&gt;()); // Guard { Value = 5 }
+</code></pre>
+<p><code>Apply</code> sets one component for each key, and it replaces a component of the same type that the entity already has. It
+does not remove other components. An object with no components, like <code>statue</code>, is valid.</p>
+<ul>
+<li>A sheet is one YAML document with a single <code>objects</code> mapping, from object ID to a mapping of components. Use one file
+for each catalog and pass several <code>ContentSource</code> values to share one catalog. An object ID must be unique across
+all of them.</li>
+<li>A component key is hyphenated lowercase words, such as <code>exchange-ready</code>. The fields inside it are the record's
+constructor parameters in underscore case, such as <code>can_engage</code>. The binder rules are the same as for move arguments,
+so an unknown field, a missing required field and a value of the wrong type fail.</li>
+<li><code>tags</code> is reserved for the built-in <code>Tags</code> component. It is a list of tag names. A rule reads them as
+<code>tag(Entity, name)</code>, with hyphens turned into underscores. <a href="../grounding/README.html#tags">Tags</a></li>
+<li><code>display-name</code> is reserved for the built-in <code>DisplayName</code> component. Its value is a Fluent key, such as
+<code>object-knight</code>, and the catalog lists it in <code>TextKeys</code>. Interaction labels show it in place of the entity's short ID.</li>
+<li>Every registry already has the built-in <code>Inventory</code> component as <code>inventory</code>, so a sheet sets starting copies
+without registering it. <a href="#items-and-equipment">Items and equipment</a></li>
+<li><code>Text</code> and <code>CueName</code> fields work as in move arguments, and the catalog lists them in <code>TextKeys</code> and <code>Cues</code>. Pass the
+same <code>ContentContext</code> as for moves when a component holds an <code>EffectSpec</code>.</li>
+<li>A scene actor names its definition with the <code>Object</code> property of <code>SceneActor</code>. A scene module reads it in
+<code>InitializeWorld</code> and applies the definition. <code>BaseGameScene</code> does not know about content.</li>
+</ul>
+<p><a href="docs/define-an-object.html">Define an object</a> · Fixture YAML (<code>Tests/fixtures/exchange/objects.yaml</code>) ·
+Test (<code>src/tests/content.Tests/ObjectCatalogTests.cs</code>)</p>
+<h3 id="object-errors">Object errors</h3>
+<p>Compilation fails with a <code>FormatException</code> that names the file, line, object, component and field.</p>
+<pre><code class="lang-text">objects.yaml, line 4, object 'knight', component 'guard', field 'value': expected an integer, got 'evil'
+objects.yaml, line 4, object 'knight': Unknown component 'armor'. Known components: 'display-name', 'guard', 'inventory', 'tags'.
+objects.yaml, line 5, object 'knight', field 'tags[1]': 'Heavy Armour' is not a valid tag. Use lowercase words joined by hyphens, starting with a letter. (Parameter 'names')
+</code></pre>
+<p><code>ComponentRegistry.Register</code> throws <code>ArgumentException</code> for a key that is not lowercase words joined by hyphens, a key or
+a type that is already registered, the key <code>tags</code>, the type <code>Tags</code>, the key <code>display-name</code>, the type <code>DisplayName</code>, the
+key <code>inventory</code> and the type <code>Inventory</code>. <code>Apply</code> throws <code>KeyNotFoundException</code> for an
+unknown object ID.</p>
+<h2 id="encounter-kinds">Encounter kinds</h2>
+<p>Declare each kind ID and Fluent name in YAML, then register the member data type under the same ID in C#.
+Use <code>WorldState</code> to create the encounter and join members after compilation.</p>
+<pre><code class="lang-yaml">encounters:
+  patrol: { name: encounter-patrol }
+</code></pre>
+<pre><code class="lang-csharp">internal sealed record PatrolMember(string Role) : IEncounterMemberData;
+
+var memberTypes = new EncounterMemberTypes().Register&lt;PatrolMember&gt;(&quot;patrol&quot;);
+var kinds = EncounterKindCatalog.Compile([new ContentSource(&quot;encounters.yaml&quot;, yaml)], memberTypes);
+var kind = kinds.Get&lt;PatrolMember&gt;(&quot;patrol&quot;);
+Console.WriteLine($&quot;{kind.Key} {kind.Name?.Key}&quot;); // patrol encounter-patrol
+var encounter = world.CreateEncounter(kind);
+world.JoinEncounter(encounter, entity, new PatrolMember(&quot;lookout&quot;));
+</code></pre>
+<ul>
+<li>A sheet is one YAML document with a single <code>encounters</code> mapping, from kind ID to <code>{ name: &lt;fluent key&gt; }</code>. The kind
+IDs are hyphenated lowercase words and are unique across all sources.</li>
+<li><code>Compile</code> checks both directions. A YAML kind with no registered member type fails, and so does a registered member
+type with no YAML kind.</li>
+<li><code>Get&lt;TMember&gt;</code> throws <code>KeyNotFoundException</code> for an unknown ID and <code>InvalidOperationException</code> when <code>TMember</code> is not
+the type registered for that kind.</li>
+<li><code>catalog.TextKeys</code> lists each name key with its location. Check them against the Fluent files in a test.</li>
+</ul>
+<p><a href="docs/add-an-encounter-kind.html">Add an encounter kind</a> · Fixture YAML (<code>Tests/fixtures/exchange/encounters.yaml</code>) ·
+Test (<code>src/tests/content.Tests/EncounterKindCatalogTests.cs</code>)</p>
+<h3 id="encounter-errors">Encounter errors</h3>
+<pre><code class="lang-text">encounters.yaml, line 3, encounter 'raid': No member data type is registered for encounter kind 'raid'. Register one with EncounterMemberTypes.Register&lt;TMember&gt;(&quot;raid&quot;).
+Encounter member types are registered for 'patrol' but no source declares that kind. Add each kind to an encounters sheet.
+</code></pre>
+<h2 id="items-and-equipment">Items and equipment</h2>
+<p>Put one <code>item</code> mapping in each YAML file. Set an <code>id</code> in lowercase kebab-case, such as <code>health-potion</code>, and a Fluent key in <code>name</code>. The
+<code>description</code>, <code>use</code> and <code>equipment</code> fields are optional. Set <code>description</code> to a Fluent key.
+If present, <code>use</code> requires either a nonempty <code>effects</code> list or a <code>move</code>. It accepts an optional <code>cue</code> and
+defaults <code>consume</code> to true. An <code>equipment</code> mapping requires <code>slot</code>. The compiler rejects missing required,
+unknown or malformed fields with a <code>FormatException</code> that names the source and field.</p>
+<p>This dressing heals a living actor and presents a cue on the selected actor.</p>
+<pre><code class="lang-yaml">item:
+  id: dressing
+  name: initiative-dressing
+  description: initiative-dressing-help
+  use:
+    effects: [{ effect: heal, amount: 18 }]
+    cue: brace
+</code></pre>
+<p>Compile the item files after their moves. Pass the move catalog's <code>Ids</code> so the compiler can check
+both <code>use.move</code> and <code>equipment.moves</code>. An unknown move raises <code>FormatException</code> with the item ID and
+unknown move ID. Register YAML effect names with <code>Crawl.Grounding.EffectKinds</code>.
+At runtime, register the effect handlers on the same machine that runs item actions.</p>
+<pre><code class="lang-csharp">var content = new ContentContext(new EffectKinds().Register&lt;Heal&gt;(&quot;heal&quot;));
+var items = ItemCatalog.Compile(itemSources, content, itemMoves.Ids);
+var services = ActionServices.Empty
+  .With&lt;ItemCatalog&gt;(items)
+  .With&lt;MoveCatalog&lt;ItemUseInput&gt;&gt;(itemMoves)
+  .With&lt;EffectResolver&gt;(HealthEffects.Resolver());
+var machine = new ActionStackMachine(world, allocator, services);
+var battle = new CombatSession&lt;ItemUseInput&gt;(itemMoves.Build, machine);
+
+world.Entities.Set(actor, new Inventory().Add(&quot;dressing&quot;, 2)!);
+var events = battle.Run(new UseItem(actor, &quot;dressing&quot;, patient));
+// The pack has 1 dressing, and a living patient with Health recovers up to 18 HP.
+</code></pre>
+<p>Here <code>itemSources</code> holds the item files as <code>ContentSource</code> values, and <code>itemMoves</code> is a
+<code>MoveCatalog&lt;ItemUseInput&gt;</code> compiled from a move sheet. <code>Heal</code> and <code>HealthEffects</code> are in
+<code>Crawl.Capabilities</code>. Share the session's <code>UidAllocator</code> with its <code>WorldState</code> and action machine.
+For effect-only items, skip the move service. Item actions use the same event sequence as attacks in a
+<a href="../../game-systems/combat/README.html">combat session</a>. The battle decides when to submit the action and which targets to offer.</p>
+<p>Pass <code>items.Cues</code> to your cue mapping check and <code>items.TextKeys</code> to your text check. <code>use.cue</code> emits
+a <code>Crawl.State.CueTriggered</code> after the effects or move finish, with the owner as its source and the selected actor as its target. In Godot, read YAML with
+<code>DirAccess</code> and <code>FileAccess</code>, then route those events through the scene's presentation layer.</p>
+<p>An <code>Inventory</code> is an immutable entity component. Each carried copy occupies one of 12 spaces by default,
+and <code>new Inventory(null)</code> creates an unbounded stash. <code>Add</code> and <code>Remove</code> return a replacement component or
+null when the requested quantity cannot fit or is unavailable. <code>Room</code> is the number of copies it can still take, or
+<code>int.MaxValue</code> for an unbounded stash. <code>TransferItem</code> moves the full quantity or leaves both inventories unchanged. Use
+it between party members, a shared stash, and world pickup entities. Submit <code>new RemoveItem(hero, &quot;brass-key&quot;)</code> to
+discard exactly one carried copy without using it or moving it to another entity. The action leaves worn copies alone
+and emits <code>InventoryChanged(hero, &quot;brass-key&quot;)</code> only when it removes a copy.</p>
+<p><code>TakeItems(actor, source)</code> moves what fits into the actor's pack, in item ID order. If either entity is missing or
+has no <code>Inventory</code>, it does nothing. Otherwise it emits one <code>ItemsTaken(Actor, Source, Taken, Left)</code>. <code>Taken</code> lists
+the stacks that moved. <code>Left</code> counts copies left behind because the pack was full. An empty <code>Taken</code> with <code>Left</code> 0
+means the source held nothing.</p>
+<p>Use <a href="../../game-systems/environments/README.html"><code>TakeContents</code></a> from <code>Crawl.Environments</code> to open a chest and take what fits.
+<code>TakeItems</code> alone transfers the items without marking the chest open. Both paths emit the same take report.
+<code>LootMessages.For(taken, items)</code> in <strong><code>Crawl.Content</code></strong> builds Fluent texts from that report without a loot table or
+a reference to <code>Crawl.Items</code>. It uses the item ID if the optional catalog does not know the item. If your game spends
+a copy after the take, build the report from the emitted <code>ItemsTaken</code> first, then run <code>RemoveItem</code> as a separate action.
+Format the texts in your presentation layer.</p>
+<pre><code class="lang-csharp">world.Entities.Set(hero, new Inventory(capacity: 2));
+world.Entities.Set(chest, new Inventory(null, new Dictionary&lt;string, int&gt; { [&quot;coin&quot;] = 3 }));
+machine.Run(new TakeItems(hero, chest));
+// InventoryChanged(chest, coin), InventoryChanged(hero, coin), ItemsTaken(hero, chest, [coin x2], Left: 1)
+</code></pre>
+<p>Every registry has the built-in <code>Inventory</code> as <code>inventory</code>, so an object sheet sets starting copies directly:
+<code>inventory: { capacity: null, items: { brass-key: 1, coin: 3 } }</code>. Items that do not fit the capacity fail with the
+field. Omit <code>inventory</code> for an entity that carries nothing and never picks anything up. Set
+<code>inventory: {}</code> for an empty pack that can take items later. Neither projects a <code>carries</code> fact. Register <code>InventoryFacts</code> once with the scene's projectors so rules can ask what an entity carries.
+<code>BaseGameScene</code> registers it for every scene, so modules leave it out of their projectors. It projects
+<code>carries(E, Item, Qty)</code> with hyphens in the item ID turned into underscores, so a pattern reads
+<code>carries(actor, brass_key, _)</code>.</p>
+<p>An equippable item can also activate a move. For example, put this definition in its own YAML file
+once the move catalog defines <code>focus</code>.</p>
+<pre><code class="lang-yaml">item:
+  id: sabre
+  name: item-sabre
+  equipment:
+    slot: weapon
+    modifiers: { attack: 3 }
+    moves: [focus]
+    required_tags: [duelist]
+  use:
+    move: focus
+    consume: false
+</code></pre>
+<p><code>EquipItem</code> moves one carried copy to its slot, returning the previous piece to the pack.
+The outgoing copy frees the space needed for the previous piece, so a swap also works with a full pack. The six slots
+are <code>weapon</code>, <code>shield</code>, <code>armor</code>, <code>helmet</code>, <code>shoes</code> and <code>accessory</code>. <code>UnequipItem</code> requires a free pack
+space. A successful transfer emits an <code>InventoryChanged</code> for each inventory. Equipping, unequipping
+and spending a consumable each emit one for the owner. The wearer needs every <code>required_tags</code> entry. An entity without a <code>Tags</code> component has an empty
+tag set. After equipping the sabre, <code>items.Modifier(inventory, &quot;attack&quot;)</code> returns 3 and
+<code>items.GrantedMoves(inventory)</code> includes <code>focus</code>.</p>
+<p>An item use specifies either <code>move</code> or <code>effects</code>. A move receives the owner and selected target
+through <code>ItemUseInput</code>. Set <code>consume: false</code> to use a carried or worn copy without spending it.
+<code>UseItem</code> looks up worn copies by item ID across all slots. Call <code>inventory.Has(id, includeWorn: true)</code> to make the same
+availability check before offering a use, or <code>inventory.Has(id)</code> for carried copies only. An item with no <code>use</code> or <code>equipment</code> can
+still be carried and transferred. Once a consumable use is accepted, the action spends its copy before
+queuing the payload. The action stack keeps that payment if a later step fails.</p>
+<h2 id="building-blocks">Building blocks</h2>
+<p>These actions cover the steps that moves repeat. A procedure composes them and pushes the result. To move an actor
+and branch on whether the trip committed, use <a href="../capabilities/README.html"><code>GoToDestination</code></a> from
+<code>Crawl.Capabilities</code> and supply a pathfinder when composing the host.</p>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ApplyEffects(source, target, effects)</code></td>
+<td>Applies each <code>EffectSpec</code> to the target in list order, as one <code>ApplyEffect</code> each.</td>
+</tr>
+<tr>
+<td><code>EmitCue(cue, source, target)</code></td>
+<td>Emits a <code>CueTriggered</code> event for the <code>CueName</code>, with an optional source and target entity.</td>
+</tr>
+<tr>
+<td><code>OfferChoice(rows, outcome)</code></td>
+<td>Offers one choice for each <code>ChoiceRow</code> (<code>Id</code>, <code>Label</code>, <code>Description</code>). <code>outcome</code> builds the action for the selected row ID.</td>
+</tr>
+<tr>
+<td><code>OfferInteractions(actor, catalog, otherwise, extra)</code></td>
+<td>Asks the <code>ISolver</code> for the actor's candidates under <code>catalog.Rules()</code> and offers one choice for each, using the interaction's label and description. The selected choice runs the interaction's procedure with that candidate's bindings. With no candidates it runs <code>otherwise</code> and offers nothing. <code>extra</code> is an optional last row, such as decline.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="yaml-field-names">YAML field names</h2>
+<p>YamlDotNet's <code>UnderscoredNamingConvention</code> names the fields, so a C# name turns into lowercase words joined by
+underscores.</p>
+<table>
+<thead>
+<tr>
+<th>In C#</th>
+<th>In YAML</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Constructor parameter <code>StartHz</code></td>
+<td><code>start_hz</code></td>
+</tr>
+<tr>
+<td>Constructor parameter <code>Amount</code> of <code>LowerGuard</code></td>
+<td><code>amount</code></td>
+</tr>
+<tr>
+<td>Enum member <code>Refresh</code> of <code>EffectStacking</code></td>
+<td><code>refresh</code></td>
+</tr>
+<tr>
+<td>Enum member <code>KeepGoing</code></td>
+<td><code>keep_going</code></td>
+</tr>
+</tbody>
+</table>
+<p>The names you choose are not converted. Write effect kinds, event keys and procedure IDs in lowercase words joined by
+hyphens, such as <code>lower-guard</code>, <code>turn-ended</code> and <code>confirm-counter-value</code>. A move ID or cue ID is free text, such as
+<code>confirm-counter</code> or <code>exchange.recoil</code>. An interaction ID must be a valid ASP constant, such as <code>heal_ally</code>. The
+presentation sheets in <code>data/presentation/</code> use the same convention through <code>ResourceYaml.Load&lt;T&gt;</code>, so
+<code>marker_seconds</code> is the field <code>MarkerSeconds</code>.</p>
+<h2 id="run-both-branches">Run both branches</h2>
+<p>From the repository root, run the composition fixture with Godot Mono.</p>
+<pre><code class="lang-sh">GODOT=/Applications/Godot_mono.app/Contents/MacOS/Godot
+dotnet build Crawl3.slnx
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --import
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/SceneCompositionSmoke.tscn
+</code></pre>
+<ul>
+<li>In the first instance, a plain action sets the counter to <code>12</code>. Offering and selecting Confirm leave
+the counter at <code>12</code> until the answer runs. The replacement event reports <code>24</code> before the move's
+completion event. Both carry the same move ID.</li>
+<li>In the second instance, a plain action sets the counter to <code>19</code>. The scene rejects the first
+instance's offer ID. Decline completes the move with the counter at <code>19</code>. Confirm in a new offer
+for the alternate definition sets the counter to <code>31</code>. The first instance stays at <code>24</code>.</li>
+</ul>
+<p>The fixture checks both traces, prints <code>CRAWL3_SCENE_COMPOSITION_OK</code>, and exits with code <code>0</code>.
+Counter sheet (<code>scripts/debug/counter-moves.yaml</code>) · Smoke controller (<code>Tests/SceneCompositionSmoke.cs</code>) ·
+<a href="../../../scripts/docs/drive-a-scene-from-the-terminal.html">Try a move in the terminal</a></p>
+<h2 id="key-types">Key types</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MoveCatalog&lt;TInput&gt;</code></td>
+<td>Compiled sheets. <code>Compile(sources, procedures, context)</code>, <code>Build(moveId, input)</code>, and the lists <code>Ids</code>, <code>Cues</code> and <code>TextKeys</code>.</td>
+</tr>
+<tr>
+<td><code>ContentSource</code></td>
+<td>One YAML file: its name for diagnostics and its text.</td>
+</tr>
+<tr>
+<td><code>ProcedureRegistry&lt;TInput&gt;</code></td>
+<td>The procedures a sheet can name. <code>Add&lt;TArgs&gt;(id, compile)</code> binds <code>args</code> to a record. <code>Add(id, compile)</code> hands your compiler the raw <code>YamlMappingNode</code>.</td>
+</tr>
+<tr>
+<td><code>InteractionCatalog</code></td>
+<td>Compiled interaction sheets. <code>Compile(sources, procedures, relations, context)</code>, <code>Get(id)</code>, <code>Rules()</code>, and the lists <code>Ids</code>, <code>Cues</code> and <code>TextKeys</code>. <a href="#interaction-sheets">Interaction sheets</a>.</td>
+</tr>
+<tr>
+<td><code>Interaction</code></td>
+<td>One compiled interaction: <code>Id</code>, <code>Label</code>, <code>Description</code>, <code>Roles</code>, <code>Requires</code>, and <code>Build(bindings)</code>, which makes a fresh root action.</td>
+</tr>
+<tr>
+<td><code>DerivedRelations</code></td>
+<td>Hand-written ASP rules that an interaction catalog appends, with the relations they read and derive. Patterns can name the derived ones.</td>
+</tr>
+<tr>
+<td><code>InventoryFacts</code></td>
+<td>Projects carried items as <code>carries(E, Item, Qty)</code>.</td>
+</tr>
+<tr>
+<td><code>InteractionBindings</code></td>
+<td>The entities that fill an interaction's roles. <code>Actor</code>, the indexer <code>bindings[&quot;opponent&quot;]</code>, <code>Roles</code> and <code>Entities</code>.</td>
+</tr>
+<tr>
+<td><code>InteractionPattern</code>, <code>PatternArg</code></td>
+<td>One parsed <code>requires</code> pattern, such as <code>tag(opponent, armoured)</code>, and its arguments: a role, <code>_</code>, a <code>?variable</code>, a constant or a number. <code>InteractionPattern.Parse</code> checks it against the declared relations.</td>
+</tr>
+<tr>
+<td><code>ComponentRegistry</code></td>
+<td>Gives component types the hyphenated keys that an object sheet uses, such as <code>guard</code>. Every registry has the built-in <code>inventory</code>. The keys <code>tags</code> and <code>display-name</code> are reserved.</td>
+</tr>
+<tr>
+<td><code>ObjectCatalog</code></td>
+<td>Compiled object sheets. <code>Compile(sources, components, context)</code>, <code>Apply(id, entities, entity)</code>, and the lists <code>Ids</code>, <code>Cues</code> and <code>TextKeys</code>.</td>
+</tr>
+<tr>
+<td><code>EncounterMemberTypes</code></td>
+<td>Maps each encounter kind ID to the C# member data type of its encounters.</td>
+</tr>
+<tr>
+<td><code>EncounterKindCatalog</code></td>
+<td>Compiled encounter sheets. <code>Compile(sources, memberTypes)</code>, <code>Get&lt;TMember&gt;(id)</code> and the lists <code>Ids</code> and <code>TextKeys</code>.</td>
+</tr>
+<tr>
+<td><code>ItemCatalog</code>, <code>Inventory</code></td>
+<td>Compile item definitions and run use, transfer, equip and unequip actions. <a href="#items-and-equipment">Items and equipment</a>.</td>
+</tr>
+<tr>
+<td><code>TakeItems</code>, <code>ItemsTaken</code>, <code>ItemStack</code></td>
+<td>Take what fits from a pickup or chest and report it in one event. <a href="#items-and-equipment">Items and equipment</a>.</td>
+</tr>
+<tr>
+<td><code>ContentContext</code></td>
+<td>The <code>EffectKinds</code> and <code>EventKeys</code> that effect rows can name.</td>
+</tr>
+<tr>
+<td><code>EffectKinds</code> (in <code>Crawl.Grounding</code>)</td>
+<td>Gives effect record types their YAML kind names, such as <code>lower-guard</code>. Rules read the same names.</td>
+</tr>
+<tr>
+<td><code>EventKeys</code></td>
+<td>Gives event types their YAML names for lifetimes, such as <code>turn-ended</code>.</td>
+</tr>
+<tr>
+<td><code>YamlBinder</code></td>
+<td>Reads one YAML node into a record. <code>Add&lt;TArgs&gt;</code> uses it for you. Use it directly to bind a node yourself.</td>
+</tr>
+<tr>
+<td><code>ContentYaml</code></td>
+<td><code>Load&lt;TNode&gt;(source, key, shape)</code> parses a sheet that holds one document with one top-level key and returns the node under it. Every catalog uses it. Use it for a sheet format of your own.</td>
+</tr>
+<tr>
+<td><code>CueName</code> (in <code>Crawl.State</code>)</td>
+<td>An argument field that holds a cue ID. Reading one records a <code>CueUsage</code> for the startup check.</td>
+</tr>
+<tr>
+<td><code>Text</code> (in <code>Crawl.Core</code>)</td>
+<td>An argument field that holds a Fluent key. Reading one records a <code>TextUsage</code>.</td>
+</tr>
+<tr>
+<td><code>IMoveAction</code> (in <code>Crawl.State</code>)</td>
+<td>Each root that a move sheet builds must implement it with <code>Move</code> equal to the move ID. The root of an interaction can be any <code>GameAction</code>.</td>
+</tr>
+<tr>
+<td>Building blocks</td>
+<td><code>ApplyEffects</code>, <code>EmitCue</code>, <code>OfferChoice</code> with <code>ChoiceRow</code>, and <code>OfferInteractions</code>. <a href="#building-blocks">See the table</a>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="guides">Guides</h2>
+<ul>
+<li><p><a href="#items-and-equipment">Author items and use inventory actions</a>.</p>
+</li>
+<li><p><a href="docs/register-a-move-procedure.html">Register a move procedure</a>.</p>
+</li>
+<li><p><a href="docs/add-an-effect-kind-to-yaml.html">Add an effect kind to YAML</a>, with an event lifetime and a cue.</p>
+</li>
+<li><p><a href="../state/docs/compose-a-move.html">Compose a move</a> with a choice and a continuation.</p>
+</li>
+<li><p><a href="docs/author-an-interaction.html">Author an interaction</a> with roles, requirements, a procedure and an offer, and
+<a href="../../../docs/guide/recipes.html#add-an-interaction">Add an interaction</a>, the recipe with the files to touch.</p>
+</li>
+<li><p><a href="../../../docs/guide/recipes.html#define-a-yaml-move-with-a-choice">Define a YAML move with a choice</a>, a complete recipe.</p>
+</li>
+<li><p><a href="../../../docs/guide/recipes.html#name-an-effect-and-a-cue-in-yaml">Name an effect and a cue in YAML</a>, a short recipe.</p>
+</li>
+<li><p><a href="docs/move-catalog-lint.html">Check the move catalog</a> after editing YAML or a compiler.</p>
+</li>
+<li><p><a href="docs/define-an-object.html">Define an object</a> with a component, a tag and a rule that reads the tag.</p>
+</li>
+<li><p><a href="docs/add-an-encounter-kind.html">Add an encounter kind</a> with a member data type and a Fluent name.</p>
+</li>
+<li><p><a href="../../../docs/guide/recipes.html#define-an-object-in-yaml">Define an object in YAML</a> and
+<a href="../../../docs/guide/recipes.html#add-an-encounter-kind">Add an encounter kind</a>, short recipes.</p>
+</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

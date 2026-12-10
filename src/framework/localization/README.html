@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Localization | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Localization | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="localization">Localization</h1>
+
+<p>Use <code>Crawl.Localization</code> to load Fluent catalogs and format a <code>Text</code> for a locale, with a host-chosen fallback.</p>
+<h2 id="what-it-does">What it does</h2>
+<p>Player-facing messages live in Fluent (<code>.ftl</code>) files under <code>data/text/&lt;locale&gt;/</code>. The game project embeds those files
+in its own assembly, and this library embeds none. <code>EmbeddedFtl.Load(assembly)</code> reads them back, <code>Catalog</code> parses them
+into one bundle per locale, and <code>LinguiniLocalizer.Format(text, locale)</code> formats a <code>Text</code>. Lookup tries the exact
+locale, then its language, then the default locale you pass to <code>LinguiniLocalizer</code>. A message that is missing
+everywhere returns its key and reports a problem, or throws in strict mode.</p>
+<p>In Godot, the template's <code>LocalizationModule</code> autoload provides the display path shown below.</p>
+<ul>
+<li>At boot, it builds the localizer and passes it to <code>GameText.Configure</code>. When configuration fails, <code>GameText.Format</code>
+reports the failure. Calling it before configuration throws an <code>InvalidOperationException</code>.</li>
+<li>At display time, <code>GameText.Format(text)</code> uses the current <code>TranslationServer</code> locale. Debug builds use strict mode.
+Release builds show the fallback text and log one Godot warning for each locale, key and kind of problem.</li>
+<li>To change the default locale from <code>en</code>, set <code>crawl/localization/default_locale</code> in <code>project.godot</code>.</li>
+</ul>
+<pre><code class="lang-ini">[crawl]
+
+localization/default_locale=&quot;fr&quot;
+</code></pre>
+<p>The content check reads the same setting for its reference locale. Maaack's template controls use their bundled Godot
+translations.</p>
+<pre><code class="lang-mermaid">flowchart TD
+  subgraph boot[&quot;At startup&quot;]
+    ftl[&quot;Embedded Fluent files&quot;] --&gt; load[&quot;LocalizationModule loads Catalog&quot;]
+  end
+
+  subgraph format[&quot;At display time&quot;]
+    text[&quot;Text key and arguments&quot;] --&gt; display[&quot;GameText.Format&quot;]
+    godot[&quot;TranslationServer locale&quot;] --&gt; display
+  end
+
+  load --&gt;|configures| localizer[&quot;LinguiniLocalizer&quot;]
+  display --&gt; localizer
+  localizer --&gt;|Exact locale, language, then default| rendered[&quot;Localized string&quot;]
+</code></pre>
+<h2 id="key-types">Key types</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Catalog</code>, <code>FtlResource</code></td>
+<td>Parsed bundles by locale from <code>(Locale, FileName, Contents)</code> resources. <code>Errors</code> lists parse problems. <code>Locales</code>, <code>HasLocale(locale)</code> and <code>MessageIds(locale)</code> describe what loaded.</td>
+</tr>
+<tr>
+<td><code>EmbeddedFtl</code></td>
+<td><code>Load(assembly, prefix = &quot;ftl/&quot;)</code> returns the Fluent files the host embedded.</td>
+</tr>
+<tr>
+<td><code>FtlFiles</code></td>
+<td><code>FromDirectory(dir)</code> reads Fluent files from disk in the same <code>&lt;locale&gt;/&lt;file&gt;</code> layout.</td>
+</tr>
+<tr>
+<td><code>ILocalizer</code>, <code>LinguiniLocalizer</code></td>
+<td><code>Format(text, locale)</code>. The constructor takes the catalog and the default locale. Pass <code>strict: true</code> to throw <code>LocalizationException</code>, or <code>onProblem</code> to collect problems.</td>
+</tr>
+<tr>
+<td><code>CatalogChecks</code></td>
+<td><code>Check(catalog, texts, referenceLocale)</code> lists parse errors, keys missing from the reference locale, and texts that fail to format.</td>
+</tr>
+<tr>
+<td><code>Locale</code></td>
+<td><code>Normalize</code> and <code>FallbackChain(locale, defaultLocale)</code> for locale names.</td>
+</tr>
+<tr>
+<td><code>ProjectLocale</code></td>
+<td><code>SettingName</code> is the project setting for the default locale. <code>ReadDefault(projectRoot)</code> reads it from <code>project.godot</code>, or returns <code>en</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="example">Example</h2>
+<p>Embed the files in the game project, with the logical name <code>ftl/&lt;locale&gt;/&lt;file&gt;</code>.</p>
+<pre><code class="lang-xml">&lt;EmbeddedResource Include=&quot;data/text/**/*.ftl&quot; LogicalName=&quot;ftl/%(RecursiveDir)%(Filename)%(Extension)&quot; /&gt;
+</code></pre>
+<p>Then build the localizer from the game assembly.</p>
+<pre><code class="lang-csharp">using System;
+using Crawl.Localization;
+using Crawl.Core;
+
+var catalog = new Catalog(EmbeddedFtl.Load(typeof(Program).Assembly));
+var localizer = new LinguiniLocalizer(catalog, &quot;en&quot;, strict: true);
+Console.WriteLine(localizer.Format(Text.Of(&quot;ui-game-title&quot;), &quot;fr-CA&quot;));
+Console.WriteLine(localizer.Format(Text.Of(&quot;exchange-result&quot;, (&quot;before&quot;, 5), (&quot;after&quot;, 3)), &quot;en&quot;));
+// Crawl3
+// Opponent guard fell from 5 to 3.
+</code></pre>
+<p>There is no <code>fr</code> catalog, so the first line comes from the <code>en</code> fallback. In Godot, pass the same localizer to
+<code>GameText.Configure(localizer)</code> or let the <code>LocalizationModule</code> autoload do it.</p>
+<h2 id="guides">Guides</h2>
+<ul>
+<li><a href="docs/add-a-localized-string.html">Add a localized string</a>.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

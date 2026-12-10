@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Core (Crawl.Core) | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Core (Crawl.Core) | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="core-crawlcore">Core (<code>Crawl.Core</code>)</h1>
+
+<p>Issue session-scoped runtime IDs, construct localization keys, and evaluate utility response curves in plain .NET.</p>
+<h2 id="overview-and-boundaries">Overview and boundaries</h2>
+<table>
+<thead>
+<tr>
+<th>Boundary</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Owns</strong></td>
+<td><code>UidAllocator</code> (<code>Identity/</code>), <code>Text</code> keys (<code>Text/</code>), <code>ResponseCurve</code>, <code>ConsiderationScore</code>, and <code>UtilityMath</code> (<code>Scoring/</code>)</td>
+</tr>
+<tr>
+<td><strong>Depends on</strong></td>
+<td>.NET BCL only (zero Godot or sibling Crawl references)</td>
+</tr>
+<tr>
+<td><strong>Game owns</strong></td>
+<td>Authored string keys, Fluent <code>.ftl</code> translations, and domain-specific scoring inputs</td>
+</tr>
+</tbody>
+</table>
+<p>Keep authored YAML keys, Godot asset UIDs, and numeric sequence numbers separate from <code>UidAllocator</code> GUIDs.</p>
+<h2 id="key-concepts">Key concepts</h2>
+<ul>
+<li><strong>Runtime IDs (<code>UidAllocator</code>):</strong> Issues full <code>Guid</code> values and resolves unique short prefixes within the owning session. Higher libraries wrap each <code>Guid</code> in a typed ID such as <code>EntityId</code> or <code>EffectId</code>.</li>
+<li><strong>Localized text keys (<code>Text</code>):</strong> Carries a Fluent message key and named arguments without formatting them. The Godot display layer formats <code>Text</code> through <code>Crawl.Localization</code> or <code>GameText</code>.</li>
+<li><strong>Utility scoring (<code>ResponseCurve</code>, <code>UtilityMath</code>):</strong> Maps normalized <code>[0, 1]</code> inputs through <code>Linear</code>, <code>Polynomial</code>, <code>Logistic</code>, or <code>Step</code> curves (with optional <code>Invert</code>) so <code>Crawl.AI</code> brains and directors share one scoring model.</li>
+</ul>
+<h2 id="minimal-working-example">Minimal working example</h2>
+<pre><code class="lang-csharp">using Crawl.Core;
+
+var allocator = new UidAllocator();
+var rawId = allocator.Allocate();
+bool found = allocator.TryResolvePrefix(rawId.ToString(&quot;N&quot;)[..6], out var resolved);
+
+var prompt = Text.Of(&quot;door-locked&quot;, (&quot;key&quot;, &quot;brass-key&quot;));
+
+var curve = new ResponseCurve(CurveKind.Linear, Slope: 1.0, Exponent: 1.0, XShift: 0.0, YShift: 0.0);
+double score = curve.Evaluate(0.75); // 0.75
+</code></pre>
+<h2 id="guides-and-api">Guides and API</h2>
+<ul>
+<li><strong>Namespace:</strong> <code>Crawl.Core</code></li>
+<li><strong>Localization formatting:</strong> <a href="../localization/README.html">Localization</a></li>
+<li><strong>Utility scoring in AI:</strong> <a href="../ai/docs/utility.html">Score choices with utility</a></li>
+<li><strong>Modifying internals:</strong> <a href="Identity/docs/change-runtime-ids.html">Change runtime ID issuance</a></li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

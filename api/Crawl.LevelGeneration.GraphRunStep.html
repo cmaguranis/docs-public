@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class GraphRunStep | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class GraphRunStep | Crawl3 ">
+      
+      <meta name="description" content="One recorded result of the generation procedure.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.LevelGeneration.GraphRunStep' data-commentid='T:Crawl.LevelGeneration.GraphRunStep' id='Crawl_LevelGeneration_GraphRunStep'>Class GraphRunStep    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/Realization/LevelRealizer.cs#L17'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.LevelGeneration.html'>Crawl.LevelGeneration</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl.LevelGeneration.dll</dd></dl>
+</div><p>One recorded result of the generation procedure.</p>
+<pre><code class='lang-csharp'>public sealed record GraphRunStep : IEquatable&lt;GraphRunStep&gt;</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.LevelGeneration.GraphRunStep.html'>GraphRunStep</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.iequatable-1'>IEquatable&lt;GraphRunStep&gt;</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Constructors</h2><h3 class='section api' data-uid='Crawl.LevelGeneration.GraphRunStep.#ctor(System.Int32,System.String,System.String,Crawl.LevelGeneration.GraphStepOutcome,Crawl.LevelGeneration.MissionGraph,System.Collections.Immutable.ImmutableArray{System.String},System.String)' data-commentid='M:Crawl.LevelGeneration.GraphRunStep.#ctor(System.Int32,System.String,System.String,Crawl.LevelGeneration.GraphStepOutcome,Crawl.LevelGeneration.MissionGraph,System.Collections.Immutable.ImmutableArray{System.String},System.String)' id='Crawl_LevelGeneration_GraphRunStep__ctor_System_Int32_System_String_System_String_Crawl_LevelGeneration_GraphStepOutcome_Crawl_LevelGeneration_MissionGraph_System_Collections_Immutable_ImmutableArray_System_String__System_String_'>GraphRunStep(int, string, string?, GraphStepOutcome, MissionGraph?, ImmutableArray&lt;string&gt;, string)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/GraphRunRecord.cs#L30'><i class='bi bi-code-slash'></i></a></h3>
+ <p>One recorded result of the generation procedure.</p>
+<pre><code class='lang-csharp'>public GraphRunStep(int Sequence, string Procedure, string? Solve, GraphStepOutcome Outcome, MissionGraph? Mission, ImmutableArray&lt;string&gt; Changed, string Details)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>Sequence</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>One-based position in the record.</p>
+
+</dd><dt><code>Procedure</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>Name of the procedure shown.</p>
+
+</dd><dt><code>Solve</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>?  </dt>
+<dd>
+
+
+<p>Run-local reference to the solver operation, if any.</p>
+
+</dd><dt><code>Outcome</code> <a href='Crawl.LevelGeneration.GraphStepOutcome.html'>GraphStepOutcome</a>  </dt>
+<dd>
+
+
+<p>Result recorded at this step.</p>
+
+</dd><dt><code>Mission</code> <a href='Crawl.LevelGeneration.MissionGraph.html'>MissionGraph</a>?  </dt>
+<dd>
+
+
+<p>Cumulative mission state at this step.</p>
+
+</dd><dt><code>Changed</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.immutable.immutablearray-1'>ImmutableArray</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>&gt;  </dt>
+<dd>
+
+
+<p>Run-local references added or changed by this step.</p>
+
+</dd><dt><code>Details</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>Diagnostic or explanatory details for this result.</p>
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl.LevelGeneration.GraphRunStep.Changed' data-commentid='P:Crawl.LevelGeneration.GraphRunStep.Changed' id='Crawl_LevelGeneration_GraphRunStep_Changed'>Changed    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/GraphRunRecord.cs#L31'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Run-local references added or changed by this step.</p>
+<pre><code class='lang-csharp'>public ImmutableArray&lt;string&gt; Changed { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.immutable.immutablearray-1'>ImmutableArray</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.GraphRunStep.Claims' data-commentid='P:Crawl.LevelGeneration.GraphRunStep.Claims' id='Crawl_LevelGeneration_GraphRunStep_Claims'>Claims    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/Realization/LevelRealizer.cs#L23'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Accepted site claims visible at this checkpoint.</p>
+<pre><code class='lang-csharp'>public LevelSiteClaims? Claims { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.LevelGeneration.LevelSiteClaims.html'>LevelSiteClaims</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.GraphRunStep.CompletionMoves' data-commentid='P:Crawl.LevelGeneration.GraphRunStep.CompletionMoves' id='Crawl_LevelGeneration_GraphRunStep_CompletionMoves'>CompletionMoves    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/Realization/LevelRealizer.cs#L38'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Tile moves in the completed stocked walk, including trips to local keys and switches.</p>
+<pre><code class='lang-csharp'>public int? CompletionMoves { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.GraphRunStep.Details' data-commentid='P:Crawl.LevelGeneration.GraphRunStep.Details' id='Crawl_LevelGeneration_GraphRunStep_Details'>Details    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/GraphRunRecord.cs#L31'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Diagnostic or explanatory details for this result.</p>
+<pre><code class='lang-csharp'>public string Details { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.GraphRunStep.Evidence' data-commentid='P:Crawl.LevelGeneration.GraphRunStep.Evidence' id='Crawl_LevelGeneration_GraphRunStep_Evidence'>Evidence    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/Realization/LevelRealizer.cs#L26'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Physical measurements and modeled outcomes established at final validation.</p>
+<pre><code class='lang-csharp'>public LevelEvidence[] Evidence { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.LevelGeneration.LevelEvidence.html'>LevelEvidence</a>[]  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.GraphRunStep.GrowthTargets' data-commentid='P:Crawl.LevelGeneration.GraphRunStep.GrowthTargets' id='Crawl_LevelGeneration_GraphRunStep_GrowthTargets'>GrowthTargets    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/Realization/LevelRealizer.cs#L29'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Sampled growth targets within the effective topology template.</p>
+<pre><code class='lang-csharp'>public IReadOnlyDictionary&lt;string, int&gt;? GrowthTargets { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>, <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>&gt;?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.GraphRunStep.Handoff' data-commentid='P:Crawl.LevelGeneration.GraphRunStep.Handoff' id='Crawl_LevelGeneration_GraphRunStep_Handoff'>Handoff    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/RealizationHandoff.cs#L275'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Accepted input to physical realization at this graph checkpoint.</p>
+<pre><code class='lang-csharp'>public RealizationHandoff? Handoff { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.LevelGeneration.RealizationHandoff.html'>RealizationHandoff</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.GraphRunStep.Map' data-commentid='P:Crawl.LevelGeneration.GraphRunStep.Map' id='Crawl_LevelGeneration_GraphRunStep_Map'>Map    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/Realization/LevelRealizer.cs#L20'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Map at this checkpoint, when a physical placement has committed.</p>
+<pre><code class='lang-csharp'>public LevelMap? Map { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.LevelGeneration.LevelMap.html'>LevelMap</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.GraphRunStep.Metrics' data-commentid='P:Crawl.LevelGeneration.GraphRunStep.Metrics' id='Crawl_LevelGeneration_GraphRunStep_Metrics'>Metrics    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/RealizationHandoff.cs#L278'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Abstract route measurements when validation found a completion route.</p>
+<pre><code class='lang-csharp'>public GraphRouteMetrics? Metrics { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.LevelGeneration.GraphRouteMetrics.html'>GraphRouteMetrics</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.GraphRunStep.Mission' data-commentid='P:Crawl.LevelGeneration.GraphRunStep.Mission' id='Crawl_LevelGeneration_GraphRunStep_Mission'>Mission    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/GraphRunRecord.cs#L31'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Cumulative mission state at this step.</p>
+<pre><code class='lang-csharp'>public MissionGraph? Mission { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.LevelGeneration.MissionGraph.html'>MissionGraph</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.GraphRunStep.Outcome' data-commentid='P:Crawl.LevelGeneration.GraphRunStep.Outcome' id='Crawl_LevelGeneration_GraphRunStep_Outcome'>Outcome    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/GraphRunRecord.cs#L30'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Result recorded at this step.</p>
+<pre><code class='lang-csharp'>public GraphStepOutcome Outcome { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.LevelGeneration.GraphStepOutcome.html'>GraphStepOutcome</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.GraphRunStep.Procedure' data-commentid='P:Crawl.LevelGeneration.GraphRunStep.Procedure' id='Crawl_LevelGeneration_GraphRunStep_Procedure'>Procedure    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/GraphRunRecord.cs#L30'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Name of the procedure shown.</p>
+<pre><code class='lang-csharp'>public string Procedure { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.GraphRunStep.Rejections' data-commentid='P:Crawl.LevelGeneration.GraphRunStep.Rejections' id='Crawl_LevelGeneration_GraphRunStep_Rejections'>Rejections    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/Realization/LevelRealizer.cs#L41'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Reasons earlier placement candidates were rejected.</p>
+<pre><code class='lang-csharp'>public string[] Rejections { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>[]  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.GraphRunStep.Sequence' data-commentid='P:Crawl.LevelGeneration.GraphRunStep.Sequence' id='Crawl_LevelGeneration_GraphRunStep_Sequence'>Sequence    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/GraphRunRecord.cs#L30'><i class='bi bi-code-slash'></i></a></h3>
+ <p>One-based position in the record.</p>
+<pre><code class='lang-csharp'>public int Sequence { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.GraphRunStep.Solve' data-commentid='P:Crawl.LevelGeneration.GraphRunStep.Solve' id='Crawl_LevelGeneration_GraphRunStep_Solve'>Solve    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/GraphRunRecord.cs#L30'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Run-local reference to the solver operation, if any.</p>
+<pre><code class='lang-csharp'>public string? Solve { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.GraphRunStep.Spatial' data-commentid='P:Crawl.LevelGeneration.GraphRunStep.Spatial' id='Crawl_LevelGeneration_GraphRunStep_Spatial'>Spatial    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/SpatialGraph.cs#L114'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Cumulative spatial state visible at this step.</p>
+<pre><code class='lang-csharp'>public SpatialGraph? Spatial { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.LevelGeneration.SpatialGraph.html'>SpatialGraph</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.GraphRunStep.TileRoute' data-commentid='P:Crawl.LevelGeneration.GraphRunStep.TileRoute' id='Crawl_LevelGeneration_GraphRunStep_TileRoute'>TileRoute    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/Realization/LevelRealizer.cs#L32'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Ordered tile witness for the validated completion route.</p>
+<pre><code class='lang-csharp'>public LevelCell[] TileRoute { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.LevelGeneration.LevelCell.html'>LevelCell</a>[]  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.GraphRunStep.WalkActions' data-commentid='P:Crawl.LevelGeneration.GraphRunStep.WalkActions' id='Crawl_LevelGeneration_GraphRunStep_WalkActions'>WalkActions    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/Realization/LevelRealizer.cs#L35'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Interactions in move order along the stocked completion walk.</p>
+<pre><code class='lang-csharp'>public LevelWalkAction[] WalkActions { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.LevelGeneration.LevelWalkAction.html'>LevelWalkAction</a>[]  </dt>
+<dd>
+
+
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

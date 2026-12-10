@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Room templates | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Room templates | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="room-templates">Room templates</h1>
+
+<p>Add a file here to set the look of a room template from <code>src/dungeon/Data/rooms.yaml</code> wherever the generator places it.
+Name the file for the template's <code>id</code>, such as <code>pillar-gallery.yaml</code>. Every key is optional.</p>
+<p>For reference, the built-in templates are <code>entry-vestibule</code>, <code>guard-hall</code>, <code>pillar-gallery</code>, <code>cross-chamber</code>, <code>l-hall</code>,
+<code>supply-closet</code>, <code>shrine-nook</code>, <code>strong-room</code>, <code>chasm-crossing</code>, <code>barricade-hall</code>, <code>long-gallery</code>, <code>throne-room</code>,
+<code>stair-landing</code>, <code>camp-hollow</code>, <code>ruined-shrine-camp</code>, <code>merchant-alcove</code>, <code>parley-hall</code>, <code>twin-pillars</code>, <code>round-vault</code>,
+<code>narrow-hall</code>, <code>crossroads</code>, <code>great-hall</code>, <code>t-junction</code>, <code>library-stacks</code>, <code>hidden-cache</code>, <code>guard-post-camp</code>,
+<code>trader-camp</code>, <code>collapsed-hall</code>, <code>ante-chamber</code>, <code>fountain-court</code>, <code>flooded-hall</code>, <code>cistern-bridge</code>, <code>sunken-crypt</code>,
+<code>balcony-hall</code> and <code>outcrop-steps</code>. In code, <code>RoomLibrary.Default().Templates</code> lists them with their rows and slots,
+and the preview's <code>--explain=x,y</code> names the template of the room on a cell.</p>
+<pre><code class="lang-yaml"># rooms/pillar-gallery.yaml
+themes: [armory, barracks]
+decor_density: 0.5
+slots:
+  centre: [{model: pillar_decorated}]
+</code></pre>
+<p>Underground, this gallery is always an armory or a barracks, its theme decor is a little sparser, and each centre slot
+that no enemy or prop fills gets a carved pillar.</p>
+<h2 id="keys">Keys</h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>theme</code></td>
+<td>The theme the room takes, such as <code>crypt</code>.</td>
+</tr>
+<tr>
+<td><code>themes</code></td>
+<td>Themes the room picks among by its purpose, such as <code>[armory, barracks]</code>. Set <code>theme</code> or <code>themes</code>, not both.</td>
+</tr>
+<tr>
+<td><code>kit</code></td>
+<td>A kit in <code>kits/</code> for this room's markers instead of the one <code>look/models.yaml</code> names.</td>
+</tr>
+<tr>
+<td><code>markers</code></td>
+<td>Kit candidates by marker kind, tried before the kit's own, such as <code>wall: [{model: wall_shelves, weight: 0.5}]</code>. <code>kits/README.md</code> lists the kinds and candidate keys.</td>
+</tr>
+<tr>
+<td><code>passes</code></td>
+<td>Level passes switched <code>on</code> or <code>off</code> for this room, over the environment's, such as <code>{nature: off, decor: off}</code>. <code>moss</code>, <code>fountains</code>, <code>slots</code>, <code>braziers</code>, <code>nature</code>, <code>decor</code> and <code>atmosphere</code> work room by room. <code>fountains</code> is off unless a file switches it on, as <code>fountain-court.yaml</code> does.</td>
+</tr>
+<tr>
+<td><code>slots</code></td>
+<td>Props for the slots the room's fill leaves empty. Key a list by slot kind (<code>wall</code>, <code>corner</code> or <code>centre</code>) or by a cell of the template's rows, <code>&quot;x,y&quot;</code> from the top left. A cell's list is tried before its kind's, and both before the kit's <code>slot.&lt;kind&gt;</code> list. Each item is a kit candidate. A prop stands on the floor, its back to the wall beside it, at the KayKit size.</td>
+</tr>
+<tr>
+<td>Any theme key</td>
+<td>Merged over the room's theme, such as <code>decor_density: 0.5</code> or <code>palette: {saturation: 1.2}</code>. A value replaces the theme's, a block such as <code>palette</code> merges its keys, and a key ending in <code>+</code> appends to the theme's list, such as <code>decor+: [{model: barrel_large}]</code>. <code>themes/README.md</code> lists the theme keys.</td>
+</tr>
+</tbody>
+</table>
+<p>A theme from <code>theme</code> or <code>themes</code> counts only where the environment's <code>themes</code> list it. The nature environment lists
+only <code>nature</code> and <code>flooded_ruins</code>, so outdoors a room file's <code>theme: crypt</code> is ignored and the room keeps the
+environment's themes. Its other keys still apply.</p>
+<p>Cells of <code>slots</code> count in the rows as written in <code>rooms.yaml</code>, even when the generator mirrors the room.</p>
+<h2 id="layers">Layers</h2>
+<p>Each value comes from the nearest layer that sets it: the code defaults, <code>look/</code>, the environment file, the theme file,
+the room template file, and last any <code>RoomLooks.Override</code> hook in game code for one placed room. To see which layer
+won on a cell, run the preview with <code>--explain=x,y</code>. Seed 3 places a pillar gallery with an empty centre slot at 48,3:</p>
+<pre><code class="lang-sh">&quot;$GODOT&quot; --path . --audio-driver Dummy res://scenes/dungeon/DungeonPreview.tscn -- --seed=3 --explain=48,3
+</code></pre>
+<pre><code class="lang-text">explain 48,3: room 9: template pillar-gallery, purpose combat, theme barracks from rooms/pillar-gallery.yaml
+explain 48,3: room look: rooms/pillar-gallery.yaml, theme keys decor_density
+explain 48,3: floor: floor_wood_large_dark from kits/kaykit_dungeon.yaml
+explain 48,3: slot.centre: pillar_decorated from rooms/pillar-gallery.yaml
+</code></pre>
+<p>A file is checked when the first level builds: an unknown theme, kit, marker kind, slot key, model or theme key stops
+the build with the file's name.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

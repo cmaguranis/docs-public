@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Grounding | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Grounding | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="grounding">Grounding</h1>
+
+<p>Use <code>Crawl.Grounding</code> to query the current world with an answer set program and read its answer as typed facts.</p>
+<h2 id="what-it-does">What it does</h2>
+<p>Declare relations, such as <code>rating(Entity, 1..3)</code>, and a projector that turns a component or world resource into
+facts of those relations. A rule set combines an ASP program, usually a <code>.lp</code> file, with the relations it reads and
+shows.</p>
+<p>A scene builds one <code>WorldSolver</code> as its <code>ISolver</code>, and a plain .NET host builds its own. Each <code>Solve</code> call captures the world, projects its facts, adds the
+rule set, grounds and solves in a fresh clingo session, and decodes the shown atoms into an <code>Answer</code>. The action checks
+the answer in C#.</p>
+<p>Use it when a question is easier to state as rules than as C# loops, such as which actors can engage which
+opponents. Rules only read facts and derive answers. Any change to the world happens in the action afterwards.</p>
+<pre><code class="lang-mermaid">flowchart TD
+  world[&quot;WorldState snapshot&quot;] --&gt;|project| facts[&quot;Typed input facts&quot;]
+  facts --&gt; solve[&quot;Fresh ClingoSession&quot;]
+  rules[&quot;RuleSet&quot;] --&gt; solve
+  solve --&gt;|decode shown atoms| answer[&quot;Typed Answer&quot;]
+  answer --&gt; action[&quot;C# action&quot;]
+</code></pre>
+<p>The framework always projects five relations:</p>
+<table>
+<thead>
+<tr>
+<th>Relation</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>entity(E)</code></td>
+<td><code>E</code> is an entity in the world.</td>
+</tr>
+<tr>
+<td><code>encounter(Enc)</code></td>
+<td><code>Enc</code> is an active encounter, even with no members.</td>
+</tr>
+<tr>
+<td><code>in_encounter(E, Enc)</code></td>
+<td>Entity <code>E</code> is a member of encounter <code>Enc</code>.</td>
+</tr>
+<tr>
+<td><code>effect(T, Kind)</code></td>
+<td>An ongoing effect of kind <code>Kind</code> is active on target <code>T</code>, an entity or an encounter.</td>
+</tr>
+<tr>
+<td><code>tag(E, name)</code></td>
+<td>Entity <code>E</code> has the tag <code>name</code> in its <code>Tags</code> component. Hyphens become underscores, so <code>heavy-armour</code> is <code>heavy_armour</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>An entity is the symbol <code>e(&quot;…&quot;)</code> and an encounter is <code>enc(&quot;…&quot;)</code>, each with the full 32-digit GUID.</p>
+<h2 id="key-types">Key types</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Relation</code>, <code>Arg</code></td>
+<td>A predicate name and its argument declarations: <code>Arg.Entity</code>, <code>Arg.Encounter</code>, <code>Arg.Target</code> (an entity or an encounter), <code>Arg.Constant</code>, <code>Arg.String</code> (a quoted string, such as an authored key with hyphens), <code>Arg.Number(min, max)</code>, <code>Arg.EntityTuple</code> (a clingo tuple of one or more entities).</td>
+</tr>
+<tr>
+<td><code>Relations</code></td>
+<td>The built-in <code>Entity</code>, <code>Encounter</code>, <code>InEncounter</code>, <code>Effect</code> and <code>Tag</code> relations, and the reserved <code>Candidate</code> answer relation.</td>
+</tr>
+<tr>
+<td><code>Fact</code></td>
+<td>A validated clingo atom. <code>Fact.Of(relation, values)</code> builds one from <code>EntityId</code>, <code>EncounterId</code>, <code>int</code>, a <code>string</code> (quoted for an <code>Arg.String</code> argument, otherwise a constant) or a list of <code>EntityId</code> for a tuple. <code>Entity(i)</code>, <code>Encounter(i)</code>, <code>Number(i)</code>, <code>Constant(i)</code>, <code>String(i)</code> and <code>Entities(i)</code> read an argument back.</td>
+</tr>
+<tr>
+<td><code>FactProjector&lt;T&gt;</code>, <code>IFactProjector</code></td>
+<td>Base class for a component projector. It lists its <code>Relations</code> and overrides <code>Facts(entity, component)</code>.</td>
+</tr>
+<tr>
+<td><code>ResourceProjector&lt;T&gt;</code>, <code>IResourceProjector</code></td>
+<td>Base class for a world resource projector. It lists its <code>Relations</code> and overrides <code>Facts(resource)</code>.</td>
+</tr>
+<tr>
+<td><code>FactProjectors</code></td>
+<td>The scene's projectors, one per exact component type and one per exact resource type. The constructor takes the component projectors and, optionally, the resource projectors. <code>WithEffectKinds(kinds)</code> returns a copy that names effect kinds with the registry. <code>Relations</code> lists every relation they can produce.</td>
+</tr>
+<tr>
+<td><code>EffectKinds</code></td>
+<td>Names effect specification types: <code>Register&lt;TSpec&gt;(&quot;slow&quot;)</code>.</td>
+</tr>
+<tr>
+<td><code>RuleSet</code></td>
+<td>A program with its <code>Reads</code> and <code>Shows</code>, checked once by <code>RuleSet.Load</code>.</td>
+</tr>
+<tr>
+<td><code>ISolver</code>, <code>WorldSolver</code></td>
+<td><code>Solve(actionId, rules, actors, modelLimit)</code> returns an <code>Answer</code>. Pass <code>[]</code> as <code>actors</code> to ground only <code>base</code>, or a list of entities to also ground the actor part once per actor. <code>WorldSolver</code> solves against a live <code>WorldState</code>.</td>
+</tr>
+<tr>
+<td><code>FactSolver</code></td>
+<td><code>Solve(rules, facts, modelLimit)</code> solves a rule set against facts you build, with no world. Every fact's relation must be in the rule set's <code>Reads</code>. Level generation uses it, because it runs before the world exists.</td>
+</tr>
+<tr>
+<td><code>Answer</code></td>
+<td><code>Satisfiable</code>, <code>Models</code>, <code>Holds(fact)</code>, <code>Facts(relation)</code> and <code>Candidates(actor)</code>.</td>
+</tr>
+<tr>
+<td><code>Candidate</code></td>
+<td>One interaction an actor can take: its <code>Interaction</code> ID and the <code>Bindings</code> of its roles. <code>Actor</code> is the first binding.</td>
+</tr>
+<tr>
+<td><code>SymbolTerms</code></td>
+<td>Builds and reads the <code>e</code> and <code>enc</code> symbols and entity tuples, and reads numbers and constants.</td>
+</tr>
+<tr>
+<td><code>FactSnapshot</code>, <code>FactOrigin</code></td>
+<td>The distinct facts of one world capture, with their origins when requested.</td>
+</tr>
+<tr>
+<td><code>SolveInspection</code>, <code>SolveAttempt</code></td>
+<td>The last 20 attempts: <code>Latest</code>, <code>History</code> (oldest first), and <code>Total</code> (all recorded). Each attempt has its <code>Number</code>, action ID, program, input atoms with origins, warnings, models and error.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="example">Example</h2>
+<p>This program gives two entities a <code>Rating</code>, loads a rule that derives <code>strong</code> for ratings of 2 or more, and asks
+whether <code>strong</code> holds for each entity. It needs clingo installed.</p>
+<pre><code class="lang-csharp">using Crawl.Entities;
+using Crawl.Grounding;
+using Crawl.Core;
+using Crawl.State;
+
+var world = new WorldState(new UidAllocator());
+var weak = world.Entities.Create().Id;
+var strong = world.Entities.Create().Id;
+world.Entities.Set(weak, new Rating(1));
+world.Entities.Set(strong, new Rating(3));
+
+var rules = RuleSet.Load(
+  &quot;strong.lp&quot;,
+  &quot;strong(E) :- rating(E, R), R &gt;= 2. #show strong/1.&quot;,
+  reads: [RatingFacts.RatingRelation],
+  shows: [RatingFacts.StrongRelation]);
+
+ISolver solver = new WorldSolver(world, [rules], new FactProjectors([new RatingFacts()]));
+var answer = solver.Solve(null, rules, [], modelLimit: 1);
+
+Console.WriteLine($&quot;satisfiable: {answer.Satisfiable}&quot;);
+Console.WriteLine($&quot;strong holds for the Rating(3) entity: {answer.Holds(Fact.Of(RatingFacts.StrongRelation, strong))}&quot;);
+Console.WriteLine($&quot;strong holds for the Rating(1) entity: {answer.Holds(Fact.Of(RatingFacts.StrongRelation, weak))}&quot;);
+
+sealed record Rating(int Value) : IComponent;
+
+sealed class RatingFacts : FactProjector&lt;Rating&gt;
+{
+  public static readonly Relation RatingRelation = new(&quot;rating&quot;, Arg.Entity, Arg.Number(1, 3));
+  public static readonly Relation StrongRelation = new(&quot;strong&quot;, Arg.Entity);
+
+  public override IReadOnlyList&lt;Relation&gt; Relations =&gt; [RatingRelation];
+
+  protected override IEnumerable&lt;Fact&gt; Facts(EntityId entity, Rating component) =&gt;
+    [Fact.Of(RatingRelation, entity, component.Value)];
+}
+</code></pre>
+<pre><code class="lang-text">satisfiable: True
+strong holds for the Rating(3) entity: True
+strong holds for the Rating(1) entity: False
+</code></pre>
+<h2 id="ongoing-effects">Ongoing effects</h2>
+<p>Every active ongoing effect becomes one <code>effect(Target, Kind)</code> fact, so rules can change a derived value while an effect
+lasts. The target is the effect's entity or encounter. <code>Kind</code> is the constant <code>EffectKinds</code> gives the specification type:
+the registered kind with hyphens replaced by underscores (<code>lower-guard</code> becomes <code>lower_guard</code>), or the type name in snake
+case when the type is not registered (<code>LowerGuard</code> becomes <code>lower_guard</code>). Two effects of one kind on one target make one fact.
+An effect that expires or is removed is absent from the next solve.</p>
+<pre><code class="lang-csharp">var kinds = new EffectKinds().Register&lt;Slow&gt;(&quot;slow&quot;);
+var projectors = new FactProjectors([]).WithEffectKinds(kinds);
+var slowed = new Relation(&quot;slowed&quot;, Arg.Target);
+var rules = RuleSet.Load(&quot;slowed.lp&quot;, &quot;slowed(T) :- effect(T, slow). #show slowed/1.&quot;, [Relations.Effect], [slowed]);
+var solver = new WorldSolver(world, [rules], projectors);
+
+world.RegisterEffect(null, new EffectTarget.Actor(entity), new Slow());
+var answer = solver.Solve(null, rules, [], modelLimit: 1);
+Console.WriteLine(answer.Holds(Fact.Of(slowed, entity))); // True
+
+sealed record Slow() : OngoingEffect(new EffectLifetime.UntilRemoved());
+</code></pre>
+<p>A scene module that provides an <code>EffectKinds</code> service gives the scene's solver the registry, and the scene calls
+<code>WithEffectKinds</code> for it. Without a registry, effects still project with the snake case type names.</p>
+<h2 id="tags">Tags</h2>
+<p>An entity with a <code>Tags</code> component gets one <code>tag(Entity, name)</code> fact per tag, so a designer can add a property in content
+without a C# projector. <code>FactProjectors</code> always registers the <code>Tags</code> projector, so a scene needs no registration and a
+<code>Tags</code> component is never skipped. A projector you pass for <code>Tags</code> throws <code>ArgumentException</code> as a duplicate.</p>
+<pre><code class="lang-csharp">world.Entities.Set(knight, Tags.Of(&quot;armoured&quot;, &quot;heavy-armour&quot;));
+var armoured = new Relation(&quot;armoured_target&quot;, Arg.Entity);
+var rules = RuleSet.Load(&quot;armoured.lp&quot;, &quot;armoured_target(E) :- tag(E, armoured). #show armoured_target/1.&quot;, [Relations.Tag], [armoured]);
+</code></pre>
+<h2 id="ground-one-part-per-actor">Ground one part per actor</h2>
+<p>A rule set can ground some of its rules once per actor, so a query asks &quot;what can this actor do&quot; for only the actors you
+name. Put those rules after a <code>#program actor(a).</code> line. Each rule derives <code>candidate(Id, Bindings)</code>, where <code>Bindings</code>
+is a clingo tuple of entities with <code>a</code> first, and <code>Answer.Candidates(actor)</code> reads them back. This example finds what a
+knight and a rogue can do when only the knight is armoured.</p>
+<pre><code class="lang-csharp">var world = new WorldState(new UidAllocator());
+var knight = world.Entities.Create().Id;
+var rogue = world.Entities.Create().Id;
+world.Entities.Set(knight, Tags.Of(&quot;armoured&quot;));
+
+var rules = RuleSet.Load(
+  &quot;interactions.lp&quot;,
+  &quot;&quot;&quot;
+  #show candidate/2.
+  #program actor(a).
+  candidate(greet, (a, Other)) :- entity(a); entity(Other); Other != a.
+  candidate(brace, (a,)) :- tag(a, armoured).
+  &quot;&quot;&quot;,
+  reads: [Relations.Entity, Relations.Tag],
+  shows: [Relations.Candidate]);
+
+ISolver solver = new WorldSolver(world, [rules], new FactProjectors([]));
+var answer = solver.Solve(null, rules, [knight, rogue], modelLimit: 1);
+
+foreach (var (name, actor) in new[] { (&quot;knight&quot;, knight), (&quot;rogue&quot;, rogue) })
+{
+  foreach (var candidate in answer.Candidates(actor))
+  {
+    Console.WriteLine($&quot;{name}: {candidate.Interaction}, {candidate.Bindings.Count} bound&quot;);
+  }
+}
+</code></pre>
+<pre><code class="lang-text">knight: brace, 1 bound
+knight: greet, 2 bound
+rogue: greet, 2 bound
+</code></pre>
+<p><code>WorldSolver</code> grounds <code>base</code> once, then the actor part once for each actor in the list. An empty list
+grounds only <code>base</code>. Naming an actor twice throws <code>ArgumentException</code>. An actor
+that is not in the world is not an error: no fact names it, so its part derives nothing.</p>
+<p>Every rule head in the actor part must carry <code>a</code>, directly or as the first element of the bindings tuple. Parts for
+different actors then never derive the same atom, so each candidate belongs to one actor. A head such as
+<code>candidate(brace, (X,)) :- entity(a); tag(X, armoured).</code> breaks this: every actor's part derives the same atom.
+When you solve for only the rogue, <code>Solve</code> throws <code>InvalidOperationException</code> naming the rule set, because the shown
+candidate's first binding is the knight, who was not grounded. A part should read only base atoms and its own
+actor's atoms. Parts ground in list order, so a part that reads another actor's atoms sees them only when that actor
+came earlier in the list.</p>
+<p><code>RuleSet.Load</code> rejects a <code>#program</code> part that is not <code>base</code> or <code>actor</code> with exactly one parameter, such as
+<code>#program actors(a).</code>, and also grounds the actor part with a placeholder actor, so a typo there fails at load. Keep <code>candidate/2</code>
+in <code>shows</code> and out of <code>reads</code>: it is not a world fact, and no projector can declare a <code>candidate</code> relation.</p>
+<p><a href="docs/ground-actor-parts.html">Ground actor parts</a> covers writing these rules yourself. To derive candidates from YAML
+instead, see <a href="../content/docs/author-an-interaction.html">Author an interaction</a>.</p>
+<h2 id="rule-sets">Rule sets</h2>
+<p>A rule set declares two lists:</p>
+<ul>
+<li><code>reads</code> are the relations the program takes from the world. <code>RuleSet.Load</code> generates one <code>#defined</code> line for each,
+so a read can have no facts without a warning. It adds <code>#defined candidate/2.</code> when <code>shows</code> lists <code>Relations.Candidate</code>,
+because candidate rules sit in the actor part. Do not write your own <code>#defined</code> lines in the <code>.lp</code> file.</li>
+<li><code>shows</code> are the relations the program outputs. <code>Answer</code> decodes each shown atom into a <code>Fact</code> of one of them.</li>
+</ul>
+<p>The program still needs its own <code>#show</code> lines. With none, clingo shows every atom, including the input facts, and
+<code>Solve</code> throws because those atoms are not in <code>shows</code>.</p>
+<p>A solver accepts the <code>RuleSet</code> objects it was created with, compared by reference and not by source name. Load a rule set
+once, keep the object, and pass that same object to the solver and to every action that solves it.</p>
+<p><code>RuleSet.Load</code> grounds the program once with no facts, so mistakes fail at startup with the source name instead of on
+the first solve. It needs the native clingo library, so tests that build a rule set need clingo installed.</p>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Where it fails</th>
+<th>Error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Syntax error</td>
+<td><code>RuleSet.Load</code></td>
+<td><code>FormatException</code>: <code>Rule set 'bad.lp' does not load: …syntax error, unexpected &lt;VARIABLE&gt;</code></td>
+</tr>
+<tr>
+<td>Body atom missing from <code>reads</code></td>
+<td><code>RuleSet.Load</code></td>
+<td><code>FormatException</code> with <code>atom does not occur in any rule head: rating(E,R)</code></td>
+</tr>
+<tr>
+<td><code>#program</code> part other than <code>base</code> or <code>actor</code> with one parameter</td>
+<td><code>RuleSet.Load</code></td>
+<td><code>FormatException</code>: <code>Rule set 'bad.lp' does not load: '#program actors(a)' is not a program part a solver grounds. …</code></td>
+</tr>
+<tr>
+<td>Read that no projector produces</td>
+<td><code>new WorldSolver(...)</code></td>
+<td><code>InvalidOperationException</code>: <code>Rule set 'strong.lp' reads rating/2, but no registered projector produces it.</code></td>
+</tr>
+<tr>
+<td>Rule set not passed to the solver, including a second <code>RuleSet.Load</code> of the same file</td>
+<td><code>Solve</code></td>
+<td><code>ArgumentException</code>: <code>Rule set 'other.lp' is not registered with this solver.</code></td>
+</tr>
+<tr>
+<td>Shown atom missing from <code>shows</code></td>
+<td><code>Solve</code></td>
+<td><code>InvalidOperationException</code>: <code>Rule set 'noshow.lp' shows entity(e(&quot;…&quot;)), which is not declared in its shows list.</code></td>
+</tr>
+<tr>
+<td>Shown atom outside its declared argument range</td>
+<td><code>Solve</code></td>
+<td><code>InvalidOperationException</code>: <code>Rule set 'score.lp' shows score(5): score/1 argument 1: 5 is outside 0 to 3.</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="projectors">Projectors</h2>
+<p>A projector declares every relation it can emit in <code>Relations</code>. A projector that emits a fact of another relation
+throws during projection. <code>entity/1</code>, <code>encounter/1</code>, <code>in_encounter/2</code>, <code>effect/2</code> and <code>tag/2</code> are built in and <code>candidate</code>
+is reserved for answers, so <code>FactProjectors</code> rejects a projector that declares any relation with those names. Register one projector per exact component type.</p>
+<p>A resource projector works the same way, with no entity argument. Pass it as the second argument of <code>FactProjectors</code>
+and register one per exact resource type. A <code>ResourceProjector&lt;Weather&gt;</code> that emits <code>weather(clear)</code> lets a rule read
+the world's weather. The resource must be set, or the projector emits nothing. See
+<a href="docs/register-a-component-projector.html#project-a-world-resource">Register a component projector</a>.</p>
+<p><code>Fact</code> validates its arity and each argument against the relation. <code>Fact.Of(RatingRelation, entity, 4)</code> throws
+<code>ArgumentException</code> because 4 is outside <code>1..3</code>. A value outside its declared range always throws. To widen a range,
+change the relation declaration.</p>
+<h2 id="in-a-scene">In a scene</h2>
+<p>In a scene module, load the rule sets in <code>InitializeWorld</code>, so a broken program stops the scene before it is ready.
+Return the projectors from <code>Projectors</code>, and return the loaded rule sets from <code>RuleSets</code>. The scene builds the
+<code>FactProjectors</code> service from <code>InventoryFacts</code> and every module's <code>Projectors</code>. After every module's <code>RegisterServices</code>, it
+adds one <code>ISolver</code>, a <code>WorldSolver</code> built from the scene's projectors and every module's rule sets, so modules share
+it. A rule in one module's rule set can read a relation that another module's projector produces.</p>
+<ul>
+<li>Leave <code>InventoryFacts</code> out of your module's <code>Projectors</code>. The scene registers it, so a second copy throws
+<code>ArgumentException</code> as a duplicate projector for <code>Inventory</code>.</li>
+<li>A module that lists <code>ISolver</code> in <code>Provides</code> or adds one makes the scene throw <code>InvalidOperationException</code>.</li>
+</ul>
+<pre><code class="lang-csharp">public IEnumerable&lt;IFactProjector&gt; Projectors =&gt; [new RatingFacts()];
+
+public IEnumerable&lt;RuleSet&gt; RuleSets =&gt; [rules];
+</code></pre>
+<p>In debug builds <code>BaseGameScene</code> creates a <code>SolveInspection</code>, exposes it as <code>BaseGameScene.Solves</code> and in the services bag, and passes it to the solver. Every solve is recorded there, so a module needs no setup for the inspector. In release builds <code>Solves</code> is null.</p>
+<p>An action asks with <code>context.Service&lt;ISolver&gt;().Solve(context.ActionId, rules, [], modelLimit: 1)</code> and needs no
+<code>using Crawl.Clingo</code>. A model limit of <code>0</code> reads all models. Passing the action ID lets the inspector tie the solve
+to its action.</p>
+<p>Constructing a <code>WorldSolver</code> loads no native library. The first <code>Solve</code> does, and throws <code>DllNotFoundException</code> if
+clingo is missing. A test of action branching can register a substitute <code>ISolver</code> that returns a fixed <code>Answer</code>, and
+the substitute's <code>Solve</code> needs no clingo. Building the <code>RuleSet</code> it receives still calls <code>RuleSet.Load</code>, which does.</p>
+<h2 id="guides">Guides</h2>
+<ul>
+<li><a href="docs/add-a-rule-set.html">Add a rule set</a> with a new relation, projector and typed answer that gates an action.</li>
+<li><a href="docs/ground-actor-parts.html">Ground actor parts</a> to derive what each actor can do, with the rules that keep actors apart.</li>
+<li><a href="../content/docs/author-an-interaction.html">Author an interaction</a>, which compiles YAML into actor-part rules.</li>
+<li><a href="docs/register-a-component-projector.html">Register a component or resource projector</a>.</li>
+<li><a href="docs/query-the-world.html">Register and use a scene solver</a>.</li>
+<li><a href="docs/change-world-fact-projection.html">Change world fact projection</a>.</li>
+<li><a href="docs/change-world-grounding.html">Change world grounding</a>.</li>
+<li><a href="docs/load-baseline.html">Measure grounding and compare with the load baseline</a>.</li>
+<li><a href="../../../docs/guide/recipes.html#add-a-world-fact-rule-and-query-it">Add a world-fact rule and query it</a>.</li>
+<li><a href="../clingo/README.html">Install clingo and use the low-level API</a>.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

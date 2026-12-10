@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>How the level look works | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="How the level look works | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../../index.html">
+            <img id="logo" class="svg" src="../../../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="how-the-level-look-works">How the level look works</h1>
+
+<p>Start at <code>DungeonVisuals.BuildMap</code> for a dungeon or <code>TownVisuals.Build</code> for a town, then follow the build to the loader,
+pass or builder responsible for the piece you want to change. For YAML changes and preview commands, use the
+<a href="designer-guide.html">designer guide</a>.</p>
+<h2 id="the-split">The split</h2>
+<p>The YAML and model files supply appearance settings and assets. The framework decides where to place pieces,
+generates procedural meshes, and runs the shaders and build passes.</p>
+<table>
+<thead>
+<tr>
+<th>Designers set</th>
+<th>In</th>
+<th>Read by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model folders, tints, torches, sun, occlusion; figures and fill props by role</td>
+<td><code>look/*.yaml</code>, <code>look/figures/&lt;role&gt;.yaml</code>, <code>look/props/&lt;role&gt;.yaml</code></td>
+<td><code>LevelLook.Current</code></td>
+</tr>
+<tr>
+<td>The models for each level marker</td>
+<td><code>kits/&lt;kit&gt;.yaml</code></td>
+<td><code>LevelKits.Current</code>, <code>LevelKits.Of</code></td>
+</tr>
+<tr>
+<td>Environments: theme pool, background, haze, and the <code>slab</code>, <code>landscape</code>, <code>caves</code>, <code>water</code> and <code>forest</code> blocks</td>
+<td><code>environments/&lt;name&gt;.yaml</code></td>
+<td><code>LevelEnvironments.Of</code>, <code>DungeonVisuals.Look</code></td>
+</tr>
+<tr>
+<td>Room themes: palette, torches, floors, decor, nature, flood</td>
+<td><code>themes/&lt;theme&gt;.yaml</code></td>
+<td><code>DungeonThemes.All</code>, <code>DungeonThemes.Pick</code></td>
+</tr>
+<tr>
+<td>Town ground, slab and storeys; styles; model overrides</td>
+<td><code>towns/town.yaml</code>, <code>towns/styles/&lt;style&gt;.yaml</code>, <code>towns/models/&lt;name&gt;.yaml</code></td>
+<td><code>TownStyles.Current</code></td>
+</tr>
+<tr>
+<td>Props, kit pieces, buildings and landmarks built in code, kit rules</td>
+<td>Game C#</td>
+<td><code>PieceBuilders</code>, <code>KitRules</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>LookSheets.PathOf(name)</code> joins the folder from the <code>crawl/levels/look_folder</code> project setting (default
+<code>res://data/presentation</code>) and a relative path. Two readers cover every file: <code>LookSheets.Entries&lt;T&gt;(folder)</code> reads
+each <code>.yaml</code> file of a folder as one entry named for the file, sorted by name, and <code>LookSheets.Optional&lt;T&gt;(path)</code>
+reads one file or gives <code>new T()</code> when it is missing. Both use <code>ResourceYaml.Load</code>: snake_case keys, and an unknown key
+is an error. Each loader reads once, on first use, validates and keeps the result. <code>LookSheets.Reload()</code> drops all
+five, so the next build reads the files again. Models stay cached. <code>DungeonVisuals.Look</code> keeps the environment for
+one build and reads it again at the next.</p>
+<p>Small files keep each change apart: a new theme, style or model override is a new file, and the order of entries
+never matters. Theme picks follow the order of the environment's <code>themes</code> list, not the order of the files.</p>
+<p>Global values that used to be constants keep their public names as static properties that read <code>LevelLook</code>, for
+example <code>DungeonVisuals.TorchRange</code>, <code>DungeonLighting.SunDirection</code>, <code>DungeonVisuals.FadeHold</code> and
+<code>DungeonModels.Folder</code>. Values that differ by environment, such as terrace height, cliff rise, pond depth and path
+width, are no longer on <code>DungeonVisuals</code>: read them from <code>visuals.Look.Landscape</code>, <code>.Caves</code>, <code>.Water</code> and <code>.Forest</code>.
+A theme's <code>torch_range</code> and <code>torch_energy</code> override the global torch values for that room's wall torches.</p>
+<p>Some values stay in code on purpose: the geometry of procedural pieces (wall thickness, cliff layers, the shapes of
+tents, wells and towers), culling settings, noise thresholds, and anything tied to the level grid
+(<code>Cell.Size</code>, <code>DungeonModels.KayKitScale</code>, <code>DungeonModels.TileUnits</code>, <code>DungeonVisuals.LevelHeight</code>). Make
+one a key when a designer needs to change it, as in <a href="#add-a-key">Add a key</a>.</p>
+<h2 id="build-order">Build order</h2>
+<pre><code class="lang-mermaid">flowchart TD
+  level[&quot;Level with hazards and room fill&quot;] --&gt; build[&quot;DungeonVisuals.BuildMap&quot;]
+  sheets[&quot;Environment, theme and room look sheets&quot;] --&gt; build
+  build --&gt; rooms[&quot;Resolve each room's theme and kit&quot;]
+  rooms --&gt; passes[&quot;Run level passes on one LevelBuild&quot;]
+  passes --&gt; layout[&quot;Mark layout and emit markers&quot;]
+  layout --&gt; kit[&quot;Place kit pieces and build procedural geometry&quot;]
+  kit --&gt; detail[&quot;Run ground, water, shadow and detail passes&quot;]
+  detail --&gt; fill[&quot;ShowFill places residents and props&quot;]
+</code></pre>
+<p><code>DungeonVisuals.BuildMap(level, placements, fill)</code> clears the last build, then:</p>
+<ol>
+<li><p><strong>Theme.</strong> <code>RoomLooks.For</code> gives each room its template's file from <code>rooms/</code> with any hooks over it. The room's theme
+comes from that look's <code>theme</code> or <code>themes</code> where the environment's pool lists them, and otherwise from
+<code>DungeonThemes.Pick</code> over the pool. <code>RoomLooks.ThemeFor</code> merges the look's theme keys over the theme file: both are
+read as plain maps (<code>ResourceYaml.LoadMap</code>), merged (<code>RoomLooks.Merge</code>), then typed and validated as a theme, and
+the result is cached by theme and look. The look's <code>kit</code> and <code>markers</code> make the room's kit with <code>LevelKit.Ahead</code>.
+<code>cellThemes</code> maps every room cell to the merged theme.</p>
+</li>
+<li><p><strong>Passes.</strong> <code>RunPasses</code> (<code>DungeonVisuals.Passes.cs</code>) checks the environment's and the room looks' <code>passes</code> switches,
+then runs each pass of <code>LevelPasses.All</code> in order with one <code>LevelBuild</code>. A required pass always runs, an optional
+one unless the environment switches it off, and a pass over rooms skips each room whose look switches it off
+(<code>LevelBuild.IsOn</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Pass</th>
+<th>Optional</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>flood</code></td>
+<td>yes</td>
+<td>Outdoors, rooms whose theme has a <code>flood</code> block mark flooded cells (<code>DungeonVisuals.Flood.cs</code>).</td>
+</tr>
+<tr>
+<td><code>layout</code></td>
+<td>no</td>
+<td><code>MarkWild</code> marks cave, tunnel and nature cells, <code>BuildCurves</code> traces organic corridor curves, <code>MarkLandscape</code> lays out the landscape and slab, and <code>SpreadWater</code> grows ponds and streams.</td>
+</tr>
+<tr>
+<td><code>markers</code></td>
+<td>no</td>
+<td><code>LevelMarkers.Emit</code> turns the open cells into markers in <code>LevelBuild.Markers</code>. It reads only the level and the sets above, and names no model.</td>
+</tr>
+<tr>
+<td><code>kit</code></td>
+<td>no</td>
+<td><code>Place</code> (<code>DungeonVisuals.Markers.cs</code>) places every marker in <code>LevelBuild.Markers</code>. Each kind has an anchor in code, and <code>LevelKit.Pick</code> chooses the room kit's models for it. Procedural parts stay in code: flames and lights, pits, basins, bridge rails, cave mouths, wall shadow boxes, occluders and the cutaway. A candidate's <code>then</code> places follow-up markers.</td>
+</tr>
+<tr>
+<td><code>ground</code></td>
+<td>no</td>
+<td><code>BuildPlinths</code> and <code>BuildGround</code>: height plinths and the organic ground mesh.</td>
+</tr>
+<tr>
+<td><code>forest</code></td>
+<td>yes</td>
+<td><code>BuildForest</code>: the landscape forest.</td>
+</tr>
+<tr>
+<td><code>shade</code></td>
+<td>no</td>
+<td><code>BuildShadeMap</code>: the ground's shade under trees and bushes.</td>
+</tr>
+<tr>
+<td><code>water</code></td>
+<td>yes</td>
+<td><code>BuildWater</code> and <code>BuildLandWater</code>: water surfaces, waterfalls and landscape ponds.</td>
+</tr>
+<tr>
+<td><code>caves</code></td>
+<td>yes</td>
+<td><code>CaveRoof</code>: the shadow roof and light shafts over caves underground.</td>
+</tr>
+<tr>
+<td><code>shadows</code></td>
+<td>no</td>
+<td>The sun shadow mesh and the contact shadows along walls.</td>
+</tr>
+<tr>
+<td><code>moss</code></td>
+<td>yes, by room</td>
+<td>Wall-base moss and ivy in mossy themes.</td>
+</tr>
+<tr>
+<td><code>fountains</code></td>
+<td>yes, by room, off by default</td>
+<td>Fountains in the deep pool of rooms whose room template file switches it on, as <code>rooms/fountain-court.yaml</code> does.</td>
+</tr>
+<tr>
+<td><code>slots</code></td>
+<td>yes, by room</td>
+<td>The room look's slot props (<code>SlotProps</code>, <code>slot.&lt;kind&gt;</code> markers).</td>
+</tr>
+<tr>
+<td><code>braziers</code></td>
+<td>yes, by room</td>
+<td>Standing braziers in large rooms.</td>
+</tr>
+<tr>
+<td><code>nature</code></td>
+<td>yes, by room</td>
+<td>Theme nature scatter (<code>Scatter</code>).</td>
+</tr>
+<tr>
+<td><code>decor</code></td>
+<td>yes, by room</td>
+<td>Wall decor (<code>WallDecor</code>): each picked wall cell is a <code>decor</code> marker. The room's kit places it when it lists <code>decor</code>, and otherwise a theme decor name goes to a registered piece builder first, then the cave props, then the plants, then a model.</td>
+</tr>
+<tr>
+<td><code>atmosphere</code></td>
+<td>yes, by room</td>
+<td>Fireflies, drips and dust.</td>
+</tr>
+</tbody>
+</table>
+<p>The prop passes share <code>LevelBuild.Clear(room)</code>, the cells props keep off, and each adds the cells it fills.</p>
+</li>
+<li><p><strong>ShowFill</strong>: figures from <code>LevelLook.FigureFor</code>, loot and props from <code>LevelLook.PropFor</code>, and fires and wells for the room fill.</p>
+</li>
+</ol>
+<p><code>BuildArena</code> runs the same <code>Build</code> for one arena. <code>DungeonLighting._Process</code> eases the view to the palette of the room
+the party stands in (<code>DungeonVisuals.FocusTheme</code>) and sets the <code>paint_shadow</code> and <code>paint_tint</code> global uniforms.</p>
+<p><code>TownVisuals.Build(layout, seed)</code> builds the ground and slab, water, walls and gates, buildings and landmarks, then
+trees. <code>TownStyles.BuilderFor</code> tries the entries in each column from top to bottom.</p>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Building</th>
+<th>Landmark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Style's <code>kinds</code> entry</td>
+<td>Model override in <code>towns/models/</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Model override in <code>towns/models/</code></td>
+<td>Registered <code>landmark.&lt;id&gt;</code> builder</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Registered <code>building.&lt;kind&gt;</code> builder</td>
+<td><code>primitive</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Style's <code>builder</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Model overrides use the <code>model</code> builder. The <code>primitive</code> builder calls <code>TownVisuals.BuildPrimitive</code> for built-in shapes.</p>
+<h2 id="files">Files</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DungeonVisuals.cs</code></td>
+<td>Public API, braziers, wall decor, fill and figures.</td>
+</tr>
+<tr>
+<td><code>LevelPasses.cs</code>, <code>DungeonVisuals.Passes.cs</code></td>
+<td><code>LevelPass</code>, <code>LevelBuild</code> and the <code>LevelPasses</code> registry; the built-in passes and the pass switches.</td>
+</tr>
+<tr>
+<td><code>DungeonVisuals.Markers.cs</code></td>
+<td>Places markers: the anchor of each kind, the kit's models, and the procedural parts of floors, walls, doorways, posts, torches, stairs and hazards.</td>
+</tr>
+<tr>
+<td><code>LevelMarkers.cs</code>, <code>LevelKit.cs</code></td>
+<td>Marker emission; kits, their loader <code>LevelKits</code> and the rules <code>KitRules</code>.</td>
+</tr>
+<tr>
+<td><code>RoomLooks.cs</code></td>
+<td>Room template files, hooks for one placed room, and the merge of theme keys. <code>DungeonVisuals.Explain</code> reports each choice with the file it came from (<code>KitCandidate.Source</code>, <code>PlacedPiece.Source</code>).</td>
+</tr>
+<tr>
+<td><code>DungeonVisuals.Ground.cs</code>, <code>.Landscape.cs</code>, <code>.Heights.cs</code></td>
+<td>The organic ground mesh, the landscape and slab, and height plinths.</td>
+</tr>
+<tr>
+<td><code>DungeonVisuals.Curves.cs</code></td>
+<td>Organic corridor curves: rounded bends, meander, the open band the ground carves, and the warp of cliff edges.</td>
+</tr>
+<tr>
+<td><code>DungeonVisuals.Water.cs</code>, <code>.Flood.cs</code>, <code>.Caves.cs</code></td>
+<td>Water, waterfalls, wells and fountains; flooded ruins; stalagmites, crystals, light shafts and pit rims.</td>
+</tr>
+<tr>
+<td><code>DungeonVisuals.Nature.cs</code>, <code>.Entrances.cs</code></td>
+<td>Theme nature scatter; cave mouths for stairs down outdoors.</td>
+</tr>
+<tr>
+<td><code>DungeonVisuals.Occlusion.cs</code></td>
+<td>The fade of occluders between the camera and the party, and culling of far detail.</td>
+</tr>
+<tr>
+<td><code>DungeonModels.cs</code></td>
+<td>Loads models once, paints their materials, and recolours the forest atlas (<code>ForestColours</code>).</td>
+</tr>
+<tr>
+<td><code>ClumpCanopy.cs</code></td>
+<td>Rebuilds forest tree canopies as clumps, in <code>ClumpCanopy.Variants</code> shapes.</td>
+</tr>
+<tr>
+<td><code>DungeonFloors.cs</code></td>
+<td>Floor bases and the blended floor material from <code>floor_layers</code>.</td>
+</tr>
+<tr>
+<td><code>DungeonLighting.cs</code>, <code>DungeonAtmosphere.cs</code></td>
+<td>The environment, sun, post pass and palettes; particles, plants and small effects.</td>
+</tr>
+<tr>
+<td><code>TownVisuals.cs</code></td>
+<td>Town ground, water, walls, buildings, landmarks and trees.</td>
+</tr>
+<tr>
+<td><code>LookSheets.cs</code>, <code>LevelLook.cs</code>, <code>LevelEnvironments.cs</code>, <code>DungeonThemes.cs</code>, <code>TownStyles.cs</code></td>
+<td>Sheet loading and validation.</td>
+</tr>
+<tr>
+<td><code>PieceBuilders.cs</code></td>
+<td>The piece builder registry and the built-in <code>model</code> and <code>primitive</code> builders.</td>
+</tr>
+<tr>
+<td><code>shaders/</code></td>
+<td><code>painted.gdshaderinc</code> is the shared toon light. <code>ground</code>, <code>floor</code>, <code>rock</code> and <code>painted</code> include it.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="caches">Caches</h2>
+<ul>
+<li><code>DungeonModels</code> caches meshes by model name, forest meshes by model, colours and canopy variant, and painted
+materials by source material and tint. A changed <code>models</code> folder takes effect only for models not loaded yet, so
+restart the game after changing a folder.</li>
+<li>The loaders keep what they read until <code>LookSheets.Reload()</code>. <code>LevelKits</code> keeps each kit by name.</li>
+</ul>
+<h2 id="add-a-key">Add a key</h2>
+<ol>
+<li>Pick the narrowest home: a theme file for something that differs by room, a block of the environment record
+(<code>EnvironmentLandscape</code>, <code>EnvironmentCaves</code>, <code>EnvironmentWater</code>, <code>EnvironmentForest</code>) for something that differs by
+environment, or a <code>look/</code> record for something global. A new group gets a new record and, for <code>look/</code>, a new file
+read with <code>LookSheets.Optional</code> in <code>LevelLook.Load</code>.</li>
+<li>Add a property with a default equal to today's constant. Keys are the snake_case form of the property name. Give
+it an XML doc comment.</li>
+<li>Check its range in the record's <code>Validate</code> and name the key in the message.</li>
+<li>Read it where the constant was: <code>Look.Landscape.TerraceHeight</code> in <code>DungeonVisuals</code>, <code>LevelLook.Current.Torches.Range</code>
+for a global value. If code outside the file used a global constant, keep its public name as a static property.</li>
+<li>Add the key with its current value to the files in <code>data/presentation/</code>, and add a row to the folder's <code>README.md</code>.</li>
+<li>Mention it in the <a href="designer-guide.html">designer guide</a> and, if it changes a piece the
+<a href="level-visuals.html">reference</a> describes, there too.</li>
+<li>Run the visuals smoke.</li>
+</ol>
+<h2 id="add-a-pass">Add a pass</h2>
+<p>Register a pass in an autoload's <code>_Ready</code>, as for a <a href="recipes.html#build-a-decor-prop-in-code">piece builder</a>, so every
+scene that builds a level has it. It gets the same <code>LevelBuild</code> as the built-in passes:</p>
+<pre><code class="lang-csharp">LevelPasses.Register(new LevelPass(&quot;glow&quot;, build =&gt;
+{
+  foreach (var room in build.Rooms.Where(r =&gt; build.IsOn(&quot;glow&quot;, r)))
+  {
+    build.Structure.AddChild(new OmniLight3D { Position = build.Ground(room.Cells().First()) + Vector3.Up });
+  }
+}), after: &quot;decor&quot;);
+</code></pre>
+<p>A pass registered before <code>kit</code> can add markers to <code>build.Markers</code> for the kit to place, as Dungeon Architect's marker
+emitters do. A pass after it places its own with <code>build.Place</code>. <code>LevelPasses.Replace(name, pass)</code> swaps a pass in its
+place, and <code>LevelPasses.Reset()</code> restores the built-in ones. Unlike <code>PieceBuilders.Register</code>, registering a pass name
+twice throws, so code that may run twice checks first:
+<code>if (!LevelPasses.All.Any(p =&gt; p.Name == &quot;glow&quot;)) { LevelPasses.Register(...); }</code>. The order stays in C#: files only switch optional passes
+on or off. Pass <code>defaultOn: false</code> for a pass that runs only where a file switches it on.</p>
+<p>The pass list, <code>PieceBuilders</code>, <code>KitRules</code> and the <code>RoomLooks</code> hooks are process-wide, because the YAML files that name
+passes, builders and rules are checked against them and loaded once per process. Per-scene registries would need
+per-scene file caches too. Instead every registration returns an <code>IDisposable</code> that undoes it, so a test or a
+temporary set piece scopes it with <code>using</code> and leaves nothing behind for the next build:</p>
+<pre><code class="lang-csharp">using var glow = LevelPasses.Register(new LevelPass(&quot;glow&quot;, build =&gt; { }), after: &quot;decor&quot;);
+using var hook = RoomLooks.Override(room =&gt; room.Purpose == &quot;goal&quot; ? new RoomLook { Theme = &quot;crypt&quot;, Source = &quot;goal&quot; } : null);
+// both are gone after this scope
+</code></pre>
+<h2 id="add-a-marker-kind">Add a marker kind</h2>
+<ol>
+<li>Add a constant to <code>LevelMarkers</code> and to <code>LevelMarkers.Kinds</code>, and emit it in <code>LevelMarkers.Emit</code> with its own seed
+salt, so its rolls do not follow another kind's.</li>
+<li>Give it an anchor in <code>DungeonVisuals.Place</code>: call <code>Attach(marker, parent, position, yaw, size)</code> with the base size
+its models are drawn at. Keep procedural parts in code beside the call.</li>
+<li>Add its candidates to <code>kits/kaykit_dungeon.yaml</code>, and a row to the kind table in <code>kits/README.md</code>.</li>
+<li>Check it in <code>CheckKit</code> in the visuals smoke.</li>
+</ol>
+<h2 id="add-a-hook">Add a hook</h2>
+<p>Code that builds geometry goes through <code>PieceBuilders</code>, so every file names it the same way. To let a new part of the
+look call builders, make a <code>PieceRequest</code> with a new <code>Role</code>, document where the node's origin is and which way it
+faces, and make the loader's validation accept registered names with <code>PieceBuilders.Has</code>. Other hooks, such as
+<code>KitRules</code> and <code>RoomLooks.Override</code>, are registries keyed by a name or run in order.</p>
+<h2 id="tests">Tests</h2>
+<p><code>DungeonNewGameSmoke</code> checks the rendered dungeon and wall fading through New Game.
+<code>DungeonCatalogSmoke</code> checks the visible props and actors for authored content in generated rooms.</p>
+<pre><code class="lang-sh">GODOT=/Applications/Godot_mono.app/Contents/MacOS/Godot
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/DungeonNewGameSmoke.tscn
+# CRAWL3_DUNGEON_NEW_GAME_OK
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --fixed-fps 60 res://Tests/DungeonCatalogSmoke.tscn
+# CRAWL3_DUNGEON_CATALOG_OK
+</code></pre>
+<p>After a change to <code>addons/crawl/</code>, also run the template test, which builds a new game with the addon:</p>
+<pre><code class="lang-sh">dotnet test templates/tests/templates.Tests.csproj
+</code></pre>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

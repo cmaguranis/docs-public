@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Crawl AI | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Crawl AI | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="crawl-ai">Crawl AI</h1>
+
+<p>Run the sentry demo, open the ImGui workbench, and step through one NPC's state and utility decisions.</p>
+<p>To give an NPC a brain in a scene, see <a href="../../src/framework/ai/README.html#use-brains-in-a-godot-scene">Use brains in a Godot scene</a>.</p>
+<ol>
+<li>Open <code>Tests/NpcBrainSmoke.tscn</code> in Godot and press <strong>F6</strong>. In the game window press
+<strong>F3</strong> and open <strong>NPC brains</strong>. The sentry starts in <code>patrol</code> and switches to <code>chase</code> when it spots the player.</li>
+<li>Select the sentry. Expand <strong>States and transitions</strong> for its state machine or <strong>Think history</strong> for the
+decisions taken, action proposals, utility scores and each consideration's inputs.</li>
+<li>Use <strong>Pause brain</strong> and <strong>Step</strong> to run one think at a time. Choose a state and press <strong>Force and step</strong> to
+enter it. <strong>Drive mode &gt; Auto</strong> follows the encounter state, using real time outside encounters and on demand
+inside them.</li>
+<li>To try a YAML change, edit <code>Tests/fixtures/ai/sentry.yaml</code>, save it, and open <strong>Brain sheets</strong>. <strong>Validate sheets</strong>
+reports compile errors for the scene’s sheets. <strong>Reload selected sheet</strong> recompiles the chosen sheet and applies it
+to live NPCs with matching definition IDs. A reload keeps the scene's random stream and each NPC's current state if that state still exists.</li>
+</ol>
+<p><code>BrainsModule</code> supplies the scene's brain roster and physics line of sight. <code>BrainDriver</code> submits thinks through
+the scene client, so a step or reload waits until the client can accept actions again. Real-time brains think on world clock ticks.
+Add a <code>WorldClockModule</code> for real-time scenes or call <code>BaseGameScene.TickClock</code> once per turn.</p>
+<p>For generated actors, set <code>ActorBrain.CreateRuntimeBrain</code> in code on the actor's extension. The factory receives the
+allocated entity ID and returns a brain owned by that ID, with fresh action blocks for each actor. You can still use
+the normal world clock, driver and inspector. When those actors have physics colliders, set
+<code>BrainsModule.LineOfSightExclusions</code> to the actor body RIDs before scene startup. Walls and other physics bodies still
+block the sight ray. For a body deployed after startup, call <code>PhysicsLineOfSight.ExcludeBody</code> with its RID.</p>
+<h2 id="inspect-approaches-in-world">Inspect approaches in world</h2>
+<p>Open <code>Tests/ApproachSlotsSmoke.tscn</code> and press <strong>F6</strong>.</p>
+<ol>
+<li>Press <strong>F8</strong> to show the overlay. The gold marker identifies the target and the cyan marker identifies the
+selected NPC. The green ray shows forward, the gold ray shows bearing, and the selected NPC's label shows
+the signed angle in degrees. Coincident ground positions display <strong>angle undefined</strong>.</li>
+<li>Look for six occupied slot markers with numbered owner labels and fourteen waiting NPCs around the perimeter.
+Press <strong>Tab</strong> to inspect another NPC. The selected waiting NPC's label explains that it found no free reachable slot.</li>
+<li>Press <strong>Backspace</strong> to send the first slot owner back to its starting position. A waiting NPC takes its place.
+Watch the owner ID and link on the slot.</li>
+<li>Press <strong>M</strong> to translate the target and <strong>R</strong> to turn it. Watch the numbered places follow the target.
+At zero yaw after translating, slot 1 lands in the obstacle. Its red cross and <strong>unavailable</strong> label mark the
+failed route check. Press <strong>F8</strong> again to hide the overlay.</li>
+</ol>
+<p>Add an <code>ApproachOverlay</code> node directly below your <code>BaseGameScene</code> with an identity transform and a
+<code>BrainsModule</code>. It starts disabled. Set <code>Enabled</code> and <code>SelectedActor</code> from your scene's debug control.
+The overlay reads committed world positions and the selected NPC's last slot checks. <strong>Unchecked</strong> means it has
+no route result at the current slot position. <strong>Free</strong> reflects a successful prior check. <strong>Reserved</strong> indicates a
+claim whose current resolved place the owner has yet to occupy. The overlay makes no navigation queries.</p>
+<h2 id="message-contract">Message contract</h2>
+<p>Messages use the <code>crawl_ai</code> capture prefix. Entity IDs are 32 hex digits (<code>Guid.ToString(&quot;N&quot;)</code>). Views are
+<code>BrainView</code> JSON from <code>runtime/BrainViewJson.cs</code>.</p>
+<p>Enable the remote bridge with <code>-- --crawl-remote-debug</code> when you launch with a compatible remote debugger.
+For local play, press <strong>F3</strong> to inspect brains in the workbench.</p>
+<table>
+<thead>
+<tr>
+<th>Direction</th>
+<th>Message</th>
+<th>Arguments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Game to editor</td>
+<td><code>crawl_ai:register</code></td>
+<td>NPC ID, brain ID (empty for a brain built in code), view JSON</td>
+</tr>
+<tr>
+<td>Game to editor</td>
+<td><code>crawl_ai:unregister</code></td>
+<td>NPC ID</td>
+</tr>
+<tr>
+<td>Game to editor</td>
+<td><code>crawl_ai:view</code></td>
+<td>NPC ID, view JSON, mode (<code>real_time</code> or <code>on_demand</code>), paused</td>
+</tr>
+<tr>
+<td>Game to editor</td>
+<td><code>crawl_ai:reloaded</code></td>
+<td><code>res://</code> path, succeeded, message</td>
+</tr>
+<tr>
+<td>Editor to game</td>
+<td><code>crawl_ai:pause</code></td>
+<td>NPC ID, paused</td>
+</tr>
+<tr>
+<td>Editor to game</td>
+<td><code>crawl_ai:step</code></td>
+<td>NPC ID</td>
+</tr>
+<tr>
+<td>Editor to game</td>
+<td><code>crawl_ai:force</code></td>
+<td>NPC ID, state name</td>
+</tr>
+<tr>
+<td>Editor to game</td>
+<td><code>crawl_ai:mode</code></td>
+<td>NPC ID, <code>real_time</code>, <code>on_demand</code> or <code>auto</code></td>
+</tr>
+<tr>
+<td>Editor to game</td>
+<td><code>crawl_ai:reload</code></td>
+<td><code>res://</code> path of a brain YAML file</td>
+</tr>
+</tbody>
+</table>
+<p>The game sends a view only when a brain's trace changed, at most every 0.1 seconds. In Godot 4.8 the game's capture
+callable receives the message name without the <code>crawl_ai:</code> prefix, and the editor's <code>_Capture</code> receives it with the
+prefix. Both sides accept either form.</p>
+<p>The game shares one capture across live brain modules. A command with an NPC ID only reaches that NPC's module.
+A reload supplies only a path, so each live module handles it when its client can accept actions and sends a
+<code>crawl_ai:reloaded</code> reply. The monitors include every live module. The last module to exit releases the capture
+and monitors.</p>
+<p><code>Tests/AiDebuggerRoundTrip.gd</code> checks this contract with two live sentry scenes and closes them one at a time.</p>
+<pre><code class="lang-sh">&quot;$GODOT&quot; --headless --path . --audio-driver Dummy --script res://Tests/AiDebuggerRoundTrip.gd
+# CRAWL3_AI_DEBUGGER_OK
+</code></pre>
+<p>The game also adds three monitors to <strong>Debugger &gt; Monitors</strong>: <code>crawl_ai/brains</code>, <code>crawl_ai/active_brains</code> and
+<code>crawl_ai/think_ms</code>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

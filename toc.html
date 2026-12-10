@@ -1,0 +1,550 @@
+
+<div id="sidetoggle">
+  <div>
+    <div class="sidefilter">
+      <form class="toc-filter">
+        <span class="glyphicon glyphicon-filter filter-icon"></span>
+        <span class="glyphicon glyphicon-remove clear-icon" id="toc_filter_clear"></span>
+        <input type="text" id="toc_filter_input" placeholder="Filter by title" onkeypress="if(event.keyCode==13) {return false;}">
+      </form>
+    </div>
+    <div class="sidetoc">
+      <div class="toc" id="toc">
+
+          <ul class="nav level1">
+                <li>
+                    <a href="index.html" name="" title="Home">Home</a>
+                </li>
+                <li>
+                    <span class="expand-stub"></span>
+                    <a>Getting Started</a>
+
+                    <ul class="nav level2">
+                          <li>
+                              <a href="docs/guide/create-a-game.html" name="" title="Create a game from scratch">Create a game from scratch</a>
+                          </li>
+                          <li>
+                              <a href="docs/guide/minimal-scene.html" name="" title="Minimal runnable scene">Minimal runnable scene</a>
+                          </li>
+                          <li>
+                              <a href="templates/README.html" name="" title="Templates">Templates</a>
+                          </li>
+                          <li>
+                              <a href="README.html" name="" title="Repository setup &amp; quick start">Repository setup &amp; quick start</a>
+                          </li>
+                          <li>
+                              <a href="docs/guide/developer-getting-started-linux.html" name="" title="Get started developing Crawl on Linux">Get started developing Crawl on Linux</a>
+                          </li>
+                    </ul>
+                </li>
+                <li>
+                    <span class="expand-stub"></span>
+                    <a>Core Concepts</a>
+
+                    <ul class="nav level2">
+                          <li>
+                              <a href="docs/guide/architecture.html" name="" title="Crawl3 architecture">Crawl3 architecture</a>
+                          </li>
+                          <li>
+                              <a href="src/README.html" name="" title="Crawl3 source layers">Crawl3 source layers</a>
+                          </li>
+                          <li>
+                              <a href="docs/guide/action-lifecycle.html" name="" title="The life of an action">The life of an action</a>
+                          </li>
+                          <li>
+                              <a href="docs/guide/framework-and-game.html" name="" title="Keep the framework reusable">Keep the framework reusable</a>
+                          </li>
+                          <li>
+                              <a href="docs/guide/directors.html" name="" title="Directors and brains">Directors and brains</a>
+                          </li>
+                    </ul>
+                </li>
+                <li>
+                    <span class="expand-stub"></span>
+                    <a>Systems</a>
+
+                    <ul class="nav level2">
+                          <li>
+                              <span class="expand-stub"></span>
+                              <a href="src/framework/README.html" name="" title="Core Framework">Core Framework</a>
+
+                              <ul class="nav level3">
+                                    <li>
+                                        <span class="expand-stub"></span>
+                                        <a href="src/framework/ai/README.html" name="" title="ai">ai</a>
+
+                                        <ul class="nav level4">
+                                              <li>
+                                                  <a href="src/framework/ai/docs/approach-slots.html" name="" title="Give NPCs exclusive approach places">Give NPCs exclusive approach places</a>
+                                              </li>
+                                              <li>
+                                                  <a href="src/framework/ai/docs/authoring-brains.html" name="" title="Author a brain">Author a brain</a>
+                                              </li>
+                                              <li>
+                                                  <a href="src/framework/ai/docs/blocks.html" name="" title="Standard blocks">Standard blocks</a>
+                                              </li>
+                                              <li>
+                                                  <a href="src/framework/ai/docs/recipes.html" name="" title="Topdown Engine recipes">Topdown Engine recipes</a>
+                                              </li>
+                                              <li>
+                                                  <a href="src/framework/ai/docs/utility.html" name="" title="Score choices with utility">Score choices with utility</a>
+                                              </li>
+                                              <li>
+                                                  <a href="api/Crawl.AI.html" name="" title="API">API</a>
+                                              </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <span class="expand-stub"></span>
+                                        <a href="src/framework/capabilities/README.html" name="" title="capabilities">capabilities</a>
+
+                                        <ul class="nav level4">
+                                              <li>
+                                                  <a href="src/framework/capabilities/Pathfinding/docs/go-to-a-destination.html" name="" title="Go to a destination">Go to a destination</a>
+                                              </li>
+                                              <li>
+                                                  <a href="api/Crawl.Capabilities.html" name="" title="API">API</a>
+                                              </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <span class="expand-stub"></span>
+                                        <a href="src/framework/clingo/README.html" name="" title="clingo">clingo</a>
+
+                                        <ul class="nav level4">
+                                              <li>
+                                                  <a href="src/framework/clingo/docs/use-named-parts-and-externals.html" name="" title="Use named parts and externals">Use named parts and externals</a>
+                                              </li>
+                                              <li>
+                                                  <a href="api/Crawl.Clingo.html" name="" title="API">API</a>
+                                              </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <span class="expand-stub"></span>
+                                        <a href="src/framework/content/README.html" name="" title="content">content</a>
+
+                                        <ul class="nav level4">
+                                              <li>
+                                                  <a href="src/framework/content/docs/add-an-effect-kind-to-yaml.html" name="" title="Add an effect kind to YAML">Add an effect kind to YAML</a>
+                                              </li>
+                                              <li>
+                                                  <a href="src/framework/content/docs/add-an-encounter-kind.html" name="" title="Add an encounter kind">Add an encounter kind</a>
+                                              </li>
+                                              <li>
+                                                  <a href="src/framework/content/docs/author-an-interaction.html" name="" title="Author an interaction">Author an interaction</a>
+                                              </li>
+                                              <li>
+                                                  <a href="src/framework/content/docs/define-an-object.html" name="" title="Define an object">Define an object</a>
+                                              </li>
+                                              <li>
+                                                  <a href="src/framework/content/docs/register-a-move-procedure.html" name="" title="Register a move procedure">Register a move procedure</a>
+                                              </li>
+                                              <li>
+                                                  <a href="api/Crawl.Content.html" name="" title="API">API</a>
+                                              </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <span class="expand-stub"></span>
+                                        <a href="src/framework/core/README.html" name="" title="core">core</a>
+
+                                        <ul class="nav level4">
+                                              <li>
+                                                  <a href="api/Crawl.Core.html" name="" title="API">API</a>
+                                              </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <span class="expand-stub"></span>
+                                        <a href="src/framework/entities/README.html" name="" title="entities">entities</a>
+
+                                        <ul class="nav level4">
+                                              <li>
+                                                  <a href="src/framework/entities/docs/add-a-component.html" name="" title="Add a component">Add a component</a>
+                                              </li>
+                                              <li>
+                                                  <a href="api/Crawl.Entities.html" name="" title="API">API</a>
+                                              </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <span class="expand-stub"></span>
+                                        <a href="src/framework/generators/README.html" name="" title="generators">generators</a>
+
+                                        <ul class="nav level4">
+                                              <li>
+                                                  <a href="api/Crawl.Generators.html" name="" title="API">API</a>
+                                              </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <span class="expand-stub"></span>
+                                        <a href="src/framework/grounding/README.html" name="" title="grounding">grounding</a>
+
+                                        <ul class="nav level4">
+                                              <li>
+                                                  <a href="src/framework/grounding/docs/add-a-rule-set.html" name="" title="Add a rule set">Add a rule set</a>
+                                              </li>
+                                              <li>
+                                                  <a href="src/framework/grounding/docs/ground-actor-parts.html" name="" title="Ground actor parts">Ground actor parts</a>
+                                              </li>
+                                              <li>
+                                                  <a href="src/framework/grounding/docs/query-the-world.html" name="" title="Register and use a scene solver">Register and use a scene solver</a>
+                                              </li>
+                                              <li>
+                                                  <a href="src/framework/grounding/docs/register-a-component-projector.html" name="" title="Register a component projector">Register a component projector</a>
+                                              </li>
+                                              <li>
+                                                  <a href="api/Crawl.Grounding.html" name="" title="API">API</a>
+                                              </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <span class="expand-stub"></span>
+                                        <a href="src/framework/localization/README.html" name="" title="localization">localization</a>
+
+                                        <ul class="nav level4">
+                                              <li>
+                                                  <a href="src/framework/localization/docs/add-a-localized-string.html" name="" title="Add a localized string">Add a localized string</a>
+                                              </li>
+                                              <li>
+                                                  <a href="api/Crawl.Localization.html" name="" title="API">API</a>
+                                              </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <span class="expand-stub"></span>
+                                        <a href="src/framework/scene/README.html" name="" title="scene">scene</a>
+
+                                        <ul class="nav level4">
+                                              <li>
+                                                  <a href="api/Crawl.Scene.html" name="" title="API">API</a>
+                                              </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <span class="expand-stub"></span>
+                                        <a href="src/framework/state/README.html" name="" title="state">state</a>
+
+                                        <ul class="nav level4">
+                                              <li>
+                                                  <a href="src/framework/state/docs/add-an-effect.html" name="" title="Add an effect">Add an effect</a>
+                                              </li>
+                                              <li>
+                                                  <a href="src/framework/state/docs/compose-a-move.html" name="" title="Compose a move">Compose a move</a>
+                                              </li>
+                                              <li>
+                                                  <a href="src/framework/state/docs/initialize-a-world.html" name="" title="Initialize a world">Initialize a world</a>
+                                              </li>
+                                              <li>
+                                                  <a href="src/framework/state/docs/ongoing-effects.html" name="" title="Ongoing effects">Ongoing effects</a>
+                                              </li>
+                                              <li>
+                                                  <a href="src/framework/state/docs/step-an-action.html" name="" title="Write an action">Write an action</a>
+                                              </li>
+                                              <li>
+                                                  <a href="src/framework/state/docs/test-an-action.html" name="" title="Test an action">Test an action</a>
+                                              </li>
+                                              <li>
+                                                  <a href="api/Crawl.State.html" name="" title="API">API</a>
+                                              </li>
+                                        </ul>
+                                    </li>
+                              </ul>
+                          </li>
+                          <li>
+                              <span class="expand-stub"></span>
+                              <a href="src/game-systems/README.html" name="" title="Game Systems">Game Systems</a>
+
+                              <ul class="nav level3">
+                                    <li>
+                                        <span class="expand-stub"></span>
+                                        <a href="src/game-systems/chemistry/README.html" name="" title="chemistry">chemistry</a>
+
+                                        <ul class="nav level4">
+                                              <li>
+                                                  <a href="api/Crawl.Chemistry.html" name="" title="API">API</a>
+                                              </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <span class="expand-stub"></span>
+                                        <a href="src/game-systems/combat/README.html" name="" title="combat">combat</a>
+
+                                        <ul class="nav level4">
+                                              <li>
+                                                  <a href="src/game-systems/combat/docs/procedures.html" name="" title="Combat procedure recipes">Combat procedure recipes</a>
+                                              </li>
+                                              <li>
+                                                  <a href="api/Crawl.Combat.html" name="" title="API">API</a>
+                                              </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <span class="expand-stub"></span>
+                                        <a href="src/game-systems/environments/README.html" name="" title="environments">environments</a>
+
+                                        <ul class="nav level4">
+                                              <li>
+                                                  <a href="api/Crawl.Environments.html" name="" title="API">API</a>
+                                              </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <span class="expand-stub"></span>
+                                        <a href="src/game-systems/floors/README.html" name="" title="floors">floors</a>
+
+                                        <ul class="nav level4">
+                                              <li>
+                                                  <a href="api/Crawl.Floors.html" name="" title="API">API</a>
+                                              </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <span class="expand-stub"></span>
+                                        <a href="src/game-systems/inventory/README.html" name="" title="inventory">inventory</a>
+
+                                        <ul class="nav level4">
+                                              <li>
+                                                  <a href="api/Crawl.Items.html" name="" title="API">API</a>
+                                              </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <span class="expand-stub"></span>
+                                        <a href="src/game-systems/level-generation/README.html" name="" title="level-generation">level-generation</a>
+
+                                        <ul class="nav level4">
+                                              <li>
+                                                  <a href="api/Crawl.LevelGeneration.html" name="" title="API">API</a>
+                                              </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <span class="expand-stub"></span>
+                                        <a href="src/game-systems/respawn/README.html" name="" title="respawn">respawn</a>
+
+                                        <ul class="nav level4">
+                                              <li>
+                                                  <a href="api/Crawl.Respawn.html" name="" title="API">API</a>
+                                              </li>
+                                        </ul>
+                                    </li>
+                              </ul>
+                          </li>
+                          <li>
+                              <span class="expand-stub"></span>
+                              <a href="src/godot/README.html" name="" title="Godot Integration">Godot Integration</a>
+
+                              <ul class="nav level3">
+                                    <li>
+                                        <span class="expand-stub"></span>
+                                        <a href="addons/crawl/README.html" name="" title="Crawl addon">Crawl addon</a>
+
+                                        <ul class="nav level4">
+                                              <li>
+                                                  <a href="addons/crawl/docs/attach-a-scene-client.html" name="" title="Attach a scene client">Attach a scene client</a>
+                                              </li>
+                                              <li>
+                                                  <a href="addons/crawl/docs/present-a-cue.html" name="" title="Present a cue">Present a cue</a>
+                                              </li>
+                                              <li>
+                                                  <a href="addons/crawl/docs/write-a-scene-module.html" name="" title="Write a scene module">Write a scene module</a>
+                                              </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <a href="addons/crawl_ai/README.html" name="" title="Crawl AI addon">Crawl AI addon</a>
+                                    </li>
+                                    <li>
+                                        <span class="expand-stub"></span>
+                                        <a href="src/godot/level-rendering/README.html" name="" title="level-rendering">level-rendering</a>
+
+                                        <ul class="nav level4">
+                                              <li>
+                                                  <a href="api/Crawl.LevelRendering.html" name="" title="API">API</a>
+                                              </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <a href="addons/crawl/runtime/input/README.html" name="" title="Input actions">Input actions</a>
+                                    </li>
+                                    <li>
+                                        <span class="expand-stub"></span>
+                                        <a href="addons/crawl/runtime/levels/README.html" name="" title="Level look">Level look</a>
+
+                                        <ul class="nav level4">
+                                              <li>
+                                                  <a href="addons/crawl/runtime/levels/docs/camera.html" name="" title="Track subjects and direct cutscenes">Track subjects and direct cutscenes</a>
+                                              </li>
+                                              <li>
+                                                  <a href="addons/crawl/runtime/levels/docs/designer-guide.html" name="" title="Change the level look">Change the level look</a>
+                                              </li>
+                                              <li>
+                                                  <a href="addons/crawl/runtime/levels/docs/level-visuals.html" name="" title="Level visuals reference">Level visuals reference</a>
+                                              </li>
+                                              <li>
+                                                  <a href="addons/crawl/runtime/levels/docs/painted-scenes.html" name="" title="Give a scene the painted pixel look">Give a scene the painted pixel look</a>
+                                              </li>
+                                              <li>
+                                                  <a href="addons/crawl/runtime/levels/docs/recipes.html" name="" title="Level look recipes">Level look recipes</a>
+                                              </li>
+                                        </ul>
+                                    </li>
+                              </ul>
+                          </li>
+                    </ul>
+                </li>
+                <li>
+                    <span class="expand-stub"></span>
+                    <a>Recipes & Authoring</a>
+
+                    <ul class="nav level2">
+                          <li>
+                              <a href="docs/guide/recipes.html" name="" title="Recipes">Recipes</a>
+                          </li>
+                          <li>
+                              <a href="src/tools/contentcheck/README.html" name="" title="Content check">Content check</a>
+                          </li>
+                          <li>
+                              <a href="src/tools/yaml-lint/README.html" name="" title="YAML authoring">YAML authoring</a>
+                          </li>
+                          <li>
+                              <a href="src/tools/asp/README.html" name="" title="Author ASP rules in VS Code">Author ASP rules in VS Code</a>
+                          </li>
+                    </ul>
+                </li>
+                <li>
+                    <span class="expand-stub"></span>
+                    <a>Framework Internals</a>
+
+                    <ul class="nav level2">
+                          <li>
+                              <span class="expand-stub"></span>
+                              <a>Core & state internals</a>
+
+                              <ul class="nav level3">
+                                    <li>
+                                        <a href="src/framework/core/Identity/docs/change-runtime-ids.html" name="" title="Change runtime ID issuance">Change runtime ID issuance</a>
+                                    </li>
+                                    <li>
+                                        <a href="src/framework/entities/docs/change-the-entity-store.html" name="" title="Change the entity store">Change the entity store</a>
+                                    </li>
+                                    <li>
+                                        <a href="src/framework/state/docs/change-action-execution.html" name="" title="Change action execution">Change action execution</a>
+                                    </li>
+                                    <li>
+                                        <a href="src/framework/state/docs/change-effect-application.html" name="" title="Change effect application">Change effect application</a>
+                                    </li>
+                                    <li>
+                                        <a href="src/framework/state/docs/change-step-event-delivery.html" name="" title="Change step event delivery">Change step event delivery</a>
+                                    </li>
+                                    <li>
+                                        <a href="src/framework/state/docs/change-world-snapshots.html" name="" title="Change world snapshots">Change world snapshots</a>
+                                    </li>
+                              </ul>
+                          </li>
+                          <li>
+                              <span class="expand-stub"></span>
+                              <a>Grounding & clingo internals</a>
+
+                              <ul class="nav level3">
+                                    <li>
+                                        <a href="src/framework/clingo/docs/change-the-native-boundary.html" name="" title="Change the native boundary">Change the native boundary</a>
+                                    </li>
+                                    <li>
+                                        <a href="src/framework/grounding/docs/change-world-fact-projection.html" name="" title="Change world fact projection">Change world fact projection</a>
+                                    </li>
+                                    <li>
+                                        <a href="src/framework/grounding/docs/change-world-grounding.html" name="" title="Change world grounding">Change world grounding</a>
+                                    </li>
+                                    <li>
+                                        <a href="src/framework/grounding/docs/load-baseline.html" name="" title="Measure current world grounding">Measure current world grounding</a>
+                                    </li>
+                              </ul>
+                          </li>
+                          <li>
+                              <span class="expand-stub"></span>
+                              <a>Scene, content & rendering internals</a>
+
+                              <ul class="nav level3">
+                                    <li>
+                                        <a href="addons/crawl/docs/change-character-playback.html" name="" title="Change character playback">Change character playback</a>
+                                    </li>
+                                    <li>
+                                        <a href="addons/crawl/runtime/levels/docs/internals.html" name="" title="How the level look works">How the level look works</a>
+                                    </li>
+                                    <li>
+                                        <a href="src/framework/content/docs/move-catalog-lint.html" name="" title="Check the move catalog">Check the move catalog</a>
+                                    </li>
+                                    <li>
+                                        <a href="src/framework/scene/docs/change-presentation-delivery.html" name="" title="Change presentation delivery">Change presentation delivery</a>
+                                    </li>
+                                    <li>
+                                        <a href="src/framework/scene/docs/scene-session-lifecycle.html" name="" title="Work with a scene session">Work with a scene session</a>
+                                    </li>
+                              </ul>
+                          </li>
+                          <li>
+                              <a href="docs/guide/performance.html" name="" title="Write efficient code">Write efficient code</a>
+                          </li>
+                          <li>
+                              <a href="docs/guide/subsystem-analysis.html" name="" title="Review a Crawl subsystem">Review a Crawl subsystem</a>
+                          </li>
+                    </ul>
+                </li>
+                <li>
+                    <span class="expand-stub"></span>
+                    <a>Reference Game</a>
+
+                    <ul class="nav level2">
+                          <li>
+                              <a href="scenes/README.html" name="" title="Scenes overview">Scenes overview</a>
+                          </li>
+                          <li>
+                              <a href="scenes/combat/README.html" name="" title="In-place combat">In-place combat</a>
+                          </li>
+                          <li>
+                              <a href="scenes/dungeon/README.html" name="" title="Generated dungeon">Generated dungeon</a>
+                          </li>
+                          <li>
+                              <a href="scenes/initiative/README.html" name="" title="Initiative trial">Initiative trial</a>
+                          </li>
+                          <li>
+                              <a href="scenes/docs/add-a-character-preset.html" name="" title="Add a character preset">Add a character preset</a>
+                          </li>
+                          <li>
+                              <a href="scenes/docs/run-the-exchange-fixture.html" name="" title="Run and extend the exchange fixture">Run and extend the exchange fixture</a>
+                          </li>
+                          <li>
+                              <a href="scenes/docs/scene-composition.html" name="" title="Compose a scene">Compose a scene</a>
+                          </li>
+                          <li>
+                              <a href="scenes/docs/trace-the-exchange-projector.html" name="" title="Trace and change the exchange projector">Trace and change the exchange projector</a>
+                          </li>
+                          <li>
+                              <a href="Tests/README.html" name="" title="Fixtures and smokes">Fixtures and smokes</a>
+                          </li>
+                          <li>
+                              <a href="scripts/README.html" name="" title="Demo &amp; debug scripts">Demo &amp; debug scripts</a>
+                          </li>
+                          <li>
+                              <a href="scripts/docs/drive-a-scene-from-the-terminal.html" name="" title="Drive a scene from the terminal">Drive a scene from the terminal</a>
+                          </li>
+                          <li>
+                              <a href="scripts/docs/inspect-a-running-scene.html" name="" title="Inspect a running scene">Inspect a running scene</a>
+                          </li>
+                          <li>
+                              <a href="scripts/docs/change-menu-routing.html" name="" title="Change menu routing">Change menu routing</a>
+                          </li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="api/Crawl.AI.html" name="api/toc.html" title="API Reference">API Reference</a>
+                </li>
+          </ul>
+      </div>
+    </div>
+  </div>
+</div>

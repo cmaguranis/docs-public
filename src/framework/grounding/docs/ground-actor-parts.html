@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Ground actor parts | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Ground actor parts | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../index.html">
+            <img id="logo" class="svg" src="../../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="ground-actor-parts">Ground actor parts</h1>
+
+<p>Use an actor part to derive answers separately for each requested actor, then read them with <code>Answer.Candidates</code>.</p>
+<p>Use this guide when you write the rules yourself. If your question is &quot;which interactions can this actor take, and with
+whom&quot;, write an <a href="../../content/docs/author-an-interaction.html">interaction sheet</a> instead. The interaction compiler
+writes the same kind of rules for you and follows every rule on this page.</p>
+<h2 id="write-the-actor-part">Write the actor part</h2>
+<p>A rule set can end with an actor part. Put the rules after a <code>#program actor(a).</code> line. The solver grounds that part once
+for each actor you name, with <code>a</code> bound to that actor's entity. Each rule derives <code>candidate(Id, Bindings)</code>. <code>Id</code> is a
+constant that names what the actor can do. <code>Bindings</code> is a tuple of entities with <code>a</code> first, followed by any other
+entities involved. Write a one-entity tuple as <code>(a,)</code>.</p>
+<pre><code class="lang-prolog">#show candidate/2.
+#program actor(a).
+% Anyone can salute an armoured entity.
+candidate(salute, (a, Other)) :- tag(Other, armoured); Other != a.
+% Only an armoured entity can brace.
+candidate(brace, (a,)) :- tag(a, armoured).
+</code></pre>
+<p>Put <code>#show candidate/2.</code> above the part, as the interaction compiler does. A rule set needs a <code>#show</code> line either way,
+because with none, clingo shows every atom and <code>Solve</code> throws on the first world fact.</p>
+<h2 id="load-the-rules-and-solve-for-actors">Load the rules and solve for actors</h2>
+<p>Load the program with <code>Relations.Candidate</code> in <code>shows</code>. List the world relations the rules read in <code>reads</code>, and leave
+<code>candidate</code> out of <code>reads</code>. Do not write your own <code>#defined</code> lines. <code>RuleSet.Load</code> adds one for each read, and one for
+<code>candidate/2</code> when <code>shows</code> lists it, because the candidate rules sit in the actor part and the base program would
+otherwise reference an undefined predicate. Then pass the actors to <code>ISolver.Solve</code>.</p>
+<pre><code class="lang-csharp">using Crawl.Entities;
+using Crawl.Grounding;
+using Crawl.Core;
+using Crawl.State;
+
+var world = new WorldState(new UidAllocator());
+var knight = world.Entities.Create().Id;
+var rogue = world.Entities.Create().Id;
+var squire = world.Entities.Create().Id;
+world.Entities.Set(knight, Tags.Of(&quot;armoured&quot;));
+
+var rules = RuleSet.Load(&quot;actions.lp&quot;, program, reads: [Relations.Tag], shows: [Relations.Candidate]);
+ISolver solver = new WorldSolver(world, [rules], new FactProjectors([]));
+var answer = solver.Solve(null, rules, [rogue, knight], modelLimit: 1);
+
+foreach (var (name, actor) in new[] { (&quot;knight&quot;, knight), (&quot;rogue&quot;, rogue), (&quot;squire&quot;, squire) })
+{
+  foreach (var candidate in answer.Candidates(actor))
+  {
+    Console.WriteLine($&quot;{name}: {candidate.Interaction}, {candidate.Bindings.Count} bound&quot;);
+  }
+}
+</code></pre>
+<p><code>program</code> is the text above. The squire is not in the actor list, so its part never runs and it has no lines.</p>
+<pre><code class="lang-text">knight: brace, 1 bound
+rogue: salute, 2 bound
+</code></pre>
+<p>The call grounds <code>base</code> once and then the actor part once for each actor, in list order. An empty list
+grounds only <code>base</code>. <code>Candidates(actor)</code> returns that actor's
+candidates sorted by <code>Id</code> and then by bindings. A <code>Candidate</code> has <code>Interaction</code>, <code>Bindings</code> and <code>Actor</code>, which is the
+first binding. Naming one actor twice throws <code>ArgumentException</code>. An actor that is not in the world does not throw, but
+no world fact names it, so its part derives only what needs no facts.</p>
+<h2 id="keep-the-parts-apart">Keep the parts apart</h2>
+<p>Parts share one clingo session with the world facts. Keep derived atoms scoped to their actor so grounding order
+cannot change another actor's answers. Follow these rules and test them.</p>
+<ul>
+<li><strong>Every head carries <code>a</code>.</strong> Write <code>a</code> as the head's first argument or as the first element of the bindings tuple.
+Two actors' parts then never derive the same atom, so each candidate belongs to the one actor that was grounded.</li>
+<li><strong>A part reads only base atoms and its own actor.</strong> Base atoms are the world facts and the rules above the part. A rule
+in the part can name <code>a</code> and any variable, but it must not read an atom that another actor's part derives. Parts ground
+in list order, so a rule that reads another actor's atoms would see them only when that actor came earlier. If a
+part derives a helper atom, put <code>a</code> first in it.</li>
+<li><strong>Base rules cannot read actor-part atoms.</strong> Base grounds before any part.</li>
+</ul>
+<p>This head breaks the first rule.</p>
+<pre><code class="lang-prolog">#program actor(a).
+candidate(brace, (X,)) :- entity(a); tag(X, armoured).
+</code></pre>
+<p>Its head has no <code>a</code>, so every actor's part derives the same atom for each armoured <code>X</code>. Solve for only the rogue, and
+<code>Solve</code> throws <code>InvalidOperationException</code> naming the rule set, because the candidate for the knight, an actor you never
+asked about, comes from the rogue's part. When you solve for both actors, the two parts derive one identical candidate
+that <code>Solve</code> cannot attribute, so it does not throw. With <code>(a,)</code> as the bindings and <code>tag(a, armoured)</code> as the body,
+the answer is correct.</p>
+<p>Test it by solving the actors together and one at a time. Each actor's candidates must be the same in both, and the
+other actors must have none when you solve one actor. ActorPartTests (<code>src/tests/grounding.Tests/ActorPartTests.cs</code>)
+covers the framework side, and
+InteractionRulesTests (<code>src/tests/content.Tests/InteractionRulesTests.cs</code>) shows the isolation test for a compiled
+catalog.</p>
+<h2 id="what-fails-at-load">What fails at load</h2>
+<p><code>RuleSet.Load</code> rejects a <code>#program</code> part that is not <code>base</code> or <code>actor</code> with exactly one parameter, such as
+<code>#program actors(a).</code> or <code>#program actor(a, b).</code>, because clingo accepts it and no solver grounds it. It also grounds the
+actor part once with a placeholder actor, so a syntax error or an undeclared body atom
+in the part fails at load with the rule set's name, as it does in <code>base</code>. A <code>candidate</code> atom whose second argument is not a
+tuple of one or more entities, such as <code>candidate(x, a).</code>, loads but throws <code>InvalidOperationException</code> naming the rule set when <code>Solve</code> decodes it. <code>candidate</code> is a reserved relation: a projector
+cannot declare it, and it is not a world fact.</p>
+<p>After changing a rule, a projector or <code>Relations.cs</code>, run the load test in the <a href="load-baseline.html">load baseline</a>.</p>
+<p><a href="../README.html#ground-one-part-per-actor">Grounding README</a> · <a href="add-a-rule-set.html">Add a rule set</a> ·
+<a href="../../content/docs/author-an-interaction.html">Author an interaction</a></p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

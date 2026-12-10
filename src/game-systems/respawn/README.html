@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Respawn | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Respawn | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="respawn">Respawn</h1>
+
+<p><code>Crawl.Respawn</code> adds checkpoints, lives, game over, and enemies and objects that come back after they die.</p>
+<p>The player respawns at the last checkpoint they reached, at full health, and loses a life. A respawnable entity leaves
+the world when it dies and comes back with the same ID when the player respawns, after some seconds of world time, or both.
+Everything runs as actions and events on the scene's action stack, so presentation sees each step in order.</p>
+<h2 id="respawn-the-player-at-a-checkpoint">Respawn the player at a checkpoint</h2>
+<p>Give the player a <code>PlayerRespawn</code> with <code>RespawnSetup.AddPlayer</code>, add checkpoint entities, and register
+<code>RespawnDeaths</code> with the machine. The player needs <code>Health</code> and <code>Position</code>, and a checkpoint needs <code>Checkpoint</code> and
+<code>Position</code>.</p>
+<pre><code class="lang-csharp">using Crawl.Capabilities;
+using Crawl.Entities;
+using Crawl.Core;
+using Crawl.Respawn;
+using Crawl.State;
+
+var ids = new UidAllocator();
+var world = new WorldState(ids);
+var resolver = HealthEffects.Resolver();
+var machine = new ActionStackMachine(world, ids, ActionServices.Empty.With(resolver), [new RespawnDeaths()]);
+
+var player = world.Entities.Create().Id;
+world.Entities.Set(player, new Position(0, 0, 0));
+world.Entities.Set(player, new Health(10, 10, 0));
+RespawnSetup.AddPlayer(world, player, maximumLives: 3);
+
+var checkpoint = world.Entities.Create().Id;
+world.Entities.Set(checkpoint, new Position(20, 0, 0));
+world.Entities.Set(checkpoint, new Checkpoint(Order: 1, Yaw: Math.PI));
+
+RunUntilIdle(new ReachCheckpoint(player, checkpoint));
+RunUntilIdle(new ApplyEffect(new EffectRequest(null, new EffectTarget.Actor(player), new Damage(10))));
+
+var state = world.Entities.Get(player).Get&lt;PlayerRespawn&gt;();
+Console.WriteLine($&quot;{world.Entities.Get(player).Get&lt;Position&gt;().X} {world.Entities.Get(player).Get&lt;Health&gt;().Current} {state.Lives}&quot;);
+// 20 10 2
+
+void RunUntilIdle(GameAction action)
+{
+  machine.Run(action);
+  while (machine.Status == MachineStatus.Running)
+  {
+    machine.Step();
+  }
+}
+</code></pre>
+<p>The lethal damage emits <code>Damaged</code> and <code>Died</code>. <code>RespawnDeaths</code> then pushes <code>HandlePlayerDeath</code>, which takes a life and
+emits <code>PlayerRespawnStarted</code>, and <code>RespawnPlayer</code>. <code>RespawnPlayer</code> moves the player and emits <code>Teleported</code>, brings them
+back to full health with a <code>Revive</code> effect, which emits <code>Revived</code>, and then emits <code>PlayerRespawned</code>.</p>
+<p>Respawns preserve <code>Health.Hits</code>, the cumulative damage count that AI conditions compare. They restore hit points
+through the <code>Revive</code> and <code>Heal</code> effects of <code>Crawl.Capabilities</code>, so the scene's <code>EffectResolver</code>
+needs their handlers. <code>HealthEffects.Resolver()</code> registers both.</p>
+<pre><code class="lang-mermaid">flowchart TD
+  died[&quot;Died (player)&quot;] --&gt; handle[HandlePlayerDeath]
+  handle --&gt;|lives left| started[PlayerRespawnStarted]
+  started --&gt; respawn[RespawnPlayer]
+  respawn --&gt;|PlayerRespawned| others[&quot;RespawnForCheckpoint&lt;br/&gt;Respawned for each entity&quot;]
+  handle --&gt;|last life| over[GameOver]
+</code></pre>
+<h2 id="checkpoints-and-lives">Checkpoints and lives</h2>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Order</td>
+<td><code>ReachCheckpoint</code> accepts a checkpoint with the same or a higher <code>Order</code> than the current one, and ignores a lower one. Set <code>Force: true</code> to accept any checkpoint.</td>
+</tr>
+<tr>
+<td>Repeat</td>
+<td>Reaching the current checkpoint again emits nothing. A change emits <code>CheckpointReached</code>.</td>
+</tr>
+<tr>
+<td>Start</td>
+<td>Before the first checkpoint, the player respawns at <code>PlayerRespawn.Start</code>, the position and <code>Facing</code> they had when you called <code>AddPlayer</code>.</td>
+</tr>
+<tr>
+<td>Facing</td>
+<td>The player respawns facing the checkpoint's <code>Yaw</code>, written to their <code>Facing</code> component.</td>
+</tr>
+<tr>
+<td>Lives</td>
+<td>Each death costs a life. A death on the last life sets <code>PlayerRespawn.Lives</code> to 0 and emits <code>GameOver</code>, and the player stays dead with 0 health. With <code>maximumLives: 0</code>, lives are unlimited and every death respawns.</td>
+</tr>
+</tbody>
+</table>
+<p><code>RespawnPlayer</code> costs no life, so you can push it to restart the player on purpose.</p>
+<h2 id="respawn-enemies-and-objects">Respawn enemies and objects</h2>
+<p>Add a <code>Respawnable</code> component. A timed-only respawn comes back where the entity died and needs no recorded start.
+If an entity must return to its original position when the player respawns, call
+<code>RespawnSetup.RecordStarts(world)</code> after assigning its position. It records a <code>RespawnStart</code> for that behavior.</p>
+<pre><code class="lang-csharp">world.Entities.Set(goblin, new Respawnable(withPlayer: true, checkpoints: [2]));
+world.Entities.Set(crate, new Respawnable(afterSeconds: 2, times: 2));
+RespawnSetup.RecordStarts(world);
+</code></pre>
+<p>In an object sheet, register the component as <code>respawnable</code>:</p>
+<pre><code class="lang-yaml">objects:
+  goblin:
+    respawnable: { with_player: true, checkpoints: [2] }
+  crate:
+    respawnable: { after_seconds: 2, times: 2 }
+</code></pre>
+<pre><code class="lang-csharp">var components = new ComponentRegistry().Register&lt;Respawnable&gt;(&quot;respawnable&quot;);
+</code></pre>
+<p>When a respawnable entity dies, <code>WaitForRespawn</code> pushes the world's <code>Store</code> action, which takes the entity out of its
+encounters, expires the effects that target it, keeps it in the world's <code>StoredEntities</code> resource and emits
+<code>EntityStored</code>. Then it adds the entity's ID to the <code>RespawnQueue</code> resource and emits <code>RespawnWaiting</code>. A player respawn
+brings it back with the world's <code>Restore</code> action, which emits <code>EntityRestored</code>. Then it emits <code>Teleported</code> when the
+entity returns to its start, revives it to full health and emits <code>Respawned</code>. A timed respawn brings it back where it
+died, so it emits no <code>Teleported</code>.</p>
+<p>The YAML fields match the constructor's parameters.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Parameter</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>with_player</code></td>
+<td><code>withPlayer</code></td>
+<td><code>false</code></td>
+<td>Comes back when the player respawns.</td>
+</tr>
+<tr>
+<td><code>checkpoints</code></td>
+<td><code>checkpoints</code></td>
+<td>every respawn</td>
+<td>Only player respawns at checkpoints of these orders bring it back. A list excludes respawns at the player's start.</td>
+</tr>
+<tr>
+<td><code>return_to_start</code></td>
+<td><code>returnToStart</code></td>
+<td><code>true</code></td>
+<td>A player respawn moves it to its <code>RespawnStart</code>. A living entity is also healed and moved back.</td>
+</tr>
+<tr>
+<td><code>after_seconds</code></td>
+<td><code>afterSeconds</code></td>
+<td><code>0</code></td>
+<td>Comes back where it died after this many seconds of world-clock time. 0 turns this off.</td>
+</tr>
+<tr>
+<td><code>times</code></td>
+<td><code>times</code></td>
+<td><code>-1</code></td>
+<td>Timed respawns left. Negative means unlimited. Each timed respawn uses one.</td>
+</tr>
+</tbody>
+</table>
+<p>An entity that can never come back, because <code>with_player</code> is false and it has no timed respawns left, is destroyed
+with <code>Destroy</code> on death instead of stored. The crate above breaks three times: it comes back twice and the third break
+destroys it.</p>
+<h2 id="time-respawns-on-the-world-clock">Time respawns on the world clock</h2>
+<p>Timed respawns count the shared <a href="../../framework/state/README.html#advance-the-world-clock">world clock</a>. When an entity dies,
+<code>RespawnWaiting.RespawnAt</code> and <code>WaitingRespawn.RespawnAt</code> hold the absolute clock time of its return: the time of death
+plus <code>after_seconds</code>. The <code>RespawnTimers</code> reaction checks the queue on each <code>ClockAdvanced</code>. When the clock reaches a
+waiting entity's time, it pushes <code>RespawnDue</code>, which brings back every entity that is due. <code>RespawnModule</code> registers
+<code>RespawnTimers</code> in a Godot scene. Without the module, register it yourself.</p>
+<p>Something must advance the clock. A real-time Godot scene adds <code>WorldClockModule</code>, and a turn-based Godot scene calls
+<code>scene.TickClock(step)</code> once per turn. A plain .NET host emits its own turn event and registers <code>AdvanceClockOn&lt;TEvent&gt;</code>,
+so with a one-second step <code>after_seconds: 2</code> means two turns.</p>
+<p>This program breaks a crate that comes back 2 turns later, at most twice. It registers the three reactions a timed
+respawn needs: <code>RespawnDeaths</code>, <code>AdvanceClockOn&lt;TurnEnded&gt;</code> and <code>RespawnTimers</code>.</p>
+<pre><code class="lang-csharp">using Crawl.Capabilities;
+using Crawl.Entities;
+using Crawl.Core;
+using Crawl.Respawn;
+using Crawl.State;
+
+var ids = new UidAllocator();
+var world = new WorldState(ids);
+var machine = new ActionStackMachine(world, ids, ActionServices.Empty.With(HealthEffects.Resolver()),
+  [new RespawnDeaths(), new AdvanceClockOn&lt;TurnEnded&gt;(TimeSpan.FromSeconds(1)), new RespawnTimers()]);
+
+var crate = world.Entities.Create().Id;
+world.Entities.Set(crate, new Position(5, 0, 0));
+world.Entities.Set(crate, new Health(1, 1, 0));
+world.Entities.Set(crate, new Respawnable(afterSeconds: 2, times: 2));
+
+RunUntilIdle(new ApplyEffect(new EffectRequest(null, new EffectTarget.Actor(crate), new Damage(1))));
+Console.WriteLine(world.Entities.TryGet(crate, out _));
+RunUntilIdle(new EndTurn());
+RunUntilIdle(new EndTurn());
+Console.WriteLine($&quot;{world.Entities.TryGet(crate, out _)} {WorldClock.Of(world).TotalSeconds}&quot;);
+// False
+// True 2
+
+void RunUntilIdle(GameAction action)
+{
+  machine.Run(action);
+  while (machine.Status == MachineStatus.Running)
+  {
+    machine.Step();
+  }
+}
+
+sealed record TurnEnded : IGameEvent;
+
+sealed record EndTurn : GameAction
+{
+  public override StepResult Execute(ActionContext context)
+  {
+    context.Emit(new TurnEnded());
+    return StepResult.Done;
+  }
+}
+</code></pre>
+<h2 id="respawn-across-the-floors-of-a-run">Respawn across the floors of a run</h2>
+<p>In a multi-floor run, connect the host's floor system once with <code>RespawnFloors</code>. Give the service the active
+depth reader, the action that enters a depth, and the event that confirms arrival. Respawn stores only the depth.
+The host still owns the active floor, storage, spawning and presentation.</p>
+<p>For a host that already uses <a href="../floors/README.html">Crawl.Floors</a>, make the adapter where you compose the world.
+Set its <code>CurrentFloor</code> resource before adding the player.</p>
+<pre><code class="lang-csharp">var floors = new RespawnFloors(
+  world =&gt; world.Resources.TryGet&lt;CurrentFloor&gt;(out var floor) ? floor.Depth : null,
+  depth =&gt; new EnterFloor(depth),
+  gameEvent =&gt; gameEvent is FloorEntered);
+var services = ActionServices.Empty.With(HealthEffects.Resolver())
+  .With&lt;IFloorSpawner&gt;(spawner)
+  .With(floors);
+var machine = new ActionStackMachine(world, ids, services, [new RespawnDeaths(), new RespawnTimers()]);
+RespawnSetup.AddPlayer(world, player, floor: floors.CurrentDepth(world));
+</code></pre>
+<p>Add <code>using Crawl.Floors;</code> in this host. <code>world</code>, <code>ids</code> and <code>player</code> are the same as in the first example.
+<code>spawner</code> is the host's existing floor spawner. In Godot, assign this adapter to <code>RespawnModule.Floors</code> before the
+scene starts instead. Place the world initializer that sets <code>CurrentFloor</code> before <code>RespawnModule</code>, and make sure
+your floor module registers its <code>IFloorSpawner</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Who</th>
+<th>Floor it records</th>
+<th>When it dies on another floor than the party's next respawn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Player</td>
+<td><code>PlayerRespawn.Floor</code>: the depth passed to <code>AddPlayer</code>, then the active depth at each checkpoint</td>
+<td><code>RespawnPlayer</code> pushes the host's transition first. The host restores the destination floor with its checkpoint before the player respawns.</td>
+</tr>
+<tr>
+<td>Respawnable entity</td>
+<td><code>WaitingRespawn.Floor</code>: the active depth when it dies</td>
+<td>It waits while the party is elsewhere, even if its time elapses or the player respawns on another floor.</td>
+</tr>
+</tbody>
+</table>
+<p>On arrival, <code>RespawnTimers</code> checks for due entities before the party takes its next step. An entity that waits for
+a player respawn comes back with the next player respawn on its floor.</p>
+<p>With the Crawl floor adapter, a cross-floor player respawn emits <code>FloorEntered</code> but no <code>FloorChanged</code>, because no
+link caused it. Presentation that rebuilds the floor on <code>FloorChanged</code> must also handle <code>FloorEntered</code>.</p>
+<p>Leave the adapter and the initial depth unset for single-level worlds. If a player has a recorded floor and the host
+does not supply the adapter, respawn fails rather than teleporting the player to the checkpoint coordinates on the
+wrong floor.</p>
+<h2 id="use-it-in-a-godot-scene">Use it in a Godot scene</h2>
+<p><code>RespawnModule</code> in addons/crawl/runtime/respawn (<code>addons/crawl/runtime/respawn/RespawnModule.cs</code>) wires this
+library into a <code>BaseGameScene</code>. A game made from the <a href="../../../templates/README.html">game template</a> already references
+<code>Crawl.Respawn</code>. Copy <code>data/text/en/respawn.ftl</code> into your game for the module's messages.</p>
+<ol>
+<li>Add a <code>RespawnModule</code> child node to the scene root. Set <strong>Player Marker</strong> to the player actor's marker path and
+<strong>Maximum Lives</strong>. Set <strong>Player Body</strong> to the player's physics body, or put the body in the <code>player</code> group.</li>
+<li>Add a <code>CheckpointArea</code> with a <code>CollisionShape3D</code> child for each checkpoint, and set its <strong>Order</strong>. The area's
+position and yaw are where the player respawns and the way they face.</li>
+<li>Add <code>Respawnable</code> to enemies and objects in a module that runs before <code>RespawnModule</code>, such as the one that applies
+object definitions.</li>
+<li>Add <code>HealthEffects.Resolver()</code> to the services in one of your modules, if no module adds an <code>EffectResolver</code> yet.</li>
+<li>For timed respawns, add a <code>WorldClockModule</code> to the scene. A turn-based scene calls <code>scene.TickClock(step)</code> once
+per turn instead.</li>
+</ol>
+<p>The module registers <code>RespawnDeaths</code> and <code>RespawnTimers</code>, creates one checkpoint entity per area, and submits <code>ReachCheckpoint</code> when the
+player body enters an area. Its presentation fades to black with a <code>Tween</code> on <code>PlayerRespawnStarted</code>, holds for
+<strong>Respawn Delay Seconds</strong>, moves the player's body on <code>PlayerRespawned</code>, and fades back in. It hides a waiting entity's
+marker and shows it again on <code>Respawned</code>. <code>FiguresModule</code> places figures at once on <code>Teleported</code>, and <code>RespawnModule</code>
+moves a marker itself only when its entity has no figure. On <code>GameOver</code> it shows the <code>respawn-game-over</code> message from
+<code>data/text/en/respawn.ftl</code> and opens Maaack's main menu unless <strong>Return To Main Menu On Game Over</strong> is off.</p>
+<p>Check it headless from the repository root. The smoke moves the player body into two checkpoint areas, kills an enemy
+and the player, checks that the enemy's figure is back at its start, and dies twice more to reach Maaack's main menu.</p>
+<pre><code class="lang-sh">&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/RespawnSmoke.tscn
+# CRAWL3_RESPAWN_OK
+</code></pre>
+<h2 id="events">Events</h2>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Emitted by</th>
+<th>Presentation use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CheckpointReached</code></td>
+<td><code>ReachCheckpoint</code></td>
+<td>Show a message</td>
+</tr>
+<tr>
+<td><code>PlayerRespawnStarted</code></td>
+<td><code>HandlePlayerDeath</code></td>
+<td>Fade out and hold for the respawn delay</td>
+</tr>
+<tr>
+<td><code>FloorEntered</code></td>
+<td>The Crawl floor adapter's <code>EnterFloor</code> action when the player died on another floor</td>
+<td>Show the respawn floor</td>
+</tr>
+<tr>
+<td><code>Teleported</code></td>
+<td><code>RespawnPlayer</code>, a player respawn that returns an entity to its start</td>
+<td>Place the figure at once. <code>FiguresModule</code> does this</td>
+</tr>
+<tr>
+<td><code>PlayerRespawned</code></td>
+<td><code>RespawnPlayer</code></td>
+<td>Move the player's body, fade in</td>
+</tr>
+<tr>
+<td><code>GameOver</code></td>
+<td><code>HandlePlayerDeath</code></td>
+<td>Show game over, leave the scene</td>
+</tr>
+<tr>
+<td><code>EntityStored</code></td>
+<td><code>Store</code>, which <code>WaitForRespawn</code> pushes</td>
+<td>None. <code>RespawnWaiting</code> follows it</td>
+</tr>
+<tr>
+<td><code>RespawnWaiting</code></td>
+<td><code>WaitForRespawn</code></td>
+<td>Hide the entity's figure</td>
+</tr>
+<tr>
+<td><code>EntityRestored</code></td>
+<td><code>Restore</code>, which a respawn pushes for a waiting entity</td>
+<td>None. <code>Respawned</code> follows it</td>
+</tr>
+<tr>
+<td><code>Respawned</code></td>
+<td><code>RespawnForCheckpoint</code>, <code>RespawnDue</code></td>
+<td>Show and move the entity's figure</td>
+</tr>
+</tbody>
+</table>
+<h2 id="design-notes">Design notes</h2>
+<p>This library takes its feature set from the TopDown Engine's respawn system and replaces its Unity mechanics with
+Crawl's.</p>
+<table>
+<thead>
+<tr>
+<th>TopDown Engine</th>
+<th>Crawl replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Singleton <code>LevelManager</code> and <code>GameManager</code> objects hold the checkpoint and lives</td>
+<td><code>PlayerRespawn</code> component on the player</td>
+</tr>
+<tr>
+<td>A coroutine runs the respawn sequence with fades and waits</td>
+<td>Actions and events. <code>RespawnModule</code> runs the fades with <code>Tween</code> and holds delivery with <code>WaitFor</code></td>
+</tr>
+<tr>
+<td>Killed objects disable their game object and components</td>
+<td>The world's <code>Store</code> action takes the entity out, and its <code>Restore</code> action brings it back with the same ID</td>
+</tr>
+<tr>
+<td>Respawn delay in seconds inside the game loop</td>
+<td>A presentation hold. The world respawns in the next steps</td>
+</tr>
+<tr>
+<td>Timed auto respawn in seconds</td>
+<td>Seconds of the world clock, checked by <code>RespawnTimers</code> on each clock advance</td>
+</tr>
+<tr>
+<td>Unity events on respawn and game over</td>
+<td><code>PlayerRespawnStarted</code>, <code>PlayerRespawned</code>, <code>Respawned</code> and <code>GameOver</code> events</td>
+</tr>
+<tr>
+<td>Checkpoint lists hold scene references</td>
+<td><code>Respawnable.Checkpoints</code> lists checkpoint orders, so object sheets can name them</td>
+</tr>
+<tr>
+<td>Scene reload on game over</td>
+<td><code>GameOver</code> event. The client returns to Maaack's main menu</td>
+</tr>
+</tbody>
+</table>
+<p>One player per world is the tested case. Each entity with <code>PlayerRespawn</code> respawns on its own, and
+<code>RespawnForCheckpoint</code> runs on every player respawn.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

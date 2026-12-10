@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class WeaponCombatRules | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class WeaponCombatRules | Crawl3 ">
+      
+      <meta name="description" content="Configures facing, damage and initiative setbacks for basic weapon combat.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.Combat.WeaponCombatRules' data-commentid='T:Crawl.Combat.WeaponCombatRules' id='Crawl_Combat_WeaponCombatRules'>Class WeaponCombatRules    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/WeaponCombatRules.cs#L15'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.Combat.html'>Crawl.Combat</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl.Combat.dll</dd></dl>
+</div><p>Configures facing, damage and initiative setbacks for basic weapon combat.</p>
+<pre><code class='lang-csharp'>public sealed record WeaponCombatRules : IEquatable&lt;WeaponCombatRules&gt;</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.Combat.WeaponCombatRules.html'>WeaponCombatRules</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.iequatable-1'>IEquatable&lt;WeaponCombatRules&gt;</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Constructors</h2><h3 class='section api' data-uid='Crawl.Combat.WeaponCombatRules.#ctor(System.Double,System.Double,System.Double,System.Double,System.Double,System.Int32,System.Single,System.Single,System.Single)' data-commentid='M:Crawl.Combat.WeaponCombatRules.#ctor(System.Double,System.Double,System.Double,System.Double,System.Double,System.Int32,System.Single,System.Single,System.Single)' id='Crawl_Combat_WeaponCombatRules__ctor_System_Double_System_Double_System_Double_System_Double_System_Double_System_Int32_System_Single_System_Single_System_Single_'>WeaponCombatRules(double, double, double, double, double, int, float, float, float)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/WeaponCombatRules.cs#L15'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Configures facing, damage and initiative setbacks for basic weapon combat.</p>
+<pre><code class='lang-csharp'>public WeaponCombatRules(double FrontHalfAngleDegrees, double RearHalfAngleDegrees, double FrontMultiplier, double FlankMultiplier, double RearMultiplier, int GuardDamageDivisor, float HitSetback, float InterruptHitSetback, float InterruptedGauge)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>FrontHalfAngleDegrees</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>The inclusive angle from facing that counts as front, in degrees.</p>
+
+</dd><dt><code>RearHalfAngleDegrees</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>The inclusive angle from directly behind that counts as rear, in degrees.</p>
+
+</dd><dt><code>FrontMultiplier</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>The damage multiplier for front hits.</p>
+
+</dd><dt><code>FlankMultiplier</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>The damage multiplier for flank hits.</p>
+
+</dd><dt><code>RearMultiplier</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>The damage multiplier for rear hits.</p>
+
+</dd><dt><code>GuardDamageDivisor</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The divisor applied when a defender guards a hit.</p>
+
+</dd><dt><code>HitSetback</code> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+<p>The gauge setback from an ordinary hit.</p>
+
+</dd><dt><code>InterruptHitSetback</code> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+<p>The gauge setback from an interrupting hit that does not cancel an order.</p>
+
+</dd><dt><code>InterruptedGauge</code> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+<p>The gauge after a successful cancellation.</p>
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl.Combat.WeaponCombatRules.FlankMultiplier' data-commentid='P:Crawl.Combat.WeaponCombatRules.FlankMultiplier' id='Crawl_Combat_WeaponCombatRules_FlankMultiplier'>FlankMultiplier    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/WeaponCombatRules.cs#L16'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The damage multiplier for flank hits.</p>
+<pre><code class='lang-csharp'>public double FlankMultiplier { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Combat.WeaponCombatRules.FrontHalfAngleDegrees' data-commentid='P:Crawl.Combat.WeaponCombatRules.FrontHalfAngleDegrees' id='Crawl_Combat_WeaponCombatRules_FrontHalfAngleDegrees'>FrontHalfAngleDegrees    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/WeaponCombatRules.cs#L15'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The inclusive angle from facing that counts as front, in degrees.</p>
+<pre><code class='lang-csharp'>public double FrontHalfAngleDegrees { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Combat.WeaponCombatRules.FrontMultiplier' data-commentid='P:Crawl.Combat.WeaponCombatRules.FrontMultiplier' id='Crawl_Combat_WeaponCombatRules_FrontMultiplier'>FrontMultiplier    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/WeaponCombatRules.cs#L16'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The damage multiplier for front hits.</p>
+<pre><code class='lang-csharp'>public double FrontMultiplier { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Combat.WeaponCombatRules.GuardDamageDivisor' data-commentid='P:Crawl.Combat.WeaponCombatRules.GuardDamageDivisor' id='Crawl_Combat_WeaponCombatRules_GuardDamageDivisor'>GuardDamageDivisor    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/WeaponCombatRules.cs#L17'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The divisor applied when a defender guards a hit.</p>
+<pre><code class='lang-csharp'>public int GuardDamageDivisor { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Combat.WeaponCombatRules.HitSetback' data-commentid='P:Crawl.Combat.WeaponCombatRules.HitSetback' id='Crawl_Combat_WeaponCombatRules_HitSetback'>HitSetback    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/WeaponCombatRules.cs#L17'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The gauge setback from an ordinary hit.</p>
+<pre><code class='lang-csharp'>public float HitSetback { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Combat.WeaponCombatRules.InterruptHitSetback' data-commentid='P:Crawl.Combat.WeaponCombatRules.InterruptHitSetback' id='Crawl_Combat_WeaponCombatRules_InterruptHitSetback'>InterruptHitSetback    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/WeaponCombatRules.cs#L17'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The gauge setback from an interrupting hit that does not cancel an order.</p>
+<pre><code class='lang-csharp'>public float InterruptHitSetback { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Combat.WeaponCombatRules.InterruptedGauge' data-commentid='P:Crawl.Combat.WeaponCombatRules.InterruptedGauge' id='Crawl_Combat_WeaponCombatRules_InterruptedGauge'>InterruptedGauge    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/WeaponCombatRules.cs#L17'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The gauge after a successful cancellation.</p>
+<pre><code class='lang-csharp'>public float InterruptedGauge { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Combat.WeaponCombatRules.RearHalfAngleDegrees' data-commentid='P:Crawl.Combat.WeaponCombatRules.RearHalfAngleDegrees' id='Crawl_Combat_WeaponCombatRules_RearHalfAngleDegrees'>RearHalfAngleDegrees    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/WeaponCombatRules.cs#L15'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The inclusive angle from directly behind that counts as rear, in degrees.</p>
+<pre><code class='lang-csharp'>public double RearHalfAngleDegrees { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Combat.WeaponCombatRules.RearMultiplier' data-commentid='P:Crawl.Combat.WeaponCombatRules.RearMultiplier' id='Crawl_Combat_WeaponCombatRules_RearMultiplier'>RearMultiplier    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/WeaponCombatRules.cs#L16'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The damage multiplier for rear hits.</p>
+<pre><code class='lang-csharp'>public double RearMultiplier { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl.Combat.WeaponCombatRules.Multiplier(Crawl.Combat.OpeningAngle)' data-commentid='M:Crawl.Combat.WeaponCombatRules.Multiplier(Crawl.Combat.OpeningAngle)' id='Crawl_Combat_WeaponCombatRules_Multiplier_Crawl_Combat_OpeningAngle_'>Multiplier(OpeningAngle)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/WeaponCombatRules.cs#L75'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns the damage multiplier for the given sector.</p>
+<pre><code class='lang-csharp'>public double Multiplier(OpeningAngle sector)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>sector</code> <a href='Crawl.Combat.OpeningAngle.html'>OpeningAngle</a>  </dt>
+<dd>
+
+
+<p>The direction from which the hit approaches the defender.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>The configured damage multiplier.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception'>ArgumentOutOfRangeException</a>  </dt>
+<dd>
+
+
+<p>The sector is undefined.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Combat.WeaponCombatRules.Sector(Crawl.Entities.Position,System.Double,Crawl.Entities.Position)' data-commentid='M:Crawl.Combat.WeaponCombatRules.Sector(Crawl.Entities.Position,System.Double,Crawl.Entities.Position)' id='Crawl_Combat_WeaponCombatRules_Sector_Crawl_Entities_Position_System_Double_Crawl_Entities_Position_'>Sector(Position, double, Position)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/WeaponCombatRules.cs#L56'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Finds the sector from which the hit approaches the defender on the ground plane.</p>
+<pre><code class='lang-csharp'>public OpeningAngle Sector(Position defender, double facingYaw, Position incomingFrom)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>defender</code> <a href='Crawl.Entities.Position.html'>Position</a>  </dt>
+<dd>
+
+
+<p>The defender's position at impact.</p>
+
+</dd><dt><code>facingYaw</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>The defender's yaw in radians at impact.</p>
+
+</dd><dt><code>incomingFrom</code> <a href='Crawl.Entities.Position.html'>Position</a>  </dt>
+<dd>
+
+
+<p>The position from which the hit comes.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.Combat.OpeningAngle.html'>OpeningAngle</a>  </dt>
+<dd>
+
+
+<p>The front, flank or rear sector.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentnullexception'>ArgumentNullException</a>  </dt>
+<dd>
+
+
+<p>A position is null.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Combat.WeaponCombatRules.Validate(System.Single)' data-commentid='M:Crawl.Combat.WeaponCombatRules.Validate(System.Single)' id='Crawl_Combat_WeaponCombatRules_Validate_System_Single_'>Validate(float)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/WeaponCombatRules.cs#L22'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Checks the configured values against the initiative command point.</p>
+<pre><code class='lang-csharp'>public void Validate(float commandPoint)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>commandPoint</code> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+<p>The normalized gauge value at which fighters choose commands.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception'>ArgumentOutOfRangeException</a>  </dt>
+<dd>
+
+
+<p>The command point or a configured value is outside its valid range.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

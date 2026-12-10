@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Drive a scene from the terminal | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Drive a scene from the terminal | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="drive-a-scene-from-the-terminal">Drive a scene from the terminal</h1>
+
+<p>Open the ImGui workbench in the mixed arena to queue a counter action, run it one step at a time, and answer a choice.</p>
+<h2 id="open-the-arena">Open the arena</h2>
+<p>Build and import the project using the <a href="../../README.html#get-started">repository setup</a>. Open
+<code>scenes/world/World.tscn</code> in Godot and press <strong>F6</strong>. The arena starts idle with the Rogue and Knight at their
+spawn points.</p>
+<p>Press <strong>F3</strong>, open <strong>Debugger</strong>, enter <code>help</code>, and press <strong>Enter</strong> to list
+the arena's commands. The debug arena advances only when you enter <code>crawl_step</code>. The example actions
+change a counter on the rogue, which you can read with <code>crawl_status</code>. Arena scene (<code>scenes/world/World.tscn</code>)</p>
+<p>The workbench is available in debug builds.</p>
+<h2 id="queue-and-run-an-action">Queue and run an action</h2>
+<pre><code class="lang-text">crawl_actions
+crawl_submit action:set-counter
+crawl_status
+crawl_step
+</code></pre>
+<p><code>crawl_actions</code> lists the C# action <code>action:set-counter</code> and one <code>move:&lt;id&gt;</code> entry for every move the scene compiled
+from its sheet, here <code>move:confirm-counter</code> and <code>move:confirm-counter-alt</code>. A new sheet row appears in the list after a
+rebuild, with no code change. Submitting queues the action. Status is <code>Running</code> and the counter stays
+at <code>0</code>. A step runs the queued action and prints the status and one line per committed event:</p>
+<pre><code class="lang-text">Status: Idle | Pause: off | Presentation: ready
+Committed events:
+Crawl event #1 action=c5aba1ffc33d466c90ef84fc886ca3b5 move=- CounterSet(12)
+</code></pre>
+<p>The terminal prints every ID as 32 hexadecimal digits without hyphens. The plain action has no
+enclosing move ID, so <code>move</code> prints <code>-</code>. The Output panel's debug log uses the same line layout.
+An event writes its own line when it implements <code>IDescribedEvent</code>. The framework events do, and so does the arena's
+<code>CounterSet</code>, whose <code>Describe()</code> returns <code>CounterSet(12)</code>. An event without <code>Describe()</code> prints as its type name
+followed by its JSON, such as <code>CounterSet {&quot;Value&quot;:12}</code>.
+<a href="../../addons/crawl/docs/attach-a-scene-client.html#describe-an-event">Describe your own event</a></p>
+<h2 id="confirm-a-move">Confirm a move</h2>
+<pre><code class="lang-text">crawl_submit move:confirm-counter
+crawl_step
+crawl_step
+</code></pre>
+<p>The first step starts the move. The second prints a choice offer, including its ID and the indexed
+options <strong>Confirm</strong> (<code>0</code>) and <strong>Decline</strong> (<code>1</code>). Status becomes <code>Suspended</code>.</p>
+<pre><code class="lang-text">Choice: 1962240731f14f1083f9fbd7de3791b2
+0: Confirm - Apply the configured counter value.
+1: Decline - Leave the counter unchanged.
+</code></pre>
+<p>Type the first few digits of that ID as the prefix. This example uses <code>19622407</code>. Your ID differs.</p>
+<pre><code class="lang-text">crawl_choose 19622407 0
+crawl_status
+crawl_step
+crawl_step
+</code></pre>
+<p>The prefix is 1 to 32 hexadecimal digits of the offered ID, in either case. Only one offer is
+pending at a time, so the terminal compares your prefix with that offer and does not search for
+other IDs. A full 32-digit ID works too.</p>
+<p>Selecting Confirm queues the answer, so status is <code>Running</code> and the counter still reads <code>12</code>.
+The next step reports <code>CounterSet(24)</code> with the answer's action ID. The final step reports completion
+with the original root action ID and returns to <code>Idle</code>. The start, offer, replacement, and
+completion events share a move ID. <a href="../../src/framework/scene/docs/scene-session-lifecycle.html">Trace the command path and IDs</a></p>
+<h2 id="decline-a-move">Decline a move</h2>
+<p>Enter <code>crawl_submit move:confirm-counter-alt</code> and step twice. Enter
+<code>crawl_choose &lt;choice-id-prefix&gt; 1</code> with a prefix of the new offer's ID, then step twice. The answer
+step finishes without events and the continuation reports completion. The counter stays at <code>24</code>.</p>
+<p>Try a prefix of the earlier offer while the new offer is pending. The terminal answers
+<code>Error: Choice prefix ... does not match the available offer &lt;id&gt;.</code> and queues nothing. A prefix that is
+not hexadecimal or is longer than 32 digits gets a format error. <code>crawl_status</code> shows the
+still-pending offer, so you can choose with its current ID.</p>
+<h2 id="drive-the-terminal-from-a-headless-runner">Drive the terminal from a headless runner</h2>
+<p>The arena and scene composition smokes call the same command handler as the workbench.</p>
+<pre><code class="lang-csharp">var workbench = GetNode&lt;DebugWorkbench&gt;(&quot;/root/CrawlWorkbench&quot;);
+string output = workbench.RunCommand(&quot;crawl_status&quot;);
+</code></pre>
+<p>Use <code>SmokeRunner.ChoicePrefix(offer)</code> for the first eight hexadecimal digits of the offered ID.
+Smoke runner (<code>Tests/SmokeRunner.cs</code>)</p>
+<h2 id="inspect-a-blocked-step">Inspect a blocked step</h2>
+<p>Use <code>crawl_status</code> to read machine status, pause, presentation readiness, the available offer, and the
+counter. <code>Running</code> means work is queued. <code>Suspended</code> means the machine has a pending choice. While
+paused or while a presentation handler is busy, the client holds the next step and disables selection.
+A blocked <code>crawl_step</code> explains why it held. An executed silent step reports success with no events.
+When a step executes, the terminal labels its batch <code>Committed events:</code>. An offer listed there
+can still be waiting for delivery. Select only when the terminal prints the indexed options.</p>
+<p>A <code>crawl_step</code> can service pending presentation without running an action. The terminal reports
+<code>Presentation remains busy.</code> while it is still waiting, or <code>Presentation drained.</code> after delivery
+finishes. If that delivery makes a choice available, the terminal prints its options in the same
+response. Use the next <code>crawl_step</code> to advance any queued action.
+<a href="../../addons/crawl/docs/attach-a-scene-client.html">Attach and extend the client</a> · <a href="../../addons/crawl/docs/present-a-cue.html">Run a cue with a playback wait</a> ·
+<a href="inspect-a-running-scene.html">Inspect the same scene in the world analyzer</a></p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

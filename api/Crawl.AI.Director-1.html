@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class Director&lt;TContext&gt; | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class Director&lt;TContext&gt; | Crawl3 ">
+      
+      <meta name="description" content="The subsystem-agnostic director: it tracks intensity, cycles through the tempo phases, and picks one option a tick by
+utility, in the style of the Left 4 Dead AI Director.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.AI.Director`1' data-commentid='T:Crawl.AI.Director`1' id='Crawl_AI_Director_1'>Class Director&lt;TContext&gt;    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/framework/ai/Director/Director.cs#L56'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.AI.html'>Crawl.AI</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl.AI.dll</dd></dl>
+</div><p>The subsystem-agnostic director: it tracks intensity, cycles through the tempo phases, and picks one option a tick by
+utility, in the style of the Left 4 Dead AI Director.</p>
+<pre><code class='lang-csharp'>public sealed class Director&lt;TContext&gt;</code></pre><h4 class='section'>Type Parameters</h4><dl class='parameters'><dt><code>TContext</code>   </dt>
+<dd>
+
+
+<p>The variant's per-tick context that its options read and write.</p>
+
+</dd></dl><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.AI.Director-1.html'>Director&lt;TContext&gt;</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Remarks</h2><p>Each tick, call <span class="xref">Crawl.AI.Director`1.Advance(System.Double,System.Double)</span> with the elapsed seconds and the intensity rise the variant measured, then
+<span class="xref">Crawl.AI.Director`1.Choose(`0,System.Random)</span> with the tick's context. Intensity rises by the given amount. After
+<span class="xref">Crawl.AI.TempoSettings.DecayDelay</span> seconds with no rise, it drops by <span class="xref">Crawl.AI.TempoSettings.DecayRate</span> per
+second. Build up turns into sustain at <span class="xref">Crawl.AI.TempoSettings.PeakAt</span>, sustain into fade after
+<span class="xref">Crawl.AI.TempoSettings.SustainTime</span>, fade into relax below <span class="xref">Crawl.AI.TempoSettings.RelaxAt</span>, and relax back into
+build up after <span class="xref">Crawl.AI.TempoSettings.RelaxTime</span>.</p>
+<p>An option scores 0 outside its phases, during its cooldown, or when it cannot run. Otherwise it scores its
+weight times <span class="xref">Crawl.Core.UtilityMath.Combine(System.Collections.Generic.IReadOnlyList{System.Double})</span> of its considerations. The highest score wins, and the random stream
+the caller passes to <span class="xref">Crawl.AI.Director`1.Choose(`0,System.Random)</span> breaks ties. That stream is normally the scene's
+<span class="xref">Crawl.State.SessionRandom</span>. A variant whose options need random picks puts the stream in its own context
+type.</p>
+<h2 class='section'>Constructors</h2><h3 class='section api' data-uid='Crawl.AI.Director`1.#ctor(Crawl.AI.TempoSettings,System.Collections.Generic.IReadOnlyDictionary{System.String,Crawl.AI.OptionSettings},System.Collections.Generic.IReadOnlyList{Crawl.AI.DirectorOption{`0}})' data-commentid='M:Crawl.AI.Director`1.#ctor(Crawl.AI.TempoSettings,System.Collections.Generic.IReadOnlyDictionary{System.String,Crawl.AI.OptionSettings},System.Collections.Generic.IReadOnlyList{Crawl.AI.DirectorOption{`0}})' id='Crawl_AI_Director_1__ctor_Crawl_AI_TempoSettings_System_Collections_Generic_IReadOnlyDictionary_System_String_Crawl_AI_OptionSettings__System_Collections_Generic_IReadOnlyList_Crawl_AI_DirectorOption__0___'>Director(TempoSettings, IReadOnlyDictionary&lt;string, OptionSettings&gt;, IReadOnlyList&lt;DirectorOption&lt;TContext&gt;&gt;)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/framework/ai/Director/Director.cs#L70'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Creates a director.</p>
+<pre><code class='lang-csharp'>public Director(TempoSettings tempo, IReadOnlyDictionary&lt;string, OptionSettings&gt; settings, IReadOnlyList&lt;DirectorOption&lt;TContext&gt;&gt; options)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>tempo</code> <a href='Crawl.AI.TempoSettings.html'>TempoSettings</a>  </dt>
+<dd>
+
+
+<p>The intensity and phase numbers.</p>
+
+</dd><dt><code>settings</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2'>IReadOnlyDictionary</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>, <a href='Crawl.AI.OptionSettings.html'>OptionSettings</a>&gt;  </dt>
+<dd>
+
+
+<p>The settings of every option, by option name.</p>
+
+</dd><dt><code>options</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.AI.DirectorOption-1.html'>DirectorOption</a>&lt;TContext&gt;&gt;  </dt>
+<dd>
+
+
+<p>The options, in the order they are scored and traced.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentexception'>ArgumentException</a>  </dt>
+<dd>
+
+
+<p>Two options share a name, an option has no settings, a setting names no option,
+a consideration names an input its option does not read, or a number is out of range.</p>
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl.AI.Director`1.Clock' data-commentid='P:Crawl.AI.Director`1.Clock' id='Crawl_AI_Director_1_Clock'>Clock    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/framework/ai/Director/Director.cs#L93'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The seconds of every tick so far added up.</p>
+<pre><code class='lang-csharp'>public double Clock { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.AI.Director`1.Intensity' data-commentid='P:Crawl.AI.Director`1.Intensity' id='Crawl_AI_Director_1_Intensity'>Intensity    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/framework/ai/Director/Director.cs#L102'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The intensity, from 0 to 1.</p>
+<pre><code class='lang-csharp'>public double Intensity { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.AI.Director`1.Phase' data-commentid='P:Crawl.AI.Director`1.Phase' id='Crawl_AI_Director_1_Phase'>Phase    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/framework/ai/Director/Director.cs#L96'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The current tempo phase.</p>
+<pre><code class='lang-csharp'>public DirectorPhase Phase { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.AI.DirectorPhase.html'>DirectorPhase</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.AI.Director`1.PhaseTime' data-commentid='P:Crawl.AI.Director`1.PhaseTime' id='Crawl_AI_Director_1_PhaseTime'>PhaseTime    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/framework/ai/Director/Director.cs#L99'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The seconds spent in the current phase.</p>
+<pre><code class='lang-csharp'>public double PhaseTime { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.AI.Director`1.Tempo' data-commentid='P:Crawl.AI.Director`1.Tempo' id='Crawl_AI_Director_1_Tempo'>Tempo    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/framework/ai/Director/Director.cs#L87'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The intensity and phase numbers.</p>
+<pre><code class='lang-csharp'>public TempoSettings Tempo { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.AI.TempoSettings.html'>TempoSettings</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.AI.Director`1.Tick' data-commentid='P:Crawl.AI.Director`1.Tick' id='Crawl_AI_Director_1_Tick'>Tick    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/framework/ai/Director/Director.cs#L90'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The number of ticks so far.</p>
+<pre><code class='lang-csharp'>public int Tick { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl.AI.Director`1.Advance(System.Double,System.Double)' data-commentid='M:Crawl.AI.Director`1.Advance(System.Double,System.Double)' id='Crawl_AI_Director_1_Advance_System_Double_System_Double_'>Advance(double, double)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/framework/ai/Director/Director.cs#L108'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Starts a tick: advances the clock, and updates intensity and the phase.</p>
+<pre><code class='lang-csharp'>public void Advance(double elapsed, double rise)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>elapsed</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>The seconds since the previous tick.</p>
+
+</dd><dt><code>rise</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>How much intensity rises this tick, such as damage taken times a rate. Zero or less lets it decay.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception'>ArgumentOutOfRangeException</a>  </dt>
+<dd>
+
+
+<p><code class="paramref">elapsed</code> is negative.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.AI.Director`1.Choose(`0,System.Random)' data-commentid='M:Crawl.AI.Director`1.Choose(`0,System.Random)' id='Crawl_AI_Director_1_Choose__0_System_Random_'>Choose(TContext, Random)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/framework/ai/Director/Director.cs#L148'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Scores every option, picks the best, starts its cooldown and runs it.</p>
+<pre><code class='lang-csharp'>public DirectorChoice Choose(TContext context, Random random)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>context</code> TContext  </dt>
+<dd>
+
+
+<p>The tick's context.</p>
+
+</dd><dt><code>random</code> <a href='https://learn.microsoft.com/dotnet/api/system.random'>Random</a>  </dt>
+<dd>
+
+
+<p>The random stream that breaks ties between equal top scores, normally the scene's
+<span class="xref">Crawl.State.SessionRandom</span>.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.AI.DirectorChoice.html'>DirectorChoice</a>  </dt>
+<dd>
+
+
+<p>The choice with every score.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentnullexception'>ArgumentNullException</a>  </dt>
+<dd>
+
+
+<p><code class="paramref">random</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.AI.Director`1.SinceUsed(System.String)' data-commentid='M:Crawl.AI.Director`1.SinceUsed(System.String)' id='Crawl_AI_Director_1_SinceUsed_System_String_'>SinceUsed(string)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/framework/ai/Director/Director.cs#L140'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The seconds since an option was last picked.</p>
+<pre><code class='lang-csharp'>public double SinceUsed(string option)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>option</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The option name.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>The seconds, or positive infinity when it was never picked.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.keynotfoundexception'>KeyNotFoundException</a>  </dt>
+<dd>
+
+
+<p>No option has this name.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

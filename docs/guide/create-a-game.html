@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Create a game from scratch | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Create a game from scratch | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="create-a-game-from-scratch">Create a game from scratch</h1>
+
+<p>Create a separate Godot .NET project that uses the Crawl framework. Run one move from its button through the game's
+YAML, C# procedure, and Fluent result text before you start adding your own rules.</p>
+<p>Run one checkpoint at a time. If you want help, tell your agent the checkpoint, what you expected, and what
+happened. Ask for an explanation, or tell it which specific action you'd like it to take.</p>
+<h2 id="1-generate-a-separate-project">1. Generate a separate project</h2>
+<p>Install .NET 10, Godot 4.8 beta 3 <strong>.NET</strong>, and the clingo 5.8.3 shared library. See the
+<a href="../../README.html#requirements">macOS requirements</a> or <a href="developer-getting-started-linux.html">Linux setup</a>.
+On Linux, complete the prerequisites before the existing Crawl build steps and use a native x86-64 machine.
+Set <code>GODOT</code> to the full path of the .NET editor executable. For example, on macOS:</p>
+<pre><code class="lang-sh">export GODOT=/Applications/Godot_mono.app/Contents/MacOS/Godot
+&quot;$GODOT&quot; --version
+</code></pre>
+<p>From the <strong>framework checkout root</strong> (the folder containing <code>Crawl3.slnx</code>), run:</p>
+<pre><code class="lang-sh">framework=&quot;$(pwd -P)&quot;
+dotnet new install &quot;$framework&quot;
+cd &quot;$(dirname &quot;$framework&quot;)&quot;
+dotnet new crawl-game -n MyGame -o MyGame --crawl-root &quot;../${framework##*/}&quot;
+cd MyGame
+</code></pre>
+<p>Use an unused output directory. The relative <code>CrawlRoot</code> keeps the game buildable when both sibling directories
+move together. If you put them elsewhere, see <a href="../../templates/README.html#create-a-game">template options</a>.
+The template supplies its own scene and example rules and copies the reusable Godot addons. It does not copy
+the existing Crawl game's scenes or content. Keep your game under its own project root so Godot does not import
+one game into the other.</p>
+<p><strong>Checkpoint:</strong> Your terminal is in the new <code>MyGame</code> folder. It contains <code>MyGame.csproj</code> and <code>project.godot</code>,
+and <code>Directory.Build.props</code> points <code>CrawlRoot</code> at the sibling framework checkout. If generation fails, share
+the <code>dotnet new</code> error and the location of the framework checkout before moving on.</p>
+<h2 id="2-build-and-run-the-first-move">2. Build and run the first move</h2>
+<p>From the new game directory:</p>
+<pre><code class="lang-sh">dotnet build MyGame.csproj
+&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --editor --import --quit
+dotnet test tests
+dotnet run --project tools/content-check/content-check.csproj -- .
+</code></pre>
+<p>The tests should pass and the content check should print <code>crawl-content-check: 0 problem(s)</code>. Fix any Godot
+script or C# load errors before continuing, even if import exits with status 0. If a test cannot load clingo,
+check the <a href="../../src/framework/clingo/README.html">shared library setup</a> before changing project references.</p>
+<p><strong>Checkpoint:</strong> The game builds, Godot imports it without script or C# load errors, tests pass, and the content
+check reports zero problems. If a command fails, stop and share that command and its first error.</p>
+<p>On a desktop, start the game:</p>
+<pre><code class="lang-sh">&quot;$GODOT&quot; --path . res://scenes/Main.tscn
+</code></pre>
+<p>Press <strong>Rest</strong>. The move heals the hero from 3 to 5 HP and displays <code>You rest and feel stronger.</code>
+Press <strong>Rest</strong> again. The rule sees that the hero is no longer wounded, and the game displays
+<code>You rest, but you are not wounded.</code></p>
+<p>Without a display, run this check before changing the generated scene. It exercises the same scene and first
+<strong>Rest</strong> result and prints <code>CRAWL_GAME_REST_OK</code>:</p>
+<pre><code class="lang-sh">&quot;$GODOT&quot; --path . --headless --audio-driver Dummy --script &quot;$framework/templates/tests/godot/RestSmoke.gd&quot;
+</code></pre>
+<p><strong>Checkpoint:</strong> You saw both <strong>Rest</strong> messages on the desktop, or you saw <code>CRAWL_GAME_REST_OK</code> without a display.
+If the outcome is different, share the displayed message or the smoke output.</p>
+<h2 id="3-find-where-the-next-change-belongs">3. Find where the next change belongs</h2>
+<p>The <strong>Rest</strong> button in <code>scenes/Main.tscn</code> uses the scene wiring under <code>scripts/</code> to start a move.
+<code>data/moves/rest.yaml</code> selects the procedure and sets values, such as the heal amount. The C# procedure in
+<code>game/Rest.cs</code> uses the rule result to decide what happens. <code>data/text/en/</code> holds the wording shown to the player.
+Change values and composition in YAML, and write behavior in C#. Keep the framework dependencies under
+<code>addons/</code> free of game-specific edits.</p>
+<p>Keep this generated project as your starting point if you are building a game. For the next change, choose one
+result you can demonstrate here. Use <a href="framework-and-game.html">Framework and game</a> to decide where it belongs
+and <a href="recipes.html">Recipes</a> for the relevant authoring commands.</p>
+<h2 id="keep-the-existing-game-as-a-reference">Keep the existing game as a reference</h2>
+<p>Keep two sibling directories: <code>crawl/</code> is the framework checkout and also contains the playable reference game.
+<code>MyGame/</code> is your clean project. Open the <code>project.godot</code> in <strong>crawl</strong> to run the samples and the one in
+<strong>MyGame</strong> to build your game. Keep them in separate Godot projects. You do not need to delete old scenes,
+create a new branch, or copy a sample directory. The template already connects your new project to the
+framework libraries and reusable addons.</p>
+<table>
+<thead>
+<tr>
+<th>Sample</th>
+<th>Where to run it in Crawl</th>
+<th>Where to read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>In-place combat</strong></td>
+<td>Open <code>scenes/combat/TwoRoomLevel.tscn</code> and press <strong>F6</strong>, or choose a combat encounter in New Game.</td>
+<td><a href="../../scenes/combat/README.html">Two-room guide</a> · <a href="../../scenes/dungeon/README.html#replay-the-playable-dungeon-catalog">Dungeon encounter guide</a></td>
+</tr>
+<tr>
+<td><strong>Initiative Trial comparison</strong></td>
+<td>Open <code>scenes/initiative/InitiativeField.tscn</code> and press <strong>F6</strong>. Open and run <code>InitiativeTrial.tscn</code> in that folder for a battle without the patrol.</td>
+<td><a href="../../scenes/initiative/README.html">Initiative guide</a>. The field, battle and HUD live under <code>scenes/initiative/</code>. Fighter and ability YAML lives under <code>data/initiative/</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Play the reference to choose an observable behavior for your next step. For example, watch Initiative pause
+for a command, or leave and revisit a Coast site to see what it remembers. Write down the behavior you want,
+then build it in your project through the framework. Leave the old game's scenes, rules, YAML and assets in
+the reference checkout.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

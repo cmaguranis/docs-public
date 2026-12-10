@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Directors and brains | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Directors and brains | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="directors-and-brains">Directors and brains</h1>
+
+<p>Use a brain to decide what one NPC does and a director to pace the scene around the party.</p>
+<h2 id="choose-one">Choose one</h2>
+<table>
+<thead>
+<tr>
+<th>Use</th>
+<th>When</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A brain (<a href="../../src/framework/ai/README.html"><code>Crawl.AI</code></a>)</td>
+<td>One NPC decides what it does next, through the game's own actions.</td>
+<td>A guard patrols, spots the party and gives chase.</td>
+</tr>
+<tr>
+<td>A director (<a href="../../src/framework/ai/README.html"><code>Crawl.AI</code></a>)</td>
+<td>Something watches the party over time and changes the scene around it, with no character of its own.</td>
+<td>A spawn director watches tension build and sends relief.</td>
+</tr>
+</tbody>
+</table>
+<p>Both use <a href="../../src/framework/core/README.html"><code>Crawl.Core</code></a> for <code>ResponseCurve</code> and <code>UtilityMath.Combine</code>. A director does not
+need the brain runtime to score options. It adds an intensity value, a tempo phase cycle (build up, sustain, fade, relax),
+per-option cooldowns and phase gates, and YAML profiles that retune all of them.</p>
+<h2 id="how-a-director-runs">How a director runs</h2>
+<p>In a Godot scene, add a <code>DirectorsModule</code> next to <code>WorldClockModule</code> and <code>RandomModule</code>, then add your directors to
+<code>Runner.Roster</code> once the scene is ready. The module ticks the runner on every world clock tick, so directors and brains
+count the same game time. See <a href="../../addons/crawl/README.html#directors">Directors</a> for an example.</p>
+<p>Outside Godot, or in a host of your own, build the runner with <code>SceneSession.CreateBeside</code> and tick it yourself.
+Call <code>DirectorRunner.Tick(elapsed)</code> only when the game machine is idle. It throws if the game machine is running
+or waiting for a choice. The runner uses its own action stack and shares the scene's <code>WorldState</code>. Give its constructor
+the scene's services, so a director reads <code>context.Service&lt;SessionRandom&gt;().Random</code> for its picks.</p>
+<pre><code class="lang-mermaid">flowchart LR
+  game[&quot;Game ActionStackMachine&lt;br/&gt;player actions and choices&quot;] --&gt;|reads and writes| world[WorldState]
+  runner[&quot;DirectorRunner&lt;br/&gt;its own ActionStackMachine&quot;] --&gt;|reads and writes| world
+  runner --&gt;|ticks| roster[&quot;DirectorRoster&lt;br/&gt;IDirector by key&quot;]
+  runner --&gt;|events| scene[Scene presentation]
+  game --&gt;|events| scene
+</code></pre>
+<ul>
+<li>Both machines share one <code>WorldState</code> and one <code>UidAllocator</code>. The idle check keeps the director's steps from
+interleaving with an in-progress game action or a suspended choice.</li>
+<li>A director observes the world, chooses, and pushes ordinary actions on its own stack. Its events, such as
+<code>DirectorChose</code> with every option's score, come back from <code>Tick</code> on their own sequence. They never join the game's
+event sequence, count down a game effect or reach a game reaction.</li>
+<li>A director never offers a choice. When something the director did needs the player, such as a group reaching the
+party, the scene submits the player-facing action, such as <code>StartEncounter</code>, to the game machine.</li>
+<li>The same random stream and the same ticks always give the same choices, so a scene seeded from one run seed replays
+its directors too.</li>
+</ul>
+<p>To build a variant, read <a href="../../src/framework/ai/README.html">AI README</a>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class SpatialGraph | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class SpatialGraph | Crawl3 ">
+      
+      <meta name="description" content="Required level rooms, their traversal boundaries and bound contents.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.LevelGeneration.SpatialGraph' data-commentid='T:Crawl.LevelGeneration.SpatialGraph' id='Crawl_LevelGeneration_SpatialGraph'>Class SpatialGraph    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/SpatialGraph.cs#L102'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.LevelGeneration.html'>Crawl.LevelGeneration</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl.LevelGeneration.dll</dd></dl>
+</div><p>Required level rooms, their traversal boundaries and bound contents.</p>
+<pre><code class='lang-csharp'>public sealed record SpatialGraph : IEquatable&lt;SpatialGraph&gt;</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.LevelGeneration.SpatialGraph.html'>SpatialGraph</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.iequatable-1'>IEquatable&lt;SpatialGraph&gt;</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Constructors</h2><h3 class='section api' data-uid='Crawl.LevelGeneration.SpatialGraph.#ctor(System.String,System.String,System.Collections.Immutable.ImmutableArray{Crawl.LevelGeneration.SpatialSpace},System.Collections.Immutable.ImmutableArray{Crawl.LevelGeneration.SpatialRegion},System.Collections.Immutable.ImmutableArray{Crawl.LevelGeneration.SpatialConnection},System.Collections.Immutable.ImmutableArray{Crawl.LevelGeneration.BlueprintAllocation},System.Collections.Immutable.ImmutableArray{Crawl.LevelGeneration.SpatialFeature},System.Collections.Immutable.ImmutableArray{Crawl.LevelGeneration.SpatialAction},System.Collections.Immutable.ImmutableArray{System.String})' data-commentid='M:Crawl.LevelGeneration.SpatialGraph.#ctor(System.String,System.String,System.Collections.Immutable.ImmutableArray{Crawl.LevelGeneration.SpatialSpace},System.Collections.Immutable.ImmutableArray{Crawl.LevelGeneration.SpatialRegion},System.Collections.Immutable.ImmutableArray{Crawl.LevelGeneration.SpatialConnection},System.Collections.Immutable.ImmutableArray{Crawl.LevelGeneration.BlueprintAllocation},System.Collections.Immutable.ImmutableArray{Crawl.LevelGeneration.SpatialFeature},System.Collections.Immutable.ImmutableArray{Crawl.LevelGeneration.SpatialAction},System.Collections.Immutable.ImmutableArray{System.String})' id='Crawl_LevelGeneration_SpatialGraph__ctor_System_String_System_String_System_Collections_Immutable_ImmutableArray_Crawl_LevelGeneration_SpatialSpace__System_Collections_Immutable_ImmutableArray_Crawl_LevelGeneration_SpatialRegion__System_Collections_Immutable_ImmutableArray_Crawl_LevelGeneration_SpatialConnection__System_Collections_Immutable_ImmutableArray_Crawl_LevelGeneration_BlueprintAllocation__System_Collections_Immutable_ImmutableArray_Crawl_LevelGeneration_SpatialFeature__System_Collections_Immutable_ImmutableArray_Crawl_LevelGeneration_SpatialAction__System_Collections_Immutable_ImmutableArray_System_String__'>SpatialGraph(string?, string?, ImmutableArray&lt;SpatialSpace&gt;, ImmutableArray&lt;SpatialRegion&gt;, ImmutableArray&lt;SpatialConnection&gt;, ImmutableArray&lt;BlueprintAllocation&gt;, ImmutableArray&lt;SpatialFeature&gt;, ImmutableArray&lt;SpatialAction&gt;, ImmutableArray&lt;string&gt;)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/SpatialGraph.cs#L102'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Required level rooms, their traversal boundaries and bound contents.</p>
+<pre><code class='lang-csharp'>public SpatialGraph(string? Entrance, string? Exit, ImmutableArray&lt;SpatialSpace&gt; Spaces, ImmutableArray&lt;SpatialRegion&gt; Regions, ImmutableArray&lt;SpatialConnection&gt; Connections, ImmutableArray&lt;BlueprintAllocation&gt; Allocations, ImmutableArray&lt;SpatialFeature&gt; Features, ImmutableArray&lt;SpatialAction&gt; Actions, ImmutableArray&lt;string&gt; PrimaryRoute)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>Entrance</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>?  </dt>
+<dd>
+
+
+<p>Starting room.</p>
+
+</dd><dt><code>Exit</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>?  </dt>
+<dd>
+
+
+<p>Exit room.</p>
+
+</dd><dt><code>Spaces</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.immutable.immutablearray-1'>ImmutableArray</a>&lt;<a href='Crawl.LevelGeneration.SpatialSpace.html'>SpatialSpace</a>&gt;  </dt>
+<dd>
+
+
+<p>Distinct required rooms.</p>
+
+</dd><dt><code>Regions</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.immutable.immutablearray-1'>ImmutableArray</a>&lt;<a href='Crawl.LevelGeneration.SpatialRegion.html'>SpatialRegion</a>&gt;  </dt>
+<dd>
+
+
+<p>Identifiable regions within rooms.</p>
+
+</dd><dt><code>Connections</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.immutable.immutablearray-1'>ImmutableArray</a>&lt;<a href='Crawl.LevelGeneration.SpatialConnection.html'>SpatialConnection</a>&gt;  </dt>
+<dd>
+
+
+<p>Traversable boundaries and their conditions.</p>
+
+</dd><dt><code>Allocations</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.immutable.immutablearray-1'>ImmutableArray</a>&lt;<a href='Crawl.LevelGeneration.BlueprintAllocation.html'>BlueprintAllocation</a>&gt;  </dt>
+<dd>
+
+
+<p>Distinct blueprint instances.</p>
+
+</dd><dt><code>Features</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.immutable.immutablearray-1'>ImmutableArray</a>&lt;<a href='Crawl.LevelGeneration.SpatialFeature.html'>SpatialFeature</a>&gt;  </dt>
+<dd>
+
+
+<p>Physical bindings for mission slots.</p>
+
+</dd><dt><code>Actions</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.immutable.immutablearray-1'>ImmutableArray</a>&lt;<a href='Crawl.LevelGeneration.SpatialAction.html'>SpatialAction</a>&gt;  </dt>
+<dd>
+
+
+<p>Interaction sites for progression.</p>
+
+</dd><dt><code>PrimaryRoute</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.immutable.immutablearray-1'>ImmutableArray</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>&gt;  </dt>
+<dd>
+
+
+<p>Designated entrance-to-exit path.</p>
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl.LevelGeneration.SpatialGraph.Actions' data-commentid='P:Crawl.LevelGeneration.SpatialGraph.Actions' id='Crawl_LevelGeneration_SpatialGraph_Actions'>Actions    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/SpatialGraph.cs#L104'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Interaction sites for progression.</p>
+<pre><code class='lang-csharp'>public ImmutableArray&lt;SpatialAction&gt; Actions { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.immutable.immutablearray-1'>ImmutableArray</a>&lt;<a href='Crawl.LevelGeneration.SpatialAction.html'>SpatialAction</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.SpatialGraph.Allocations' data-commentid='P:Crawl.LevelGeneration.SpatialGraph.Allocations' id='Crawl_LevelGeneration_SpatialGraph_Allocations'>Allocations    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/SpatialGraph.cs#L103'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Distinct blueprint instances.</p>
+<pre><code class='lang-csharp'>public ImmutableArray&lt;BlueprintAllocation&gt; Allocations { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.immutable.immutablearray-1'>ImmutableArray</a>&lt;<a href='Crawl.LevelGeneration.BlueprintAllocation.html'>BlueprintAllocation</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.SpatialGraph.Connections' data-commentid='P:Crawl.LevelGeneration.SpatialGraph.Connections' id='Crawl_LevelGeneration_SpatialGraph_Connections'>Connections    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/SpatialGraph.cs#L103'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Traversable boundaries and their conditions.</p>
+<pre><code class='lang-csharp'>public ImmutableArray&lt;SpatialConnection&gt; Connections { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.immutable.immutablearray-1'>ImmutableArray</a>&lt;<a href='Crawl.LevelGeneration.SpatialConnection.html'>SpatialConnection</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.SpatialGraph.Entrance' data-commentid='P:Crawl.LevelGeneration.SpatialGraph.Entrance' id='Crawl_LevelGeneration_SpatialGraph_Entrance'>Entrance    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/SpatialGraph.cs#L102'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Starting room.</p>
+<pre><code class='lang-csharp'>public string? Entrance { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.SpatialGraph.Exit' data-commentid='P:Crawl.LevelGeneration.SpatialGraph.Exit' id='Crawl_LevelGeneration_SpatialGraph_Exit'>Exit    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/SpatialGraph.cs#L102'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Exit room.</p>
+<pre><code class='lang-csharp'>public string? Exit { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.SpatialGraph.Features' data-commentid='P:Crawl.LevelGeneration.SpatialGraph.Features' id='Crawl_LevelGeneration_SpatialGraph_Features'>Features    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/SpatialGraph.cs#L104'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Physical bindings for mission slots.</p>
+<pre><code class='lang-csharp'>public ImmutableArray&lt;SpatialFeature&gt; Features { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.immutable.immutablearray-1'>ImmutableArray</a>&lt;<a href='Crawl.LevelGeneration.SpatialFeature.html'>SpatialFeature</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.SpatialGraph.PrimaryRoute' data-commentid='P:Crawl.LevelGeneration.SpatialGraph.PrimaryRoute' id='Crawl_LevelGeneration_SpatialGraph_PrimaryRoute'>PrimaryRoute    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/SpatialGraph.cs#L104'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Designated entrance-to-exit path.</p>
+<pre><code class='lang-csharp'>public ImmutableArray&lt;string&gt; PrimaryRoute { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.immutable.immutablearray-1'>ImmutableArray</a>&lt;<a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.SpatialGraph.Regions' data-commentid='P:Crawl.LevelGeneration.SpatialGraph.Regions' id='Crawl_LevelGeneration_SpatialGraph_Regions'>Regions    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/SpatialGraph.cs#L103'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Identifiable regions within rooms.</p>
+<pre><code class='lang-csharp'>public ImmutableArray&lt;SpatialRegion&gt; Regions { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.immutable.immutablearray-1'>ImmutableArray</a>&lt;<a href='Crawl.LevelGeneration.SpatialRegion.html'>SpatialRegion</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.SpatialGraph.Spaces' data-commentid='P:Crawl.LevelGeneration.SpatialGraph.Spaces' id='Crawl_LevelGeneration_SpatialGraph_Spaces'>Spaces    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/GraphGeneration/SpatialGraph.cs#L102'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Distinct required rooms.</p>
+<pre><code class='lang-csharp'>public ImmutableArray&lt;SpatialSpace&gt; Spaces { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.immutable.immutablearray-1'>ImmutableArray</a>&lt;<a href='Crawl.LevelGeneration.SpatialSpace.html'>SpatialSpace</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

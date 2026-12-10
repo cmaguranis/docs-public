@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Change the entity store | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Change the entity store | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../index.html">
+            <img id="logo" class="svg" src="../../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="change-the-entity-store">Change the entity store</h1>
+
+<p>Before changing lookup or capture, follow component writes from <code>EntityStore.Set</code> to the entity's component map.</p>
+<p><code>EntityStore</code> owns entity creation and writes. It resolves the ID and sends the value to <code>Entity.Set</code>,
+which keys by the value's concrete runtime type. <code>Remove&lt;T&gt;</code> resolves the ID the same way and removes the entry for
+exactly that type. <code>TryGet&lt;T&gt;</code>, <code>Query&lt;T&gt;()</code> and <code>Query&lt;T1, T2&gt;()</code> use the exact types requested. The queries copy the entity
+list when enumeration starts and skip entities destroyed since, so a loop over a query can create, change or destroy
+entities. Entities created during the loop are not visited.
+<code>src/framework/entities/EntityStore.cs</code> · <code>src/framework/entities/Entity.cs</code></p>
+<p><code>EntityStore.Destroy</code> is internal. The world's <code>Destroy</code> action calls it after it removes the entity's encounter
+memberships and targeted effects, so a game never destroys an entity without that cleanup. It releases the entity's ID
+from the allocator, so the ID no longer resolves by prefix.
+<code>src/framework/state/Actions/Destroy.cs</code></p>
+<p><code>EntityStore.Capture()</code> visits every entity, including empty entities. Each
+<code>EntitySnapshot</code> copies the component collection and keeps the immutable component values. Preserve
+exact-type lookup and keep later writes and collection mutations from changing captured values.
+<code>src/framework/entities/EntitySnapshot.cs</code></p>
+<p>Run the focused suite from the repository root:</p>
+<pre><code class="lang-bash">dotnet test src/tests/scene.Tests/scene.Tests.csproj --filter FullyQualifiedName~SnapshotTests
+</code></pre>
+<p>The tests check replacement through an <code>IComponent</code> reference, empty entities, and the values held by
+the earlier capture. <code>src/tests/scene.Tests/SnapshotTests.cs</code></p>
+<p>To see how the session uses this capture, follow <a href="../../state/docs/change-world-snapshots.html">Change world snapshots</a>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

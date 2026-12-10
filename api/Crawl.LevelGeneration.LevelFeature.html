@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class LevelFeature | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class LevelFeature | Crawl3 ">
+      
+      <meta name="description" content="A bound mission entity or incidental object at a physical map position.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.LevelGeneration.LevelFeature' data-commentid='T:Crawl.LevelGeneration.LevelFeature' id='Crawl_LevelGeneration_LevelFeature'>Class LevelFeature    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/Realization/LevelFeatures.cs#L21'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.LevelGeneration.html'>Crawl.LevelGeneration</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl.LevelGeneration.dll</dd></dl>
+</div><p>A bound mission entity or incidental object at a physical map position.</p>
+<pre><code class='lang-csharp'>public sealed record LevelFeature : IEquatable&lt;LevelFeature&gt;</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.LevelGeneration.LevelFeature.html'>LevelFeature</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.iequatable-1'>IEquatable&lt;LevelFeature&gt;</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Constructors</h2><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelFeature.#ctor(System.String,System.String,System.String,System.String,Crawl.LevelGeneration.LevelCell)' data-commentid='M:Crawl.LevelGeneration.LevelFeature.#ctor(System.String,System.String,System.String,System.String,Crawl.LevelGeneration.LevelCell)' id='Crawl_LevelGeneration_LevelFeature__ctor_System_String_System_String_System_String_System_String_Crawl_LevelGeneration_LevelCell_'>LevelFeature(string, string, string, string, LevelCell)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/Realization/LevelFeatures.cs#L21'><i class='bi bi-code-slash'></i></a></h3>
+ <p>A bound mission entity or incidental object at a physical map position.</p>
+<pre><code class='lang-csharp'>public LevelFeature(string Id, string Space, string Allocation, string Kind, LevelCell Cell)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>Id</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>Run-local identity shared with mission slots when applicable.</p>
+
+</dd><dt><code>Space</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>Host room or interaction room for a crossing.</p>
+
+</dd><dt><code>Allocation</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>Blueprint that placed this instance.</p>
+
+</dd><dt><code>Kind</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>Feature type or authored content key.</p>
+
+</dd><dt><code>Cell</code> <a href='Crawl.LevelGeneration.LevelCell.html'>LevelCell</a>  </dt>
+<dd>
+
+
+<p>Tile occupied by the instance.</p>
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelFeature.Actor' data-commentid='P:Crawl.LevelGeneration.LevelFeature.Actor' id='Crawl_LevelGeneration_LevelFeature_Actor'>Actor    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/Realization/LevelFeatures.cs#L33'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The game-selected actor definition, or null for other features and lab-only placements.</p>
+<pre><code class='lang-csharp'>public LevelActorProfile? Actor { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.LevelGeneration.LevelActorProfile.html'>LevelActorProfile</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelFeature.Allocation' data-commentid='P:Crawl.LevelGeneration.LevelFeature.Allocation' id='Crawl_LevelGeneration_LevelFeature_Allocation'>Allocation    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/Realization/LevelFeatures.cs#L21'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Blueprint that placed this instance.</p>
+<pre><code class='lang-csharp'>public string Allocation { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelFeature.BlocksMovement' data-commentid='P:Crawl.LevelGeneration.LevelFeature.BlocksMovement' id='Crawl_LevelGeneration_LevelFeature_BlocksMovement'>BlocksMovement    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/Realization/LevelFeatures.cs#L30'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether this tile is impassable while the object occupies it.</p>
+<pre><code class='lang-csharp'>public bool BlocksMovement { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelFeature.Cell' data-commentid='P:Crawl.LevelGeneration.LevelFeature.Cell' id='Crawl_LevelGeneration_LevelFeature_Cell'>Cell    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/Realization/LevelFeatures.cs#L21'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Tile occupied by the instance.</p>
+<pre><code class='lang-csharp'>public LevelCell Cell { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.LevelGeneration.LevelCell.html'>LevelCell</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelFeature.Host' data-commentid='P:Crawl.LevelGeneration.LevelFeature.Host' id='Crawl_LevelGeneration_LevelFeature_Host'>Host    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/Realization/LevelFeatures.cs#L48'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Container or surface holding the instance, if any.</p>
+<pre><code class='lang-csharp'>public string? Host { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelFeature.Id' data-commentid='P:Crawl.LevelGeneration.LevelFeature.Id' id='Crawl_LevelGeneration_LevelFeature_Id'>Id    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/Realization/LevelFeatures.cs#L21'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Run-local identity shared with mission slots when applicable.</p>
+<pre><code class='lang-csharp'>public string Id { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelFeature.Kind' data-commentid='P:Crawl.LevelGeneration.LevelFeature.Kind' id='Crawl_LevelGeneration_LevelFeature_Kind'>Kind    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/Realization/LevelFeatures.cs#L21'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Feature type or authored content key.</p>
+<pre><code class='lang-csharp'>public string Kind { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelFeature.Patrol' data-commentid='P:Crawl.LevelGeneration.LevelFeature.Patrol' id='Crawl_LevelGeneration_LevelFeature_Patrol'>Patrol    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/Realization/LevelFeatures.cs#L36'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Ordered walkable patrol tiles returning to the actor’s initial position.</p>
+<pre><code class='lang-csharp'>public LevelCell[] Patrol { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.LevelGeneration.LevelCell.html'>LevelCell</a>[]  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelFeature.PatrolForecast' data-commentid='P:Crawl.LevelGeneration.LevelFeature.PatrolForecast' id='Crawl_LevelGeneration_LevelFeature_PatrolForecast'>PatrolForecast    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/Realization/LevelFeatures.cs#L42'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Estimated movement and watch intervals of the planned round in seconds.</p>
+<pre><code class='lang-csharp'>public PatrolInterval[] PatrolForecast { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.LevelGeneration.PatrolInterval.html'>PatrolInterval</a>[]  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelFeature.PatrolKind' data-commentid='P:Crawl.LevelGeneration.LevelFeature.PatrolKind' id='Crawl_LevelGeneration_LevelFeature_PatrolKind'>PatrolKind    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/Realization/LevelFeatures.cs#L45'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Whether this guard repeats a circuit or returns along the outward walk.</p>
+<pre><code class='lang-csharp'>public string? PatrolKind { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelFeature.PatrolPosts' data-commentid='P:Crawl.LevelGeneration.LevelFeature.PatrolPosts' id='Crawl_LevelGeneration_LevelFeature_PatrolPosts'>PatrolPosts    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/Realization/LevelFeatures.cs#L39'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Inspection stops indexed by move along the closed patrol.</p>
+<pre><code class='lang-csharp'>public LevelPatrolPost[] PatrolPosts { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.LevelGeneration.LevelPatrolPost.html'>LevelPatrolPost</a>[]  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelFeature.Resource' data-commentid='P:Crawl.LevelGeneration.LevelFeature.Resource' id='Crawl_LevelGeneration_LevelFeature_Resource'>Resource    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/Realization/LevelFeatures.cs#L51'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Resource supplied or accepted at this endpoint.</p>
+<pre><code class='lang-csharp'>public string? Resource { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelFeature.Slot' data-commentid='P:Crawl.LevelGeneration.LevelFeature.Slot' id='Crawl_LevelGeneration_LevelFeature_Slot'>Slot    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/Realization/LevelFeatures.cs#L24'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Logical slot within the owning blueprint, when present.</p>
+<pre><code class='lang-csharp'>public string? Slot { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelFeature.Space' data-commentid='P:Crawl.LevelGeneration.LevelFeature.Space' id='Crawl_LevelGeneration_LevelFeature_Space'>Space    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/Realization/LevelFeatures.cs#L21'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Host room or interaction room for a crossing.</p>
+<pre><code class='lang-csharp'>public string Space { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelFeature.Targets' data-commentid='P:Crawl.LevelGeneration.LevelFeature.Targets' id='Crawl_LevelGeneration_LevelFeature_Targets'>Targets    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/Realization/LevelFeatures.cs#L27'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Bound physical entities affected by this instance.</p>
+<pre><code class='lang-csharp'>public string[] Targets { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>[]  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.LevelGeneration.LevelFeature.Units' data-commentid='P:Crawl.LevelGeneration.LevelFeature.Units' id='Crawl_LevelGeneration_LevelFeature_Units'>Units    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/level-generation/Realization/LevelFeatures.cs#L54'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Quantity of the bound resource initially available at the source.</p>
+<pre><code class='lang-csharp'>public int Units { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

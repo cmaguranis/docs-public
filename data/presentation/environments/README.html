@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Environments | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Environments | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="environments">Environments</h1>
+
+<p>Choose a level environment for <code>DungeonVisuals</code>: <code>dungeon.yaml</code> for underground or <code>nature.yaml</code> for outdoors.
+A level is built in one of them. The generator, cells, heights, stairs and fill are the same, and only the look and
+the room theme pool differ. Colours are RGB from 0 to 1, and lengths are in metres. Every block is optional and every
+key in a block defaults to the value in <code>dungeon.yaml</code>, apart from <code>outdoor</code>, <code>water.ponds</code> and <code>forest.autumn_share</code>,
+which default to off.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>themes</code></td>
+<td>Required. The room themes in <code>../themes/</code> the environment's rooms pick from, in this order.</td>
+</tr>
+<tr>
+<td><code>passes</code></td>
+<td>Level passes switched <code>on</code> or <code>off</code> for every room, such as <code>{forest: off, nature: off}</code>. The passes that can be switched off are <code>flood</code>, <code>forest</code>, <code>water</code>, <code>caves</code>, <code>moss</code>, <code>fountains</code>, <code>slots</code>, <code>braziers</code>, <code>nature</code>, <code>decor</code> and <code>atmosphere</code>, and any a game registers. A room template file's <code>passes</code> win for its rooms. <code>fountains</code> is off unless a file switches it on.</td>
+</tr>
+<tr>
+<td><code>outdoor</code></td>
+<td><code>true</code>: every open cell gets grass ground and no walls, and the landscape grows grass caps, a forest and ponds. <code>false</code>: bare stepped rock, carved underground.</td>
+</tr>
+<tr>
+<td><code>background</code></td>
+<td>Required. What the diorama stands against, or what the landscape fades into.</td>
+</tr>
+<tr>
+<td><code>haze</code></td>
+<td>The colour distant things fade towards. Defaults to <code>background</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="slab">slab</h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>diorama</code></td>
+<td><code>true</code>: the landscape fills a rectangle round the level and ends in a cut side of soil and rock. <code>false</code>: it fades into the background.</td>
+</tr>
+<tr>
+<td><code>margin</code></td>
+<td>Cells of land beyond the level's open cells. At least 2.</td>
+</tr>
+<tr>
+<td><code>depth</code></td>
+<td>How far the cut side drops below the level's base.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="landscape">landscape</h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>near_rise</code>, <code>far_rise</code></td>
+<td><code>[low, high]</code> height of the land above the nearest floor, next to the level and from 6 cells out. A negative low end makes valleys.</td>
+</tr>
+<tr>
+<td><code>margin</code></td>
+<td>Without a diorama, cells of land round the level before its edge fades. At least 4.</td>
+</tr>
+<tr>
+<td><code>terrace_height</code></td>
+<td>One terrace. Land heights and grass banks are whole terraces.</td>
+</tr>
+<tr>
+<td><code>cliff_rise</code></td>
+<td>How high rock beside a nature room rises, before up to 0.6 m of variation.</td>
+</tr>
+<tr>
+<td><code>outcrop_share</code></td>
+<td>The share of open ground cells that get a rock outcrop, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>ledge_spread</code>, <code>rock_spread</code></td>
+<td>How far a ledge between height levels, and a rock cliff, spill into the ground beside them.</td>
+</tr>
+<tr>
+<td><code>path_width</code></td>
+<td>Half the width of a dirt path between doorways.</td>
+</tr>
+<tr>
+<td><code>corridor_width</code></td>
+<td>The width in metres of the open band an organic corridor carves along its smoothed curve, so it bends round instead of turning at right angles. <code>0</code> keeps corridors to their square cells. Default 2.1.</td>
+</tr>
+<tr>
+<td><code>meander</code></td>
+<td>How far in metres an organic corridor's curve winds to each side, 0 to 1.5. Default 0.9.</td>
+</tr>
+<tr>
+<td><code>edge_warp</code></td>
+<td>How far in metres noise moves cliff and ledge edges off the cell lines, 0 to 1. Default 0.35.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="caves">caves</h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rock_rise</code></td>
+<td>How high rock round a cave rises above its floor, before up to 0.5 m of variation.</td>
+</tr>
+<tr>
+<td><code>grotto_grass</code></td>
+<td>Outdoors, how much grass grows on a cave floor open to the sky, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>shafts_per_thousand</code></td>
+<td>Underground, light shafts per thousand open cave cells.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="water">water</h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ponds</code></td>
+<td>The share of valley floors that hold a pond or river, 0 to 1. Outdoors only.</td>
+</tr>
+<tr>
+<td><code>shallow_sink</code></td>
+<td>How far a floor under shallow water sinks.</td>
+</tr>
+<tr>
+<td><code>pond_depth</code></td>
+<td>How deep a pond bed sinks under deep water. More than <code>shallow_sink</code>.</td>
+</tr>
+<tr>
+<td><code>basin_depth</code></td>
+<td>How deep the dark basin under a deep pool reaches.</td>
+</tr>
+<tr>
+<td><code>near_pond_reach</code>, <code>near_pond_spacing</code></td>
+<td>Outdoors, a room with no water within <code>near_pond_reach</code> cells gets a pond near it, and those ponds keep <code>near_pond_spacing</code> cells apart.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="forest">forest</h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>autumn_share</code></td>
+<td>The share of landscape trees with an autumn canopy, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>old_tree_share</code></td>
+<td>The share of trees deep in thick woods that grow as old trees on tall trunks, 0 to 1.</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

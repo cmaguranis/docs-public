@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Crawl addon | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Crawl addon | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="crawl-addon">Crawl addon</h1>
+
+<p>Install the Crawl addon to host a Crawl3 session in your Godot .NET project and inspect it in the editor.
+The <a href="../../templates/README.html#create-a-game">game template</a> installs it for a new project.
+Follow <a href="#install">Install</a> to add it to an existing game.
+The addon supplies reusable Godot lifecycle and scene modules. Your game chooses which modules to use and
+supplies its own content, scenes, and rules. See <a href="../../docs/guide/framework-and-game.html">Framework and game</a>.</p>
+<p><a href="runtime/levels/docs/painted-scenes.html">Apply the painted palette, figure outlines and stepped poses to a scene</a>.</p>
+<h2 id="install">Install</h2>
+<p>The scripts compile into your game's own assembly, so the addon folder has to be inside your Godot project. Godot
+instantiates a node script only from the game assembly, not from a referenced class library.</p>
+<ol>
+<li><p>Copy <code>addons/crawl/</code> from your Crawl3 checkout into your game:</p>
+<pre><code class="lang-sh">mkdir -p addons
+cp -R /path/to/crawl3/addons/crawl addons/
+</code></pre>
+</li>
+<li><p>Use the project references and Fluent resource declaration from the game template (<code>templates/crawl-game/CrawlGame.csproj</code>).
+Set <code>CrawlRoot</code> to your Crawl3 checkout. The initiative helpers use <code>src/game-systems/combat/combat.csproj</code>.
+Set <code>&lt;CrawlLevels&gt;true&lt;/CrawlLevels&gt;</code> if your game uses <code>runtime/levels/</code>.</p>
+</li>
+<li><p>Add the localization autoload and enable the plugin in <code>project.godot</code>:</p>
+<pre><code class="lang-ini">[autoload]
+
+LocalizationModule=&quot;*res://addons/crawl/runtime/text/LocalizationModule.cs&quot;
+
+[editor_plugins]
+
+enabled=PackedStringArray(&quot;res://addons/crawl/plugin.cfg&quot;)
+</code></pre>
+<p>You can also enable the plugin in <strong>Project &gt; Project Settings &gt; Plugins</strong>.</p>
+</li>
+<li><p>To use the default gameplay controls, copy the <a href="runtime/input/README.html#actions-and-default-bindings">shared input actions</a>
+from the <code>[input]</code> section of Crawl3's <code>project.godot</code>. To track the active device, register
+<code>res://addons/crawl/runtime/input/InputDevices.cs</code> as the <code>InputDevices</code> autoload. The game template configures both.</p>
+</li>
+<li><p>To draw levels or towns with the level look, declare its two global shader uniforms in <code>project.godot</code> and copy
+its folders (<code>look/</code>, <code>kits/</code>, <code>environments/</code>, <code>rooms/</code>, <code>themes/</code> and <code>towns/</code>) and <code>characters.yaml</code> from Crawl3's
+<code>data/presentation/</code> into yours, with the models they name. See <a href="runtime/levels/README.html">Level look</a>.</p>
+<pre><code class="lang-ini">[shader_globals]
+
+paint_shadow={
+&quot;type&quot;: &quot;color&quot;,
+&quot;value&quot;: Color(0.42, 0.44, 0.78, 0.55)
+}
+paint_tint={
+&quot;type&quot;: &quot;color&quot;,
+&quot;value&quot;: Color(0.62, 0.66, 0.78, 0.35)
+}
+</code></pre>
+</li>
+<li><p>Build the game with <code>dotnet build</code>, then open it in Godot.</p>
+</li>
+</ol>
+<p>The <a href="../../templates/README.html">game template</a> copies the addon, sets up the project references, and enables the plugin and localization autoload.</p>
+<p>To use the scripts, attach <code>addons/crawl/runtime/framework/BaseGameScene.cs</code> to a scene root, add a <code>SceneActor</code> for
+each spawn marker, and add module nodes such as <code>InspectorModule</code> as children. The
+<a href="../../scripts/README.html#example">Godot client README</a> has a complete module.</p>
+<h2 id="what-it-holds">What it holds</h2>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>runtime/framework/</code></td>
+<td><code>BaseGameScene</code>, the scene root that builds the session and client, <code>ISceneModule</code>, the interface a scene feature implements, and <code>SceneActor</code>, one entry in the root's <strong>Actors</strong> array. Other addons attach their per-actor settings to its <strong>Extensions</strong>. <code>RandomModule</code> adds the scene's seeded <code>SessionRandom</code>. <code>WorldClockModule</code> ticks the world clock in real time through <code>BaseGameScene.TickClock</code>, which passes each tick to every module's <code>Tick</code>. <a href="#world-clock">World clock</a></td>
+</tr>
+<tr>
+<td><code>runtime/input/</code></td>
+<td><code>PlayerInput</code>, which submits a Crawl action when a player presses an InputMap action, holds a press made while the session is busy, reads movement and splits devices between local players. <code>InputDevices</code> tracks active and connected controllers. <code>CrawlActions</code> names the gameplay actions, and <code>InputNames</code> names an action's current key or button for a controls hint. <a href="runtime/input/README.html">Input actions</a></td>
+</tr>
+<tr>
+<td><code>runtime/text/</code></td>
+<td><code>GameText</code>, which formats Crawl text in the current Godot locale, and <code>LocalizationModule</code>, the autoload that configures it from the Fluent files embedded in the game assembly.</td>
+</tr>
+<tr>
+<td><code>runtime/navigation/</code></td>
+<td><code>NavMeshRoutesModule</code>, which bakes a navigation mesh and provides the <code>IPathfinder</code> service, and <code>NavMeshLink</code>, a two-way link. See <a href="../../scenes/docs/scene-composition.html#rebuild-routes-for-a-generated-layout">rebuilding routes for generated layouts</a>.</td>
+</tr>
+<tr>
+<td><code>runtime/platforms/</code></td>
+<td><code>MovingPlatform</code>, a <code>Path3D</code> whose curve points are a platform's stops, and <code>MovingPlatformsModule</code>, which turns each one into a platform entity, plays its moves and lets running platforms move on the world clock. <a href="../../src/game-systems/environments/README.html">Environments</a></td>
+</tr>
+<tr>
+<td><code>runtime/characters/</code></td>
+<td><code>FiguresModule</code>, which builds a figure for each actor with a <strong>Visual Preset</strong> and provides <code>SceneFigures</code>. For an actor deployed during play, call <code>FiguresModule.Mount</code> with its allocated ID, body and visual preset. <code>CharacterPresets</code> loads a preset sheet and <code>KayKitComposer</code> builds a KayKit rigged model with bone poses sampled at 12 FPS. Impact markers use the original clip times.</td>
+</tr>
+<tr>
+<td><code>runtime/presentation/</code></td>
+<td><code>CuePlaybackModule</code>, which plays mapped cues on the figures, the position handler that moves figures along <code>PathFollowed</code> paths and places them at once on <code>Teleported</code>, and <code>NodePool&lt;T&gt;</code>, which reuses short-lived nodes such as cue sounds and pulses. <a href="../../docs/guide/performance.html">Write efficient code</a></td>
+</tr>
+<tr>
+<td><code>runtime/levels/</code></td>
+<td>The level look: <code>DungeonVisuals</code>, <code>DungeonLighting</code> and <code>TownVisuals</code>, which draw generated levels and towns as painted dioramas, set by YAML sheets in your game's <code>data/presentation/</code>. <a href="runtime/levels/README.html">Level look</a></td>
+</tr>
+<tr>
+<td><code>runtime/interactables/</code></td>
+<td><code>InteractablesModule</code>, which applies interactable object sheets and returns the interaction rules for activations, and <code>InteractableZone</code>, an <code>Area3D</code> that activates a door, chest or switch. <a href="#interactables">Interactables</a></td>
+</tr>
+<tr>
+<td><code>runtime/loot/</code></td>
+<td><code>LootModule</code>, which adds loot tables and drops, shows a pooled figure for each pickup and raises pick-up messages. <a href="../../src/game-systems/inventory/README.html">Inventory &amp; loot</a></td>
+</tr>
+<tr>
+<td><code>runtime/respawn/</code></td>
+<td><code>RespawnModule</code>, which adds checkpoints, lives, respawning and game over to a scene, and <code>CheckpointArea</code>, an <code>Area3D</code> that the player body reaches. <a href="../../src/game-systems/respawn/README.html#use-it-in-a-godot-scene">Respawn</a></td>
+</tr>
+<tr>
+<td><code>runtime/directors/</code></td>
+<td><code>DirectorsModule</code>, which runs the scene's directors beside the session on each world clock tick and raises <code>Ticked</code> with their events. <a href="#directors">Directors</a></td>
+</tr>
+<tr>
+<td><code>runtime/debug/</code></td>
+<td><code>InspectorModule</code>, which captures entities, resources, solves and events for the ImGui workbench in debug builds.</td>
+</tr>
+<tr>
+<td><code>plugin.cfg</code>, <code>*.gd</code></td>
+<td>The editor content-check integration.</td>
+</tr>
+</tbody>
+</table>
+<p>The C# namespaces are <code>Crawl3.Framework</code>, <code>Crawl3.Controls</code> (input), <code>Crawl3.Presentation</code> (text and cue playback), <code>Crawl3.NavMesh</code>,
+<code>Crawl3.Characters</code>, <code>Crawl3.Levels</code>, <code>Crawl3.Interactables</code>, <code>Crawl3.Respawn</code>, <code>Crawl3.Directors</code> and <code>Crawl3.Debugging</code>. Start with <a href="docs/write-a-scene-module.html">Write a scene module</a>, <a href="docs/attach-a-scene-client.html">Attach a scene client</a>, <a href="docs/present-a-cue.html">Present a cue</a>, and <a href="../../scenes/docs/scene-composition.html">Compose a scene</a>.</p>
+<h2 id="interactables">Interactables</h2>
+<p>Add an <code>InteractableZone</code> to let a player body open a locked door, empty a chest or pull a lever by walking in or
+pressing the <code>interact</code> action. The world rules come from the <a href="../../src/game-systems/environments/README.html">environments library</a>.
+Assign the zone's <strong>Message</strong> to a <code>Label3D</code> to show denials and what the player took. Take messages work without
+<code>LootModule</code>. They use the scene's item catalog when present and show item IDs otherwise.</p>
+<ol>
+<li><p>Add an <code>InteractablesModule</code> node under the scene root and list your object sheets in <strong>Object Sheets</strong>. A sheet
+can define several objects. The module applies a definition to each actor whose <strong>Object</strong> names one, and leaves
+other actors to other modules.</p>
+<pre><code class="lang-yaml"># data/objects/iron-door.yaml
+objects:
+  iron-door:
+    activatable: { prompt: interactable-open-door, denied: interactable-denied-locked }
+    door: {}
+    lock: { key: brass-key }
+</code></pre>
+<p>In a <code>.tscn</code> file, the exported list reads:</p>
+<pre><code class="lang-text">[node name=&quot;Interactables&quot; type=&quot;Node&quot; parent=&quot;.&quot;]
+script = ExtResource(&quot;interactables_module&quot;)
+ObjectSheets = Array[String]([&quot;res://data/objects/iron-door.yaml&quot;])
+</code></pre>
+<p>To add interaction rows, list their sheets in <strong>Interaction Sheets</strong>. To name a game procedure in a row, start
+with the registry from <code>InteractableContent.Procedures()</code>, add the game procedure, and assign the registry to
+<code>InteractablesModule.Procedures</code> before the scene starts. Starting with that registry keeps the built-in rows
+available.</p>
+</li>
+<li><p>Add an <code>InteractableZone</code> with a <code>CollisionShape3D</code> child where the door stands. Put the door actor's spawn marker
+under the zone and set that actor's <strong>Object</strong> to <code>iron-door</code>. Optional children: a <code>Label3D</code> for <strong>Prompt</strong>, a
+<code>Label3D</code> for <strong>Message</strong> and a <code>Node3D</code> for <strong>Moving</strong>, which turns by <strong>Open Rotation Degrees</strong> and shifts by
+<strong>Open Offset</strong> when the door opens.</p>
+</li>
+<li><p>Put the player actor's spawn marker under the player's <code>CharacterBody3D</code>, so the module treats that body as the
+actor. Give the actor an object with <code>inventory: { items: { brass-key: 1 } }</code>.</p>
+</li>
+<li><p>Use the <code>interact</code> action from the <a href="runtime/input/README.html#actions-and-default-bindings">shared input actions</a>,
+bound by default to <strong>E</strong> and the gamepad's bottom face button.</p>
+</li>
+</ol>
+<p>When the body enters the zone, the prompt shows. Pressing <strong>E</strong> submits <code>Activate</code>, the panel swings open and the key
+leaves the inventory. Without the key the <strong>Message</strong> label shows &quot;It is locked.&quot; for 1.5 seconds. An activatable with
+<code>mode: auto</code> activates after its <code>auto_delay</code> with no press.</p>
+<p>The module returns the interaction rules from <code>RuleSets</code>, so the scene's one solver answers them alongside the rules of
+other modules, such as <code>HazardsModule</code>. Cooldowns and <code>auto_delay</code> count the <a href="#world-clock">world clock</a>, so add a
+<code>WorldClockModule</code> to the scene. <code>InteractablesModule.ClockSeconds</code> reads that clock. The zone submits only when <code>SceneClient.CanSubmit</code> is true. A press or an automatic activation made while the scene
+is busy, such as while it steps a clock advance, waits until the client accepts input.</p>
+<p>For an interactable spawned after the scene starts, such as a chest on a generated floor, create the zone in code and
+bind it once the entity exists. The module unbinds the zone when the entity is destroyed. Call <code>RemoveZone</code> yourself
+before you free a zone. <code>AddActor</code> makes a body an actor when its spawn marker cannot sit under that body.</p>
+<pre><code class="lang-csharp">var zone = new InteractableZone { Position = chestPosition, Moving = lid.GetPath(), OpenRotationDegrees = new(-70, 0, 0) };
+zone.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = new Vector3(2, 2, 2) } });
+AddChild(zone);
+interactables.AddZone(zone, chest);
+interactables.AddActor(partyBody, party);
+</code></pre>
+<p>The dungeon population (<code>scenes/dungeon/DungeonPopulation.cs</code>) binds interaction zones to generated features.</p>
+<p>A module of your own can add a second interaction catalog next to the built-in one. Compile it against
+<code>new FactProjectors([new InventoryFacts(), .. InteractableContent.Projectors(), .. Projectors]).Relations</code>, so its rows can name both the
+interactables' relations and your projector's, and return <code>catalog.Rules()</code> from its <code>RuleSets</code>. Activate your targets
+with <code>new Activate(actor, target, catalog)</code>. A projector of your own that holds an item ID declares it as
+<code>Arg.Constant</code> and writes it with <code>InventoryFacts.Constant(id)</code>, so a <code>?item</code> variable joins it to
+<code>carries(actor, ?item, _)</code>.</p>
+<p>Run <code>&quot;$GODOT&quot; --path . --headless --audio-driver Dummy res://Tests/InteractablesSmoke.tscn</code> to see a hero open a locked
+door, empty a chest and flip a lever. It prints <code>CRAWL3_INTERACTABLES_OK</code>.</p>
+<h2 id="world-clock">World clock</h2>
+<p><code>WorldClockModule</code> advances the scene's <a href="../../src/framework/state/README.html#advance-the-world-clock">world clock</a>, the one
+game time that brains, directors, platform waits, respawn timers and interactable cooldowns share. No system keeps a
+timer of its own. Add it as a child of the scene
+root:</p>
+<pre><code class="lang-text">[node name=&quot;Clock&quot; type=&quot;Node&quot; parent=&quot;.&quot;]
+script = ExtResource(&quot;10_clock&quot;)
+</code></pre>
+<p>It counts frame time only while <code>SceneClient.CanSubmit</code> is true, so game time stops while a walk, a platform ride or a
+choice holds the client, and while the tree is paused. Once <strong>Tick Interval</strong> seconds (0.1 by default) of that time
+have built up, it calls <code>BaseGameScene.TickClock(elapsed)</code> with all the time counted since the last tick, so the ticks
+add up to the game time exactly. A timed system acts up to one interval late. Scene code reads the time with
+<code>SceneSession.ReadClock()</code>.</p>
+<p><code>TickClock</code> calls every module's <code>Tick(elapsed)</code> and then submits <code>AdvanceClock(elapsed)</code> followed by the actions the
+modules returned, as one client submission. <code>BrainsModule</code> returns its NPCs' due thinks there and <code>DirectorsModule</code>
+ticks its directors, so the timed systems never compete for the client. <code>TickClock</code> throws <code>InvalidOperationException</code>
+unless <code>Client.CanSubmit</code> is true. To time a feature of your own, <a href="docs/write-a-scene-module.html#act-on-the-world-clock">implement
+<code>Tick</code></a>.</p>
+<p>The scene root steps the client in <code>_Process</code> until the session is idle or waits for presentation or a choice, for at
+most <strong>Step Budget Milliseconds</strong> (4 by default) a frame. Work left when the budget runs out continues next frame. At
+least one step runs each frame, and one long step can run past the budget. <code>WorldClockModule</code> processes before the root,
+so a tick starts stepping in the frame that submits it.</p>
+<p>For turn-based play, omit <code>WorldClockModule</code> and call <code>TickClock(step)</code> once per turn while the client can submit.
+For example, in a fresh scene with a ready client:</p>
+<pre><code class="lang-csharp">scene.TickClock(TimeSpan.FromSeconds(1));
+Console.WriteLine(scene.Session.ReadClock()); // 00:00:00
+// After the scene's normal client update commits AdvanceClock:
+Console.WriteLine(scene.Session.ReadClock()); // 00:00:01
+</code></pre>
+<p>Module <code>Tick</code> calls see the previous world time. Reactions to <code>ClockAdvanced</code> see the new time and run their work
+before the queued module actions. Use <code>AdvanceClockOn&lt;TEvent&gt;</code> only in a plain .NET host without scene modules.
+It advances the clock without calling those modules.</p>
+<h2 id="directors">Directors</h2>
+<p>Add a <code>DirectorsModule</code> and a <code>RandomModule</code> to run <a href="../../src/framework/ai/README.html">directors</a> beside the scene's
+session. The scene checks for <code>SessionRandom</code> at startup. Register each director in <code>Runner.Roster</code> after
+<code>base._Ready()</code>, before the first tick.</p>
+<p>The runner shares the world and services, but it runs on a separate action stack while the main stack is idle. The
+module passes the upcoming tick's elapsed seconds and raises <code>Ticked</code> with the resulting director events. A director
+that reads the world clock at that point sees its previous value. Use the supplied elapsed time to advance the
+director's own timer.</p>
+<p>This scene builds its modules in code and adds one director that always waits:</p>
+<pre><code class="lang-csharp">using System.Collections.Generic;
+using Crawl.AI;
+using Crawl.State;
+using Crawl3.Directors;
+using Crawl3.Framework;
+using Godot;
+
+public partial class DirectedScene : BaseGameScene
+{
+  private readonly DirectorsModule directors = new() { Name = &quot;Directors&quot; };
+
+  protected override IEnumerable&lt;ISceneModule&gt; CreateModules() =&gt;
+    [new RandomModule { Name = &quot;Random&quot;, Seed = 1 }, new WorldClockModule { Name = &quot;Clock&quot; }, directors];
+
+  public override void _Ready()
+  {
+    base._Ready();
+    directors.Ticked += events =&gt;
+    {
+      foreach (var entry in events)
+      {
+        if (entry.Event is DirectorChose chose)
+        {
+          GD.Print($&quot;{chose.Director} chose {chose.Choice.Option}&quot;);
+        }
+      }
+    };
+    directors.Runner!.Roster.Set(&quot;watcher&quot;, new WaitDirector());
+  }
+
+  private sealed class WaitDirector : IDirector
+  {
+    private int ticks;
+
+    public DirectorChoice Tick(ActionContext context, double elapsed) =&gt;
+      new(++ticks, DirectorPhase.BuildUp, null, 0, &quot;wait&quot;, []);
+  }
+}
+</code></pre>
+<p>Output shows <code>watcher chose wait</code> about ten times a second, once per clock tick. The directors' events have their own
+sequence and never reach the scene's recipients, so present them from <code>Ticked</code>. A director that pushes actions runs
+them on the runner's stack during the tick. <code>Tests/NpcBrainStage.cs</code> runs a brain and a director on the same clock.</p>
+<h2 id="update">Update</h2>
+<p>Replace the folder with the one from a newer Crawl3 checkout, then rebuild:</p>
+<pre><code class="lang-sh">rm -rf addons/crawl
+cp -R /path/to/crawl3/addons/crawl addons/
+dotnet build
+</code></pre>
+<p>Keep your own scripts outside <code>addons/crawl/</code> so that an update does not overwrite them. The <code>.uid</code> files travel with
+the scripts, so scenes that reference them by UID keep working.</p>
+<h2 id="moving-platforms">Moving platforms</h2>
+<p><code>MovingPlatformsModule</code> runs the platforms of <a href="../../src/game-systems/environments/README.html">Crawl.Environments</a> in a scene. Build each
+platform as this node tree:</p>
+<pre><code class="lang-text">Ferry (Path3D, MovingPlatform.cs)   curve points are the stops
+  Follow (PathFollow3D)             rotation mode None
+    Deck (AnimatableBody3D)         Sync To Physics on, origin on the standing surface
+      Mesh (MeshInstance3D)         below the origin
+      Shape (CollisionShape3D)      below the origin
+</code></pre>
+<p>Set <strong>Waits</strong> (seconds per curve point), <strong>Cycle</strong>, <strong>Speed</strong>, <strong>Start Stop</strong>, <strong>Start Direction</strong>, <strong>Starts
+Running</strong> and <strong>Reach</strong> on the <code>MovingPlatform</code>. <strong>Transition</strong> and <strong>Ease</strong> shape the deck's acceleration between
+stops. A <code>Loop</code> platform closes its curve. Then add the module under the scene root and list the platforms:</p>
+<pre><code class="lang-text">[node name=&quot;Platforms&quot; type=&quot;Node&quot; parent=&quot;.&quot;]
+script = ExtResource(&quot;9_platforms&quot;)
+Platforms = Array[NodePath]([NodePath(&quot;../Ferry&quot;)])
+</code></pre>
+<p>The module creates one entity per platform with its <code>Platform</code> component and start stop as its <code>Position</code>, and
+provides <code>ScenePlatforms</code>. Call <code>services.Get&lt;ScenePlatforms&gt;().EntityOf(node)</code> from a module's <code>Started</code> to find
+the entity for a node. Leave the deck's meshes out of <code>NavMeshRoutesModule.Geometry</code>, because the deck moves.</p>
+<p>On each <code>PlatformMoved</code>, the deck tweens along the curve over the move's duration and each rider's figure moves with
+it. A move with riders holds the next event until the deck arrives. A move without riders plays alongside later
+events. A boarding onto a riderless deck that is still travelling holds the rider's hop until the deck arrives.</p>
+<p>While <strong>Drives Platforms</strong> is on, the module registers <code>PlatformTimers</code>, so running platforms move as the
+<a href="#world-clock">world clock</a> advances. Add a <code>WorldClockModule</code> to the scene for that. Turn <strong>Drives Platforms</strong> off to
+move platforms only with <code>AdvancePlatform</code>.</p>
+<p>Set <strong>Switch</strong> to the node that holds a switch actor's spawn marker, usually its <code>InteractableZone</code>, to let that switch
+start and stop the platform. The path is relative to the <code>MovingPlatform</code>, such as <code>../LiftLever</code>. The module gives the
+switch a <code>PlatformSwitch</code> link and registers <code>PlatformSwitches</code>. See
+<a href="../../src/game-systems/environments/README.html">Environments guide</a>.</p>
+<p>MovingPlatformStage (<code>Tests/MovingPlatformStage.cs</code>) builds four platforms in code, and
+<code>Tests/MovingPlatformSmoke.tscn</code> checks boarding, riding two stops and stepping off, a looping carousel and a
+lever-driven lift.</p>
+<h2 id="editor-plugin">Editor plugin</h2>
+<p>The plugin adds a <strong>Crawl</strong> tab to the editor's Debugger panel and a content check that lists errors in your game's
+YAML and Fluent files. While a game runs, the tab shows the scene's entities, resources, solve history and event log.</p>
+<h3 id="what-the-tab-shows">What the tab shows</h3>
+<ul>
+<li><strong>Entities</strong>: a tree of entities (short id, full id in the tooltip). Select one to see its <code>text</code> and <code>facts</code>.</li>
+<li><strong>Resources</strong>: the resource summary text.</li>
+<li><strong>Solves</strong>: solve attempts, newest first. Select one to see its full text: the action ID, the program, the input
+atoms with the projector that emitted each, warnings, and the shown models or the error. The list comes from the
+scene's <code>SolveInspection</code>, which <code>BaseGameScene</code> creates in debug builds (<code>BaseGameScene.Solves</code>) and gives to the
+scene's one solver, so every module's rule sets appear with no setup. It keeps the last 20 attempts.</li>
+<li><strong>Events</strong>: the event log, oldest first, scrolled to the newest line. Steps that only advance the world clock are
+left out unless you turn on the <code>InspectorModule</code>'s <strong>Show Clock Steps</strong>.</li>
+</ul>
+<p>The toolbar has a <strong>Refresh</strong> button, an <strong>Auto-refresh</strong> toggle (on by default) and a status label. With Auto-refresh
+off, snapshots are held back until you press Refresh or turn it on again. The selected entity and solve stay selected
+when a new snapshot arrives. The views clear and the status reads &quot;No running scene&quot; when the game stops.</p>
+<h3 id="enable">Enable</h3>
+<p>Enable <strong>Crawl</strong> in <strong>Project &gt; Project Settings &gt; Plugins</strong>. The plugin is GDScript, so it loads without a built C# assembly.</p>
+<h3 id="messages">Messages</h3>
+<p>Press <strong>F3</strong> and open <strong>World analyzer → Action trace</strong> to see the most recent action and event lines.
+To stream snapshots to a remote debugger that handles Crawl messages, launch with
+<code>--remote-debug &lt;address&gt; -- --crawl-remote-debug</code>.</p>
+<p><code>InspectorModule</code> registers a debugger capture named <code>crawl</code> in the game (<code>EngineDebugger.RegisterMessageCapture</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Direction</th>
+<th>Message</th>
+<th>Data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>editor to game</td>
+<td><code>crawl:request</code></td>
+<td>none. Sent on Refresh and when a session starts.</td>
+</tr>
+<tr>
+<td>game to editor</td>
+<td><code>crawl:snapshot</code></td>
+<td>one Dictionary, below</td>
+</tr>
+</tbody>
+</table>
+<p>The snapshot Dictionary (missing keys are treated as empty):</p>
+<pre><code>{
+  &quot;entities&quot;: [ { &quot;id&quot;: &quot;32 hex digits&quot;, &quot;label&quot;: &quot;short title&quot;, &quot;text&quot;: &quot;multi-line&quot;, &quot;facts&quot;: &quot;multi-line&quot; } ],
+  &quot;resources&quot;: &quot;multi-line text&quot;,
+  &quot;solves&quot;: [ { &quot;number&quot;: 3, &quot;summary&quot;: &quot;#3 one line&quot;, &quot;text&quot;: &quot;multi-line&quot; } ],   # newest first, shown as is
+  &quot;events&quot;: [ &quot;one line&quot; ]                                                    # oldest first
+}
+</code></pre>
+<p><code>InspectorModule</code> sends a snapshot when it receives <code>crawl:request</code>, and on the first frame after a step runs or the
+scene's <code>SolveInspection</code> records another solve. An idle frame sends nothing. <code>EngineDebugger.SendMessage</code> does nothing
+when no editor is attached.</p>
+<h3 id="check-content">Check content</h3>
+<p>The content check compiles a game's YAML and Fluent and reports each problem with its file and line. In a
+generated game, choose <strong>Project &gt; Tools &gt; Crawl Check Content</strong> and read the editor’s Output, or press <strong>F3</strong>
+in the running debug game and choose <strong>Content &gt; Run content check</strong>. The editor also runs the check after it
+detects changed YAML or Fluent files under <code>res://data</code>.</p>
+<p>The game template ships the console project. The Crawl3 checkout reports a missing tool unless you configure one.</p>
+<h4 id="setting">Setting</h4>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>crawl/content_check/project</code></td>
+<td><code>tools/content-check/content-check.csproj</code></td>
+<td>The tool project, relative to the folder with <code>project.godot</code> (an absolute or <code>res://</code> path also works).</td>
+</tr>
+</tbody>
+</table>
+<h4 id="the-tool">The tool</h4>
+<p>The tool is a console project whose <code>Program.cs</code> calls <code>Crawl.ContentCheck.ContentChecker.Run</code>. The plugin runs
+<code>dotnet run --project &lt;tool project&gt; -v q -- &lt;project folder&gt;</code> with <code>DOTNET_NOLOGO=1</code> and
+<code>DOTNET_CLI_TELEMETRY_OPTOUT=1</code> set, and reads stdout and stderr.</p>
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file:line: message</code></td>
+<td>A problem. <code>file</code> is relative to the project folder, uses <code>/</code> and has no spaces. Other lines are ignored.</td>
+</tr>
+<tr>
+<td><code>file: message</code></td>
+<td>A problem about a whole file or folder. The line shows as 0 internally.</td>
+</tr>
+<tr>
+<td><code>crawl-content-check: N problem(s)</code></td>
+<td>The last line, always printed. Exit code is 1 when N is above 0.</td>
+</tr>
+</tbody>
+</table>
+<p>A run without the last line means the tool did not run, usually because it failed to build. The panel then shows the
+error and the last 40 lines of output. The plugin looks for the <code>dotnet</code> file in each <code>PATH</code> folder, then in the usual install folders, so it also works when
+the editor starts from the Finder or the Dock.</p>
+<p>To run the check by hand, use the same command from the project folder:</p>
+<pre><code class="lang-sh">dotnet run --project tools/content-check/content-check.csproj -v q -- .
+</code></pre>
+<p>Expected output for valid content:</p>
+<pre><code>crawl-content-check: 0 problem(s)
+</code></pre>
+<h4 id="use-it-from-a-script">Use it from a script</h4>
+<p><code>content_check.gd</code> has no editor dependency, so a headless script can call it:</p>
+<pre><code class="lang-gdscript">var check = preload(&quot;res://addons/crawl/content_check.gd&quot;).new()
+var result: Dictionary = check.run(ProjectSettings.globalize_path(&quot;res://&quot;))
+print(result[&quot;ran&quot;], &quot; &quot;, result[&quot;problems&quot;])
+</code></pre>
+<p><code>run</code> waits for the tool. Use <code>start</code>, <code>poll</code> and <code>cancel</code> to not block: <code>start</code> returns an empty Dictionary when the
+tool started (otherwise the same result as <code>run</code>), <code>poll</code> returns an empty Dictionary until the tool ends, and <code>cancel</code>
+kills it. <code>run</code> returns <code>ran</code> (false when the tool project is missing, <code>dotnet</code> cannot be found, or the last line is absent),
+<code>problems</code> (Dictionaries with <code>file</code>, <code>line</code> and <code>message</code>), <code>output</code> (the raw tail when the tool did not run) and
+<code>error</code>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

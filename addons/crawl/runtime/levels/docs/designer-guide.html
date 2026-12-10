@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Change the level look | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Change the level look | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../../index.html">
+            <img id="logo" class="svg" src="../../../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="change-the-level-look">Change the level look</h1>
+
+<p>Change a dungeon or town by editing its YAML under <code>data/presentation/</code> and rerunning the same preview seed.
+For example, edit <code>look/torches.yaml</code> and <a href="#the-edit-and-preview-loop">preview the dungeon</a> to compare torch lighting
+in the same layout.</p>
+<h2 id="where-the-files-are">Where the files are</h2>
+<p>Choose the file by how broadly the change should apply. The shared settings live in <code>look/</code>. Override them where supported in a theme or room template.</p>
+<pre><code class="lang-text">data/presentation/
+  look/            what every level shares
+    models.yaml      model pack folders
+    tints.yaml       building model tints
+    torches.yaml     torch colour, reach, brightness and spacing
+    sun.yaml         sun and painted shading
+    occlusion.yaml   how walls and trees fade in front of the party
+    figures/         enemies.yaml, guardian.yaml, npc.yaml: the figure for each encounter or NPC
+    props/           loot.yaml, prop.yaml: the models for each loot or prop fill id
+  kits/            kaykit_dungeon.yaml: the models for walls, floors, doorways, torches, stairs and hazards
+  environments/    dungeon.yaml, nature.yaml: the land round a level
+  themes/          one file per room theme, such as crypt.yaml
+  rooms/           one file per room template, such as pillar-gallery.yaml
+  towns/
+    town.yaml        ground colours, slab, storeys
+    styles/          one file per building style, such as timber.yaml
+    models/          one file per building or landmark a model replaces, such as well.yaml
+</code></pre>
+<p>Each folder's <code>README.md</code> lists every key its files take, with its range and default. To add a room theme, a building
+style or a model override, add a file. To remove one, delete its file.</p>
+<h2 id="the-edit-and-preview-loop">The edit and preview loop</h2>
+<ol>
+<li><p>Edit a file in <code>data/presentation/</code>.</p>
+</li>
+<li><p>Run a preview that saves a screenshot:</p>
+<pre><code class="lang-sh">GODOT=/Applications/Godot_mono.app/Contents/MacOS/Godot
+&quot;$GODOT&quot; --path . --audio-driver Dummy --resolution 1600x900 res://scenes/dungeon/DungeonPreview.tscn -- \
+  --seed=3 --env=nature --view=diorama --shot=res://out.png
+</code></pre>
+<p>For a town:</p>
+<pre><code class="lang-sh">&quot;$GODOT&quot; --path . --audio-driver Dummy --resolution 1600x900 res://scenes/town/TownPreview.tscn -- \
+  --seed=3 --layout=town --view=diorama --shot=res://town.png
+</code></pre>
+</li>
+<li><p>Open <code>out.png</code> for the dungeon or <code>town.png</code> for the town. Compare screenshots made with the same seed and framing.</p>
+</li>
+</ol>
+<p>Leave out <code>--shot</code> to open an interactive window. Drag with the right mouse button to orbit and scroll to zoom.</p>
+<table>
+<thead>
+<tr>
+<th>Preview argument</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--seed=N</code></td>
+<td>The level seed, or the world seed for a town.</td>
+</tr>
+<tr>
+<td><code>--env=nature</code></td>
+<td>Builds the level outdoors. Leave it out for the dungeon environment.</td>
+</tr>
+<tr>
+<td><code>--view=diorama</code></td>
+<td>Frames the whole slab. <code>iso</code> is the game's camera on the party, <code>eye</code> a close view behind it.</td>
+</tr>
+<tr>
+<td><code>--theme=NAME</code></td>
+<td>Stands the party in the largest room with that theme, so you can check one theme.</td>
+</tr>
+<tr>
+<td><code>--room=combat</code></td>
+<td>Stands the party in the first room with that purpose.</td>
+</tr>
+<tr>
+<td><code>--layout=town</code></td>
+<td>For a town: <code>camp</code>, <code>village</code>, <code>town</code>, <code>fort</code>, <code>port</code> or <code>market</code>.</td>
+</tr>
+<tr>
+<td><code>--explain=X,Y</code></td>
+<td>Prints what the level placed on that cell and which file each choice came from.</td>
+</tr>
+</tbody>
+</table>
+<p>When a game is running, call <code>LookSheets.Reload()</code> after you save a file. The next level or town built reads the
+files again.</p>
+<h2 id="when-a-file-has-a-mistake">When a file has a mistake</h2>
+<p>Every file is checked when it loads. A mistake stops the level from building and names the file and the key, for
+example:</p>
+<pre><code class="lang-text">res://data/presentation/environments/nature.yaml: slab.margin must be at least 2 cells and slab.depth above 0 m.
+</code></pre>
+<pre><code class="lang-text">Theme 'crypt' decor 'candle_meltd' is not a model in res://art/kaykit/dungeon, a res:// model, a plant
+(grass, fern, mushrooms), a cave prop (stalagmite, crystals) or a builder registered with PieceBuilders.Register.
+</code></pre>
+<p>A key the file type does not have, such as a misspelling, is an error too. Run the <a href="../../../../../src/tools/yaml-lint/README.html">YAML lint check</a>
+from the repository root to check the authored fields:</p>
+<pre><code class="lang-sh">uv run --script src/tools/yaml-lint/lint.py
+</code></pre>
+<h2 id="which-file-to-open">Which file to open</h2>
+<table>
+<thead>
+<tr>
+<th>To change</th>
+<th>Open</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The model packs</td>
+<td><code>look/models.yaml</code></td>
+</tr>
+<tr>
+<td>Which models stand for walls, floors, doorways, torches, stairs and hazards, and how often walls are cracked or broken</td>
+<td><code>kits/&lt;kit&gt;.yaml</code>, named by <code>kit</code> in <code>look/models.yaml</code></td>
+</tr>
+<tr>
+<td>How warm the stone and walls are</td>
+<td><code>look/tints.yaml</code></td>
+</tr>
+<tr>
+<td>Torches everywhere</td>
+<td><code>look/torches.yaml</code></td>
+</tr>
+<tr>
+<td>Torches in one kind of room</td>
+<td><code>torch</code>, <code>torch_range</code> and <code>torch_energy</code> in that room's theme file</td>
+</tr>
+<tr>
+<td>The sun, shadows and how strongly rooms tint the view</td>
+<td><code>look/sun.yaml</code></td>
+</tr>
+<tr>
+<td>How far walls and trees fade when they hide the party</td>
+<td><code>look/occlusion.yaml</code></td>
+</tr>
+<tr>
+<td>Which model stands for an enemy group, guardian or NPC</td>
+<td><code>look/figures/&lt;role&gt;.yaml</code></td>
+</tr>
+<tr>
+<td>Which models stand for loot or a prop, such as a weapon rack</td>
+<td><code>look/props/&lt;role&gt;.yaml</code></td>
+</tr>
+<tr>
+<td>The colour behind the diorama, and the haze</td>
+<td><code>background</code> and <code>haze</code> in <code>environments/&lt;name&gt;.yaml</code></td>
+</tr>
+<tr>
+<td>The size and depth of the slab</td>
+<td><code>slab</code> in the environment file</td>
+</tr>
+<tr>
+<td>How hilly the land is, terrace and cliff heights, rock outcrops, path width</td>
+<td><code>landscape</code> in the environment file</td>
+</tr>
+<tr>
+<td>How much organic corridors and paths curve and wind, and how far cliff edges wander off the grid</td>
+<td><code>corridor_width</code>, <code>meander</code> and <code>edge_warp</code> in <code>landscape</code></td>
+</tr>
+<tr>
+<td>Cave rock height, grotto grass, light shafts</td>
+<td><code>caves</code> in the environment file</td>
+</tr>
+<tr>
+<td>How much water there is and how deep</td>
+<td><code>water</code> in the environment file</td>
+</tr>
+<tr>
+<td>Autumn trees and old tall trees</td>
+<td><code>forest</code> in the environment file</td>
+</tr>
+<tr>
+<td>Which themes an environment's rooms use</td>
+<td><code>themes</code> in the environment file</td>
+</tr>
+<tr>
+<td>One room theme's light, floor, decor, plants or flooding</td>
+<td><code>themes/&lt;theme&gt;.yaml</code></td>
+</tr>
+<tr>
+<td>One room template's theme, walls, slot props or any theme key, wherever it is placed</td>
+<td>add <code>rooms/&lt;template-id&gt;.yaml</code></td>
+</tr>
+<tr>
+<td>Turn a part of the build off, such as the forest, nature scatter or decor, for an environment or one room template</td>
+<td><code>passes</code> in the environment file or the room file</td>
+</tr>
+<tr>
+<td>Town grass, roads, square and water colours, the town slab, storey height</td>
+<td><code>towns/town.yaml</code></td>
+</tr>
+<tr>
+<td>A building style's colours, flat roofs or stilts</td>
+<td><code>towns/styles/&lt;style&gt;.yaml</code></td>
+</tr>
+<tr>
+<td>Replace a building or landmark with a model</td>
+<td>add <code>towns/models/&lt;kind&gt;.yaml</code></td>
+</tr>
+<tr>
+<td>Build one kind of building differently in one style, such as inns from a model</td>
+<td><code>kinds</code> in <code>towns/styles/&lt;style&gt;.yaml</code></td>
+</tr>
+</tbody>
+</table>
+<p>Decor <code>model</code> in a theme can name a model in the building model folder, a <code>res://</code> path to any model in the project,
+a procedural plant (<code>grass</code>, <code>fern</code>, <code>mushrooms</code>), a cave prop (<code>stalagmite</code>, <code>crystals</code>), or a prop a programmer
+registered with <code>PieceBuilders.Register</code>.</p>
+<p>Which style a town uses, and which buildings and landmarks it has, come from the town generator's
+<code>src/fields/Data/settlements.yaml</code>, not from the look.</p>
+<h2 id="what-needs-code">What needs code</h2>
+<p>The files set colours, sizes, models and amounts. These need C#:</p>
+<ul>
+<li>A prop, kit piece, building or landmark shaped in code instead of a model. Register a builder with
+<code>PieceBuilders.Register</code> and name it in a theme, kit, room or town style file. See the <a href="recipes.html">recipes</a>.</li>
+<li>An extra build step, such as a light in every room. Register a pass with <code>LevelPasses.Register</code>. See
+<a href="internals.html#add-a-pass">Add a pass</a>.</li>
+<li>A kit rule beyond the built-in ones, such as &quot;only in crypt rooms&quot;. Use <code>KitRules.Register</code>.</li>
+<li>A third environment beside <code>dungeon</code> and <code>nature</code>. <code>LevelEnvironment</code> is an enum, so this changes the framework.</li>
+<li>A new kind of thing in a level, such as a new hazard look or a new water feature, or a control that has no key yet.
+See <a href="internals.html">How the level look works</a>.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

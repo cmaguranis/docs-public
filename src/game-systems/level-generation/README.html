@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Generate a level from a catalog | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Generate a level from a catalog | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="generate-a-level-from-a-catalog">Generate a level from a catalog</h1>
+
+<p>Reference <code>level-generation.csproj</code> and install <a href="../../framework/clingo/README.html">Clingo</a> to generate a seeded level with a mission, bound controls, and a validated physical layout. The generator reads your catalog and context. The dungeon preset (<code>game/dungeon/README.md</code>) is Crawl's first context.</p>
+<pre><code class="lang-csharp">using Crawl.LevelGeneration;
+
+var catalog = LevelCatalog.Load(&quot;data/level-generation&quot;, &quot;dungeon&quot;);
+var request = new GraphRunRequest { Seed = 42, Encounter = &quot;locked_control_chamber&quot; };
+var run = LevelRealizationPlan.Generate(catalog, request, finishSeed: 7);
+Console.WriteLine(run.Level?.Mission.Objective ?? run.Record.Failure?.Reason);
+// traverse
+</code></pre>
+<p>Use <code>run.Level</code> to start the session at <code>Spawn</code> with <code>RunSeed</code>, then bind the mission slots to the placed feature IDs in <code>Map</code>. Inspect <code>run.Record</code> for generation attempts and diagnostics. The layout seed controls the mission, placements, and geometry. The separate finish seed chooses compatible wall profiles.</p>
+<h2 id="fit-stairs-between-stories">Fit stairs between stories</h2>
+<p>Pass your authored <code>StairPieceDefinition</code> list as the third argument to <code>LevelCatalog.Load</code> to fit composed stairs. The generator fits two rising flights with one straight, quarter-turn, or switchback landing. It retries a placement when the complete chain, including its headroom, cannot fit. A bound moving lift keeps its aligned shaft.</p>
+<p>Read the fitted pieces from <code>run.Level.Map.Tiles.Corridors</code>. Each corridor's <code>Stairs</code> gives the two approach sockets, each piece's selected exit in local coordinates (<code>PlacedStairPiece.SelectedExit</code>), and the three-dimensional walk length in map units. <code>Reservation</code> contains the transformed solids and required headroom. <code>SlabCutouts</code> gives the exact portions of the upper slab to remove from both rendering and collision. <code>FloorOpenings</code> identifies the affected upper tiles. The remaining deck supports the upper approach. Consecutive stairs can share a landing tile when their active sockets line up and a continuous strip of floor and headroom connects them.</p>
+<h2 id="forecast-patrols">Forecast patrols</h2>
+<p>Supply an <code>actorProfile</code> callback to <code>LevelCatalog.Load</code> to attach an authored actor ID and walking speed to each NPC placement. The generator records patrol travel and watch intervals in <code>LevelFeature.PatrolForecast</code>. It uses fitted stairs’ walk lengths, the supplied <code>metresPerCell</code>, and the <code>playerWalkingSpeedMetresPerSecond</code> estimate to sample departures for crossing diagnostics.</p>
+<h2 id="supply-a-context">Supply a context</h2>
+<p>Organize shared content under <code>base/</code> and your context under a sibling directory. Use one YAML file per objective, control, blueprint, or encounter, with a name matching its ID. A context can add entries and replace entries by ID. It can also replace named progression, topology, and stocking templates under <code>templates/</code>, and supply room plans under <code>prefabs/</code>.</p>
+<p>Set template names in <code>base/defaults.yaml</code> and override individual names in the context's <code>defaults.yaml</code>. Explicit request selections take precedence. A named encounter can supply its own progression template.</p>
+<p>For a clearable passage, use an entrance or connection blueprint that realizes <code>obstructed_passage</code>. The mission planner binds a required obstruction to a crossing. After growth and site claims, stocking can use an unclaimed crossing outside the mission walk. The fitter checks that closing its threshold cuts off the far room or lengthens travel around a loop. Final validation repeats the check with placed solids and walks the mission with all optional obstructions closed. A switch or plate linked to a <code>local_barrier</code> uses the same placement checks. Its trigger must be reachable while the barrier is closed. See the movable obstruction (<code>data/level-generation/base/blueprints/movable_obstruction.yaml</code>) and pressure plate mechanism (<code>data/level-generation/base/blueprints/pressure_plate_mechanism.yaml</code>).</p>
+<p>The generator reuses room prefabs, <a href="../../framework/generators/README.html">weighted selection</a>, and constrained WFC (<code>Wfc/</code>). Its output describes how features are related and where they go. The <a href="../../godot/level-rendering/README.html">Godot renderer</a> builds the mesh and collision. Your game binds the placed features to its doors, interactions, actors, and objectives.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

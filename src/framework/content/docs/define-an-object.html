@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Define an object | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Define an object | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../index.html">
+            <img id="logo" class="svg" src="../../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="define-an-object">Define an object</h1>
+
+<p>Give a YAML object definition a component and a tag, then apply the definition to an entity and query its tag.</p>
+<pre><code class="lang-yaml">objects:
+  scout:
+    stamina: { value: 3 }
+    tags: [light-armour]
+</code></pre>
+<p>This example binds <code>stamina</code> to your C# component. The built-in <code>Tags</code> projector exposes <code>light-armour</code> to
+rules as <code>light_armour</code>. The code uses the namespaces <code>Crawl.Content</code>,
+<code>Crawl.Entities</code>, <code>Crawl.Grounding</code>, <code>Crawl.Core</code> and <code>Crawl.State</code>.
+<a href="../../entities/docs/add-a-component.html">Add a component</a> · <a href="../../grounding/docs/add-a-rule-set.html">Add a rule set</a></p>
+<h2 id="1-declare-the-component">1. Declare the component</h2>
+<p>The record's constructor parameters become the YAML fields. Put range checks in the record so a bad value fails at
+startup and names its field.</p>
+<pre><code class="lang-csharp">public sealed record Stamina(int Value) : IComponent;
+</code></pre>
+<h2 id="2-register-it-under-a-key">2. Register it under a key</h2>
+<p><code>ComponentRegistry</code> gives the type the key that the sheet uses. A key is lowercase words joined by hyphens and starts
+with a letter, such as <code>stamina</code> or <code>exchange-ready</code>. A field is the parameter name in underscore case, so
+<code>CanEngage</code> is <code>can_engage</code>. The key <code>tags</code> is reserved, and registering it or the <code>Tags</code> type throws
+<code>ArgumentException</code>.</p>
+<pre><code class="lang-csharp">var components = new ComponentRegistry().Register&lt;Stamina&gt;(&quot;stamina&quot;);
+</code></pre>
+<h2 id="3-write-the-object">3. Write the object</h2>
+<p>Add the object to the sheet at the top of this page. A sheet is one document with a single <code>objects</code> mapping. Each
+object maps component keys to values. <code>tags</code> is a list of names, and a name is lowercase words joined by hyphens. Use
+one sheet for each catalog, such as <code>objects.yaml</code> next to <code>interactions.yaml</code>. An object with no components, such as
+<code>statue: {}</code>, is valid.</p>
+<p>To give the object a name that players see, add the reserved <code>display-name</code> key with a Fluent key, and add the message
+to each locale's Fluent files. Interaction labels then name the scout instead of showing its short ID.</p>
+<pre><code class="lang-yaml">objects:
+  scout:
+    display-name: object-scout
+    stamina: { value: 3 }
+    tags: [light-armour]
+</code></pre>
+<pre><code class="lang-ftl">object-scout = the scout
+</code></pre>
+<h2 id="4-compile-the-sheet-and-apply-it">4. Compile the sheet and apply it</h2>
+<p><code>Compile</code> checks every object when the scene starts, so a typo fails there and not mid-game. <code>Apply</code> sets each
+component on an entity. A scene module does both in <code>InitializeWorld</code>, because the scene already created the entities.
+Name the object on the <code>SceneActor</code> with its <strong>Object</strong> property, and the module applies it to each actor that has one.</p>
+<pre><code class="lang-csharp">public void InitializeWorld(BaseGameScene scene, WorldState world, IReadOnlyList&lt;SpawnedActor&gt; actors)
+{
+  var objects = ObjectCatalog.Compile([new ContentSource(&quot;objects.yaml&quot;, yaml)], components);
+  foreach (var spawned in actors.Where(spawned =&gt; spawned.Definition.Object.Length != 0))
+  {
+    objects.Apply(spawned.Definition.Object, world.Entities, spawned.Entity);
+  }
+}
+</code></pre>
+<p><code>yaml</code> is the text of the sheet. In a Godot project, read it with <code>Godot.FileAccess.GetFileAsString</code>, as the exchange
+module does. Exchange module (<code>Tests/ExchangeFixture.cs</code>)</p>
+<h2 id="5-read-the-tag-from-a-rule">5. Read the tag from a rule</h2>
+<p>The grounding library projects every <code>Tags</code> component as <code>tag(Entity, name)</code> facts, with hyphens in the name turned
+into underscores. You register nothing. Declare <code>Relations.Tag</code> in the rule set's <code>reads</code> and write the tag as
+<code>light_armour</code>.</p>
+<pre><code class="lang-csharp">var quick = new Relation(&quot;quick&quot;, Arg.Entity);
+var rules = RuleSet.Load(
+  &quot;quick.lp&quot;,
+  &quot;quick(E) :- tag(E, light_armour). #show quick/1.&quot;,
+  [Relations.Tag],
+  [quick]);
+</code></pre>
+<p>Return the same rule set from the module's <code>RuleSets</code>, as in <a href="../../grounding/docs/add-a-rule-set.html">Add a rule set</a>.
+The fixture's <code>exchange</code> interaction does this with <code>tag(opponent, armoured)</code> in its <code>requires</code> list, so an exchange is
+offered only against an opponent whose object lists <code>armoured</code>. An interaction compiles such a pattern into a rule for
+you. Fixture interaction (<code>Tests/fixtures/exchange/interactions.yaml</code>) ·
+<a href="author-an-interaction.html">Author an interaction</a></p>
+<h2 id="6-test-it">6. Test it</h2>
+<p>This test compiles the sheet, applies the object and asks the rule. It needs clingo, like every test that loads a
+rule set.</p>
+<pre><code class="lang-csharp">public sealed class ScoutObjectTests
+{
+  private const string Yaml = &quot;&quot;&quot;
+    objects:
+      scout:
+        stamina: { value: 3 }
+        tags: [light-armour]
+      statue: {}
+    &quot;&quot;&quot;;
+
+  [Fact]
+  public void The_scout_has_stamina_and_the_rule_reads_its_tag()
+  {
+    var components = new ComponentRegistry().Register&lt;Stamina&gt;(&quot;stamina&quot;);
+    var objects = ObjectCatalog.Compile([new ContentSource(&quot;objects.yaml&quot;, Yaml)], components);
+    var world = new WorldState(new UidAllocator());
+    var scout = world.Entities.Create().Id;
+    var statue = world.Entities.Create().Id;
+    objects.Apply(&quot;scout&quot;, world.Entities, scout);
+    objects.Apply(&quot;statue&quot;, world.Entities, statue);
+    var quick = new Relation(&quot;quick&quot;, Arg.Entity);
+    var rules = RuleSet.Load(
+      &quot;quick.lp&quot;, &quot;quick(E) :- tag(E, light_armour). #show quick/1.&quot;, [Relations.Tag], [quick]);
+    ISolver solver = new WorldSolver(world, [rules], new FactProjectors([]));
+
+    var answer = solver.Solve(null, rules, [], 1);
+
+    Assert.Equal([&quot;scout&quot;, &quot;statue&quot;], objects.Ids);
+    Assert.Equal(new Stamina(3), world.Entities.Get(scout).Get&lt;Stamina&gt;());
+    Assert.True(world.Entities.Get(scout).Get&lt;Tags&gt;().Has(&quot;light-armour&quot;));
+    Assert.True(answer.Holds(Fact.Of(quick, scout)));
+    Assert.False(answer.Holds(Fact.Of(quick, statue)));
+  }
+}
+</code></pre>
+<p>The test passes. <code>scout</code> has <code>Stamina { Value = 3 }</code> and the tag <code>light-armour</code>, the rule derives <code>quick</code> for it, and
+<code>statue</code> has neither, so the rule derives nothing for it.</p>
+<h2 id="try-the-errors">Try the errors</h2>
+<p>Each change below fails at compile time with a <code>FormatException</code>. The prefix is <code>objects.yaml, line N, object 'scout'</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Message after the prefix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stamina: { value: evil }</code></td>
+<td><code>component 'stamina', field 'value': expected an integer, got 'evil'</code></td>
+</tr>
+<tr>
+<td><code>stamina: { valu: 3 }</code></td>
+<td><code>component 'stamina', field 'valu': unknown field. Expected fields: 'value'</code></td>
+</tr>
+<tr>
+<td><code>armor: { value: 1 }</code></td>
+<td><code>Unknown component 'armor'. Known components: 'display-name', 'inventory', 'stamina', 'tags'.</code></td>
+</tr>
+<tr>
+<td><code>tags: [light-armour, Heavy Armour]</code></td>
+<td><code>field 'tags[1]': 'Heavy Armour' is not a valid tag. Use lowercase words joined by hyphens, starting with a letter. (Parameter 'names')</code></td>
+</tr>
+</tbody>
+</table>
+<p>A second <code>scout</code> in another source fails with <code>Duplicate object ID 'scout' (also in objects.yaml, line 2).</code> after the
+second source's name, line and object. <code>Apply</code> throws <code>KeyNotFoundException</code> for an object ID that the catalog does not
+define.</p>
+<p><a href="../README.html#object-definitions">Content library</a> · <a href="../../grounding/README.html#tags">Tags</a> ·
+Object catalog tests (<code>src/tests/content.Tests/ObjectCatalogTests.cs</code>)</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

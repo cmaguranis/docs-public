@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class SceneActor | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class SceneActor | Crawl3 ">
+      
+      <meta name="description" content="Describes an actor that a game scene creates when it enters the tree.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl3.Framework.SceneActor' data-commentid='T:Crawl3.Framework.SceneActor' id='Crawl3_Framework_SceneActor'>Class SceneActor    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/framework/SceneActor.cs#L6'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl3.Framework.html'>Crawl3.Framework</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl3.dll</dd></dl>
+</div><p>Describes an actor that a game scene creates when it enters the tree.</p>
+<pre><code class='lang-csharp'>[GlobalClass]
+[ScriptPath(&quot;res://addons/crawl/runtime/framework/SceneActor.cs&quot;)]
+public class SceneActor : Resource, IDisposable</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+GodotObject
+</div>
+<div>
+RefCounted
+</div>
+<div>
+Resource
+</div>
+<div>
+<a href='Crawl3.Framework.SceneActor.html'>SceneActor</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.idisposable'>IDisposable</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+Resource._GetRid()
+</div>
+<div>
+Resource._ResetState()
+</div>
+<div>
+Resource._SetPathCache(string)
+</div>
+<div>
+Resource._SetupLocalToScene()
+</div>
+<div>
+Resource.TakeOverPath(string)
+</div>
+<div>
+Resource.SetPathCache(string)
+</div>
+<div>
+Resource.GetRid()
+</div>
+<div>
+Resource.GetLocalScene()
+</div>
+<div>
+Resource.SetupLocalToScene()
+</div>
+<div>
+Resource.ResetState()
+</div>
+<div>
+Resource.SetIdForPath(string, string)
+</div>
+<div>
+Resource.GetIdForPath(string)
+</div>
+<div>
+Resource.IsBuiltIn()
+</div>
+<div>
+Resource.GenerateSceneUniqueId()
+</div>
+<div>
+Resource.EmitChanged()
+</div>
+<div>
+Resource.Duplicate(bool)
+</div>
+<div>
+Resource.DuplicateDeep(Resource.DeepDuplicateMode)
+</div>
+<div>
+Resource.CopyFromResource(Resource)
+</div>
+<div>
+Resource.EmitSignalChanged()
+</div>
+<div>
+Resource.EmitSignalSetupLocalToSceneRequested()
+</div>
+<div>
+Resource.InvokeGodotClassMethod(in godot_string_name, NativeVariantPtrArgs, out godot_variant)
+</div>
+<div>
+Resource.HasGodotClassMethod(in godot_string_name)
+</div>
+<div>
+Resource.HasGodotClassSignal(in godot_string_name)
+</div>
+<div>
+Resource.ResourceLocalToScene
+</div>
+<div>
+Resource.ResourcePath
+</div>
+<div>
+Resource.ResourceName
+</div>
+<div>
+Resource.ResourceSceneUniqueId
+</div>
+<div>
+Resource.Changed
+</div>
+<div>
+Resource.SetupLocalToSceneRequested
+</div>
+<div>
+RefCounted.InitRef()
+</div>
+<div>
+RefCounted.Reference()
+</div>
+<div>
+RefCounted.Unreference()
+</div>
+<div>
+RefCounted.GetReferenceCount()
+</div>
+<div>
+RefCounted.InvokeGodotClassMethod(in godot_string_name, NativeVariantPtrArgs, out godot_variant)
+</div>
+<div>
+RefCounted.HasGodotClassMethod(in godot_string_name)
+</div>
+<div>
+RefCounted.HasGodotClassSignal(in godot_string_name)
+</div>
+<div>
+GodotObject.NotificationPostinitialize
+</div>
+<div>
+GodotObject.NotificationPredelete
+</div>
+<div>
+GodotObject.NotificationExtensionReloaded
+</div>
+<div>
+GodotObject.InstanceFromId(ulong)
+</div>
+<div>
+GodotObject.IsInstanceIdValid(ulong)
+</div>
+<div>
+GodotObject.IsInstanceValid(GodotObject?)
+</div>
+<div>
+GodotObject.WeakRef(GodotObject?)
+</div>
+<div>
+GodotObject.Dispose()
+</div>
+<div>
+GodotObject.Dispose(bool)
+</div>
+<div>
+GodotObject.ToString()
+</div>
+<div>
+GodotObject.ToSignal(GodotObject, StringName)
+</div>
+<div>
+GodotObject._Get(StringName)
+</div>
+<div>
+GodotObject._GetPropertyList()
+</div>
+<div>
+GodotObject._IterGet(Variant)
+</div>
+<div>
+GodotObject._IterInit(Array)
+</div>
+<div>
+GodotObject._IterNext(Array)
+</div>
+<div>
+GodotObject._Notification(int)
+</div>
+<div>
+GodotObject._PropertyCanRevert(StringName)
+</div>
+<div>
+GodotObject._PropertyGetRevert(StringName)
+</div>
+<div>
+GodotObject._Set(StringName, Variant)
+</div>
+<div>
+GodotObject._ValidateProperty(Dictionary)
+</div>
+<div>
+GodotObject.Free()
+</div>
+<div>
+GodotObject.GetClass()
+</div>
+<div>
+GodotObject.IsClass(StringName)
+</div>
+<div>
+GodotObject.Set(StringName, Variant)
+</div>
+<div>
+GodotObject.Get(StringName)
+</div>
+<div>
+GodotObject.SetIndexed(NodePath, Variant)
+</div>
+<div>
+GodotObject.GetIndexed(NodePath)
+</div>
+<div>
+GodotObject.GetPropertyList()
+</div>
+<div>
+GodotObject.GetMethodList()
+</div>
+<div>
+GodotObject.PropertyCanRevert(StringName)
+</div>
+<div>
+GodotObject.PropertyGetRevert(StringName)
+</div>
+<div>
+GodotObject.Notification(int, bool)
+</div>
+<div>
+GodotObject.GetInstanceId()
+</div>
+<div>
+GodotObject.SetScript(Variant)
+</div>
+<div>
+GodotObject.GetScript()
+</div>
+<div>
+GodotObject.SetMeta(StringName, Variant)
+</div>
+<div>
+GodotObject.RemoveMeta(StringName)
+</div>
+<div>
+GodotObject.GetMeta(StringName, Variant)
+</div>
+<div>
+GodotObject.HasMeta(StringName)
+</div>
+<div>
+GodotObject.GetMetaList()
+</div>
+<div>
+GodotObject.AddUserSignal(string, Array)
+</div>
+<div>
+GodotObject.HasUserSignal(StringName)
+</div>
+<div>
+GodotObject.RemoveUserSignal(StringName)
+</div>
+<div>
+GodotObject.EmitSignal(StringName, params Variant[])
+</div>
+<div>
+GodotObject.EmitSignal(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+GodotObject.Call(StringName, params Variant[])
+</div>
+<div>
+GodotObject.Call(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+GodotObject.CallDeferred(StringName, params Variant[])
+</div>
+<div>
+GodotObject.CallDeferred(StringName, ReadOnlySpan&lt;Variant&gt;)
+</div>
+<div>
+GodotObject.SetDeferred(StringName, Variant)
+</div>
+<div>
+GodotObject.Callv(StringName, Array)
+</div>
+<div>
+GodotObject.HasMethod(StringName)
+</div>
+<div>
+GodotObject.GetMethodArgumentCount(StringName)
+</div>
+<div>
+GodotObject.HasSignal(StringName)
+</div>
+<div>
+GodotObject.GetSignalList()
+</div>
+<div>
+GodotObject.GetSignalConnectionList(StringName)
+</div>
+<div>
+GodotObject.GetIncomingConnections()
+</div>
+<div>
+GodotObject.Connect(StringName, Callable, uint)
+</div>
+<div>
+GodotObject.Disconnect(StringName, Callable)
+</div>
+<div>
+GodotObject.IsConnected(StringName, Callable)
+</div>
+<div>
+GodotObject.HasConnections(StringName)
+</div>
+<div>
+GodotObject.SetBlockSignals(bool)
+</div>
+<div>
+GodotObject.IsBlockingSignals()
+</div>
+<div>
+GodotObject.NotifyPropertyListChanged()
+</div>
+<div>
+GodotObject.SetMessageTranslation(bool)
+</div>
+<div>
+GodotObject.CanTranslateMessages()
+</div>
+<div>
+GodotObject.Tr(StringName, StringName)
+</div>
+<div>
+GodotObject.TrN(StringName, StringName, int, StringName)
+</div>
+<div>
+GodotObject.GetTranslationDomain()
+</div>
+<div>
+GodotObject.SetTranslationDomain(StringName)
+</div>
+<div>
+GodotObject.IsQueuedForDeletion()
+</div>
+<div>
+GodotObject.CancelFree()
+</div>
+<div>
+GodotObject.EmitSignalScriptChanged()
+</div>
+<div>
+GodotObject.EmitSignalPropertyListChanged()
+</div>
+<div>
+GodotObject.InvokeGodotClassMethod(in godot_string_name, NativeVariantPtrArgs, out godot_variant)
+</div>
+<div>
+GodotObject.HasGodotClassMethod(in godot_string_name)
+</div>
+<div>
+GodotObject.HasGodotClassSignal(in godot_string_name)
+</div>
+<div>
+GodotObject.NativeInstance
+</div>
+<div>
+GodotObject.ScriptChanged
+</div>
+<div>
+GodotObject.PropertyListChanged
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone'>object.MemberwiseClone()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl3.Framework.SceneActor.DriveFigureFromBody' data-commentid='P:Crawl3.Framework.SceneActor.DriveFigureFromBody' id='Crawl3_Framework_SceneActor_DriveFigureFromBody'>DriveFigureFromBody    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/framework/SceneActor.cs#L19'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Lets a physics body under the scene root move this actor's figure through its parent transform.</p>
+<pre><code class='lang-csharp'>[Export(PropertyHint.None, &quot;&quot;)]
+public bool DriveFigureFromBody { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h4 class='section'>Remarks</h4><p>The figures module leaves position and facing playback to that body.</p>
+<h3 class='section api' data-uid='Crawl3.Framework.SceneActor.Extensions' data-commentid='P:Crawl3.Framework.SceneActor.Extensions' id='Crawl3_Framework_SceneActor_Extensions'>Extensions    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/framework/SceneActor.cs#L30'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Settings that other addons attach to this actor, at most one resource of each type. The AI addon's
+<code>ActorBrain</code> is one. The scene module of the addon that defines a type reads it with <span class="xref">Crawl3.Framework.SceneActor.Extension``1</span>.</p>
+<pre><code class='lang-csharp'>[Export(PropertyHint.None, &quot;&quot;)]
+public Array&lt;Resource&gt; Extensions { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> Array&lt;Resource&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Framework.SceneActor.MarkerPath' data-commentid='P:Crawl3.Framework.SceneActor.MarkerPath' id='Crawl3_Framework_SceneActor_MarkerPath'>MarkerPath    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/framework/SceneActor.cs#L10'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Path from the scene root to a marker that supplies the spawn position and facing.</p>
+<pre><code class='lang-csharp'>[Export(PropertyHint.None, &quot;&quot;)]
+public NodePath MarkerPath { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> NodePath  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Framework.SceneActor.Object' data-commentid='P:Crawl3.Framework.SceneActor.Object' id='Crawl3_Framework_SceneActor_Object'>Object    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/framework/SceneActor.cs#L23'><i class='bi bi-code-slash'></i></a></h3>
+ <p>ID of the object definition whose components a scene module gives this actor. An empty value names none.</p>
+<pre><code class='lang-csharp'>[Export(PropertyHint.None, &quot;&quot;)]
+public string Object { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl3.Framework.SceneActor.VisualPreset' data-commentid='P:Crawl3.Framework.SceneActor.VisualPreset' id='Crawl3_Framework_SceneActor_VisualPreset'>VisualPreset    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/framework/SceneActor.cs#L14'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Character preset ID. An empty value creates the actor without a visual.</p>
+<pre><code class='lang-csharp'>[Export(PropertyHint.None, &quot;&quot;)]
+public string VisualPreset { get; set; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl3.Framework.SceneActor.Extension``1' data-commentid='M:Crawl3.Framework.SceneActor.Extension``1' id='Crawl3_Framework_SceneActor_Extension__1'>Extension&lt;T&gt;()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/addons/crawl/runtime/framework/SceneActor.cs#L36'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Finds the first resource of type <code class="typeparamref">T</code> in <span class="xref">Crawl3.Framework.SceneActor.Extensions</span>.</p>
+<pre><code class='lang-csharp'>public T? Extension&lt;T&gt;() where T : Resource</code></pre><h4 class='section'>Returns</h4><dl class='parameters'><dt> T?  </dt>
+<dd>
+
+
+<p>The resource, or null when the actor has none of that type.</p>
+
+</dd></dl><h4 class='section'>Type Parameters</h4><dl class='parameters'><dt><code>T</code>   </dt>
+<dd>
+
+
+<p>The extension resource type an addon defines.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

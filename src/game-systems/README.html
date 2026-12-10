@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Game systems (src/game-systems) | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Game systems (src/game-systems) | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="game-systems-srcgame-systems">Game systems (<code>src/game-systems</code>)</h1>
+
+<p>Assemble composed, reusable roguelike gameplay systems on top of <a href="../framework/README.html"><code>src/framework/</code></a> without depending on Godot or Crawl's game assets.</p>
+<h2 id="libraries">Libraries</h2>
+<table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Assembly</th>
+<th>Namespace</th>
+<th>What it provides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="level-generation/README.html"><code>level-generation</code></a></td>
+<td><code>Crawl.LevelGeneration</code></td>
+<td><code>Crawl.LevelGeneration</code></td>
+<td>Mission-graph composition, room prefabs and footprints (<code>Prefabs/</code>), spatial realization, validation, and constrained WFC wall/cave solving (<code>Wfc/</code>).</td>
+</tr>
+<tr>
+<td><a href="environments/README.html"><code>environments</code></a></td>
+<td><code>Crawl.Environments</code></td>
+<td><code>Crawl.Environments</code></td>
+<td>Doors, containers, switches, selectors, and activation rules (<code>Interactables/</code>), plus moving platforms, riders, and platform switches (<code>Platforms/</code>).</td>
+</tr>
+<tr>
+<td><a href="chemistry/README.html"><code>chemistry</code></a></td>
+<td><code>Crawl.Chemistry</code></td>
+<td><code>Crawl.Chemistry</code></td>
+<td>Elemental chemistry simulation (temperature, water, fire, electricity, airflow) and runtime hazard resolution (<code>Hazards/</code>).</td>
+</tr>
+<tr>
+<td><a href="inventory/README.html"><code>inventory</code></a></td>
+<td><code>Crawl.Inventory</code></td>
+<td><code>Crawl.Items</code></td>
+<td>Item definitions, immutable entity inventories, equipment slots, and transfer actions (<code>Items/</code>), plus loot tables, drops, and pickups (<code>Loot/</code>).</td>
+</tr>
+<tr>
+<td><a href="combat/README.html"><code>combat</code></a></td>
+<td><code>Crawl.Combat</code></td>
+<td><code>Crawl.Combat</code></td>
+<td>Engagement, timed orders, opening advantage, initiative scheduling, and action-stack move execution.</td>
+</tr>
+<tr>
+<td><a href="respawn/README.html"><code>respawn</code></a></td>
+<td><code>Crawl.Respawn</code></td>
+<td><code>Crawl.Respawn</code></td>
+<td>Checkpoints, lives, game-over handling, and queued entity respawns that preserve entity IDs.</td>
+</tr>
+<tr>
+<td><a href="floors/README.html"><code>floors</code></a></td>
+<td><code>Crawl.Floors</code></td>
+<td><code>Crawl.Floors</code></td>
+<td>Multi-floor run state, store/restore transitions (<code>EnterFloor</code>, <code>UseLevelLink</code>), and control-bound floor links (<code>LinkControl</code>).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="guidelines">Guidelines</h2>
+<ul>
+<li>Compose primitives from <code>src/framework/</code> rather than duplicating state, action execution, YAML binding, or ASP grounding.</li>
+<li>Keep every system reusable across games. Accept YAML catalogs, rules, and host services as inputs instead of hardcoding Crawl asset paths or scene names.</li>
+<li>Never reference <code>GodotSharp</code> from <code>src/game-systems/</code>. Put Godot mesh builders, physics queries, or node adapters in <a href="../godot/README.html"><code>src/godot/</code></a> or <a href="../../addons/crawl/README.html"><code>addons/crawl/</code></a>.</li>
+</ul>
+<p>See <a href="../README.html"><code>src/README.md</code></a> for the layer placement litmus test.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class InventoryFacts | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class InventoryFacts | Crawl3 ">
+      
+      <meta name="description" content="Projects each carried item of an  as a carries(Entity, item, Quantity) fact.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.Items.InventoryFacts' data-commentid='T:Crawl.Items.InventoryFacts' id='Crawl_Items_InventoryFacts'>Class InventoryFacts    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/inventory/Items/InventoryFacts.cs#L11'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.Items.html'>Crawl.Items</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl.Inventory.dll</dd></dl>
+</div><p>Projects each carried item of an <span class="xref">Crawl.Items.Inventory</span> as a <code>carries(Entity, item, Quantity)</code> fact.</p>
+<pre><code class='lang-csharp'>public sealed class InventoryFacts : FactProjector&lt;Inventory&gt;, IFactProjector</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.Grounding.FactProjector-1.html'>FactProjector&lt;Inventory&gt;</a>
+</div>
+<div>
+<a href='Crawl.Items.InventoryFacts.html'>InventoryFacts</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='Crawl.Grounding.IFactProjector.html'>IFactProjector</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='Crawl.Grounding.FactProjector-1.html#Crawl_Grounding_FactProjector_1_Component'>FactProjector&lt;Inventory&gt;.Component</a>
+</div>
+<div>
+<a href='Crawl.Grounding.FactProjector-1.html#Crawl_Grounding_FactProjector_1_Relations'>FactProjector&lt;Inventory&gt;.Relations</a>
+</div>
+<div>
+<a href='Crawl.Grounding.FactProjector-1.html#Crawl_Grounding_FactProjector_1_Project_Crawl_Entities_EntityId_Crawl_Entities_IComponent_'>FactProjector&lt;Inventory&gt;.Project(EntityId, IComponent)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Remarks</h2><p>Register it with the scene's other projectors so rules and interaction patterns can ask what an entity carries,
+such as <code>carries(actor, brass_key, _)</code>. Worn equipment is not carried, so it has no fact.</p>
+<h2 class='section'>Fields</h2><h3 class='section api' data-uid='Crawl.Items.InventoryFacts.Carries' data-commentid='F:Crawl.Items.InventoryFacts.Carries' id='Crawl_Items_InventoryFacts_Carries'>Carries    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/inventory/Items/InventoryFacts.cs#L17'><i class='bi bi-code-slash'></i></a></h3>
+ <p><code>carries(E, Item, Qty)</code>: entity E carries Qty copies of Item. Item is the authored ID with hyphens turned into
+underscores, so <code>brass-key</code> is <code>brass_key</code>. Qty is from 1 to <span class="xref">System.Int32.MaxValue</span>.</p>
+<pre><code class='lang-csharp'>public static readonly Relation Carries</code></pre><h4 class='section'>Field Value</h4><dl class='parameters'><dt> <a href='Crawl.Grounding.Relation.html'>Relation</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl.Items.InventoryFacts.Relations' data-commentid='P:Crawl.Items.InventoryFacts.Relations' id='Crawl_Items_InventoryFacts_Relations'>Relations    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/inventory/Items/InventoryFacts.cs#L20'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Every relation this projector may emit.</p>
+<pre><code class='lang-csharp'>public override IReadOnlyList&lt;Relation&gt; Relations { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Grounding.Relation.html'>Relation</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl.Items.InventoryFacts.Constant(System.String)' data-commentid='M:Crawl.Items.InventoryFacts.Constant(System.String)' id='Crawl_Items_InventoryFacts_Constant_System_String_'>Constant(string)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/inventory/Items/InventoryFacts.cs#L26'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Turns an authored item ID into the constant that <span class="xref">Crawl.Items.InventoryFacts.Carries</span> facts use.</p>
+<pre><code class='lang-csharp'>public static string Constant(string item)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>item</code> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The authored item ID, such as <code>brass-key</code>.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>The ID with hyphens replaced by underscores, such as <code>brass_key</code>.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentnullexception'>ArgumentNullException</a>  </dt>
+<dd>
+
+
+<p><code class="paramref">item</code> is null.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Items.InventoryFacts.Facts(Crawl.Entities.EntityId,Crawl.Items.Inventory)' data-commentid='M:Crawl.Items.InventoryFacts.Facts(Crawl.Entities.EntityId,Crawl.Items.Inventory)' id='Crawl_Items_InventoryFacts_Facts_Crawl_Entities_EntityId_Crawl_Items_Inventory_'>Facts(EntityId, Inventory)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/inventory/Items/InventoryFacts.cs#L36'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Emits one fact per carried item kind.</p>
+<pre><code class='lang-csharp'>protected override IEnumerable&lt;Fact&gt; Facts(EntityId entity, Inventory component)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>entity</code> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+<p>The entity holding the inventory.</p>
+
+</dd><dt><code>component</code> <a href='Crawl.Items.Inventory.html'>Inventory</a>  </dt>
+<dd>
+
+
+<p>The inventory.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1'>IEnumerable</a>&lt;<a href='Crawl.Grounding.Fact.html'>Fact</a>&gt;  </dt>
+<dd>
+
+
+<p>One <code>carries/3</code> fact per item kind, in ordinal item order.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

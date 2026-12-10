@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class Engagement | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class Engagement | Crawl3 ">
+      
+      <meta name="description" content="Owns the membership, opening order and initiative for one fight.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.Combat.Engagement' data-commentid='T:Crawl.Combat.Engagement' id='Crawl_Combat_Engagement'>Class Engagement    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/Engagement.cs#L47'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.Combat.html'>Crawl.Combat</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl.Combat.dll</dd></dl>
+</div><p>Owns the membership, opening order and initiative for one fight.</p>
+<pre><code class='lang-csharp'>public sealed class Engagement</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.Combat.Engagement.html'>Engagement</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Constructors</h2><h3 class='section api' data-uid='Crawl.Combat.Engagement.#ctor(System.Single,System.Boolean)' data-commentid='M:Crawl.Combat.Engagement.#ctor(System.Single,System.Boolean)' id='Crawl_Combat_Engagement__ctor_System_Single_System_Boolean_'>Engagement(float, bool)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/Engagement.cs#L60'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Creates an engagement with or without an opening order.</p>
+<pre><code class='lang-csharp'>public Engagement(float commandPoint, bool waitForOpening = true)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>commandPoint</code> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+<p>The normalized gauge value at which to offer a command.</p>
+
+</dd><dt><code>waitForOpening</code> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>Whether gauges wait for an opening order to resolve.</p>
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl.Combat.Engagement.AwaitingCommand' data-commentid='P:Crawl.Combat.Engagement.AwaitingCommand' id='Crawl_Combat_Engagement_AwaitingCommand'>AwaitingCommand    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/Engagement.cs#L67'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The entity currently due to choose a command, or null.</p>
+<pre><code class='lang-csharp'>public EntityId? AwaitingCommand { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Entities.EntityId.html'>EntityId</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Combat.Engagement.Opening' data-commentid='P:Crawl.Combat.Engagement.Opening' id='Crawl_Combat_Engagement_Opening'>Opening    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/Engagement.cs#L70'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The committed opener until its impact completes.</p>
+<pre><code class='lang-csharp'>public CombatOrder? Opening { get; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Combat.CombatOrder.html'>CombatOrder</a>?  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl.Combat.Engagement.Advance(System.TimeSpan,System.Func{Crawl.Combat.CombatOrder,System.TimeSpan},System.Func{Crawl.Entities.EntityId,System.Single})' data-commentid='M:Crawl.Combat.Engagement.Advance(System.TimeSpan,System.Func{Crawl.Combat.CombatOrder,System.TimeSpan},System.Func{Crawl.Entities.EntityId,System.Single})' id='Crawl_Combat_Engagement_Advance_System_TimeSpan_System_Func_Crawl_Combat_CombatOrder_System_TimeSpan__System_Func_Crawl_Entities_EntityId_System_Single__'>Advance(TimeSpan, Func&lt;CombatOrder, TimeSpan&gt;?, Func&lt;EntityId, float&gt;?)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/Engagement.cs#L269'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Advances preparation and waiting, returning the orders newly due for impact.</p>
+<pre><code class='lang-csharp'>public IReadOnlyList&lt;CombatOrder&gt; Advance(TimeSpan elapsed, Func&lt;CombatOrder, TimeSpan&gt;? preparationElapsed = null, Func&lt;EntityId, float&gt;? waitingRate = null)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>elapsed</code> <a href='https://learn.microsoft.com/dotnet/api/system.timespan'>TimeSpan</a>  </dt>
+<dd>
+
+
+<p>Elapsed simulation time.</p>
+
+</dd><dt><code>preparationElapsed</code> <a href='https://learn.microsoft.com/dotnet/api/system.func-2'>Func</a>&lt;<a href='Crawl.Combat.CombatOrder.html'>CombatOrder</a>, <a href='https://learn.microsoft.com/dotnet/api/system.timespan'>TimeSpan</a>&gt;?  </dt>
+<dd>
+
+
+<p>Optional elapsed scene-clock time for each order since it committed.</p>
+
+</dd><dt><code>waitingRate</code> <a href='https://learn.microsoft.com/dotnet/api/system.func-2'>Func</a>&lt;<a href='Crawl.Entities.EntityId.html'>EntityId</a>, <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>&gt;?  </dt>
+<dd>
+
+
+<p>Optional live waiting rate. A zero rate holds the current gauge.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1'>IReadOnlyList</a>&lt;<a href='Crawl.Combat.CombatOrder.html'>CombatOrder</a>&gt;  </dt>
+<dd>
+
+
+<p>Each newly due order exactly once, in participant registration order.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception'>ArgumentOutOfRangeException</a>  </dt>
+<dd>
+
+
+<p>The tick or an order's elapsed preparation time is negative.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Combat.Engagement.BeginDelivery(Crawl.Combat.CombatOrder)' data-commentid='M:Crawl.Combat.Engagement.BeginDelivery(Crawl.Combat.CombatOrder)' id='Crawl_Combat_Engagement_BeginDelivery_Crawl_Combat_CombatOrder_'>BeginDelivery(CombatOrder)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/Engagement.cs#L364'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Starts executing an ordinary order at ACT and displays its recovery gauge until delivery ends.</p>
+<pre><code class='lang-csharp'>public void BeginDelivery(CombatOrder order)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>order</code> <a href='Crawl.Combat.CombatOrder.html'>CombatOrder</a>  </dt>
+<dd>
+
+
+<p>The due order that started moving, striking or withdrawing.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Combat.Engagement.CanReach(Crawl.Combat.CombatOrder,System.Double,System.Func{Crawl.Entities.EntityId,Crawl.Entities.Position},System.Func{Crawl.Entities.Position,Crawl.Entities.Position,System.Boolean})' data-commentid='M:Crawl.Combat.Engagement.CanReach(Crawl.Combat.CombatOrder,System.Double,System.Func{Crawl.Entities.EntityId,Crawl.Entities.Position},System.Func{Crawl.Entities.Position,Crawl.Entities.Position,System.Boolean})' id='Crawl_Combat_Engagement_CanReach_Crawl_Combat_CombatOrder_System_Double_System_Func_Crawl_Entities_EntityId_Crawl_Entities_Position__System_Func_Crawl_Entities_Position_Crawl_Entities_Position_System_Boolean__'>CanReach(CombatOrder, double, Func&lt;EntityId, Position?&gt;, Func&lt;Position, Position, bool&gt;)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/Engagement.cs#L259'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Reports whether an order's living actors are within reach and have an unobstructed line.</p>
+<pre><code class='lang-csharp'>public static bool CanReach(CombatOrder order, double reach, Func&lt;EntityId, Position?&gt; locate, Func&lt;Position, Position, bool&gt; isClear)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>order</code> <a href='Crawl.Combat.CombatOrder.html'>CombatOrder</a>  </dt>
+<dd>
+
+
+<p>The committed or prospective melee order.</p>
+
+</dd><dt><code>reach</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>The maximum strike distance.</p>
+
+</dd><dt><code>locate</code> <a href='https://learn.microsoft.com/dotnet/api/system.func-2'>Func</a>&lt;<a href='Crawl.Entities.EntityId.html'>EntityId</a>, <a href='Crawl.Entities.Position.html'>Position</a>?&gt;  </dt>
+<dd>
+
+
+<p>Returns the live position of an eligible actor.</p>
+
+</dd><dt><code>isClear</code> <a href='https://learn.microsoft.com/dotnet/api/system.func-3'>Func</a>&lt;<a href='Crawl.Entities.Position.html'>Position</a>, <a href='Crawl.Entities.Position.html'>Position</a>, <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>&gt;  </dt>
+<dd>
+
+
+<p>Tests scene geometry between the positions.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>True if the order can reach its target at the time of the call.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Combat.Engagement.Complete(Crawl.Combat.CombatOrder)' data-commentid='M:Crawl.Combat.Engagement.Complete(Crawl.Combat.CombatOrder)' id='Crawl_Combat_Engagement_Complete_Crawl_Combat_CombatOrder_'>Complete(CombatOrder)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/Engagement.cs#L376'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Settles a due order and starts ordinary recovery even if the strike missed.</p>
+<pre><code class='lang-csharp'>public void Complete(CombatOrder order)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>order</code> <a href='Crawl.Combat.CombatOrder.html'>CombatOrder</a>  </dt>
+<dd>
+
+
+<p>The same committed order that just resolved.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Combat.Engagement.Contains(Crawl.Entities.EntityId)' data-commentid='M:Crawl.Combat.Engagement.Contains(Crawl.Entities.EntityId)' id='Crawl_Combat_Engagement_Contains_Crawl_Entities_EntityId_'>Contains(EntityId)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/Engagement.cs#L75'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns whether the entity is part of this fight.</p>
+<pre><code class='lang-csharp'>public bool Contains(EntityId entity)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>entity</code> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+<p>The entity to test.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>True if the entity is enrolled.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Combat.Engagement.Delay(Crawl.Entities.EntityId,System.Single)' data-commentid='M:Crawl.Combat.Engagement.Delay(Crawl.Entities.EntityId,System.Single)' id='Crawl_Combat_Engagement_Delay_Crawl_Entities_EntityId_System_Single_'>Delay(EntityId, float)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/Engagement.cs#L185'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Reduces a waiting or preparing participant's gauge without canceling its order.</p>
+<pre><code class='lang-csharp'>public void Delay(EntityId entity, float amount)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>entity</code> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+<p>The participant hit.</p>
+
+</dd><dt><code>amount</code> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+<p>Gauge units to subtract.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception'>ArgumentOutOfRangeException</a>  </dt>
+<dd>
+
+
+<p>The amount is negative or nonfinite.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Combat.Engagement.Gauge(Crawl.Entities.EntityId)' data-commentid='M:Crawl.Combat.Engagement.Gauge(Crawl.Entities.EntityId)' id='Crawl_Combat_Engagement_Gauge_Crawl_Entities_EntityId_'>Gauge(EntityId)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/Engagement.cs#L81'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Reads the current initiative gauge for an enrolled fighter.</p>
+<pre><code class='lang-csharp'>public float Gauge(EntityId entity)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>entity</code> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+<p>The enrolled fighter.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+<p>The normalized gauge from zero to one.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.generic.keynotfoundexception'>KeyNotFoundException</a>  </dt>
+<dd>
+
+
+<p>The fighter is not enrolled.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Combat.Engagement.Interrupt(Crawl.Entities.EntityId,System.Single)' data-commentid='M:Crawl.Combat.Engagement.Interrupt(Crawl.Entities.EntityId,System.Single)' id='Crawl_Combat_Engagement_Interrupt_Crawl_Entities_EntityId_System_Single_'>Interrupt(EntityId, float)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/Engagement.cs#L215'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Cancels a participant's current order and starts recovery at the supplied gauge.</p>
+<pre><code class='lang-csharp'>public bool Interrupt(EntityId entity, float gauge)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>entity</code> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+<p>The participant whose order was interrupted.</p>
+
+</dd><dt><code>gauge</code> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+<p>The new gauge below the command point.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>True if an ordinary order was canceled.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception'>ArgumentOutOfRangeException</a>  </dt>
+<dd>
+
+
+<p>The recovery gauge is invalid.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Combat.Engagement.Join(Crawl.Entities.EntityId,System.Single,System.Single,System.Boolean)' data-commentid='M:Crawl.Combat.Engagement.Join(Crawl.Entities.EntityId,System.Single,System.Single,System.Boolean)' id='Crawl_Combat_Engagement_Join_Crawl_Entities_EntityId_System_Single_System_Single_System_Boolean_'>Join(EntityId, float, float, bool)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/Engagement.cs#L89'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Adds a participant without resetting an existing member's gauge or order.</p>
+<pre><code class='lang-csharp'>public void Join(EntityId entity, float rate, float gauge = 0, bool ambushDefender = false)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>entity</code> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+<p>The entity to enroll.</p>
+
+</dd><dt><code>rate</code> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+<p>The positive amount this fighter's gauge fills per second.</p>
+
+</dd><dt><code>gauge</code> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+<p>The starting gauge. Late arrivals use zero.</p>
+
+</dd><dt><code>ambushDefender</code> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>Whether this initial defender loses its gauge when caught unaware.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception'>ArgumentOutOfRangeException</a>  </dt>
+<dd>
+
+
+<p>The rate or starting gauge is invalid.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Combat.Engagement.Leave(Crawl.Entities.EntityId)' data-commentid='M:Crawl.Combat.Engagement.Leave(Crawl.Entities.EntityId)' id='Crawl_Combat_Engagement_Leave_Crawl_Entities_EntityId_'>Leave(EntityId)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/Engagement.cs#L107'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Removes a fighter and any pending turn or unexecuted order it owns.</p>
+<pre><code class='lang-csharp'>public void Leave(EntityId entity)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>entity</code> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+<p>The departing entity.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Combat.Engagement.NextCommand' data-commentid='M:Crawl.Combat.Engagement.NextCommand' id='Crawl_Combat_Engagement_NextCommand'>NextCommand()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/Engagement.cs#L244'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Offers the next command that became ready during the previous advance.</p>
+<pre><code class='lang-csharp'>public EntityId? NextCommand()</code></pre><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.Entities.EntityId.html'>EntityId</a>?  </dt>
+<dd>
+
+
+<p>The current or next command owner, or null when the arrival queue is empty.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Combat.Engagement.PreparationOf(Crawl.Entities.EntityId,System.TimeSpan)' data-commentid='M:Crawl.Combat.Engagement.PreparationOf(Crawl.Entities.EntityId,System.TimeSpan)' id='Crawl_Combat_Engagement_PreparationOf_Crawl_Entities_EntityId_System_TimeSpan_'>PreparationOf(EntityId, TimeSpan)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/Engagement.cs#L159'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Reads an ordinary order's remaining preparation on the scene's playback clock.</p>
+<pre><code class='lang-csharp'>public CombatPreparation? PreparationOf(EntityId entity, TimeSpan elapsedSinceCommit)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>entity</code> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+<p>The actor whose preparation to read.</p>
+
+</dd><dt><code>elapsedSinceCommit</code> <a href='https://learn.microsoft.com/dotnet/api/system.timespan'>TimeSpan</a>  </dt>
+<dd>
+
+
+<p>The time the order has spent on the scene clock since commitment.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.Combat.CombatPreparation.html'>CombatPreparation</a>?  </dt>
+<dd>
+
+
+<p>The original order and time to ACT, or null outside preparation.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Combat.Engagement.ResolveOpening(Crawl.Combat.CombatOrder,Crawl.Combat.OpeningAngle,System.Boolean,System.Func{Crawl.Entities.EntityId,System.Boolean},System.Double,System.Random)' data-commentid='M:Crawl.Combat.Engagement.ResolveOpening(Crawl.Combat.CombatOrder,Crawl.Combat.OpeningAngle,System.Boolean,System.Func{Crawl.Entities.EntityId,System.Boolean},System.Double,System.Random)' id='Crawl_Combat_Engagement_ResolveOpening_Crawl_Combat_CombatOrder_Crawl_Combat_OpeningAngle_System_Boolean_System_Func_Crawl_Entities_EntityId_System_Boolean__System_Double_System_Random_'>ResolveOpening(CombatOrder, OpeningAngle, bool, Func&lt;EntityId, bool&gt;, double, Random)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/Engagement.cs#L322'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Resolves a due opening with live conditions and applies its initiative advantage once.</p>
+<pre><code class='lang-csharp'>public OpeningStrike? ResolveOpening(CombatOrder order, OpeningAngle liveAngle, bool canReach, Func&lt;EntityId, bool&gt; aware, double flankChance, Random random)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>order</code> <a href='Crawl.Combat.CombatOrder.html'>CombatOrder</a>  </dt>
+<dd>
+
+
+<p>The opening order that just reached its marker.</p>
+
+</dd><dt><code>liveAngle</code> <a href='Crawl.Combat.OpeningAngle.html'>OpeningAngle</a>  </dt>
+<dd>
+
+
+<p>The direction of the strike at the marker.</p>
+
+</dd><dt><code>canReach</code> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>Whether the strike can reach its living target through current geometry.</p>
+
+</dd><dt><code>aware</code> <a href='https://learn.microsoft.com/dotnet/api/system.func-2'>Func</a>&lt;<a href='Crawl.Entities.EntityId.html'>EntityId</a>, <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>&gt;  </dt>
+<dd>
+
+
+<p>Whether an enrolled defender has identified this attacker.</p>
+
+</dd><dt><code>flankChance</code> <a href='https://learn.microsoft.com/dotnet/api/system.double'>double</a>  </dt>
+<dd>
+
+
+<p>The probability that an eligible flank earns advantage.</p>
+
+</dd><dt><code>random</code> <a href='https://learn.microsoft.com/dotnet/api/system.random'>Random</a>  </dt>
+<dd>
+
+
+<p>The session's random stream.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='Crawl.Combat.OpeningStrike.html'>OpeningStrike</a>?  </dt>
+<dd>
+
+
+<p>The resolved opening, or null if this is not a due opening order.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Combat.Engagement.TryCommit(Crawl.Combat.CombatOrder,System.Boolean)' data-commentid='M:Crawl.Combat.Engagement.TryCommit(Crawl.Combat.CombatOrder,System.Boolean)' id='Crawl_Combat_Engagement_TryCommit_Crawl_Combat_CombatOrder_System_Boolean_'>TryCommit(CombatOrder, bool)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/Engagement.cs#L145'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Commits an ordinary order for the fighter currently at the command point.</p>
+<pre><code class='lang-csharp'>public bool TryCommit(CombatOrder order, bool allowAbsentTarget = false)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>order</code> <a href='Crawl.Combat.CombatOrder.html'>CombatOrder</a>  </dt>
+<dd>
+
+
+<p>The order that fighter chose.</p>
+
+</dd><dt><code>allowAbsentTarget</code> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>Whether the order can affect an entity outside initiative, such as a fallen ally.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>Whether the engagement accepted the order.</p>
+
+</dd></dl><h4 class='section'>Remarks</h4><p>Self-targeted orders use the same actor and target ID.</p>
+<h3 class='section api' data-uid='Crawl.Combat.Engagement.TryCommitOpening(Crawl.Combat.CombatOrder,Crawl.Combat.OpeningAngle)' data-commentid='M:Crawl.Combat.Engagement.TryCommitOpening(Crawl.Combat.CombatOrder,Crawl.Combat.OpeningAngle)' id='Crawl_Combat_Engagement_TryCommitOpening_Crawl_Combat_CombatOrder_Crawl_Combat_OpeningAngle_'>TryCommitOpening(CombatOrder, OpeningAngle)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/Engagement.cs#L129'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Commits the one opening order for this engagement.</p>
+<pre><code class='lang-csharp'>public bool TryCommitOpening(CombatOrder order, OpeningAngle candidate = OpeningAngle.Front)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>order</code> <a href='Crawl.Combat.CombatOrder.html'>CombatOrder</a>  </dt>
+<dd>
+
+
+<p>The order from the player or NPC.</p>
+
+</dd><dt><code>candidate</code> <a href='Crawl.Combat.OpeningAngle.html'>OpeningAngle</a>  </dt>
+<dd>
+
+
+<p>The direction of the attack at commitment.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>Whether the engagement accepted the order.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Combat.Engagement.TryInterruptPreparation(Crawl.Combat.CombatOrder,System.TimeSpan,System.Single)' data-commentid='M:Crawl.Combat.Engagement.TryInterruptPreparation(Crawl.Combat.CombatOrder,System.TimeSpan,System.Single)' id='Crawl_Combat_Engagement_TryInterruptPreparation_Crawl_Combat_CombatOrder_System_TimeSpan_System_Single_'>TryInterruptPreparation(CombatOrder, TimeSpan, float)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/Engagement.cs#L177'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Cancels the expected order if it is still preparing. The caller chooses which moves can be canceled.</p>
+<pre><code class='lang-csharp'>public bool TryInterruptPreparation(CombatOrder expectedOrder, TimeSpan elapsedSinceCommit, float recoveryGauge)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>expectedOrder</code> <a href='Crawl.Combat.CombatOrder.html'>CombatOrder</a>  </dt>
+<dd>
+
+
+<p>The original order selected by the caller.</p>
+
+</dd><dt><code>elapsedSinceCommit</code> <a href='https://learn.microsoft.com/dotnet/api/system.timespan'>TimeSpan</a>  </dt>
+<dd>
+
+
+<p>The time that order has spent on the scene clock since commitment.</p>
+
+</dd><dt><code>recoveryGauge</code> <a href='https://learn.microsoft.com/dotnet/api/system.single'>float</a>  </dt>
+<dd>
+
+
+<p>The new gauge below the command point.</p>
+
+</dd></dl><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.boolean'>bool</a>  </dt>
+<dd>
+
+
+<p>True if the expected order was canceled.</p>
+
+</dd></dl><h4 class='section'>Exceptions</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception'>ArgumentOutOfRangeException</a>  </dt>
+<dd>
+
+
+<p>The expected order is preparing and the recovery gauge is invalid.</p>
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Combat.Engagement.Wait(Crawl.Entities.EntityId)' data-commentid='M:Crawl.Combat.Engagement.Wait(Crawl.Entities.EntityId)' id='Crawl_Combat_Engagement_Wait_Crawl_Entities_EntityId_'>Wait(EntityId)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/combat/Engagement.cs#L233'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Returns a fighter to its waiting gauge after it passes a command.</p>
+<pre><code class='lang-csharp'>public void Wait(EntityId entity)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>entity</code> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+<p>The fighter that passed.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

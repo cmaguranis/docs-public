@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class PlatformMoved | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class PlatformMoved | Crawl3 ">
+      
+      <meta name="description" content="A platform moved from one stop to another and carried its riders. The platform&#39;s and riders&#39; positions are already
+committed. Presentation moves the deck and the riders&#39; figures together over .">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.Environments.PlatformMoved' data-commentid='T:Crawl.Environments.PlatformMoved' id='Crawl_Environments_PlatformMoved'>Class PlatformMoved    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/environments/Platforms/PlatformEvents.cs#L24'><i class='bi bi-code-slash'></i></a></h1>
+ <div class="facts text-secondary">
+<dl><dt>Namespace</dt><dd><a href='Crawl.Environments.html'>Crawl.Environments</a></dd></dl><dl><dt>Assembly</dt><dd>Crawl.Environments.dll</dd></dl>
+</div><p>A platform moved from one stop to another and carried its riders. The platform's and riders' positions are already
+committed. Presentation moves the deck and the riders' figures together over <span class="xref">Crawl.Environments.PlatformMoved.Duration</span>.</p>
+<pre><code class='lang-csharp'>public sealed record PlatformMoved : IDescribedEvent, IGameEvent, IEquatable&lt;PlatformMoved&gt;</code></pre><h4 class='section'>Inheritance</h4><dl class="typelist inheritance"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object'>object</a>
+</div>
+<div>
+<a href='Crawl.Environments.PlatformMoved.html'>PlatformMoved</a>
+</div>
+
+</dd></dl><h4 class='section'>Implements</h4><dl class="typelist"><dd>
+<div>
+<a href='Crawl.State.IDescribedEvent.html'>IDescribedEvent</a>
+</div>
+<div>
+<a href='Crawl.State.IGameEvent.html'>IGameEvent</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.iequatable-1'>IEquatable&lt;PlatformMoved&gt;</a>
+</div>
+
+</dd></dl><h4 class='section'>Inherited Members</h4><dl class="typelist"><dd>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)'>object.Equals(object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)'>object.Equals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gethashcode'>object.GetHashCode()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.gettype'>object.GetType()</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.referenceequals'>object.ReferenceEquals(object?, object?)</a>
+</div>
+<div>
+<a href='https://learn.microsoft.com/dotnet/api/system.object.tostring'>object.ToString()</a>
+</div>
+
+</dd></dl><h2 class='section'>Constructors</h2><h3 class='section api' data-uid='Crawl.Environments.PlatformMoved.#ctor(Crawl.Entities.EntityId,System.Int32,System.Int32,Crawl.Entities.Position,Crawl.Entities.Position,System.TimeSpan,System.Collections.Immutable.ImmutableArray{Crawl.Environments.RiderCarried})' data-commentid='M:Crawl.Environments.PlatformMoved.#ctor(Crawl.Entities.EntityId,System.Int32,System.Int32,Crawl.Entities.Position,Crawl.Entities.Position,System.TimeSpan,System.Collections.Immutable.ImmutableArray{Crawl.Environments.RiderCarried})' id='Crawl_Environments_PlatformMoved__ctor_Crawl_Entities_EntityId_System_Int32_System_Int32_Crawl_Entities_Position_Crawl_Entities_Position_System_TimeSpan_System_Collections_Immutable_ImmutableArray_Crawl_Environments_RiderCarried__'>PlatformMoved(EntityId, int, int, Position, Position, TimeSpan, ImmutableArray&lt;RiderCarried&gt;)    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/environments/Platforms/PlatformEvents.cs#L24'><i class='bi bi-code-slash'></i></a></h3>
+ <p>A platform moved from one stop to another and carried its riders. The platform's and riders' positions are already
+committed. Presentation moves the deck and the riders' figures together over <span class="xref">Crawl.Environments.PlatformMoved.Duration</span>.</p>
+<pre><code class='lang-csharp'>public PlatformMoved(EntityId Platform, int FromStop, int ToStop, Position Start, Position Destination, TimeSpan Duration, ImmutableArray&lt;RiderCarried&gt; Riders)</code></pre><h4 class='section'>Parameters</h4><dl class='parameters'><dt><code>Platform</code> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+<p>The platform entity.</p>
+
+</dd><dt><code>FromStop</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The index of the departure stop.</p>
+
+</dd><dt><code>ToStop</code> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+<p>The index of the arrival stop.</p>
+
+</dd><dt><code>Start</code> <a href='Crawl.Entities.Position.html'>Position</a>  </dt>
+<dd>
+
+
+<p>The deck's standing point at the departure stop.</p>
+
+</dd><dt><code>Destination</code> <a href='Crawl.Entities.Position.html'>Position</a>  </dt>
+<dd>
+
+
+<p>The deck's standing point at the arrival stop, now the platform's position.</p>
+
+</dd><dt><code>Duration</code> <a href='https://learn.microsoft.com/dotnet/api/system.timespan'>TimeSpan</a>  </dt>
+<dd>
+
+
+<p>The travel time at the platform's speed.</p>
+
+</dd><dt><code>Riders</code> <a href='https://learn.microsoft.com/dotnet/api/system.collections.immutable.immutablearray-1'>ImmutableArray</a>&lt;<a href='Crawl.Environments.RiderCarried.html'>RiderCarried</a>&gt;  </dt>
+<dd>
+
+
+<p>The entities the platform carried, in the store's order. Empty when nobody rode.</p>
+
+</dd></dl><h2 class='section'>Properties</h2><h3 class='section api' data-uid='Crawl.Environments.PlatformMoved.Destination' data-commentid='P:Crawl.Environments.PlatformMoved.Destination' id='Crawl_Environments_PlatformMoved_Destination'>Destination    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/environments/Platforms/PlatformEvents.cs#L29'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The deck's standing point at the arrival stop, now the platform's position.</p>
+<pre><code class='lang-csharp'>public Position Destination { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Entities.Position.html'>Position</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Environments.PlatformMoved.Duration' data-commentid='P:Crawl.Environments.PlatformMoved.Duration' id='Crawl_Environments_PlatformMoved_Duration'>Duration    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/environments/Platforms/PlatformEvents.cs#L30'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The travel time at the platform's speed.</p>
+<pre><code class='lang-csharp'>public TimeSpan Duration { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.timespan'>TimeSpan</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Environments.PlatformMoved.FromStop' data-commentid='P:Crawl.Environments.PlatformMoved.FromStop' id='Crawl_Environments_PlatformMoved_FromStop'>FromStop    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/environments/Platforms/PlatformEvents.cs#L26'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The index of the departure stop.</p>
+<pre><code class='lang-csharp'>public int FromStop { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Environments.PlatformMoved.Platform' data-commentid='P:Crawl.Environments.PlatformMoved.Platform' id='Crawl_Environments_PlatformMoved_Platform'>Platform    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/environments/Platforms/PlatformEvents.cs#L25'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The platform entity.</p>
+<pre><code class='lang-csharp'>public EntityId Platform { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Entities.EntityId.html'>EntityId</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Environments.PlatformMoved.Riders' data-commentid='P:Crawl.Environments.PlatformMoved.Riders' id='Crawl_Environments_PlatformMoved_Riders'>Riders    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/environments/Platforms/PlatformEvents.cs#L31'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The entities the platform carried, in the store's order. Empty when nobody rode.</p>
+<pre><code class='lang-csharp'>public ImmutableArray&lt;RiderCarried&gt; Riders { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.collections.immutable.immutablearray-1'>ImmutableArray</a>&lt;<a href='Crawl.Environments.RiderCarried.html'>RiderCarried</a>&gt;  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Environments.PlatformMoved.Start' data-commentid='P:Crawl.Environments.PlatformMoved.Start' id='Crawl_Environments_PlatformMoved_Start'>Start    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/environments/Platforms/PlatformEvents.cs#L28'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The deck's standing point at the departure stop.</p>
+<pre><code class='lang-csharp'>public Position Start { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='Crawl.Entities.Position.html'>Position</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h3 class='section api' data-uid='Crawl.Environments.PlatformMoved.ToStop' data-commentid='P:Crawl.Environments.PlatformMoved.ToStop' id='Crawl_Environments_PlatformMoved_ToStop'>ToStop    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/environments/Platforms/PlatformEvents.cs#L27'><i class='bi bi-code-slash'></i></a></h3>
+ <p>The index of the arrival stop.</p>
+<pre><code class='lang-csharp'>public int ToStop { get; init; }</code></pre><h4 class='section'>Property Value</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.int32'>int</a>  </dt>
+<dd>
+
+
+
+</dd></dl><h2 class='section'>Methods</h2><h3 class='section api' data-uid='Crawl.Environments.PlatformMoved.Describe' data-commentid='M:Crawl.Environments.PlatformMoved.Describe' id='Crawl_Environments_PlatformMoved_Describe'>Describe()    <a class='header-action link-secondary' title='View source' href='https://github.com/cmaguranis/crawl/blob/main/src/game-systems/environments/Platforms/PlatformEvents.cs#L35'><i class='bi bi-code-slash'></i></a></h3>
+ <p>Describes the move by platform, stops and rider count.</p>
+<pre><code class='lang-csharp'>public string Describe()</code></pre><h4 class='section'>Returns</h4><dl class='parameters'><dt> <a href='https://learn.microsoft.com/dotnet/api/system.string'>string</a>  </dt>
+<dd>
+
+
+<p>Text such as <code>PlatformMoved platform=&lt;N&gt; stops=0-&gt;1 riders=1</code>.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

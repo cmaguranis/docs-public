@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Namespace Crawl.Items | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Namespace Crawl.Items | Crawl3 ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ApiPage">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 class='section api' data-uid='Crawl.Items' data-commentid='N:Crawl.Items' id='Crawl_Items'>Namespace Crawl.Items   </h1>
+ <h3 class='section'>Classes</h3><dl class='parameters'><dt> <a href='Crawl.Items.DropLoot.html'>DropLoot</a>  </dt>
+<dd>
+
+
+<p>Rolls a loot table and spawns a pickup with the result at the source's position.</p>
+
+</dd><dt> <a href='Crawl.Items.EquipItem.html'>EquipItem</a>  </dt>
+<dd>
+
+
+<p>Wears one carried copy and returns the previous equipment in that slot to the pack.</p>
+
+</dd><dt> <a href='Crawl.Items.Inventory.html'>Inventory</a>  </dt>
+<dd>
+
+
+<p>An entity's carried quantities and worn gear. Each carried copy uses one space.</p>
+
+</dd><dt> <a href='Crawl.Items.InventoryChanged.html'>InventoryChanged</a>  </dt>
+<dd>
+
+
+<p>Reports a successful change to one actor's inventory or equipment.</p>
+
+</dd><dt> <a href='Crawl.Items.InventoryFacts.html'>InventoryFacts</a>  </dt>
+<dd>
+
+
+<p>Projects each carried item of an <span class="xref">Crawl.Items.Inventory</span> as a <code>carries(Entity, item, Quantity)</code> fact.</p>
+
+</dd><dt> <a href='Crawl.Items.ItemCatalog.html'>ItemCatalog</a>  </dt>
+<dd>
+
+
+<p>Compiles one item per YAML document with the shared effect, text and cue binders.</p>
+
+</dd><dt> <a href='Crawl.Items.ItemDefinition.html'>ItemDefinition</a>  </dt>
+<dd>
+
+
+<p>Definition shared by every copy of an item.</p>
+
+</dd><dt> <a href='Crawl.Items.ItemEquipment.html'>ItemEquipment</a>  </dt>
+<dd>
+
+
+<p>The slot, eligibility and benefits of worn gear.</p>
+
+</dd><dt> <a href='Crawl.Items.ItemStack.html'>ItemStack</a>  </dt>
+<dd>
+
+
+<p>Some copies of one item.</p>
+
+</dd><dt> <a href='Crawl.Items.ItemUse.html'>ItemUse</a>  </dt>
+<dd>
+
+
+<p>The payload and cost of activating an item.</p>
+
+</dd><dt> <a href='Crawl.Items.ItemsTaken.html'>ItemsTaken</a>  </dt>
+<dd>
+
+
+<p>An actor took items from a source's inventory, such as a pickup or a chest.</p>
+
+</dd><dt> <a href='Crawl.Items.LootDrop.html'>LootDrop</a>  </dt>
+<dd>
+
+
+<p>Makes an entity drop loot: the <span class="xref">Crawl.Items.LootDrops</span> reaction rolls <code class="paramref">Table</code> when the trigger fires.</p>
+
+</dd><dt> <a href='Crawl.Items.LootDrops.html'>LootDrops</a>  </dt>
+<dd>
+
+
+<p>Drops loot when an entity with a <span class="xref">Crawl.Items.LootDrop</span> dies or takes damage, and rolls a
+<span class="xref">Crawl.Items.ILootContainer</span>'s loot table when it first opens.</p>
+
+</dd><dt> <a href='Crawl.Items.LootEntries.html'>LootEntries</a>  </dt>
+<dd>
+
+
+<p>Compiles <code>loot-entries</code> sheets: the loot each generator table result key stands for.</p>
+
+</dd><dt> <a href='Crawl.Items.LootEntry.html'>LootEntry</a>  </dt>
+<dd>
+
+
+<p>What one loot result drops: copies of an item, or nothing.</p>
+
+</dd><dt> <a href='Crawl.Items.LootMessages.html'>LootMessages</a>  </dt>
+<dd>
+
+
+<p>Builds the player messages for taking items from a pickup or a container.</p>
+
+</dd><dt> <a href='Crawl.Items.LootPickup.html'>LootPickup</a>  </dt>
+<dd>
+
+
+<p>Marks an item pickup in the world. Its items are in the same entity's <code>Crawl.Content.Inventory</code>.</p>
+
+</dd><dt> <a href='Crawl.Items.LootTables.html'>LootTables</a>  </dt>
+<dd>
+
+
+<p>The loot tables a scene can roll, by table ID: generator tables bound to <span class="xref">Crawl.Items.LootEntries</span>.
+Actions read it as a service.</p>
+
+</dd><dt> <a href='Crawl.Items.PickUp.html'>PickUp</a>  </dt>
+<dd>
+
+
+<p>Moves a pickup's items into an actor's inventory, as many as fit, and destroys the pickup once it is empty.</p>
+
+</dd><dt> <a href='Crawl.Items.PickupSpawned.html'>PickupSpawned</a>  </dt>
+<dd>
+
+
+<p>A loot roll spawned a pickup entity.</p>
+
+</dd><dt> <a href='Crawl.Items.RemoveItem.html'>RemoveItem</a>  </dt>
+<dd>
+
+
+<p>Removes one carried copy without transferring it or invoking its use.</p>
+
+</dd><dt> <a href='Crawl.Items.ResetLootDrop.html'>ResetLootDrop</a>  </dt>
+<dd>
+
+
+<p>Starts an entity's <span class="xref">Crawl.Items.LootDrop</span> count again, so a limited drop can drop again.</p>
+
+</dd><dt> <a href='Crawl.Items.RollContainerLoot.html'>RollContainerLoot</a>  </dt>
+<dd>
+
+
+<p>Rolls a container's loot table into the container's own inventory.</p>
+
+</dd><dt> <a href='Crawl.Items.TakeItems.html'>TakeItems</a>  </dt>
+<dd>
+
+
+<p>Moves as many of a source's carried items as fit into an actor's inventory, then emits one
+<span class="xref">Crawl.Items.ItemsTaken</span>.</p>
+
+</dd><dt> <a href='Crawl.Items.TransferItem.html'>TransferItem</a>  </dt>
+<dd>
+
+
+<p>Moves carried copies between two inventories, including a party stash or a pickup.</p>
+
+</dd><dt> <a href='Crawl.Items.UnequipItem.html'>UnequipItem</a>  </dt>
+<dd>
+
+
+<p>Returns the gear in one slot to its owner's pack.</p>
+
+</dd><dt> <a href='Crawl.Items.UseItem.html'>UseItem</a>  </dt>
+<dd>
+
+
+<p>Activates a carried item or reusable worn gear through the scene's action stack.</p>
+
+</dd><dt> <a href='Crawl.Items.UseLootDrop.html'>UseLootDrop</a>  </dt>
+<dd>
+
+
+<p>Uses one of an entity's <span class="xref">Crawl.Items.LootDrop</span> drops: counts it and rolls the table, unless the limit is reached.</p>
+
+</dd></dl><h3 class='section'>Structs</h3><dl class='parameters'><dt> <a href='Crawl.Items.ItemUseInput.html'>ItemUseInput</a>  </dt>
+<dd>
+
+
+<p>The runtime bindings for a move activated by an item.</p>
+
+</dd></dl><h3 class='section'>Interfaces</h3><dl class='parameters'><dt> <a href='Crawl.Items.IContainerOpenedEvent.html'>IContainerOpenedEvent</a>  </dt>
+<dd>
+
+
+<p>Event contract for a container opening so <span class="xref">Crawl.Items.LootDrops</span> can roll its loot table.</p>
+
+</dd><dt> <a href='Crawl.Items.ILootContainer.html'>ILootContainer</a>  </dt>
+<dd>
+
+
+<p>Component contract for a container that can roll a loot table when opened.</p>
+
+</dd></dl><h3 class='section'>Enums</h3><dl class='parameters'><dt> <a href='Crawl.Items.EquipmentSlot.html'>EquipmentSlot</a>  </dt>
+<dd>
+
+
+<p>The independent slots on a Grandia-style loadout.</p>
+
+</dd><dt> <a href='Crawl.Items.LootTrigger.html'>LootTrigger</a>  </dt>
+<dd>
+
+
+<p>When an entity with a <span class="xref">Crawl.Items.LootDrop</span> rolls its table.</p>
+
+</dd></dl>
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

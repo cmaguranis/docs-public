@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Godot libraries (src/godot) | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Godot libraries (src/godot) | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="godot-libraries-srcgodot">Godot libraries (<code>src/godot</code>)</h1>
+
+<p>Build reusable, Godot-coupled C# libraries that reference <code>GodotSharp</code> and are consumed via <code>&lt;ProjectReference&gt;</code> from <code>Crawl3.csproj</code> and Godot tools.</p>
+<h2 id="libraries">Libraries</h2>
+<table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Assembly</th>
+<th>Namespace</th>
+<th>What it provides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="level-rendering/README.html"><code>level-rendering</code></a></td>
+<td><code>Crawl.LevelRendering.Godot</code></td>
+<td><code>Crawl.LevelRendering</code></td>
+<td>Runtime <code>ArrayMesh</code> and <code>StaticBody3D</code> collision builders (<code>GrayboxLevelMesh</code>, <code>GrayboxLevelCollision</code>, <code>GrayboxPrimitives</code>, <code>LevelContours</code>) for realized level plans.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-godot-references-srcgodot-vs-addonscrawl">How Godot references <code>src/godot/</code> vs <code>addons/crawl/</code></h2>
+<p>Godot 4 .NET splits reusable engine code into two complementary places:</p>
+<table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Compilation model</th>
+<th>Put code here when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>src/godot/</code></strong></td>
+<td>Separate <code>.csproj</code> using <code>Microsoft.NET.Sdk</code> + <code>&lt;PackageReference Include=&quot;GodotSharp&quot; /&gt;</code>, hidden from Godot's importer by <code>src/.gdignore</code>, referenced via <code>&lt;ProjectReference&gt;</code></td>
+<td>You are writing reusable C# builders or adapters over Godot APIs (<code>ArrayMesh</code>, <code>StaticBody3D</code>, <code>PhysicsDirectSpaceState3D</code>, <code>NavigationServer3D</code>) that do <strong>not</strong> need <code>.tscn</code> script attachment or <code>[Export]</code> fields.</td>
+</tr>
+<tr>
+<td><strong><a href="../../addons/crawl/README.html"><code>addons/crawl/</code></a></strong> and <strong><a href="../../addons/crawl_ai/README.html"><code>addons/crawl_ai/</code></a></strong></td>
+<td>Compiled directly into the game assembly (<code>Crawl3.csproj</code>)</td>
+<td>You are writing attachable <code>Node</code> scripts, <code>[Export]</code> scene modules, autoloads, or <code>EditorPlugin</code>s. Godot only instantiates attached scripts from the game assembly, not from referenced class libraries.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="guidelines">Guidelines</h2>
+<ul>
+<li>Keep <code>src/godot/</code> free of Crawl-specific scenes, content keys, or game rules.</li>
+<li>Reference <code>src/framework/</code> and <code>src/game-systems/</code> downward so pure .NET libraries never take a dependency on <code>GodotSharp</code>.</li>
+</ul>
+<p>See <a href="../README.html"><code>src/README.md</code></a> for the layer placement litmus test.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

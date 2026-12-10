@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Recipes | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Recipes | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="recipes">Recipes</h1>
+
+<p>Choose a recipe for the change you want to make in a Crawl3 game.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Start here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compose the scene</td>
+<td><a href="#add-a-scene-module">Add a module</a>, <a href="#add-an-entity-component">add a component</a>, <a href="#define-an-object-in-yaml">define an object</a> or <a href="#add-an-encounter-kind">add an encounter kind</a></td>
+</tr>
+<tr>
+<td>Execute a game rule</td>
+<td><a href="#write-an-action">Write an action</a>, <a href="#submit-an-action-from-a-key-press">submit it from a key press</a>, <a href="#add-an-effect">add an effect</a>, <a href="#react-to-an-event">react to an event</a> or <a href="#destroy-an-entity-mid-encounter">destroy an entity</a></td>
+</tr>
+<tr>
+<td>Author rules and content</td>
+<td><a href="#define-a-yaml-move-with-a-choice">Define a YAML move</a>, <a href="#add-an-interaction">add an interaction</a>, <a href="#add-a-locked-door-a-chest-or-a-lever">add a locked door</a>, <a href="#add-a-world-fact-rule-and-query-it">query a world-fact rule</a></td>
+</tr>
+<tr>
+<td>Share state with a rule</td>
+<td><a href="#keep-a-world-wide-value-in-a-resource-and-let-a-rule-read-it">Project a world resource</a></td>
+</tr>
+<tr>
+<td>Reward the player</td>
+<td><a href="#make-an-enemy-drop-loot">Make an enemy drop loot</a>, <a href="#fill-a-chest-from-a-loot-table">fill a chest from a loot table</a></td>
+</tr>
+<tr>
+<td>Present a result</td>
+<td><a href="#play-a-cue-with-animation">Play an animated cue</a>, <a href="#move-an-actor-with-navigation">move an actor</a>, <a href="#add-a-localized-string">add localized text</a></td>
+</tr>
+<tr>
+<td>Verify a change</td>
+<td><a href="#test-an-action">Test an action</a>, <a href="#expose-an-action-in-the-workbench-debugger">drive it from the terminal</a>, <a href="#describe-a-game-event-and-inspect-a-scene">inspect a scene</a> or <a href="#check-content-in-the-editor">check content</a></td>
+</tr>
+</tbody>
+</table>
+<p>The snippets use <code>Crawl.Entities</code> and <code>Crawl.State</code>. Use the <code>world</code> parameter to initialize state in
+<code>InitializeWorld</code>. Read <code>scene.Session</code> and <code>scene.Client</code> from <code>Started</code> onward, after the scene creates them.
+<a href="../../scenes/docs/scene-composition.html">Compose a scene</a></p>
+<h2 id="add-a-scene-module">Add a scene module</h2>
+<p>Add a child node to the scene root and attach a script that implements <code>ISceneModule</code>. Implement only the members the
+feature needs. This module prints a line when the scene starts.</p>
+<p>From a game created with the <a href="../../templates/README.html">templates</a>, run <code>dotnet new crawl-module -n Greeting</code> in
+the game's root. Attach the generated <code>scripts/GreetingModule.cs</code> to a child node and implement <code>Started</code> as shown.</p>
+<pre><code class="lang-csharp">public partial class GreetingModule : Node, ISceneModule
+{
+  public void Started(BaseGameScene scene, ActionServices services) =&gt;
+    GD.Print($&quot;Scene started with {scene.Actors.Count} actors.&quot;);
+}
+</code></pre>
+<p>In the arena, Output shows <code>Scene started with 2 actors.</code> Call <code>services.Require&lt;T&gt;()</code> in <code>RegisterServices</code> to make a missing service fail
+at startup with the module's name. Return <code>Reactions</code> to run rules on committed events, and implement <code>Release</code> to free
+what the module created. <a href="../../addons/crawl/docs/write-a-scene-module.html">Write a scene module</a></p>
+<h2 id="add-an-entity-component">Add an entity component</h2>
+<p>Run <code>dotnet new crawl-component -n Stamina</code> to create the record, fact projector and test. Add the two
+registration lines the template prints. To write the component by hand, follow these steps.</p>
+<ol>
+<li><p>Declare an immutable record that implements <code>IComponent</code>.</p>
+<pre><code class="lang-csharp">public sealed record Stamina(int Value) : IComponent;
+</code></pre>
+</li>
+<li><p>Give each actor a starting value in the module's <code>InitializeWorld</code>.</p>
+<pre><code class="lang-csharp">public void InitializeWorld(BaseGameScene scene, WorldState world, IReadOnlyList&lt;SpawnedActor&gt; actors)
+{
+  foreach (var actor in actors)
+  {
+    world.Entities.Set(actor.Entity, new Stamina(1));
+  }
+}
+</code></pre>
+</li>
+<li><p>Replace the value from an action with <code>context.World.Entities.Set(id, new Stamina(3))</code>.</p>
+</li>
+<li><p>Read it from scene code with <code>Session.TryRead&lt;Stamina&gt;(id, out var stamina)</code>.</p>
+</li>
+</ol>
+<p><code>Set</code> keys components by their concrete type, so a second <code>Set</code> replaces the first. Take a component off an entity with
+<code>context.World.Entities.Remove&lt;Stamina&gt;(id)</code>, which returns whether the entity had one.
+<a href="../../src/framework/entities/docs/add-a-component.html">Add a component</a></p>
+<h2 id="write-an-action">Write an action</h2>
+<p>Derive from <code>GameAction</code>, change state, emit an event, and return <code>Done</code>.</p>
+<pre><code class="lang-csharp">public sealed record CounterSet(int Value) : IGameEvent;
+
+public sealed record SetCounter(EntityId Target) : GameAction
+{
+  public override StepResult Execute(ActionContext context)
+  {
+    var value = context.World.Resources.Get&lt;CounterValue&gt;().Value;
+    context.World.Entities.Set(Target, new Counter(value));
+    context.Emit(new CounterSet(value));
+    return StepResult.Done;
+  }
+}
+</code></pre>
+<p><code>CounterValue</code> is a world resource, <code>public sealed record CounterValue(int Value) : IWorldResource;</code>. Set it in the
+module's <code>InitializeWorld</code> with <code>world.Resources.Set(new CounterValue(12))</code>. Submit with
+<code>Client.Submit(new SetCounter(id))</code> when <code>Client.CanSubmit</code> is true. The next client update runs the step and delivers
+<code>CounterSet(12)</code>. <a href="../../src/framework/state/docs/step-an-action.html">Write an action</a></p>
+<h2 id="submit-an-action-from-a-key-press">Submit an action from a key press</h2>
+<ol>
+<li><p>Add a <code>PlayerInput</code> node as a child of the scene root.</p>
+</li>
+<li><p>In a module's <code>Started</code>, bind an InputMap action to a function that creates your action.</p>
+<pre><code class="lang-csharp">player.Bind(CrawlActions.Interact, () =&gt; new SetCounter(hero, 12));
+</code></pre>
+</li>
+</ol>
+<p>Pressing <strong>E</strong> or gamepad <strong>A</strong> submits the action. A press made while the session is busy waits up to 0.25 seconds
+and then submits, instead of throwing. Add a new action in <strong>Project Settings &gt; Input Map</strong> and bind it by name. Maaack's
+options menu lists it for remapping. Namespace: <code>Crawl3.Controls</code>. <a href="../../addons/crawl/runtime/input/README.html">Input actions</a></p>
+<h2 id="define-a-yaml-move-with-a-choice">Define a YAML move with a choice</h2>
+<p>Template: crawl-move. Run <code>dotnet new crawl-move -n Smash --choices true</code> to create the arguments record with a <code>Choices</code> list, the procedure, the YAML row with its choice rows, the Fluent labels, the <code>accept</code> and <code>skip</code> actions and a test that selects each option. The steps below show what the template writes. Its <code>Amount</code> and <code>Result</code> arguments are placeholders, and it accepts only the row IDs <code>accept</code> and <code>skip</code> until you extend <code>ChoiceIds</code>. <a href="../../templates/README.html">Templates</a></p>
+<ol>
+<li><p>Add a row to the scene's move sheet. The catalog accepts only <code>id</code>, <code>procedure</code>, and <code>args</code>. Each choice row has an
+<code>id</code>, a <code>label</code> and a <code>description</code>, and the last two are Fluent keys.</p>
+<pre><code class="lang-yaml">moves:
+  - id: rest
+    procedure: offer-rest
+    args:
+      amount: 2
+      choices:
+        - { id: accept, label: rest-accept, description: rest-accept-description }
+        - { id: skip, label: rest-skip, description: rest-skip-description }
+</code></pre>
+</li>
+<li><p>Declare the arguments as a record with one parameter for each field. The binder rejects unknown fields and values of
+the wrong type. Put range checks in the record, so the error names the field.</p>
+<pre><code class="lang-csharp">public sealed record RestArgs(int Amount, IReadOnlyList&lt;ChoiceRow&gt; Choices)
+{
+  public int Amount { get; } = Amount is &gt;= 1 and &lt;= 5
+    ? Amount
+    : throw new ArgumentOutOfRangeException(nameof(Amount), &quot;amount must be from 1 through 5&quot;);
+}
+</code></pre>
+</li>
+<li><p>Write the root as an <code>IMoveAction</code> that pushes an <code>OfferChoice</code>. The block offers one option for each <code>ChoiceRow</code>
+and asks your function for the action that runs when a row is selected. Add the four keys to a Fluent file, as in
+<a href="#add-a-localized-string">Add a localized string</a>.</p>
+<pre><code class="lang-csharp">public sealed record OfferRest(string Move, OfferChoice Offer) : GameAction, IMoveAction
+{
+  public override StepResult Execute(ActionContext context)
+  {
+    context.Push(Offer);
+    return StepResult.Done;
+  }
+}
+</code></pre>
+<p><code>Rest</code> reads <code>Stamina</code>, adds <code>Amount</code>, and emits <code>Rested(actor, before, after)</code>. <code>SkipRest</code> returns <code>Done</code>.
+Check live state at the start of <code>Rest.Execute</code>, because the target can change while the offer waits.</p>
+</li>
+<li><p>Register a typed procedure. Its compiler checks what the types cannot, here the row IDs, and returns a factory.
+Throw <code>FormatException</code> for bad input.</p>
+<pre><code class="lang-csharp">var procedures = new ProcedureRegistry&lt;EntityId&gt;().Add&lt;RestArgs&gt;(&quot;offer-rest&quot;, (id, args) =&gt;
+{
+  var ids = args.Choices.Select(row =&gt; row.Id).Order(StringComparer.Ordinal).ToArray();
+  if (!ids.SequenceEqual([&quot;accept&quot;, &quot;skip&quot;]))
+  {
+    throw new FormatException(&quot;Field 'choices' needs exactly two rows, with ids 'accept' and 'skip'.&quot;);
+  }
+
+  return actor =&gt; new OfferRest(id, new OfferChoice(
+    args.Choices, row =&gt; row == &quot;accept&quot; ? new Rest(actor, args.Amount) : new SkipRest()));
+});
+</code></pre>
+</li>
+<li><p>Compile the sheet in the module's <code>InitializeWorld</code>, then build and submit the move.</p>
+<pre><code class="lang-csharp">catalog = MoveCatalog&lt;EntityId&gt;.Compile(
+  [new ContentSource(path, Godot.FileAccess.GetFileAsString(path))], procedures);
+// Later, on input:
+Client.Submit(catalog.Build(&quot;rest&quot;, actorId));
+</code></pre>
+</li>
+<li><p>When <code>Client.AvailableChoice</code> returns the offer, pass its <code>ChoiceId</code> and the picked index to <code>Client.Select</code>.</p>
+</li>
+</ol>
+<p>With <code>Stamina(1)</code>, stepping until the machine suspends emits <code>ChoicesOffered</code>. Selecting index <code>0</code> runs <code>Rest</code>, which
+emits <code>Rested</code> with before <code>1</code> and after <code>3</code>. All the frames share one move ID. <code>catalog.TextKeys</code> lists the four
+Fluent keys, so a test can check that each exists. With <code>amount: 9</code>, <code>Compile</code> throws:</p>
+<pre><code class="lang-text">moves.yaml, line 5, moves entry 1 ('rest'), procedure 'offer-rest', field 'amount': amount must be from 1 through 5 (Parameter 'Amount')
+</code></pre>
+<p>With a second choice ID of <code>later</code>, it throws
+<code>moves.yaml, line 2, moves entry 1 ('rest'), procedure 'offer-rest': Field 'choices' needs exactly two rows, with ids 'accept' and 'skip'.</code></p>
+<p>Namespaces: <code>Crawl.Content</code>, <code>Crawl.Core</code>.
+<a href="../../src/framework/state/docs/compose-a-move.html">Compose a move</a> · <a href="../../src/framework/content/docs/register-a-move-procedure.html">Register a move procedure</a> ·
+<a href="../../src/framework/content/README.html">Content library</a></p>
+<h2 id="name-an-effect-and-a-cue-in-yaml">Name an effect and a cue in YAML</h2>
+<p>Let a designer pick the effect, its amount and the cue from the sheet. This recipe uses an instant <code>LowerGuard</code> effect
+and the cue <code>smash.hit</code>.</p>
+<p>Template: crawl-effect and crawl-move. Run <code>dotnet new crawl-effect -n LowerGuard</code> and <code>dotnet new crawl-move -n Smash --effects true --cue true</code> to create the effect kind with its handler and a move that applies a list of effects and emits the cue <code>smash.used</code>. Rename the cue in the YAML row if you want <code>smash.hit</code>. The templates do not map the cue, so step 5 stays manual. <a href="../../templates/README.html">Templates</a></p>
+<ol>
+<li><p>Declare the spec and a handler, as in <a href="#add-an-effect">Add an effect</a>. Check the amount in the record.</p>
+<pre><code class="lang-csharp">public sealed record LowerGuard(int Amount) : EffectSpec
+{
+  public int Amount { get; } = Amount is &gt;= 1 and &lt;= 5
+    ? Amount
+    : throw new ArgumentOutOfRangeException(nameof(Amount), &quot;amount must be from 1 through 5&quot;);
+}
+</code></pre>
+</li>
+<li><p>Register the kind and put it in a <code>ContentContext</code>. Add <code>new EffectResolver(new LowerGuardHandler())</code> to the services.</p>
+<pre><code class="lang-csharp">var content = new ContentContext(new EffectKinds().Register&lt;LowerGuard&gt;(&quot;lower-guard&quot;));
+</code></pre>
+</li>
+<li><p>Give the move's arguments a list of effects and a <code>CueName</code>, and push <code>ApplyEffects</code> and <code>EmitCue</code> from its root.</p>
+<pre><code class="lang-csharp">public sealed record SmashArgs(IReadOnlyList&lt;EffectSpec&gt; Effects, [AddressedCue] CueName Cue);
+// In the root action's Execute:
+context.Push(
+  new ApplyEffects(attacker, new EffectTarget.Actor(defender), args.Effects),
+  new EmitCue(args.Cue, attacker, defender));
+</code></pre>
+</li>
+<li><p>Name both in the sheet.</p>
+<pre><code class="lang-yaml">args:
+  effects:
+    - { effect: lower-guard, amount: 2 }
+  cue: smash.hit
+</code></pre>
+</li>
+<li><p>Map the cue under <code>actor:</code> in the scene's cue mapping sheet, because <code>EmitCue</code> gives it a source and target and
+<code>[AddressedCue]</code> says so. Return <code>catalog.Cues</code> from the module's <code>UsedCues</code>. A cue with no mapping now fails at startup. <a href="#play-a-cue-with-animation">Present a cue</a></p>
+</li>
+</ol>
+<p>An unknown kind, such as <code>lower-gaurd</code>, fails at compile time with
+<code>field 'effects[0].effect': unknown effect kind 'lower-gaurd'. Known kinds: 'lower-guard'</code>.
+For an effect that lasts, with <code>until</code> and <code>uses</code>, follow <a href="../../src/framework/content/docs/add-an-effect-kind-to-yaml.html">Add an effect kind to YAML</a>.
+Namespaces: <code>Crawl.Content</code>, <code>Crawl.Grounding</code>, <code>Crawl.State</code>.</p>
+<h2 id="define-an-object-in-yaml">Define an object in YAML</h2>
+<p>Let a designer give an actor its components and tags from a sheet. This recipe adds a <code>Stamina</code> component and a
+<code>light-armour</code> tag that a rule reads.</p>
+<p>Save the object in <code>data/objects/</code>. Use <code>crawl-component</code> if you also need to define the component it configures.</p>
+<ol>
+<li><p>Register the component type under a hyphenated key and add the object to <code>objects.yaml</code>. Fields are underscored and
+<code>tags</code> is the reserved list.</p>
+<pre><code class="lang-yaml">objects:
+  scout:
+    stamina: { value: 3 }
+    tags: [light-armour]
+</code></pre>
+<pre><code class="lang-csharp">public sealed record Stamina(int Value) : IComponent;
+
+var components = new ComponentRegistry().Register&lt;Stamina&gt;(&quot;stamina&quot;);
+</code></pre>
+</li>
+<li><p>Compile the sheet and apply the object in the module's <code>InitializeWorld</code>. Set the actor's <strong>Object</strong> property to
+<code>scout</code> in the scene.</p>
+<pre><code class="lang-csharp">var objects = ObjectCatalog.Compile([new ContentSource(&quot;objects.yaml&quot;, yaml)], components);
+foreach (var spawned in actors.Where(spawned =&gt; spawned.Definition.Object.Length != 0))
+{
+  objects.Apply(spawned.Definition.Object, world.Entities, spawned.Entity);
+}
+</code></pre>
+</li>
+<li><p>Read the tag in a rule as <code>tag(E, light_armour)</code>, with hyphens turned into underscores, and list <code>Relations.Tag</code> in the
+rule set's <code>reads</code>. The scout now has <code>Stamina { Value = 3 }</code>, and <code>quick(E) :- tag(E, light_armour).</code> holds for it.</p>
+</li>
+</ol>
+<p>A misspelled component or field fails at startup with the file, line, object, component and field. Namespaces:
+<code>Crawl.Content</code>, <code>Crawl.Entities</code>, <code>Crawl.Grounding</code>, <code>Crawl.State</code>.
+<a href="../../src/framework/content/docs/define-an-object.html">Define an object</a> · <a href="../../src/framework/content/README.html#object-definitions">Content library</a></p>
+<h2 id="add-an-encounter-kind">Add an encounter kind</h2>
+<p>Declare a kind in YAML and give it its member data type in C#, so its name is a Fluent key.</p>
+<ol>
+<li><p>Add the kind and its name key to <code>encounters.yaml</code>, and the message to a Fluent file.</p>
+<pre><code class="lang-yaml">encounters:
+  patrol: { name: encounter-patrol }
+</code></pre>
+<pre><code class="lang-ftl">encounter-patrol = Patrol
+</code></pre>
+</li>
+<li><p>Register the member data type under the same ID, compile the sheet and create the encounter.</p>
+<pre><code class="lang-csharp">public sealed record PatrolMember(string Role) : IEncounterMemberData;
+
+var memberTypes = new EncounterMemberTypes().Register&lt;PatrolMember&gt;(&quot;patrol&quot;);
+var kinds = EncounterKindCatalog.Compile([new ContentSource(&quot;encounters.yaml&quot;, yaml)], memberTypes);
+var encounter = world.CreateEncounter(kinds.Get&lt;PatrolMember&gt;(&quot;patrol&quot;));
+world.JoinEncounter(encounter, entity, new PatrolMember(&quot;lookout&quot;));
+</code></pre>
+</li>
+<li><p>Check <code>kinds.TextKeys</code> against the Fluent files in a test.</p>
+</li>
+</ol>
+<p>A YAML kind with no registered type, or a registered type with no YAML kind, fails when you compile. The sheet does not
+create encounters or set their members. Namespaces: <code>Crawl.Content</code>, <code>Crawl.State</code>.
+<a href="../../src/framework/content/docs/add-an-encounter-kind.html">Add an encounter kind</a> ·
+<a href="../../src/framework/content/README.html#encounter-kinds">Content library</a></p>
+<h2 id="add-an-interaction">Add an interaction</h2>
+<p>Let an actor offer an action to the entities that qualify. This recipe adds &quot;heal ally&quot; to a scene module that already
+has a <code>Projectors</code> list. It needs clingo. The combat exchange
+(<code>Tests/fixtures/exchange/interactions.yaml</code>, <code>Tests/ExchangeFixture.cs</code>
+and <code>Tests/ExchangeFixtureActions.cs</code>) has every file this recipe touches.</p>
+<p>Template: crawl-interaction. Run <code>dotnet new crawl-interaction -n HealAlly</code> to create the arguments record, the action, the YAML row, the Fluent file and a test, then add the registration line it prints. <a href="../../templates/README.html">Templates</a></p>
+<ol>
+<li><p>Add the name and description to a Fluent file under <code>data/text/en/</code>.</p>
+<pre><code class="lang-ftl">heal-ally = Heal
+heal-ally-description = Restore 2 health to a wounded ally.
+</code></pre>
+</li>
+<li><p>Add the row to an interactions sheet. The first role is the actor. Quote a pattern that has a comma when you use the
+<code>[ ... ]</code> form.</p>
+<pre><code class="lang-yaml">interactions:
+  - id: heal_ally
+    label: heal-ally
+    description: heal-ally-description
+    roles: [actor, ally]
+    requires:
+      - tag(actor, healer)
+      - tag(ally, wounded)
+    procedure: heal
+    args: { amount: 2 }
+</code></pre>
+</li>
+<li><p>Write the argument record and the action, and register the procedure for interactions.</p>
+<pre><code class="lang-csharp">public sealed record HealArgs(int Amount);
+
+public static ProcedureRegistry&lt;InteractionBindings&gt; Procedures { get; } =
+  new ProcedureRegistry&lt;InteractionBindings&gt;()
+    .Add&lt;HealArgs&gt;(&quot;heal&quot;, (_, args) =&gt; bindings =&gt; new Heal(bindings[&quot;ally&quot;], args.Amount));
+</code></pre>
+<p><code>Heal</code> is a <code>GameAction</code> that adds the amount to the ally's <code>Health</code>, as in the guide linked below.</p>
+</li>
+<li><p>Compile the sheet in <code>InitializeWorld</code>, with the relations your projectors declare so a typo in a pattern fails here.</p>
+<pre><code class="lang-csharp">catalog = InteractionCatalog.Compile(
+  [new ContentSource(&quot;interactions.yaml&quot;, yaml)], Procedures, new FactProjectors(Projectors).Relations);
+</code></pre>
+</li>
+<li><p>Return the catalog's rules from the module's <code>RuleSets</code>. The scene registers them with its one <code>ISolver</code>, so you add
+no solver yourself. Return <code>catalog.Cues</code> from <code>UsedCues</code> as well if a row names a cue.</p>
+<pre><code class="lang-csharp">public IEnumerable&lt;RuleSet&gt; RuleSets =&gt; [catalog.Rules()];
+</code></pre>
+</li>
+<li><p>Offer the interactions from a button or another action. <code>Otherwise</code> runs when the actor has no candidates, and
+<code>Extra</code> is an optional last row such as Decline.</p>
+<pre><code class="lang-csharp">client.Submit(new OfferInteractions(actor, catalog, Otherwise: new ReportUnavailable()));
+</code></pre>
+<p><code>ReportUnavailable</code> is your action that emits an event saying nothing is available, as in the exchange.</p>
+</li>
+<li><p>Test it. Compile the sheet, check <code>catalog.TextKeys</code> against the Fluent files, and solve a small world with
+<code>solver.Solve(null, rules, [actor], modelLimit: 1).Candidates(actor)</code>. <code>ExchangeContentTests</code> in
+<code>src/tests/scene.Tests/</code> and <code>InteractionRulesTests</code> in <code>src/tests/content.Tests/</code> show each check.</p>
+</li>
+</ol>
+<p>With a <code>healer</code> actor and a <code>wounded</code> entity, the offer lists Heal. Choosing it runs <code>Heal</code> with the wounded entity as
+<code>ally</code>. Without a wounded entity, the offer runs <code>Otherwise</code>. A bad pattern or an unknown procedure fails at startup
+with the file, line, entry and field. Namespaces: <code>Crawl.Content</code>, <code>Crawl.Grounding</code>, <code>Crawl.State</code>.
+<a href="../../src/framework/content/docs/author-an-interaction.html">Author an interaction</a> ·
+<a href="../../src/framework/content/README.html#interaction-sheets">Content library</a></p>
+<h2 id="add-a-locked-door-a-chest-or-a-lever">Add a locked door, a chest or a lever</h2>
+<p>Give a scene a door that a key opens, with a zone the player walks into. Doors, chests and levers need no C#: the
+<a href="../../src/game-systems/environments/README.html">interactables library</a> ships the components, rules and interactions.</p>
+<ol>
+<li><p>Write one object sheet per entity. The key stays in the inventory with <code>consume: false</code>, and <code>max_uses: 2</code> makes a
+lever work twice.</p>
+<pre><code class="lang-yaml"># data/objects/gate.yaml
+objects:
+  gate:
+    activatable: { denied: interactable-denied-locked }
+    door: {}
+    lock: { key: brass-key, consume: false }
+</code></pre>
+<pre><code class="lang-yaml"># data/objects/hero.yaml
+objects:
+  hero:
+    inventory: { items: { brass-key: 1 } }
+</code></pre>
+</li>
+<li><p>Add an <code>InteractablesModule</code> node to the scene and list the sheets in <strong>Object Sheets</strong>.</p>
+</li>
+<li><p>Add an <code>InteractableZone</code> with a collision shape at the gate, put the gate actor's marker under it and set the
+actor's <strong>Object</strong> to <code>gate</code>. Put the hero actor's marker under the player's <code>CharacterBody3D</code>.</p>
+</li>
+<li><p>Add an <code>interact</code> action to the input map.</p>
+</li>
+</ol>
+<p>Walking into the zone and pressing <strong>E</strong> emits <code>Activated</code> with <code>unlock_door</code>, then <code>Unlocked</code> and <code>DoorChanged</code>. In a
+unit test, submit <code>new Activate(hero, gate, catalog)</code> instead, as the
+<a href="../../src/game-systems/environments/README.html#minimal-working-example">library example</a> does. <a href="../../addons/crawl/README.html#interactables">Zone setup</a></p>
+<h2 id="add-an-effect">Add an effect</h2>
+<p>Template: crawl-effect. Run <code>dotnet new crawl-effect -n Chill</code> to create the spec, its handler and a test, then add the two registration lines it prints. The template makes an instant effect that lowers <code>Health</code>. For an effect that lasts, add <code>--ongoing true</code> to also create the round event, a reaction and the start and end events, and read <a href="../../src/framework/state/docs/ongoing-effects.html">Ongoing effects</a>. <a href="../../templates/README.html">Templates</a></p>
+<ol>
+<li>Declare the spec: <code>public sealed record LowerGuard(int Amount) : EffectSpec;</code></li>
+<li>Derive a handler from <code>EffectHandler&lt;LowerGuard&gt;</code>. Check the target and components before the first write, then
+<code>Set</code> the component and <code>Emit</code> an event.</li>
+<li>Add it in <code>RegisterServices</code> with <code>services.Register(new EffectResolver(new LowerGuardHandler()))</code>.</li>
+<li>Apply it from an action with <code>context.Push(new ApplyEffect(new EffectRequest(source, new EffectTarget.Actor(target), new LowerGuard(2))))</code>.</li>
+</ol>
+<p>The <code>ApplyEffect</code> step emits the handler's events followed by <code>EffectApplied</code>. For an effect that lasts across steps,
+derive the spec from <code>OngoingEffect</code> and call <code>context.Register()</code> in the handler. Namespaces:
+<code>Crawl.State</code>. <a href="../../src/framework/state/docs/add-an-effect.html">Add an effect</a></p>
+<h2 id="react-to-an-event">React to an event</h2>
+<p>Build a <code>Burning</code> effect that restarts its timer when reapplied, deals 2 damage on each <code>TurnEnded</code> event, and expires
+after 2 turns. The recipe assumes actors have a <code>Health(int Value)</code> component.</p>
+<p>Template: crawl-reaction. Run <code>dotnet new crawl-reaction -n AfterRest</code> to create a reaction, the action it pushes and a test, then add the registration line it prints. The effect in this recipe is <code>crawl-effect</code>. <a href="../../templates/README.html">Templates</a></p>
+<ol>
+<li><p>Declare the game's turn event and emit it from the action that ends a turn. The framework has no turn model.</p>
+<pre><code class="lang-csharp">public sealed record TurnEnded : IGameEvent;
+</code></pre>
+</li>
+<li><p>Declare the effect. It counts <code>TurnEnded</code> events and refreshes instead of stacking.</p>
+<pre><code class="lang-csharp">public sealed record Burning(int Turns)
+  : OngoingEffect(new EffectLifetime.UntilEvent&lt;TurnEnded&gt;(Turns), EffectStacking.Refresh);
+</code></pre>
+</li>
+<li><p>Register the effect from a handler with <code>context.Register()</code>, and add <code>new BurningHandler()</code> to the <code>EffectResolver</code>.</p>
+<pre><code class="lang-csharp">public sealed class BurningHandler : EffectHandler&lt;Burning&gt;
+{
+  public override void Apply(EffectContext context, Burning effect) =&gt; context.Register();
+}
+</code></pre>
+</li>
+<li><p>Write the damage as an action, so the world changes in a step and <code>Damaged</code> reaches presentation.</p>
+<pre><code class="lang-csharp">public sealed record Damaged(int Amount, int Health) : IGameEvent;
+
+public sealed record Hurt(EntityId Target, int Amount) : GameAction
+{
+  public override StepResult Execute(ActionContext context)
+  {
+    var health = context.World.Entities.Get(Target).Get&lt;Health&gt;().Value - Amount;
+    context.World.Entities.Set(Target, new Health(health));
+    context.Emit(new Damaged(Amount, health));
+    return StepResult.Done;
+  }
+}
+</code></pre>
+</li>
+<li><p>Write a reaction that pushes <code>Hurt</code> for each burning actor when <code>TurnEnded</code> commits.</p>
+<pre><code class="lang-csharp">public sealed class BurningReaction : IReaction
+{
+  public void React(ReactionContext context, SequencedEvent committed)
+  {
+    if (committed.Event is not TurnEnded)
+    {
+      return;
+    }
+
+    foreach (var active in context.World.Capture().Effects)
+    {
+      if (active is { Effect: Burning, Target: EffectTarget.Actor actor })
+      {
+        context.Push(new Hurt(actor.Id, 2));
+      }
+    }
+  }
+}
+</code></pre>
+</li>
+<li><p>Return the reaction from the module's <code>Reactions</code>: <code>public IEnumerable&lt;IReaction&gt; Reactions =&gt; [new BurningReaction()];</code>.
+The scene passes every module's reactions to its session, in module order. In tests and console hosts, pass them as
+<code>SceneSession.Create(initialize, createServices, [new BurningReaction()])</code> or as the fourth argument of the
+<code>ActionStackMachine</code> constructor.</p>
+</li>
+</ol>
+<p>With 10 health, apply <code>Burning(2)</code>, end a turn, apply <code>Burning(2)</code> again, and end two more turns, stepping until the
+machine is idle after each action. The second application refreshes the effect to 2 turns. It keeps the effect's ID and
+runs no hook, so the burn lasts one turn longer than if you had not reapplied it. The events, with their
+sequence numbers, are:</p>
+<pre><code class="lang-text">1 EffectApplied
+2 TurnEnded
+3 Damaged 2, health 8
+4 EffectApplied
+5 TurnEnded
+6 Damaged 2, health 6
+7 TurnEnded
+8 Damaged 2, health 4
+9 EffectExpired EventCountReached
+</code></pre>
+<p><code>Hurt</code> runs before the countdown, so the last <code>TurnEnded</code> still deals its damage and then <code>EffectExpired</code> follows.
+Reaction order is part of your rules. <a href="../../src/framework/state/docs/ongoing-effects.html">Ongoing effects</a></p>
+<h2 id="make-an-enemy-drop-loot">Make an enemy drop loot</h2>
+<p>Make a slime drop 1 to 3 coins when it dies, and let the hero pick them up.</p>
+<ol>
+<li><p>Add a <code>loot-entries</code> sheet, such as <code>data/loot/entries/drops.yaml</code>, that names what each table result drops.</p>
+<pre><code class="lang-yaml">loot-entries:
+  slime-coins: { item: coin, min: 1, max: 3 }
+</code></pre>
+</li>
+<li><p>Add the table as a generator file, such as <code>data/loot/tables/slime-drops.yaml</code>.</p>
+<pre><code class="lang-yaml">generator:
+  id: slime-drops
+  options:
+    - { id: coins, result: slime-coins }
+</code></pre>
+<p>Add a <code>RandomModule</code> and a <code>LootModule</code> under the scene root. Set the <code>LootModule</code> <strong>Entry Directory</strong> to
+<code>res://data/loot/entries</code> and <strong>Table Directory</strong> to <code>res://data/loot/tables</code>. To show item names in messages, set
+<strong>Item Directory</strong> to a folder of item definitions, such as <code>res://data/loot/items</code>, unless another module provides
+the <code>ItemCatalog</code>.</p>
+</li>
+<li><p>Give the slime a drop in <code>InitializeWorld</code>: <code>world.Entities.Set(slime, new LootDrop(&quot;slime-drops&quot;))</code>.</p>
+</li>
+<li><p>When the hero stands at the pickup, submit <code>new PickUp(hero, pickup)</code>. <code>LootModule.Figures</code> lists the pickups.</p>
+</li>
+</ol>
+<p><a href="../../src/game-systems/inventory/README.html">Loot</a> explains weighted generator tables, damage drops, limits and drops by tag.</p>
+<h2 id="fill-a-chest-from-a-loot-table">Fill a chest from a loot table</h2>
+<p>Make a chest that gives the opener a roll from a loot table, with a rare option only a tagged chest can draw.</p>
+<ol>
+<li><p>Author the table and its entries as in <a href="#make-an-enemy-drop-loot">Make an enemy drop loot</a>. Add an option that
+requires a tag:</p>
+<pre><code class="lang-yaml">generator:
+  id: chest-loot
+  options:
+    - { id: coins, result: slime-coins, weight: 9 }
+    - { id: crown, result: gold-crown, requires: [royal] }
+</code></pre>
+<p>Every <code>result</code> needs its own entry, so also add <code>gold-crown: { item: crown }</code> to the <code>loot-entries</code> sheet.</p>
+</li>
+<li><p>Give the chest a <code>Container</code> with the table and an empty <code>Inventory</code>, and tag it when it may hold the crown:</p>
+<pre><code class="lang-csharp">world.Entities.Set(chest, new Container(Table: &quot;chest-loot&quot;));
+world.Entities.Set(chest, new Inventory(null));
+world.Entities.Set(chest, Tags.Of(&quot;royal&quot;));
+</code></pre>
+<p>In an object sheet, write <code>container: { table: chest-loot }</code> and <code>inventory: { capacity: null }</code>.</p>
+</li>
+<li><p>Submit <code>new TakeContents(hero, chest)</code>, or activate the chest through an interactables zone. The first opening
+rolls the table into the chest, and <code>TakeContents</code> emits one <code>ItemsTaken</code> with what went into the hero's pack. What
+does not fit stays in the chest.</p>
+</li>
+</ol>
+<p><a href="../../src/game-systems/inventory/README.html">Inventory &amp; loot</a> covers overflow and room-fill chests.</p>
+<h2 id="play-a-cue-with-animation">Play a cue with animation</h2>
+<ol>
+<li><p>Emit the cue from an action. Give it a target entity to address a character.</p>
+<pre><code class="lang-csharp">context.Emit(new CueTriggered(&quot;exchange.recoil&quot;, Source: actor, Target: opponent));
+</code></pre>
+</li>
+<li><p>Give each preset a one-shot clip with a marker in its character preset sheet, for example
+<code>recoil: {animation: General/Hit_A, marker_seconds: 0.20}</code>.</p>
+</li>
+<li><p>Map the cue in a YAML sheet. Add a <code>CuePlaybackModule</code> node after a <code>FiguresModule</code> node, and set its <strong>Cue Mapping Sheet</strong> to the sheet's <code>res://</code> path.</p>
+<pre><code class="lang-yaml">actor:
+  exchange.recoil: { clip: recoil, wait: marker }
+</code></pre>
+</li>
+</ol>
+<p>The client holds the next event until the clip reaches its marker. Use <code>wait: end</code> to hold until the clip ends, or
+omit <code>wait</code> to continue at once. Map a cue with no source or target under <code>world:</code> with <code>sound</code> and <code>vfx</code> recipes
+from <strong>Cue Media Sheet</strong>. An unmapped cue never blocks.
+<a href="../../addons/crawl/docs/present-a-cue.html">Present a cue</a> · <a href="../../scenes/docs/add-a-character-preset.html">Add a character preset</a></p>
+<h2 id="move-an-actor-with-navigation">Move an actor with navigation</h2>
+<ol>
+<li><p>Add a <code>NavMeshRoutesModule</code> child node to the scene root and list the walkable meshes in its <strong>Geometry</strong>, as paths
+from that node, such as <code>../Ground/Mesh</code>. Add <code>NavMeshLink</code> nodes to <strong>Links</strong> for hops. Or bake in your own module's
+<code>RegisterServices</code> and register the result.</p>
+<pre><code class="lang-csharp">routes = NavMeshRoutes.Bake(scene, [scene.GetNode&lt;MeshInstance3D&gt;(&quot;Ground/Mesh&quot;)], []);
+services.Register&lt;IPathfinder&gt;(routes);
+</code></pre>
+</li>
+<li><p>Push a go-to from an action with a destination in scene-local metres: <code>context.Push(new GoTo(actor, 3, 0, 0));</code></p>
+</li>
+<li><p>If you baked it yourself, dispose the routes in the module's <code>Release</code>. <code>NavMeshRoutesModule</code> does this for you.</p>
+</li>
+</ol>
+<p>The step writes the final <code>Position</code> and emits <code>PathFollowed</code>. The figure walks or runs the waypoints and the client
+waits for arrival before the next step. An unreachable destination completes silently with no event. To run
+follow-up work only on success, call <code>new GoTo(...).TryCommit(context)</code> and check for null.
+Namespaces: <code>Crawl.Capabilities</code>, <code>Crawl3.NavMesh</code>. <a href="../../src/framework/capabilities/Pathfinding/docs/go-to-a-destination.html">Go to a destination</a> ·
+<a href="../../scenes/docs/scene-composition.html#add-navigation">Add navigation</a></p>
+<h2 id="add-a-moving-platform">Add a moving platform</h2>
+<p>Add a <code>MovingPlatform</code> node (<code>addons/crawl/runtime/platforms/</code>) to the scene root. Draw its <code>Curve3D</code> with one point
+per stop, give it a <code>PathFollow3D</code> child that carries an <code>AnimatableBody3D</code> deck with <strong>Sync To Physics</strong> on, and set
+<strong>Waits</strong> and <strong>Cycle</strong>. Add a <code>MovingPlatformsModule</code> child to the root and list the platform in <strong>Platforms</strong>. Add a
+<code>WorldClockModule</code> child too, so running platforms move as the world clock advances. To ride, submit <code>BoardPlatform(rider, platform)</code> while the rider stands
+within reach of the deck, and <code>LeavePlatform(rider, x, y, z)</code> to step onto walkable ground.</p>
+<pre><code class="lang-csharp">var ferry = services.Get&lt;ScenePlatforms&gt;().EntityOf(GetNode&lt;MovingPlatform&gt;(&quot;../Ferry&quot;));
+scene.Client.Submit(new BoardPlatform(hero, ferry));
+</code></pre>
+<p><a href="../../src/game-systems/environments/README.html">Platforms README</a> · <a href="../../addons/crawl/README.html#moving-platforms">Crawl addon: moving platforms</a></p>
+<h2 id="drive-a-lift-with-a-lever">Drive a lift with a lever</h2>
+<p>Make a lift that rides while a lever is on and parks when it goes off.</p>
+<ol>
+<li>Build the lift as a <code>MovingPlatform</code> with two stops, <strong>Cycle</strong> <code>BackAndForth</code> and <strong>Starts Running</strong> off.</li>
+<li>Add the lever as an <code>InteractableZone</code> with the lever actor's spawn marker under it, and give that actor an object
+with <code>activatable: {}</code> and <code>switch: {}</code>.</li>
+<li>Set the lift's <strong>Switch</strong> to the lever's zone, for example <code>../LiftLever</code>.</li>
+</ol>
+<p>Pulling the lever emits <code>SwitchToggled</code> with <code>On: true</code> and then <code>PlatformRunningChanged</code> with <code>Running: true</code>, and
+the lift rides on the world clock. Pulling it again stops the lift at its next stop. Outside Godot, put
+<code>PlatformSwitch(lift)</code> on the lever entity and register <code>PlatformSwitches</code>. Namespace: <code>Crawl.Environments</code>. <a href="../../src/game-systems/environments/README.html">Environments</a></p>
+<h2 id="add-a-world-fact-rule-and-query-it">Add a world-fact rule and query it</h2>
+<p>Template: crawl-component. Run <code>dotnet new crawl-component -n Stamina</code> to create the component and its projector. You write the <code>.lp</code> file yourself and load it in <code>game/GameRules.cs</code>, as <code>health.lp</code> is. <a href="../../templates/README.html">Templates</a></p>
+<ol>
+<li><p>Declare the relations and project a component into a typed fact. The relation declares the argument ranges, and the
+projector lists the relations it emits.</p>
+<pre><code class="lang-csharp">public sealed record Rating(int Value) : IComponent;
+
+public sealed class RatingFacts : FactProjector&lt;Rating&gt;
+{
+  public static readonly Relation RatingRelation = new(&quot;rating&quot;, Arg.Entity, Arg.Number(1, 3));
+  public static readonly Relation StrongRelation = new(&quot;strong&quot;, Arg.Entity);
+
+  public override IReadOnlyList&lt;Relation&gt; Relations =&gt; [RatingRelation];
+
+  protected override IEnumerable&lt;Fact&gt; Facts(EntityId entity, Rating component) =&gt;
+    [Fact.Of(RatingRelation, entity, component.Value)];
+}
+</code></pre>
+</li>
+<li><p>Write the rule in a <code>.lp</code> file. Do not write <code>#defined</code> lines, because the rule set declares its reads. <code>#show</code>
+only the answer.</p>
+<pre><code class="lang-prolog">strong(E) :- rating(E, R), R &gt;= 2.
+#show strong/1.
+</code></pre>
+</li>
+<li><p>Load the rule set once in the module's <code>InitializeWorld</code>, return the projector from <code>Projectors</code>, and return the rule set from <code>RuleSets</code>. The scene builds the one <code>ISolver</code>
+from every module's rule sets. A syntax error or an undeclared read fails at <code>RuleSet.Load</code>, and a read with no projector fails when the scene creates the solver.</p>
+<pre><code class="lang-csharp">public IEnumerable&lt;IResourceProjector&gt; ResourceProjectors =&gt; [new WeatherFacts()];
+// In InitializeWorld:
+rules = RuleSet.Load(&quot;strong.lp&quot;, programText, reads: [RatingFacts.RatingRelation], shows: [RatingFacts.StrongRelation]);
+// In the module:
+public IEnumerable&lt;IFactProjector&gt; Projectors =&gt; [new RatingFacts()];
+public IEnumerable&lt;RuleSet&gt; RuleSets =&gt; [rules];
+</code></pre>
+</li>
+<li><p>Query from an action and read the typed answer.</p>
+<pre><code class="lang-csharp">public sealed record FindStrong(RuleSet Rules) : GameAction
+{
+  public override StepResult Execute(ActionContext context)
+  {
+    var answer = context.Service&lt;ISolver&gt;().Solve(context.ActionId, Rules, [], modelLimit: 1);
+    foreach (var fact in answer.Facts(RatingFacts.StrongRelation))
+    {
+      context.Emit(new Strong(fact.Entity(0)));
+    }
+
+    return StepResult.Done;
+  }
+}
+</code></pre>
+</li>
+</ol>
+<p><code>Strong</code> is a plain event record, <code>public sealed record Strong(EntityId Entity) : IGameEvent;</code>. With one entity at
+<code>Rating(1)</code> and one at <code>Rating(3)</code>, the step emits one <code>Strong</code> event for the second entity.</p>
+<ul>
+<li>To query just one entity, call <code>answer.Holds(Fact.Of(RatingFacts.StrongRelation, entity))</code>.</li>
+<li>Keep the program in a <code>.lp</code> file and read it at scene startup. In a project with no Godot files, a C# string constant
+passed to <code>RuleSet.Load</code> also works. Loading and solving both need <code>libclingo</code>.</li>
+<li>Keep projected values in range. <code>Rating(4)</code> throws when the projector builds the fact.</li>
+<li>To answer what an actor can do and with whom, use an <a href="#add-an-interaction">interaction</a>.</li>
+</ul>
+<p><a href="../../src/framework/grounding/docs/add-a-rule-set.html">Add a rule set</a> ·
+<a href="../../src/framework/grounding/docs/register-a-component-projector.html">Register a component projector</a> ·
+<a href="../../src/framework/grounding/docs/query-the-world.html">Register and use a scene solver</a></p>
+<h2 id="keep-a-world-wide-value-in-a-resource-and-let-a-rule-read-it">Keep a world-wide value in a resource and let a rule read it</h2>
+<p>A value that exists once per world, such as the weather, is a resource, not a component and not a service. This recipe
+gates a <code>SetSail</code> action on the weather. It needs clingo for the rule.</p>
+<ol>
+<li><p>Declare the resource and a projector that turns it into a <code>weather/1</code> fact. The constant must be a lowercase ASP
+identifier.</p>
+<pre><code class="lang-csharp">public sealed record Weather(string Name) : IWorldResource;
+
+public sealed class WeatherFacts : ResourceProjector&lt;Weather&gt;
+{
+  public static readonly Relation WeatherRelation = new(&quot;weather&quot;, Arg.Constant);
+  public static readonly Relation FairRelation = new(&quot;fair&quot;);
+
+  public override IReadOnlyList&lt;Relation&gt; Relations =&gt; [WeatherRelation];
+
+  protected override IEnumerable&lt;Fact&gt; Facts(Weather resource) =&gt;
+    [Fact.Of(WeatherRelation, resource.Name)];
+}
+</code></pre>
+</li>
+<li><p>Write the rule in a <code>.lp</code> file.</p>
+<pre><code class="lang-prolog">fair :- weather(clear).
+#show fair/0.
+</code></pre>
+</li>
+<li><p>Return the projector from the module's <code>ResourceProjectors</code>. In <code>InitializeWorld</code>, set the starting weather and load
+the rule set. Return the rule set from <code>RuleSets</code>, and the scene's solver uses the scene's <code>FactProjectors</code> service.</p>
+<pre><code class="lang-csharp">// In InitializeWorld:
+world.Resources.Set(new Weather(&quot;clear&quot;));
+rules = RuleSet.Load(&quot;fair.lp&quot;, programText, reads: [WeatherFacts.WeatherRelation], shows: [WeatherFacts.FairRelation]);
+public IEnumerable&lt;RuleSet&gt; RuleSets =&gt; [rules];
+</code></pre>
+</li>
+<li><p>Gate the action on the answer, and change the weather from another action.</p>
+<pre><code class="lang-csharp">public sealed record Sailed : IGameEvent;
+public sealed record Becalmed : IGameEvent;
+public sealed record WeatherChanged(string Name) : IGameEvent;
+
+public sealed record SetSail(RuleSet Rules) : GameAction
+{
+  public override StepResult Execute(ActionContext context)
+  {
+    var answer = context.Service&lt;ISolver&gt;().Solve(context.ActionId, Rules, [], modelLimit: 1);
+    context.Emit(answer.Holds(Fact.Of(WeatherFacts.FairRelation)) ? new Sailed() : new Becalmed());
+    return StepResult.Done;
+  }
+}
+
+public sealed record ChangeWeather(string Name) : GameAction
+{
+  public override StepResult Execute(ActionContext context)
+  {
+    context.World.Resources.Set(new Weather(Name));
+    context.Emit(new WeatherChanged(Name));
+    return StepResult.Done;
+  }
+}
+</code></pre>
+</li>
+</ol>
+<p>Run <code>SetSail</code>, then <code>ChangeWeather(&quot;rain&quot;)</code>, then <code>SetSail</code> again. The events, with their sequence numbers, are:</p>
+<pre><code class="lang-text">1 Sailed
+2 WeatherChanged { Name = rain }
+3 Becalmed
+</code></pre>
+<p>The solver reads the live world on every solve, so the rule sees the new weather. A <code>Weather(&quot;Rain&quot;)</code> throws when the
+projector builds the fact, because the constant is not lowercase. Namespace: <code>Crawl.Grounding</code>.
+<a href="../../src/framework/state/README.html#world-resources">World resources</a> ·
+<a href="../../src/framework/grounding/docs/register-a-component-projector.html#project-a-world-resource">Register a component projector</a></p>
+<h2 id="destroy-an-entity-mid-encounter">Destroy an entity mid-encounter</h2>
+<p>Emit your own death event, then push <code>Destroy</code>. It removes the entity from every encounter, expires every effect that
+targets it, and then removes the entity.</p>
+<pre><code class="lang-csharp">public sealed record Defeated(EntityId Entity) : IGameEvent;
+
+public sealed record Defeat(EntityId Entity) : GameAction
+{
+  public override StepResult Execute(ActionContext context)
+  {
+    context.Emit(new Defeated(Entity));
+    context.Push(new Destroy(Entity));
+    return StepResult.Done;
+  }
+}
+</code></pre>
+<p>For an actor in a <code>fight</code> encounter with one ongoing <code>Bleed</code> effect on it, run <code>Defeat</code> and step until idle. The events are:</p>
+<pre><code class="lang-text">Defeated
+EffectExpired TargetDestroyed
+EntityDestroyed
+</code></pre>
+<p>Afterwards <code>world.Entities.TryGet(id, out _)</code> is false, the encounter has no members, and no effect remains. <code>Destroy</code>
+emits <code>EntityDestroyed</code> last, which removes the entity's figure, and no event for the encounters it left. <code>Defeated</code> is
+your own event for your game's rules. An <code>OnExpired</code> hook runs after each
+<code>EffectExpired</code> while the entity still exists, so it can read the entity's components. An effect the entity caused
+keeps running. Namespace: <code>Crawl.State</code>. <a href="../../src/framework/state/docs/ongoing-effects.html#destroy-an-entity">Ongoing effects</a></p>
+<h2 id="respawn-the-player-and-a-crate">Respawn the player and a crate</h2>
+<p>Give the player three lives and a checkpoint, and make a crate come back two turns after it breaks, at most twice.
+The game advances the world clock one second per turn.</p>
+<p>Template: none, because it is a component, two setup calls and three reactions.</p>
+<ol>
+<li><p>In your world setup, create the player, a checkpoint and the crate.</p>
+<pre><code class="lang-csharp">var player = world.Entities.Create().Id;
+world.Entities.Set(player, new Position(0, 0, 0));
+world.Entities.Set(player, new Health(10, 10, 0));
+RespawnSetup.AddPlayer(world, player, maximumLives: 3);
+
+var checkpoint = world.Entities.Create().Id;
+world.Entities.Set(checkpoint, new Position(20, 0, 0));
+world.Entities.Set(checkpoint, new Checkpoint(Order: 1));
+
+var crate = world.Entities.Create().Id;
+world.Entities.Set(crate, new Position(5, 0, 0));
+world.Entities.Set(crate, new Health(1, 1, 0));
+world.Entities.Set(crate, new Respawnable(afterSeconds: 2, times: 2));
+</code></pre>
+</li>
+<li><p>In a plain .NET host, register the health handlers and reactions when you create the machine.
+<code>TurnEnded</code> is your game's turn event. Each one advances the world clock by one second.</p>
+<pre><code class="lang-csharp">var machine = new ActionStackMachine(world, allocator,
+  ActionServices.Empty.With(HealthEffects.Resolver()),
+  [new RespawnDeaths(), new AdvanceClockOn&lt;TurnEnded&gt;(TimeSpan.FromSeconds(1)), new RespawnTimers()]);
+</code></pre>
+</li>
+<li><p>Submit <code>new ReachCheckpoint(player, checkpoint)</code> when the player gets there.</p>
+</li>
+</ol>
+<p>When the player dies, the events are <code>Damaged</code>, <code>Died</code>, <code>EffectApplied</code>, <code>PlayerRespawnStarted</code>, <code>Teleported</code>, <code>Revived</code>,
+<code>EffectApplied</code> and <code>PlayerRespawned</code>, and the player
+stands at x 20 with full health and 2 lives. The third death emits <code>GameOver</code>. When the crate breaks, it leaves the
+world with <code>EntityStored</code> and <code>RespawnWaiting</code>, and the second <code>TurnEnded</code> after that brings it back with the same ID,
+<code>EntityRestored</code> and <code>Respawned</code>. Its third break destroys it. In a Godot scene, <code>RespawnModule</code> from
+<code>addons/crawl/runtime/respawn/</code> sets up the player, creates checkpoints from <code>CheckpointArea</code> nodes, submits
+<code>ReachCheckpoint</code> and registers <code>RespawnDeaths</code> and <code>RespawnTimers</code>. You still add <code>Respawnable</code>.
+Call <code>BaseGameScene.TickClock(TimeSpan.FromSeconds(1))</code> once per turn so the scene also ticks its modules.
+For real-time scenes, add <code>WorldClockModule</code> instead. Use <code>AdvanceClockOn</code> only in hosts without scene modules.
+Namespaces: <code>Crawl.Respawn</code>, <code>Crawl.Capabilities</code>, <code>Crawl.State</code>. <a href="../../src/game-systems/respawn/README.html">Respawn</a></p>
+<h2 id="add-a-localized-string">Add a localized string</h2>
+<p>If you use <code>crawl-move</code> or <code>crawl-interaction</code>, add the message to the feature file the template creates.</p>
+<ol>
+<li><p>Add the message to a Fluent file under <code>data/text/en/</code>. Use a variable for runtime values.</p>
+<pre><code class="lang-ftl">guard-result = Guard fell from { $before } to { $after }.
+</code></pre>
+</li>
+<li><p>Carry it from game code as <code>Text.Of(&quot;guard-result&quot;, (&quot;before&quot;, 5), (&quot;after&quot;, 3))</code>.</p>
+</li>
+<li><p>Format it in Godot display code with <code>GameText.Format(text)</code>. The result is <code>Guard fell from 5 to 3.</code>
+<code>GameText</code> needs a configured localizer. The <code>LocalizationModule</code> autoload in <code>project.godot</code> configures it at boot,
+and <code>Format</code> throws without it.</p>
+</li>
+<li><p>Rebuild. The game project embeds the Fluent files.</p>
+</li>
+<li><p>To add French, create <code>data/text/fr/&lt;file&gt;.ftl</code> with the same file name as the English file, translate the keys, and
+rebuild. Call <code>TranslationServer.SetLocale(&quot;fr&quot;)</code> to switch. No code changes. A key missing from the French file
+falls back to English.</p>
+<pre><code class="lang-ftl">guard-result = La garde est passée de { $before } à { $after }.
+</code></pre>
+</li>
+</ol>
+<p><a href="../../src/framework/localization/docs/add-a-localized-string.html">Add a localized string</a></p>
+<h2 id="test-an-action">Test an action</h2>
+<p>Create a session directly in an xUnit test under <code>src/tests/scene.Tests/</code>, then submit and step without Godot.</p>
+<pre><code class="lang-csharp">[Fact]
+public void Step_sets_the_counter_and_reports_it()
+{
+  EntityId actor = default;
+  using var session = SceneSession.Create(
+    world =&gt;
+    {
+      actor = world.Entities.Create().Id;
+      world.Entities.Set(actor, new Counter(0));
+      world.Resources.Set(new CounterValue(12));
+    });
+
+  session.Submit(new SetCounter(actor));
+  var step = session.Step();
+
+  var entry = Assert.Single(step);
+  Assert.Equal(1, entry.Seq);
+  Assert.Equal(new CounterSet(12), entry.Event);
+  Assert.Equal(MachineStatus.Idle, session.Status);
+  Assert.True(session.TryRead&lt;Counter&gt;(actor, out var counter));
+  Assert.Equal(12, counter.Value);
+}
+</code></pre>
+<p>Run it with <code>dotnet test src/tests/scene.Tests/scene.Tests.csproj</code>.
+<a href="../../src/framework/state/docs/test-an-action.html">Test an action</a> covers choices, substitute services, and failures.</p>
+<h2 id="expose-an-action-in-the-workbench-debugger">Expose an action in the workbench debugger</h2>
+<p>Add a key to the dictionary passed to <code>SceneTerminal.Attach</code>, with a description and a factory for a fresh root.</p>
+<pre><code class="lang-csharp">[&quot;action:set-counter&quot;] = new(&quot;Set the counter from the world resource&quot;, () =&gt; new SetCounter(counterEntity)),
+</code></pre>
+<p>In a debug build, <code>crawl_submit action:set-counter</code> and then <code>crawl_step</code> run it. A move needs no key, because every move
+in the scene's catalog appears as <code>move:&lt;id&gt;</code>, such as <code>move:rest</code>. <a href="../../addons/crawl/docs/attach-a-scene-client.html#expose-another-move-in-the-terminal">Attach a scene client</a> ·
+<a href="../../scripts/docs/drive-a-scene-from-the-terminal.html">Drive a scene from the terminal</a></p>
+<h2 id="describe-a-game-event-and-inspect-a-scene">Describe a game event and inspect a scene</h2>
+<p>Implement <code>IDescribedEvent</code> so logs, the workbench debugger and the world analyzer print your event on one line. Without it,
+they print the type name followed by the event's JSON.</p>
+<pre><code class="lang-csharp">public sealed record CounterSet(int Value) : IDescribedEvent
+{
+  public string Describe() =&gt; $&quot;CounterSet({Value})&quot;;
+}
+</code></pre>
+<p>For <code>CounterSet(12)</code>, <code>EventLog.DescribeEvent</code> returns <code>Crawl event #1 action=&lt;N&gt; move=- CounterSet(12)</code>. With
+<code>IGameEvent</code> it returns <code>Crawl event #1 action=&lt;N&gt; move=- CounterSet {&quot;Value&quot;:12}</code>. Start <code>Describe()</code> with the type name
+and format IDs with <code>DisplayValue.FormatId</code>.</p>
+<p>A host that only starts a session or logs events needs <code>Crawl.Scene</code>. For a world and solver report, reference
+<a href="../../src/framework/scene/README.html"><code>Crawl.Scene.Inspection</code></a> as well. Keep the scene's <code>SolveInspection</code> and an
+<code>EventLog</code>, then call <code>SceneInspection.Capture</code> after the steps you want to inspect. This program needs clingo. It
+creates a counter, runs three solves, and prints its latest facts, the last two solve summaries, and the last event
+line. The <code>CounterFacts</code> projector gives the entity a <code>counter</code> fact besides the built-in <code>entity</code> fact.</p>
+<pre><code class="lang-csharp">using Crawl.Entities;
+using Crawl.Grounding;
+using Crawl.Scene;
+using Crawl.State;
+
+var rules = RuleSet.Load(&quot;quiet.lp&quot;, &quot;#show.&quot;, [CounterFacts.CounterRelation], []);
+var solves = new SolveInspection();
+var events = new EventLog();
+EntityId counter = default;
+using var session = SceneSession.Create(
+  world =&gt;
+  {
+    counter = world.Entities.Create().Id;
+    world.Entities.Set(counter, new Counter(0));
+  },
+  world =&gt; ActionServices.Empty.With&lt;ISolver&gt;(new WorldSolver(world, [rules], new FactProjectors([new CounterFacts()]), solves)));
+
+for (var value = 1; value &lt;= 3; value++)
+{
+  session.Submit(new SetCounter(counter, value, rules));
+  foreach (var entry in session.Step())
+  {
+    events.Add(entry);
+  }
+}
+
+var report = SceneInspection.Capture(session.ReadWorld(), solves, events);
+Console.Write(report.Entities[0].Facts);
+foreach (var solve in report.Solves.Take(2))
+{
+  Console.WriteLine(solve.Summary);
+}
+
+Console.WriteLine(report.Events[^1]);
+
+sealed record Counter(int Value) : IComponent;
+
+sealed class CounterFacts : FactProjector&lt;Counter&gt;
+{
+  public static readonly Relation CounterRelation = new(&quot;counter&quot;, Arg.Entity, Arg.Number(0, 100));
+
+  public override IReadOnlyList&lt;Relation&gt; Relations =&gt; [CounterRelation];
+
+  protected override IEnumerable&lt;Fact&gt; Facts(EntityId entity, Counter component) =&gt;
+    [Fact.Of(CounterRelation, entity, component.Value)];
+}
+
+sealed record CounterSet(int Value) : IDescribedEvent
+{
+  public string Describe() =&gt; $&quot;CounterSet({Value})&quot;;
+}
+
+sealed record SetCounter(EntityId Target, int Value, RuleSet Rules) : GameAction
+{
+  public override StepResult Execute(ActionContext context)
+  {
+    context.World.Entities.Set(Target, new Counter(Value));
+    context.Service&lt;ISolver&gt;().Solve(context.ActionId, Rules, [], modelLimit: 1);
+    context.Emit(new CounterSet(Value));
+    return StepResult.Done;
+  }
+}
+</code></pre>
+<p>The program prints this. IDs differ on each run, and the solves are newest first.</p>
+<pre><code class="lang-text">Facts (solve #3):
+  counter(e(&quot;ee3cd7079d1e4f3987f8fa87b8a4b6ae&quot;),3)  [CounterFacts]
+  entity(e(&quot;ee3cd7079d1e4f3987f8fa87b8a4b6ae&quot;))  [WorldFacts.Entity]
+#3 action=0b84fbe904534c3784c4b3879a8ae5ee satisfiable models=1
+#2 action=247fba89121e4ba1bcfeb7e18ff112fb satisfiable models=1
+Crawl event #3 action=0b84fbe904534c3784c4b3879a8ae5ee move=- CounterSet(3)
+</code></pre>
+<p>The solve needs <code>libclingo</code>. In a running Godot scene, add an
+<code>InspectorModule</code> node and read the same data in <strong>F3 &gt; World analyzer</strong>.
+<a href="../../scripts/docs/inspect-a-running-scene.html">Inspect a running scene</a> ·
+<a href="../../src/framework/state/docs/step-an-action.html#describe-an-event">Describe an event</a></p>
+<h2 id="check-content-in-the-editor">Check content in the editor</h2>
+<p>Find YAML and Fluent mistakes without running the game. The <code>crawl-game</code> template includes the check tool and the editor
+plugin, so a new game has both.</p>
+<p>The <code>crawl-game</code> template includes <code>tools/content-check/</code> and the <code>addons/crawl/</code> plugin.</p>
+<ol>
+<li><p>Choose <strong>Project &gt; Tools &gt; Crawl Check Content</strong> in the Godot editor. Godot’s <strong>Output</strong> lists each problem with its file and line. The check also runs after you save a <code>.yaml</code> or <code>.ftl</code> file.</p>
+</li>
+<li><p>To run the same check from a terminal, use the game folder:</p>
+<pre><code class="lang-sh">dotnet run --project tools/content-check/content-check.csproj -- .
+</code></pre>
+<p>A misspelled field in <code>data/moves/rest.yaml</code> prints:</p>
+<pre><code class="lang-text">data/moves/rest.yaml:6: moves entry 1 ('rest'), procedure 'rest', field 'amonut': unknown field. Expected fields: 'amount', 'healed', 'not_wounded'
+crawl-content-check: 1 problem(s)
+</code></pre>
+</li>
+</ol>
+<p>The command exits with 1 when there are problems and prints <code>crawl-content-check: 0 problem(s)</code> otherwise. A new
+content folder or procedure needs a line in <code>GameContent.Check</code> in <code>game/GameContent.cs</code>, which is what the tool runs.
+<a href="../../addons/crawl/README.html#check-content">Crawl editor plugin</a> ·
+<a href="../../src/tools/contentcheck/README.html">Content check tool</a> · <a href="../../templates/README.html">Templates</a></p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

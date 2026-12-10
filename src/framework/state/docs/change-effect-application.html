@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Change effect application | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Change effect application | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../index.html">
+            <img id="logo" class="svg" src="../../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="change-effect-application">Change effect application</h1>
+
+<p>Before changing effect application, trace a request through the service factory, action stack, world validation, handler, and event batch.</p>
+<ol>
+<li>The scene's service factory, or your test, builds an <code>EffectResolver</code> and registers it in <code>ActionServices</code>.
+<code>SceneSession.Create</code> calls the factory. The resolver rejects duplicate registrations and looks up handlers by
+exact runtime type.</li>
+<li>On its step, ApplyEffect (<code>src/framework/state/Effects/ApplyEffect.cs</code>) gets the resolver from the action context and calls
+<code>EffectResolver.Apply</code>. The resolver validates the request against the world before dispatch. The world checks
+the source and target IDs against current state and checks that any ongoing lifetime has positive uses or a live
+expiry encounter where applicable. <code>EffectContext.Register</code>, and <code>WorldState.RegisterEffect</code> under it, share these checks before assigning an ID.</li>
+<li>The typed handler checks its own target, components, and value rules before the first write. It uses
+the entity store for component replacement. For an ongoing effect it calls <code>context.Register()</code>, which applies the
+stacking policy and runs the handler's <code>OnAdded</code> hook for a new entry. It stages change
+events through <code>context.Emit</code>. Keep the world and event sink within the invocation.</li>
+<li>After the handler returns, <code>ApplyEffect</code> stages <code>EffectApplied</code>. The action stack attaches the action
+and move IDs, and the machine numbers the successful step's events in emission order.
+SceneSession (<code>src/framework/scene/SceneSession.cs</code>) returns them from <code>Step</code>.</li>
+</ol>
+<p>If the resolver service is missing, the effect type lacks a handler, or validation fails, the step throws
+and the stack clears pending work. The exception discards staged events and the machine assigns no sequence
+numbers for that step. Writes already applied remain, so do fallible validation before changing state.</p>
+<h2 id="change-the-fixtures-amount-limit">Change the fixture's amount limit</h2>
+<ol>
+<li>In <code>AddToCounterHandler.Apply</code>, change the upper limit from 3 to 4 and update the exception message.</li>
+<li>In <code>Invalid_amount_leaves_the_counter_at_ten</code>, change <code>[InlineData(4)]</code> to <code>[InlineData(5)]</code>.</li>
+<li>Run the focused test. The values 0 and 5 both throw, leave the counter at 10 and the registry empty,
+and leave sequence 1 available for the next valid action.</li>
+</ol>
+<pre><code class="lang-bash">dotnet test src/tests/scene.Tests/scene.Tests.csproj --filter 'FullyQualifiedName~Invalid_amount_leaves_the_counter_at_ten'
+</code></pre>
+<p>See the fixture (<code>src/tests/scene.Tests/EffectApplicationTests.cs</code>) for dispatch and failure coverage.
+For lifecycle changes, use EffectRegistry (<code>src/framework/state/Effects/EffectRegistry.cs</code>) and
+WorldEncounterEffectTests (<code>src/tests/world.Tests/WorldEncounterEffectTests.cs</code>). Those tests cover
+lifetime replacement, explicit removal, and expiry when an encounter is the target or the lifetime limit.
+Each matching effect expires once, in registration order.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

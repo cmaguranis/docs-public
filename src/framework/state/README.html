@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>World | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="World | Crawl3 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="world">World</h1>
+
+<p>Use <code>Crawl.State</code> to hold a scene's state and run game logic as a stack of actions that report events.</p>
+<h2 id="what-it-does">What it does</h2>
+<p><code>WorldState</code> is the one mutable model in a scene. It owns an <code>EntityStore</code>, a table of encounters, a registry of
+ongoing effects, and the world's resources. An encounter groups entities under an authored kind, such as <code>patrol</code>. A
+resource is a value the world holds once, such as the weather. <code>Capture()</code> returns a <code>WorldSnapshot</code> that later changes
+cannot alter. Its constructor takes the scene's <code>UidAllocator</code>.</p>
+<p>An action is a record with an <code>Execute</code> method. <code>ActionStackMachine</code> keeps a stack of action frames and runs the top
+frame each time the host calls <code>Step</code>. During its step an action can change the world, emit events, push child
+actions, return a continuation that runs after the children, or offer a choice that suspends the machine until the
+host selects an option. The host decides when to step, so a Godot client can wait for animation between steps.</p>
+<p>Submit a batch with <code>Run(first, second)</code> while <code>Status</code> is <code>Idle</code>. Calling <code>Run</code> on a running or suspended machine
+throws <code>InvalidOperationException</code>. Advance it through its queued work and any choices before submitting another batch.</p>
+<p>An event is an immutable record that implements <code>IGameEvent</code>. The scene client delivers committed events to presentation handlers and waits for their registered tasks before advancing. <code>Step</code> returns the step's events as <code>SequencedEvent</code>s,
+numbered from one in emission order, each with the ID of the action and move that emitted it. Presentation reads
+those events and never reads the stack. After a step commits, <a href="#reactions">reactions</a> see its events and can push more
+actions.</p>
+<p>Logs, the terminal, and the editor inspector print each event on one line. An event that implements <code>IDescribedEvent</code>
+supplies that text from its <code>Describe()</code> method, which starts with the type name, for example <code>CounterSet(12)</code>. An event
+that does not implement it prints as its type name followed by its JSON, for example <code>CounterSet {&quot;Value&quot;:12}</code>. Format
+IDs in <code>Describe()</code> with <code>DisplayValue.FormatId</code>.</p>
+<p>Use an effect to separate what should change from how it is applied. A system declares an <code>EffectSpec</code> record and a handler that applies
+it. An action pushes <code>ApplyEffect</code>, which validates the request against the world and runs the handler.</p>
+<p>The framework has no turn model. It defines no turns, rounds, or initiative. A game that needs them emits its own
+turn events from its actions, and effect lifetimes and reactions respond to those events. The world does keep game
+time in a <a href="#advance-the-world-clock">world clock</a>, which a turn-based game can advance once per turn.</p>
+<h2 id="key-types">Key types</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WorldState</code></td>
+<td>The live world: <code>Entities</code>, <code>Resources</code>, <code>Capture()</code>, encounter methods, and <code>RegisterEffect</code>. Ending an encounter, removing or storing an entity, and using or removing an effect are the <code>EndEncounter</code>, <code>Destroy</code>, <code>Store</code>, <code>ConsumeEffect</code> and <code>RemoveEffect</code> actions.</td>
+</tr>
+<tr>
+<td><code>IWorldResource</code>, <code>WorldResources</code></td>
+<td>A deeply immutable singleton record, and the store behind <code>world.Resources</code>: <code>Set&lt;T&gt;(resource)</code>, <code>Get&lt;T&gt;()</code> and <code>TryGet&lt;T&gt;(out resource)</code>.</td>
+</tr>
+<tr>
+<td><code>EncounterKind&lt;TMember&gt;</code>, <code>IEncounterMemberData</code>, <code>EncounterId</code></td>
+<td>An authored kind key bound to an optional Fluent name <code>Text</code> and one member data type, and the ID of one encounter.</td>
+</tr>
+<tr>
+<td><code>WorldSnapshot</code>, <code>EncounterSnapshot</code>, <code>EncounterMemberSnapshot</code></td>
+<td>Detached captures of entities, encounters, members, and resources. <code>WorldSnapshot.Resources</code> lists the resources and <code>TryGetResource&lt;T&gt;(out resource)</code> reads one. <code>WorldSnapshot.Random</code> holds the position of the world's seeded stream.</td>
+</tr>
+<tr>
+<td><code>WorldCheckpoint</code></td>
+<td>Restores a fresh world branch from a complete in-memory capture at an idle action boundary. <a href="#branch-a-world-at-an-idle-boundary">Branch a world</a>.</td>
+</tr>
+<tr>
+<td><code>DisplayValue</code></td>
+<td><code>Format(value)</code> serializes any value as JSON for debug text, and <code>FormatId(guid)</code> prints 32 hyphen-free digits or <code>-</code>. Grounding origins, <code>SceneInspection</code>, and <code>IDescribedEvent</code> implementations share them.</td>
+</tr>
+<tr>
+<td><code>GameAction</code></td>
+<td>Base record for an action. Override <code>Execute(ActionContext)</code>.</td>
+</tr>
+<tr>
+<td><code>ActionContext</code></td>
+<td>Passed to <code>Execute</code>: <code>World</code>, <code>ActionId</code>, <code>MoveId</code>, <code>Service&lt;T&gt;()</code>, <code>Emit(event)</code>, <code>Push(actions)</code>.</td>
+</tr>
+<tr>
+<td><code>StepResult</code></td>
+<td><code>Done</code> finishes the frame. <code>Continue(next)</code> keeps the frame and runs <code>next</code> after the children.</td>
+</tr>
+<tr>
+<td><code>ActionStackMachine</code></td>
+<td><code>Run</code> queues roots on an idle machine. <code>Step</code> runs one frame, then runs reactions to its events. <code>Select</code> answers a pending choice. The constructor takes optional <code>reactions</code>. <code>Status</code> is a <code>MachineStatus</code>: <code>Idle</code>, <code>Running</code>, or <code>Suspended</code>.</td>
+</tr>
+<tr>
+<td><code>ActionServices</code></td>
+<td>Immutable bag of host services by type, such as a pathfinder or solver. Build with <code>ActionServices.Empty.With&lt;T&gt;(service)</code>. Never game state.</td>
+</tr>
+<tr>
+<td><code>WorldClock</code>, <code>AdvanceClock</code>, <code>ClockAdvanced</code></td>
+<td>The world's game time, the action that moves it forward, and the event that action emits. <code>WorldClock.Of(world)</code> reads the time. <a href="#advance-the-world-clock">Advance the world clock</a>.</td>
+</tr>
+<tr>
+<td><code>AdvanceClockOn&lt;TEvent&gt;</code></td>
+<td>A reaction that advances the clock by a fixed step on each committed <code>TEvent</code>, for a turn-based host without scene modules, such as a test. A turn-based Godot scene calls <code>BaseGameScene.TickClock</code> instead.</td>
+</tr>
+<tr>
+<td><code>SessionRandom</code>, <code>RandomState</code></td>
+<td>The scene's one random stream and its saved position. <code>SessionRandom.Seeded(seed)</code> builds it, actions read <code>context.Service&lt;SessionRandom&gt;().Random</code>, and <code>Save()</code> and <code>Restore(state)</code> rewind it. <a href="#draw-random-numbers">Draw random numbers</a>.</td>
+</tr>
+<tr>
+<td><code>ChoiceAction</code>, <code>Choice</code></td>
+<td>Offer labelled options. Each option holds the action to run if selected.</td>
+</tr>
+<tr>
+<td><code>IMoveAction</code></td>
+<td>Marks an action as a move. A new move frame gets a fresh <code>MoveId</code> that its children inherit.</td>
+</tr>
+<tr>
+<td><code>IGameEvent</code>, <code>SequencedEvent</code></td>
+<td>The event marker interface, and an event with its <code>Seq</code>, <code>Action</code>, optional <code>Move</code>, and <code>Event</code>.</td>
+</tr>
+<tr>
+<td><code>IDescribedEvent</code></td>
+<td>An event that implements <code>string Describe()</code> to write its own one-line text for logs, terminals, and inspectors. The framework events do.</td>
+</tr>
+<tr>
+<td><code>ChoicesOffered</code>, <code>ChoiceInfo</code></td>
+<td>The event for a pending choice: a <code>ChoiceId</code> and ordered option labels and descriptions.</td>
+</tr>
+<tr>
+<td><code>CueTriggered</code></td>
+<td>The event that asks the scene to present a cue by ID, with an optional <code>Source</code> and <code>Target</code> entity. The scene's <code>CueRouter</code> delivers it. See <a href="docs/step-an-action.html#emit-a-cue">Emit a cue</a>.</td>
+</tr>
+<tr>
+<td><code>CueName</code>, <code>CueUsage</code>, <code>AddressedCueAttribute</code></td>
+<td>A cue ID authored in YAML, the record of where content names it, and the marker for an argument the procedure emits with a source or target. The scene's <code>CueMappingCheck</code> reads the usages at startup.</td>
+</tr>
+<tr>
+<td><code>ActionId</code>, <code>MoveId</code>, <code>ChoiceId</code>, <code>EffectId</code></td>
+<td>Typed runtime IDs for a frame, a move execution, a choice offer, and an effect.</td>
+</tr>
+<tr>
+<td><code>EffectSpec</code>, <code>OngoingEffect</code>, <code>EffectLifetime</code></td>
+<td>Effect descriptions. <code>EffectLifetime</code> is <code>Uses(count)</code>, <code>UntilRemoved</code>, <code>UntilEncounterEnds(id)</code>, or <code>UntilEvent&lt;TEvent&gt;(count)</code>.</td>
+</tr>
+<tr>
+<td><code>EffectLifetime.UntilEvent&lt;TEvent&gt;</code></td>
+<td>Expires after <code>count</code> committed events that are a <code>TEvent</code> and were emitted after the effect was registered, counted by the machine's built-in countdown. The game defines <code>TEvent</code>, such as its own <code>TurnEnded</code>.</td>
+</tr>
+<tr>
+<td><code>EffectStacking</code></td>
+<td><code>OngoingEffect.Stacking</code>: <code>Separate</code> (default), <code>Refresh</code>, or <code>Replace</code>. Applies when a target already has an entry of the same spec type.</td>
+</tr>
+<tr>
+<td><code>EffectRequest</code>, <code>EffectTarget</code></td>
+<td>A spec with an optional source entity and an actor or encounter target.</td>
+</tr>
+<tr>
+<td><code>EffectHandler&lt;TEffect&gt;</code>, <code>EffectResolver</code>, <code>EffectContext</code></td>
+<td>A handler for one spec type, the resolver that maps spec types to handlers, and what a handler receives. A handler registers an ongoing effect with <code>context.Register()</code> and can override <code>OnAdded</code> and <code>OnExpired</code>.</td>
+</tr>
+<tr>
+<td><code>ApplyEffect</code>, <code>EffectApplied</code></td>
+<td>The action that applies one request, and the event it emits afterwards.</td>
+</tr>
+<tr>
+<td><code>ActiveEffect</code></td>
+<td>A registered effect with its remaining lifetime.</td>
+</tr>
+<tr>
+<td><code>ConsumeEffect</code>, <code>RemoveEffect</code></td>
+<td>The actions that use one of an effect's <code>Uses</code> and remove an effect early. Both emit <code>EffectExpired</code> when the effect leaves the registry.</td>
+</tr>
+<tr>
+<td><code>EffectExpired</code>, <code>EffectExpiredReason</code></td>
+<td>The event for an ongoing effect that left the registry, and why: <code>EventCountReached</code>, <code>EncounterEnded</code>, <code>Replaced</code>, <code>TargetDestroyed</code>, <code>UsedUp</code>, <code>Removed</code>, or <code>TargetStored</code>.</td>
+</tr>
+<tr>
+<td><code>EndEncounter</code></td>
+<td>The action that ends an encounter and emits <code>EffectExpired</code> for each effect it removes. Push it from your action.</td>
+</tr>
+<tr>
+<td><code>Destroy</code>, <code>EntityDestroyed</code></td>
+<td>The action that removes an entity, its encounter memberships and the effects that target it, and the event it emits last. Push it from your action.</td>
+</tr>
+<tr>
+<td><code>Store</code>, <code>EntityStored</code>, <code>StoredEntities</code></td>
+<td>The action that takes an entity out of the world like <code>Destroy</code> but keeps its ID and components in the <code>StoredEntities</code> resource, the event it emits last, and the resource.</td>
+</tr>
+<tr>
+<td><code>Restore</code>, <code>EntityRestored</code></td>
+<td>The action that brings a stored entity back into the world with the same ID and components, and the event it emits.</td>
+</tr>
+<tr>
+<td><code>IReaction</code>, <code>ReactionContext</code></td>
+<td>Watches each committed event and pushes actions in response. <code>ReactionContext</code> has <code>World</code>, <code>Service&lt;T&gt;()</code>, and <code>Push(actions)</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="example">Example</h2>
+<p>This program creates a world with one counter entity, runs one action on the machine, and prints the events.</p>
+<pre><code class="lang-csharp">using Crawl.Entities;
+using Crawl.Core;
+using Crawl.State;
+
+var allocator = new UidAllocator();
+var world = new WorldState(allocator);
+var entity = world.Entities.Create();
+world.Entities.Set(entity.Id, new Counter(0));
+
+var machine = new ActionStackMachine(world, allocator);
+machine.Run(new SetCounter(entity.Id, 12));
+while (machine.Status == MachineStatus.Running)
+{
+  foreach (var sequenced in machine.Step())
+  {
+    Console.WriteLine($&quot;{sequenced.Seq} {sequenced.Event}&quot;);
+  }
+}
+
+Console.WriteLine($&quot;{entity.Get&lt;Counter&gt;().Value} {machine.Status}&quot;);
+// 1 CounterSet { Value = 12 }
+// 12 Idle
+
+sealed record Counter(int Value) : IComponent;
+sealed record CounterSet(int Value) : IGameEvent;
+
+sealed record SetCounter(EntityId Target, int Value) : GameAction
+{
+  public override StepResult Execute(ActionContext context)
+  {
+    context.World.Entities.Set(Target, new Counter(Value));
+    context.Emit(new CounterSet(Value));
+    return StepResult.Done;
+  }
+}
+</code></pre>
+<p>Each <code>Step</code> runs one action. The counter stays at <code>0</code> until <code>Step</code> runs. If an action pushes more actions or returns
+<code>StepResult.Continue</code>, the machine stays <code>Running</code> until they finish, so every example in this guide steps in a loop on
+<code>machine.Status == MachineStatus.Running</code> to run the whole tree of actions. The loop also stops when a choice suspends
+the machine.
+If <code>Execute</code> throws, <code>Step</code> clears the stack and pending choice, assigns no event numbers, and rethrows. Changes the
+action already made to the world remain.</p>
+<p>In a scene, the <a href="../scene/README.html">scene library</a> applies: <code>SceneSession</code> owns the machine and <code>SceneClient</code> delivers each
+<code>SequencedEvent</code> to the scene's handlers. Scene code reads the world with <code>SceneSession.ReadWorld()</code>.</p>
+<h2 id="reactions">Reactions</h2>
+<p>A reaction responds to events that a step committed. Implement <code>IReaction.React(ReactionContext, SequencedEvent)</code>, read the
+event and the world, and call <code>context.Push</code> to queue actions. Pass the reactions to the <code>ActionStackMachine</code> constructor
+or to <code>SceneSession.Create</code>.</p>
+<p>This reaction resets the counter in the example above when it is set higher than 10. Add the class, create the machine
+with the reaction, and step until the machine is idle.</p>
+<pre><code class="lang-csharp">var machine = new ActionStackMachine(world, allocator, reactions: [new ResetAboveTen(entity.Id)]);
+machine.Run(new SetCounter(entity.Id, 12));
+while (machine.Status == MachineStatus.Running)
+{
+  foreach (var sequenced in machine.Step())
+  {
+    Console.WriteLine($&quot;{sequenced.Seq} {sequenced.Event}&quot;);
+  }
+}
+
+Console.WriteLine($&quot;{entity.Get&lt;Counter&gt;().Value} {machine.Status}&quot;);
+// 1 CounterSet { Value = 12 }
+// 2 CounterSet { Value = 0 }
+// 0 Idle
+
+sealed class ResetAboveTen(EntityId entity) : IReaction
+{
+  public void React(ReactionContext context, SequencedEvent committed)
+  {
+    if (committed.Event is CounterSet { Value: &gt; 10 })
+    {
+      context.Push(new SetCounter(entity, 0));
+    }
+  }
+}
+</code></pre>
+<p>Reaction order is part of your game's rules:</p>
+<ul>
+<li>After each step, the machine calls the reactions for each event in emission order, and for each event in registration
+order. The machine's own effect countdown always runs last.</li>
+<li>Pushed actions run before the rest of the stack, in the order they were pushed. Reactions to a step that offered a
+choice run before the selected option.</li>
+<li>Reactions queue actions that run on later steps. A reaction that keeps re-triggering keeps the machine <code>Running</code>
+and never throws. Your host decides how long to keep stepping, and the scene inspector shows the repeating events.</li>
+</ul>
+<p>For event lifetimes, hooks, stacking, and looping reactions, see <a href="docs/ongoing-effects.html">Ongoing effects</a>.</p>
+<h2 id="draw-random-numbers">Draw random numbers</h2>
+<p>Give the world one random stream so the same seed and simulation actions replay the same draws. In a .NET host,
+construct a <code>WorldState</code> with <code>SessionRandom.Seeded(seed)</code>. In Godot, set the scene's <code>RandomModule.Seed</code> before it
+starts. The action machine exposes the same stream to existing actions through <code>context.Service&lt;SessionRandom&gt;()</code>.
+It also adopts a stream sent through <code>ActionServices</code> when the world does not have one yet.</p>
+<p><code>Seeded</code> uses Crawl's xoshiro256** generator so the same seed draws the same sequence on every supported runtime and
+platform. A test can supply a <code>SessionRandom</code> around a <code>Random</code> subclass: use the
+integer test helper (<code>src/tests/test-support/Doubles.cs</code>) or the
+fraction-based Godot smoke helper (<code>Tests/ScriptedRandom.cs</code>). Test streams that do not use <code>Seeded</code> cannot be
+saved.</p>
+<h3 id="save-and-restore-the-stream-with-a-snapshot">Save and restore the stream with a snapshot</h3>
+<p>Call <code>world.Capture()</code> to read the current random position without consuming a draw. To repeat the draws that
+followed the capture, pass the snapshot's <code>Random</code> position to the same stream's <code>Restore</code>.</p>
+<pre><code class="lang-csharp">using Crawl.Core;
+using Crawl.State;
+
+var random = SessionRandom.Seeded(1234);
+var world = new WorldState(new UidAllocator(), random);
+var snapshot = world.Capture();
+
+int[] first = [random.Random.Next(6), random.Random.Next(6), random.Random.Next(6)];
+random.Restore(snapshot.Random!.Value);
+int[] again = [random.Random.Next(6), random.Random.Next(6), random.Random.Next(6)];
+
+Console.WriteLine(first.SequenceEqual(again)); // True
+</code></pre>
+<ul>
+<li><code>SceneSession.ReadWorld()</code> uses the same capture. A world without a seeded stream has a null random position.</li>
+<li><code>Restore</code> changes the stream in place, so callers that already hold <code>random.Random</code> see the restored position.</li>
+<li><code>RandomState</code> holds four <code>ulong</code> words. Restore expects the saved state of Crawl's xoshiro256** algorithm and rejects
+an all-zero state. The explicit <code>Capture(random)</code> overload remains available for a stream supplied with one capture.</li>
+<li>This operation replays random draws. It does not restore the world, its action stack, or a pending choice.</li>
+</ul>
+<h2 id="branch-a-world-at-an-idle-boundary">Branch a world at an idle boundary</h2>
+<p>Use <code>machine.CaptureWorldCheckpoint()</code> to try two outcomes from the same game state. Call it after the machine
+finishes its queued actions and choices. Stop any other writers to that world. You can restore the checkpoint more
+than once without changing the original world.</p>
+<pre><code class="lang-csharp">using Crawl.Core;
+using Crawl.State;
+
+var ids = new UidAllocator();
+var world = new WorldState(ids, SessionRandom.Seeded(1234));
+var game = new ActionStackMachine(world, ids);
+game.Run(new AdvanceClock(TimeSpan.FromSeconds(2)));
+game.Step();
+
+var checkpoint = game.CaptureWorldCheckpoint();
+var (branch, branchIds) = checkpoint.Restore();
+var branchGame = new ActionStackMachine(branch, branchIds);
+branchGame.Run(new AdvanceClock(TimeSpan.FromSeconds(3)));
+branchGame.Step();
+
+Console.WriteLine(WorldClock.Of(branch).TotalSeconds); // 5
+Console.WriteLine(WorldClock.Of(world).TotalSeconds);  // 2
+</code></pre>
+<p>A checkpoint keeps entity and encounter IDs, stored entities, resources, remaining effects, and the seeded random
+position. The new machine starts idle with its own event numbering. If your game uses services or reactions, build them
+for the restored world before queuing actions. The checkpoint relies on components, resources, and effect data being
+deeply immutable.</p>
+<p>Use this for in-memory branches, not save files or mid-action saves. A running or suspended machine cannot capture a
+checkpoint. A scripted random stream cannot be restored, so capture rejects it rather than dropping it.</p>
+<h2 id="world-resources">World resources</h2>
+<p>Services in <code>ActionServices</code> are host objects such as a pathfinder, solver or effect resolver. They are not captured
+in snapshots, not projected as facts and not visible to rules. The machine publishes the world's random stream
+through the existing service API, but the world owns and captures its position.</p>
+<p>A resource is a record that implements <code>IWorldResource</code>, such as the weather or the current turn. The world keeps at
+most one of each type, keyed by its exact runtime type. Keep a resource deeply immutable and replace it to change it.
+Set the starting value in the scene's <code>InitializeWorld</code>, and replace it from an action with
+<code>context.World.Resources.Set(...)</code>. <code>Capture()</code> includes every resource, so a snapshot taken earlier keeps the old value.
+To let a rule read a resource, see <a href="../grounding/docs/register-a-component-projector.html#project-a-world-resource">Project a world resource</a>.</p>
+<pre><code class="lang-csharp">using Crawl.Core;
+using Crawl.State;
+
+var allocator = new UidAllocator();
+var world = new WorldState(allocator);
+world.Resources.Set(new Weather(&quot;clear&quot;));
+var before = world.Capture();
+
+var machine = new ActionStackMachine(world, allocator);
+machine.Run(new ChangeWeather(&quot;rain&quot;));
+while (machine.Status == MachineStatus.Running)
+{
+  foreach (var sequenced in machine.Step())
+  {
+    Console.WriteLine($&quot;{sequenced.Seq} {sequenced.Event}&quot;);
+  }
+}
+
+before.TryGetResource&lt;Weather&gt;(out var then);
+Console.WriteLine($&quot;{then.Name} -&gt; {world.Resources.Get&lt;Weather&gt;().Name}&quot;);
+Console.WriteLine(world.Resources.TryGet&lt;Turn&gt;(out _));
+// 1 WeatherChanged { From = clear, To = rain }
+// clear -&gt; rain
+// False
+
+sealed record Weather(string Name) : IWorldResource;
+sealed record Turn(int Number) : IWorldResource;
+sealed record WeatherChanged(string From, string To) : IGameEvent;
+
+sealed record ChangeWeather(string To) : GameAction
+{
+  public override StepResult Execute(ActionContext context)
+  {
+    var from = context.World.Resources.Get&lt;Weather&gt;().Name;
+    context.World.Resources.Set(new Weather(To));
+    context.Emit(new WeatherChanged(from, To));
+    return StepResult.Done;
+  }
+}
+</code></pre>
+<p><code>Get&lt;T&gt;()</code> throws <code>InvalidOperationException</code> when the world has no such resource. Use <code>TryGet&lt;T&gt;</code> when the resource is
+optional. <code>ImmutableRecordTests</code> in <code>scene.Tests</code> fails when an <code>IComponent</code>, <code>IEncounterMemberData</code> or <code>IWorldResource</code>
+type is not an immutable record.</p>
+<h2 id="advance-the-world-clock">Advance the world clock</h2>
+<p>The <code>WorldClock</code> resource holds the game time that has passed in the world. Timed systems such as interactable
+cooldowns, platform waits, respawn timers and brains count this time. <code>WorldClock.Of(world)</code> returns it, and it is zero
+until something advances it. Scene code reads it with <code>SceneSession.ReadClock()</code>.</p>
+<p>Only the <code>AdvanceClock(elapsed)</code> action moves the clock. Each advance emits <code>ClockAdvanced(Elapsed, Now)</code>, and timed
+systems react to that event. A real-time Godot scene adds <code>WorldClockModule</code>, which calls <code>BaseGameScene.TickClock</code> with the
+real time that passed while the client could accept actions. <code>TickClock</code> passes the tick to every scene module's
+<code>Tick</code>, so brains and directors count the same time, then submits <code>AdvanceClock</code> with the actions the modules returned.
+A turn-based Godot scene leaves that module out and calls <code>TickClock(step)</code> once per turn. A host without scene
+modules registers <code>AdvanceClockOn&lt;TEvent&gt;(step)</code>, which advances the clock by <code>step</code> on each committed <code>TEvent</code>. The
+framework has no turn event, so your game defines <code>TEvent</code> and emits it from its own end-of-turn action. The reaction
+runs inside the game machine, so scene modules never see those ticks.</p>
+<p>This program advances the clock by half a second, then ends one turn worth one second.</p>
+<pre><code class="lang-csharp">using Crawl.Core;
+using Crawl.State;
+
+var allocator = new UidAllocator();
+var world = new WorldState(allocator);
+var machine = new ActionStackMachine(world, allocator,
+  reactions: [new AdvanceClockOn&lt;TurnEnded&gt;(TimeSpan.FromSeconds(1))]);
+
+void RunAll(GameAction action)
+{
+  machine.Run(action);
+  while (machine.Status == MachineStatus.Running)
+  {
+    foreach (var sequenced in machine.Step())
+    {
+      Console.WriteLine(sequenced.Event);
+    }
+  }
+}
+
+RunAll(new AdvanceClock(TimeSpan.FromSeconds(0.5)));
+RunAll(new EndTurn());
+Console.WriteLine(WorldClock.Of(world));
+// ClockAdvanced { Elapsed = 00:00:00.5000000, Now = 00:00:00.5000000 }
+// TurnEnded { }
+// ClockAdvanced { Elapsed = 00:00:01, Now = 00:00:01.5000000 }
+// 00:00:01.5000000
+
+sealed record TurnEnded : IGameEvent;
+
+sealed record EndTurn : GameAction
+{
+  public override StepResult Execute(ActionContext context)
+  {
+    context.Emit(new TurnEnded());
+    return StepResult.Done;
+  }
+}
+</code></pre>
+<p>With a one-second step, a timer written in seconds counts turns: a 3-second cooldown lasts three turns. <code>AdvanceClock</code>
+throws <code>ArgumentOutOfRangeException</code> for a negative time, and <code>AdvanceClockOn</code> throws it for a step that is not
+positive.</p>
+<h2 id="encounters-and-effects">Encounters and effects</h2>
+<p>Each encounter kind has a member data type. An entity can belong to only one active encounter of each kind, and
+joining the same encounter again replaces the member's data. An ongoing effect is registered against an actor or
+encounter with a lifetime of uses, until an encounter ends, until removed, or until a number of events. Push the
+<code>EndEncounter</code> action to remove an encounter. It expires effects that target the encounter or last until it ends and emits an
+<code>EffectExpired</code> event for each. To apply an effect through a handler, see <a href="docs/add-an-effect.html">Add an effect</a>.</p>
+<h2 id="destroy-an-entity">Destroy an entity</h2>
+<p>Push the <code>Destroy(entityId)</code> action to remove an entity from the world. It removes the entity from every encounter,
+removes every effect that targets it, and then removes the entity. For each removed effect, in registration order, it
+emits <code>EffectExpired</code> with <code>EffectExpiredReason.TargetDestroyed</code>, and the handler's <code>OnExpired</code> hook runs right after the
+event while the entity still exists, so the hook can read its components.</p>
+<p>Last, <code>Destroy</code> emits <code>EntityDestroyed(entityId)</code>, which presentation uses to remove the entity's figure. It emits no
+event for the encounters the entity left. Emit your own death event from your action before you push <code>Destroy</code> if your
+rules need one. Effects the entity caused, which name it as their source, keep running. The entity's ID no longer
+resolves by prefix afterwards, and <code>Entities.Get</code> throws <code>KeyNotFoundException</code>. The
+<a href="docs/ongoing-effects.html#destroy-an-entity">ongoing effects guide</a> has a runnable example.</p>
+<h2 id="store-an-entity">Store an entity</h2>
+<p>Push the <code>Store(entityId)</code> action to take an entity out of the world, and push <code>Restore(entityId)</code> to bring it back
+with the same ID and components.</p>
+<p><code>Store</code> detaches the entity the same way <code>Destroy</code> does, with <code>EffectExpiredReason.TargetStored</code>, then keeps the
+entity's components in the <code>StoredEntities</code> world resource and emits <code>EntityStored(entityId)</code>. The ID stays issued, so
+no new entity gets it, and it still resolves by prefix. Read what is stored with <code>StoredEntities.Of(world).Entities</code>.</p>
+<p><code>Restore</code> removes the entity from <code>StoredEntities</code>, puts it back into the world and emits <code>EntityRestored(entityId)</code>.
+The entity comes back in no encounter and with no effects. <code>Restore</code> throws <code>KeyNotFoundException</code> when the entity is
+not stored.</p>
+<p>This action stores an entity and brings it back in the next step:</p>
+<pre><code class="lang-csharp">sealed record Blink(EntityId Entity) : GameAction
+{
+  private bool Gone { get; init; }
+
+  public override StepResult Execute(ActionContext context)
+  {
+    if (!Gone)
+    {
+      context.Push(new Store(Entity));
+      return StepResult.Continue(this with { Gone = true });
+    }
+
+    context.Push(new Restore(Entity));
+    return StepResult.Done;
+  }
+}
+</code></pre>
+<p>Running <code>Blink</code> on an entity with no effects emits <code>EntityStored</code> and then <code>EntityRestored</code>, and the entity ends in the
+world with its components. The <a href="../../game-systems/respawn/README.html">respawn library</a> stores dead enemies until they respawn, and the
+<a href="../../game-systems/floors/README.html">floors library</a> stores the floors the party leaves.</p>
+<h2 id="guides">Guides</h2>
+<ul>
+<li><a href="docs/initialize-a-world.html">Initialize a world</a> with starting components, resources and an encounter kind.</li>
+<li><a href="docs/step-an-action.html">Write an action</a> to change the world and use a service.</li>
+<li><a href="docs/compose-a-move.html">Compose a move</a> to run children and offer a choice.</li>
+<li><a href="docs/add-an-effect.html">Add an effect</a>, including ongoing effects, uses, and encounter lifetimes.</li>
+<li><a href="docs/ongoing-effects.html">Ongoing effects</a> for event lifetimes, reactions, hooks, and stacking.</li>
+<li><a href="docs/test-an-action.html">Test an action</a> with a session in xUnit.</li>
+<li><a href="docs/change-action-execution.html">Change action execution</a> to trace frame order, move IDs, and suspension.</li>
+<li><a href="docs/change-step-event-delivery.html">Change step event delivery</a> to trace an event from emission to the scene's handlers.</li>
+<li><a href="docs/change-effect-application.html">Change effect application</a> to trace a request through validation and its handler.</li>
+<li><a href="docs/change-world-snapshots.html">Change world snapshots</a> to trace a world read.</li>
+<li><a href="../../../docs/guide/action-lifecycle.html">The life of an action</a> for the whole path through a scene.</li>
+<li><a href="../capabilities/README.html">Go to a destination</a> to move an actor along a path.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

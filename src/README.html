@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Crawl3 source layers | Crawl3 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Crawl3 source layers | Crawl3 ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Crawl3">
+            Crawl3
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="crawl3-source-layers">Crawl3 source layers</h1>
+
+<p>Organize reusable code under <code>src/</code> into three layers so dependencies flow downward from engine integration to composed gameplay systems to standalone framework primitives.</p>
+<pre><code class="lang-mermaid">flowchart TD
+  game[&quot;Crawl Game&lt;br/&gt;game/, scenes/, scripts/, data/&quot;]
+  addons[&quot;Layer 3a: Godot Node Scripts &amp; Editor&lt;br/&gt;addons/crawl/, addons/crawl_ai/&quot;]
+  godot[&quot;Layer 3b: Godot C# Libraries&lt;br/&gt;src/godot/&quot;]
+  systems[&quot;Layer 2: Game Systems&lt;br/&gt;src/game-systems/&quot;]
+  framework[&quot;Layer 1: Framework&lt;br/&gt;src/framework/&quot;]
+
+  game --&gt; addons
+  game --&gt; godot
+  game --&gt; systems
+  game --&gt; framework
+  addons --&gt; godot
+  addons --&gt; systems
+  addons --&gt; framework
+  godot --&gt; systems
+  godot --&gt; framework
+  systems --&gt; framework
+</code></pre>
+<h2 id="layers">Layers</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Path</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Framework</strong></td>
+<td><a href="framework/README.html"><code>src/framework/</code></a></td>
+<td>Standalone, domain-neutral C# building blocks that any top-down or isometric roguelike can reuse as-is.</td>
+</tr>
+<tr>
+<td><strong>2. Game systems</strong></td>
+<td><a href="game-systems/README.html"><code>src/game-systems/</code></a></td>
+<td>Composed gameplay systems built on top of <code>src/framework/</code> without depending on Godot or Crawl's assets.</td>
+</tr>
+<tr>
+<td><strong>3. Godot implementation</strong></td>
+<td><a href="godot/README.html"><code>src/godot/</code></a> and <a href="../addons/crawl/README.html"><code>addons/crawl/</code></a></td>
+<td>Engine-coupled C# libraries (<code>GodotSharp</code>) and attachable Godot <code>Node</code> scripts, scene modules, and editor tools.</td>
+</tr>
+</tbody>
+</table>
+<p>Support directories outside the three production layers stay at the top of <code>src/</code>:</p>
+<ul>
+<li><code>src/labs/</code>: Prototype systems under active validation before graduation.</li>
+<li><code>src/tools/</code>: CLI tools, validators, benchmarks, and viewers.</li>
+<li><code>src/tests/</code>: xUnit test suites mirroring the libraries above.</li>
+</ul>
+<h2 id="placement-litmus-test">Placement litmus test</h2>
+<p>Walk through these questions in order whenever you add a new type, module, or library. Stop at the first match.</p>
+<ol>
+<li><strong>Does the code import <code>Godot</code> (nodes, meshes, physics, raycasts, <code>NavigationServer3D</code>, input, shaders)?</strong>
+<ul>
+<li>If it needs <code>.tscn</code> script attachment, <code>[Export]</code> properties, <code>[Signal]</code>, autoloads, or an <code>EditorPlugin</code>, put it in <a href="../addons/crawl/README.html"><code>addons/crawl/</code></a> or <a href="../addons/crawl_ai/README.html"><code>addons/crawl_ai/</code></a>. Godot only instantiates attached node scripts from the game assembly.</li>
+<li>If it is a pure C# library that calls <code>GodotSharp</code> APIs (such as procedural mesh or collision builders) without needing Inspector attachment, put it in <a href="godot/README.html"><code>src/godot/</code></a>.</li>
+</ul>
+</li>
+<li><strong>Is the code specific to Crawl's rules, content, scenes, presets, or art?</strong>
+<ul>
+<li>Put it in <code>game/</code>, <code>scenes/</code>, <code>scripts/</code>, or <code>data/</code>. Never put game-specific rules or asset paths under <code>src/</code>.</li>
+</ul>
+</li>
+<li><strong>Is it a foundational, domain-neutral primitive that multiple systems or another genre of game can reuse as-is?</strong>
+<ul>
+<li>Examples: runtime IDs, localized text keys, utility scoring curves, entities, world state, action stack, effects, ASP solver, YAML compilers, weighted generators, character capabilities, actor pathfinding contracts, AI brains, directors, scene sessions, localization.</li>
+<li>Put it in <a href="framework/README.html"><code>src/framework/</code></a>. Check existing framework libraries first and prefer adding a subfolder to creating a new micro-library.</li>
+</ul>
+</li>
+<li><strong>Does it compose multiple framework libraries into a reusable roguelike gameplay system?</strong>
+<ul>
+<li>Examples: level generation and WFC realization, elemental chemistry and hazards, interactables and moving platforms, inventory and loot, combat orchestration, respawn, multi-floor state.</li>
+<li>Put it in <a href="game-systems/README.html"><code>src/game-systems/</code></a>. Verify that a second game can supply its own YAML content and scenes without editing the library.</li>
+</ul>
+</li>
+</ol>
+<h2 id="dependency-rules">Dependency rules</h2>
+<ul>
+<li>Libraries in <code>src/framework/</code> may reference only other libraries in <code>src/framework/</code> and approved NuGet packages.</li>
+<li>Libraries in <code>src/game-systems/</code> may reference <code>src/framework/</code> and lower-level libraries in <code>src/game-systems/</code>, never <code>src/godot/</code> or <code>Crawl3.csproj</code>.</li>
+<li>Libraries in <code>src/godot/</code> may reference <code>src/framework/</code>, <code>src/game-systems/</code>, and <code>GodotSharp</code>.</li>
+<li>Every <code>.csproj</code> under <code>src/</code> is excluded from Godot's resource importer by <code>src/.gdignore</code> and referenced explicitly from <code>Crawl3.csproj</code> via <code>&lt;ProjectReference&gt;</code>.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
